@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
+  <title>Monte o seu: monte sua casa com ofertas — Drop de Ofertas Kynos</title>
+  <meta name="description" content="Monte sua casa cômodo por cômodo com produtos em promoção: quarto, sala, cozinha, banheiro, área externa e lavanderia, com total e economia na hora.">
+  <link rel="icon" href="logo.jpg?v=20261224-kynos">
+  <link rel="stylesheet" href="styles.css?v=20261224-polimento33">
+  <style>
+    body{background:#17181c;color:#f3f4f6}
+    .monte-pagina{max-width:1100px;margin:0 auto;padding:24px 14px 70px}
+    .monte-tag{color:#fb923c;font-weight:900;letter-spacing:.12em;font-size:.8rem;margin:0}
+    .monte-pagina h1{margin:6px 0 4px;line-height:1.15;font-size:clamp(1.7rem,5vw,2.6rem)}
+    .monte-sub-txt{color:#cbd5e1;margin:0 0 16px}
+    .monte-abas{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
+    .monte-aba{border:2px solid #f97316;background:#f97316;color:#111827;font-weight:900;border-radius:999px;padding:9px 18px}
+    .monte-aba.em-breve{border-color:#3f3f46;background:transparent;color:#9ca3af}
+    .monte-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+    .monte-add span{font-weight:800;color:#e5e7eb}
+    .monte-chip{border:1px solid #3f3f46;background:#23242a;color:#f3f4f6;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+    .monte-chip:active{transform:scale(.97)}
+    .monte-comodo{background:#1f2026;border:1px solid #2e2f36;border-radius:20px;padding:16px;margin:0 0 18px}
+    .monte-comodo header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .monte-comodo h2{margin:0;font-size:1.35rem}
+    .monte-sub{margin-left:auto;font-weight:900;color:#fb923c;font-size:1.1rem}
+    .monte-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+    .monte-item{background:#fff;color:#111827;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;position:relative}
+    .monte-item.vazio{background:#26272e;color:#9ca3af;border:1px dashed #3f3f46;align-items:flex-start;justify-content:center;min-height:150px}
+    .monte-item-nome{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#ea580c}
+    .monte-item.vazio .monte-item-nome{color:#9ca3af}
+    .monte-prod{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;position:relative}
+    .monte-prod img{width:100%;height:130px;object-fit:contain;border-radius:10px;background:#f8fafc}
+    .monte-off{position:absolute;top:6px;left:6px;background:#dc2626;color:#fff;font-weight:900;font-size:.78rem;border-radius:8px;padding:3px 7px}
+    .monte-prod strong{font-size:.86rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .monte-prod s{color:#6b7280;font-size:.8rem}
+    .monte-preco{font-size:1.3rem;font-weight:900;color:#ea580c;line-height:1.1}
+    .monte-prod small{color:#6b7280;font-weight:700}
+    .monte-trocar{font-size:.75rem;font-weight:800;color:#374151;display:flex;flex-direction:column;gap:3px}
+    .monte-trocar select{max-width:100%;border:1px solid #d1d5db;border-radius:8px;padding:6px;font-size:.78rem}
+    .monte-remover{background:none;border:none;color:#9ca3af;font-weight:700;cursor:pointer;padding:2px 0;text-align:left;font-size:.8rem}
+    .monte-comodo header .monte-remover{margin-left:0}
+    .monte-btn{background:#f97316;color:#111827;border:none;border-radius:999px;padding:8px 16px;font-weight:900;cursor:pointer}
+    .monte-btn.grande{padding:12px 22px;font-size:1rem}
+    .monte-btn.sec{background:#fff}
+    .monte-extras{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+    .monte-extras span{font-weight:800;color:#e5e7eb;font-size:.9rem}
+    .monte-total{background:linear-gradient(135deg,#7c2d12,#9a3412);border-radius:20px;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+    .monte-total span{display:block;color:#fed7aa;font-weight:800}
+    .monte-total strong{font-size:2.2rem;line-height:1.1}
+    .monte-total small{display:block;color:#ffedd5;font-weight:700}
+    .monte-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .monte-nota{width:100%;color:#fed7aa;font-size:.82rem;margin:0}
+    .monte-erro{background:#26272e;border-radius:16px;padding:24px;text-align:center;color:#cbd5e1}
+    @media (max-width:560px){.monte-grade{grid-template-columns:repeat(2,1fr)}.monte-prod img{height:105px}.monte-total strong{font-size:1.8rem}}
+  </style>
+  <meta property="og:title" content="Monte o seu — Drop de Ofertas Kynos">
+  <meta property="og:description" content="Monte sua casa cômodo por cômodo com produtos em promoção e veja o total e a economia.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ofertas.kynoslabs.com.br/monte.html">
+  <meta property="og:image" content="https://ofertas.kynoslabs.com.br/logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f97316">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4039651654349639" crossorigin="anonymous"></script>
+</head>
+<body class="tema-natal">
+  <header class="topbar"><div class="wrap topbar-in">
+    <a class="brand" href="index.html?v=20261224-polimento33"><img src="logo.jpg?v=20261224-kynos" alt="Drop de Ofertas" width="52" height="52">
+      <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
+  </div></header>
+  <main class="monte-pagina">
+    <p class="monte-tag">MONTE O SEU</p>
+    <h1>Monte sua casa<br>pagando menos 🏠</h1>
+    <p class="monte-sub-txt">Escolhe os cômodos, a gente já preenche com as ofertas do dia. Troca, remove, adiciona — o total atualiza na hora. #publi</p>
+    <div class="monte-abas">
+      <span class="monte-aba">🏠 Monte sua casa</span>
+      <span class="monte-aba em-breve">🖥️ Monte seu PC · em breve</span>
+    </div>
+    <div id="monte-app"><p class="monte-erro">Carregando as ofertas…</p></div>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="header-footer.js?v=20261224-polimento33"></script>
+  <script src="icons.js?v=20261224-polimento33"></script>
+  <script src="monte.js?v=20261224-monte1"></script>
+</body>
+</html>

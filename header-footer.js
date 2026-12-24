@@ -129,6 +129,7 @@
       ${link("comparar.html", "scale", "Comparar preços")}
       ${link("cupons.html", "ticket", "Cupons", '<b class="nav-badge" id="nav-cupons-count" hidden></b>')}
       ${link("guia.html", "wallet", "Por orçamento")}
+      ${link("monte.html", "home", "Monte o seu")}
     </div></nav>`;
 
   const antigo = document.querySelector("header.topbar");
@@ -164,7 +165,7 @@
       </div>
       <nav class="rodape-col" aria-label="Atalhos"><h3>Achar rápido</h3>
         <a href="${urlV("index.html")}">Início</a><a href="${urlV("comparar.html")}">Comparar preços</a><a href="${urlV("cupons.html")}">Cupons</a>
-        <a href="${urlV("guia.html")}">Por orçamento</a><a href="${urlV("index.html#favoritos")}">Favoritos</a></nav>
+        <a href="${urlV("guia.html")}">Por orçamento</a><a href="${urlV("monte.html")}">Monte o seu</a><a href="${urlV("index.html#favoritos")}">Favoritos</a></nav>
       <nav class="rodape-col" aria-label="Categorias"><h3>Categorias</h3>
         <a href="${urlV("index.html?cat=Monitores")}">Monitores</a><a href="${urlV("index.html?cat=Perif%C3%A9ricos")}">Periféricos</a>
         <a href="${urlV("index.html?cat=%C3%81udio")}">Áudio</a><a href="${urlV("index.html?cat=PC%20Gamer")}">PC Gamer</a>
