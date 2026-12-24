@@ -46,7 +46,37 @@ async function auth(path, body) {
   return dados;
 }
 
-async function api(path, opcoes = {}) {
+/* Sessão Supabase: o access_token expira (~1h) e nada renovava, então
+   registrar envio depois de um tempo aberto dava "JWT expired".
+   Aqui: renova antes de expirar e, se a chamada falhar por token
+   expirado/401, renova uma vez e repete a operação. */
+let renovandoSessao = null;
+function sessaoExpirando() {
+  if (!sessao?.access_token) return false;
+  const expiraEm = sessao.expires_at ? sessao.expires_at * 1000 : null;
+  return !expiraEm || expiraEm - Date.now() < 60_000;
+}
+async function renovarSessao() {
+  if (!sessao?.refresh_token) return false;
+  if (!renovandoSessao) {
+    renovandoSessao = (async () => {
+      try {
+        const nova = await auth("token?grant_type=refresh_token", { refresh_token: sessao.refresh_token });
+        if (!nova?.access_token) return false;
+        sessao = { ...sessao, ...nova, user: nova.user || sessao.user };
+        localStorage.setItem("drop:sessao", JSON.stringify(sessao));
+        return true;
+      } catch { return false; }
+      finally { renovandoSessao = null; }
+    })();
+  }
+  return renovandoSessao;
+}
+const erroDeSessao = (status, msg) =>
+  status === 401 || /jwt|token.*(expired|invalid)|expired.*token/i.test(msg || "");
+
+async function api(path, opcoes = {}, jaRenovou = false) {
+  if (sessao?.access_token && sessaoExpirando()) await renovarSessao();
   const r = await fetch(CFG.url + "/rest/v1/" + path, {
     ...opcoes,
     headers: {
@@ -58,7 +88,16 @@ async function api(path, opcoes = {}) {
     },
   });
   const dados = await r.json().catch(() => null);
-  if (!r.ok) throw new Error(dados?.message || "Erro (" + r.status + ")");
+  if (!r.ok) {
+    const msg = dados?.message || dados?.msg || "";
+    if (!jaRenovou && sessao?.refresh_token && erroDeSessao(r.status, msg)) {
+      if (await renovarSessao()) return api(path, opcoes, true);
+    }
+    if (sessao?.access_token && erroDeSessao(r.status, msg)) {
+      throw new Error("Sessão expirada. Sai e entra de novo pra continuar.");
+    }
+    throw new Error(msg || "Erro (" + r.status + ")");
+  }
   return dados;
 }
 
@@ -93,10 +132,10 @@ function telaLogin(erro = "") {
   };
 }
 
-function sair() {
+function sair(erro = "") {
   sessao = null; perfil = null;
   localStorage.removeItem("drop:sessao");
-  telaLogin();
+  telaLogin(erro);
 }
 
 async function iniciar() {
@@ -128,7 +167,7 @@ async function iniciar() {
     await carregar();
     render();
   } catch (e) {
-    if (/JWT|token/i.test(e.message)) return sair();
+    if (/JWT|token|sessão expirada/i.test(e.message)) return sair("Sessão expirada. Entra de novo pra continuar.");
     telaLogin(e.message);
   }
 }
@@ -379,7 +418,9 @@ async function confirmarEnviado(o) {
     render();
   } catch (e) {
     console.warn(e);
-    toast("Não consegui registrar o envio: " + e.message);
+    toast(/sessão expirada/i.test(e.message)
+      ? "Sessão expirada: sai e entra de novo, depois confirma o envio outra vez."
+      : "Não consegui registrar o envio: " + e.message);
   }
 }
 
