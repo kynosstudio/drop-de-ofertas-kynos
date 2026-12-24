@@ -42,7 +42,7 @@ async function buscarPreco(url) {
 async function main() {
   const dados = JSON.parse(readFileSync(OFERTAS, "utf8"));
   const agora = new Date();
-  const relatorio = { executadoEm: agora.toISOString(), verificadas: 0, precosMudaram: [], invalidadas: [] };
+  const relatorio = { executadoEm: agora.toISOString(), verificadas: 0, precosMudaram: [], invalidadas: [], semDesconto: [] };
 
   for (const o of dados.ofertas || []) {
     if (!o.link) continue;
@@ -52,12 +52,21 @@ async function main() {
     if (r.status === "invalida" && o.status !== "invalida") {
       o.status = "invalida";
       relatorio.invalidadas.push(o.titulo);
-    } else if (r.status === "valida") {
-      o.status = "valida";
-      if (r.preco && o.preco && Math.abs(r.preco - o.preco) > 0.01) {
+    } else if (r.status === "valida" && r.preco) {
+      if (o.preco && Math.abs(r.preco - o.preco) > 0.01) {
         o.historicoPreco = [...(o.historicoPreco || []), { preco: o.preco, em: agora.toISOString() }];
         relatorio.precosMudaram.push(`${o.titulo}: ${o.preco} -> ${r.preco}`);
         o.preco = r.preco;
+      }
+      /* desconto sempre recalculado do preco real conferido */
+      o.desconto = o.precoAntigo && o.preco < o.precoAntigo
+        ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
+      if (o.precoAntigo && o.preco >= o.precoAntigo) {
+        /* subiu e acabou a promocao: sai do site ate voltar a baixar */
+        if (o.status !== "expirada") relatorio.semDesconto.push(o.titulo);
+        o.status = "expirada";
+      } else {
+        o.status = "valida";
       }
     }
     /* oferta velha sem confirmação recente sai da vitrine principal */

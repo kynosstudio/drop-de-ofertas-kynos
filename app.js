@@ -8,8 +8,8 @@ const CANAL = "https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26";
    Pra voltar, troque pra true. No lugar entra a faixa compacta abaixo. */
 const MOSTRAR_CARROSSEL = false;
 const FAIXA_AVISO = {
-  icone: "tree", texto: "Véspera de Natal: presente por orçamento, até 70% OFF",
-  href: "guia.html",
+  icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
+  href: "monte.html",
 };
 const VERSAO = window.DROP_VERSAO || "20261224-polimento31";
 const urlV = window.dropUrl || ((href) => href + (href.includes("?") ? "&" : "?") + "v=" + VERSAO);
@@ -132,7 +132,11 @@ function expiradaPorValidade(o, agora = Date.now()) {
   return t !== null && t <= agora;
 }
 function ofertaAtiva(o) {
-  return o.status !== "invalida" && o.status !== "expirada" && !expiradaPorValidade(o);
+  if (o.status === "invalida" || o.status === "expirada" || expiradaPorValidade(o)) return false;
+  /* promocao de verdade: se o preco subiu e alcancou/passou o preco antigo,
+     acabou o desconto e a oferta sai do site (revalidacao atualiza o preco) */
+  if (o.preco != null && o.precoAntigo && Number(o.preco) >= Number(o.precoAntigo)) return false;
+  return true;
 }
 function textoContagem(o, agora = Date.now()) {
   const t = validadeMs(o);
@@ -1206,7 +1210,8 @@ function renderAchadinhos() {
 }
 function renderEmAlta() {
   const el = $("#em-alta"); if (!el) return;
-  const cats = CATEGORIAS_BASE.filter((c) => ofertas.some((o) => o.categoria === c && ofertaAtiva(o))).slice(0, 6);
+  const FORA_EM_ALTA = new Set(["Monitores", "Periféricos", "Áudio", "PC Gamer", "Celulares", "Games"]);
+  const cats = CATEGORIAS_BASE.filter((c) => !FORA_EM_ALTA.has(c) && ofertas.some((o) => o.categoria === c && ofertaAtiva(o))).slice(0, 4);
   if (!cats.length) return;
   el.innerHTML = `<span class="em-alta-rotulo">${icon("flame")} Em alta:</span>` +
     cats.map((c) => `<button type="button" data-alta="${esc(c)}">${esc(c)}</button>`).join("") +

@@ -1749,8 +1749,7 @@ html[data-tema="claro"] .tracker-main .loja-badge{color:#9a3412!important}
 /* ===== blocos grandes de destaque: Natal + Ofertas do dia =====
    Painel arredondado com grade 2x2 de cards brancos, imagem grande,
    selo %OFF e preco na cara (referencia Amazon, identidade Kynos). */
-.blocos-destaque{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
-@media(min-width:920px){.blocos-destaque{grid-template-columns:1fr 1fr}}
+.blocos-destaque{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 .bloco{position:relative;overflow:hidden;border-radius:22px;padding:20px 16px 16px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .bloco-head{position:relative;z-index:1;margin-bottom:14px}
 .bloco-head h2{margin:0;font-size:clamp(1.45rem,4.5vw,1.9rem);font-weight:900;line-height:1.12;letter-spacing:-.01em}
@@ -1779,12 +1778,21 @@ html[data-tema="claro"] .tracker-main .loja-badge{color:#9a3412!important}
 .bloco-dia{background:radial-gradient(520px 280px at 92% -12%,rgba(255,122,26,.5),transparent 62%),radial-gradient(420px 280px at -8% 110%,rgba(255,184,28,.28),transparent 60%),linear-gradient(150deg,#2a1503,#7c2d12 52%,#1b1b1f 118%);border:1px solid rgba(255,122,26,.55)}
 .bloco-dia .bloco-head h2{color:#ffb81c}
 .bloco-dia .bloco-preco{color:#c2410c}
-@media(max-width:560px){
-  .bloco{padding:16px 12px 13px;border-radius:18px}
-  .bloco-grade{gap:9px}
-  .bloco-card{padding:8px;border-radius:14px}
-  .bloco-preco{font-size:1.12rem}
-  .bloco-titulo{font-size:.8rem}
+@media(max-width:700px){
+  .blocos-destaque{gap:8px;margin-top:12px}
+  .bloco{padding:10px 8px 9px;border-radius:14px}
+  .bloco-head{margin-bottom:8px}
+  .bloco-head h2{font-size:.92rem}
+  .bloco-head p{display:none}
+  .bloco-grade{gap:6px}
+  .bloco-card{padding:5px;border-radius:10px}
+  .bloco-img{border-radius:8px}
+  .bloco-off{left:4px;bottom:4px;font-size:.62rem;padding:2px 5px}
+  .bloco-titulo{font-size:.64rem;margin-top:5px;min-height:2.6em}
+  .bloco-antigo{display:none}
+  .bloco-preco{font-size:.82rem}
+  .bloco-loja{font-size:.58rem}
+  .bloco-mais{margin-top:8px;font-size:.68rem;padding:6px 9px}
 }
 @media(prefers-reduced-motion:reduce){.bloco-natal::after{animation:none}.bloco-card{transition:none}}
 
