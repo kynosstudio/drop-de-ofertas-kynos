@@ -9,92 +9,70 @@
   <link rel="icon" href="logo.jpg?v=20261224-kynos">
   <link rel="stylesheet" href="styles.css?v=20261224-ideias1">
   <style>
-    body{background:#17181c;color:#f3f4f6}
-    .monte-pagina{max-width:1100px;margin:0 auto;padding:24px 14px 70px}
-    .monte-tag{color:#fb923c;font-weight:900;letter-spacing:.12em;font-size:.8rem;margin:0}
-    .monte-pagina h1{margin:6px 0 4px;line-height:1.15;font-size:clamp(1.7rem,5vw,2.6rem)}
-    .monte-sub-txt{color:#cbd5e1;margin:0 0 16px}
-    .monte-abas{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
-    .monte-aba{border:2px solid #f97316;background:#f97316;color:#111827;font-weight:900;border-radius:999px;padding:9px 18px}
-    .monte-aba.em-breve{border-color:#3f3f46;background:transparent;color:#9ca3af}
-    .monte-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
-    .monte-add span{font-weight:800;color:#e5e7eb}
-    .monte-chip{border:1px solid #3f3f46;background:#23242a;color:#f3f4f6;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
-    .monte-chip:active{transform:scale(.97)}
-    .monte-comodo{background:#1f2026;border:1px solid #2e2f36;border-radius:20px;padding:16px;margin:0 0 18px}
-    .monte-comodo header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-    .monte-comodo h2{margin:0;font-size:1.35rem}
-    .monte-sub{margin-left:auto;font-weight:900;color:#fb923c;font-size:1.1rem}
-    .monte-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-    .monte-item{background:#fff;color:#111827;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;position:relative}
-    .monte-item.vazio{background:#26272e;color:#9ca3af;border:1px dashed #3f3f46;align-items:flex-start;justify-content:center;min-height:150px}
-    .monte-item-nome{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#ea580c}
-    .monte-item.vazio .monte-item-nome{color:#9ca3af}
-    .monte-prod{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;position:relative}
-    .monte-prod img{width:100%;height:130px;object-fit:contain;border-radius:10px;background:#f8fafc}
-    .monte-off{position:absolute;top:6px;left:6px;background:#dc2626;color:#fff;font-weight:900;font-size:.78rem;border-radius:8px;padding:3px 7px}
-    .monte-prod strong{font-size:.86rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .monte-prod s{color:#6b7280;font-size:.8rem}
-    .monte-preco{font-size:1.3rem;font-weight:900;color:#ea580c;line-height:1.1}
-    .monte-prod small{color:#6b7280;font-weight:700}
-    .monte-trocar{font-size:.75rem;font-weight:800;color:#374151;display:flex;flex-direction:column;gap:3px}
-    .monte-trocar select{max-width:100%;border:1px solid #d1d5db;border-radius:8px;padding:6px;font-size:.78rem}
-    .monte-remover{background:none;border:none;color:#9ca3af;font-weight:700;cursor:pointer;padding:2px 0;text-align:left;font-size:.8rem}
-    .monte-comodo header .monte-remover{margin-left:0}
-    .monte-btn{background:#f97316;color:#111827;border:none;border-radius:999px;padding:8px 16px;font-weight:900;cursor:pointer}
-    .monte-btn.grande{padding:12px 22px;font-size:1rem}
-    .monte-btn.sec{background:#fff}
-    .monte-extras{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
-    .monte-extras span{font-weight:800;color:#e5e7eb;font-size:.9rem}
-    .monte-total{background:linear-gradient(135deg,#7c2d12,#9a3412);border-radius:20px;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-    .monte-total span{display:block;color:#fed7aa;font-weight:800}
-    .monte-total strong{font-size:2.2rem;line-height:1.1}
-    .monte-total small{display:block;color:#ffedd5;font-weight:700}
-    .monte-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .monte-nota{width:100%;color:#fed7aa;font-size:.82rem;margin:0}
-    .monte-erro{background:#26272e;border-radius:16px;padding:24px;text-align:center;color:#cbd5e1}
-
-    .monte-aba .icon,.monte-comodo h2 .icon{width:20px;height:20px;vertical-align:-4px}
-    .monte-loja{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:900;border-radius:999px;padding:3px 9px;color:#111827;background:#e5e7eb;width:fit-content}
-    .monte-loja.mercadolivre{background:#ffe600}.monte-loja.shopee{background:#ffcfc2}.monte-loja.amazon{background:#ffd9a8}
-    .monte-loja.magalu{background:#bfdbfe}.monte-loja.kabum{background:#ddd6fe}.monte-loja.pichau{background:#fecaca}.monte-loja.terabyte{background:#bbf7d0}
-    .monte-acao-item{display:flex;gap:8px;margin-top:auto}
-    .monte-add-item,.monte-retirar{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 8px;font-size:.95rem;font-weight:900;cursor:pointer;min-height:48px}
-    .monte-add-item{background:#f97316;color:#111827;border:2px solid #f97316;width:100%}
-    .monte-retirar{background:#fff;color:#b91c1c;border:2px solid #fca5a5}
-    .monte-retirar:hover{background:#fef2f2}
-    .monte-add-item .icon,.monte-retirar .icon{width:20px;height:20px}
-    .monte-painel{margin-top:14px;background:#26272e;border:1px solid #3f3f46;border-radius:16px;padding:14px}
-    .monte-painel h3{margin:0 0 10px;font-size:1rem;display:flex;align-items:center;gap:8px}
-    .monte-busca{width:100%;box-sizing:border-box;border:1px solid #4b5563;background:#17181c;color:#f3f4f6;border-radius:12px;padding:13px 14px;font-size:1rem;margin-bottom:10px}
-    .monte-lojas-filtro{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-    .monte-loja-chip{border:1px solid #4b5563;background:transparent;color:#e5e7eb;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
-    .monte-loja-chip.ativo{background:#f97316;color:#111827;border-color:#f97316}
-    .monte-resultados{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
-    .monte-resultado{display:flex;gap:10px;align-items:center;background:#fff;color:#111827;border-radius:14px;padding:8px}
-    .monte-resultado img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:#f8fafc;flex-shrink:0}
-    .monte-resultado-info{flex:1;min-width:0}
-    .monte-resultado-info strong{display:block;font-size:.85rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .monte-resultado-preco{font-weight:900;color:#ea580c}
-    .monte-resultado .monte-add-item{flex:0 0 auto;width:auto;padding:12px 16px}
-    .monte-sem-resultado{color:#9ca3af;margin:6px 0}
-    @media (max-width:560px){.monte-grade{grid-template-columns:repeat(2,1fr)}.monte-prod img{height:105px}.monte-total strong{font-size:1.8rem}}
-
-    .planta{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#23242a;border:2px solid #3f3f46;border-radius:16px;padding:34px 12px 12px;margin-bottom:14px}
-    .planta-rotulo{position:absolute;top:8px;left:12px;font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#9ca3af}
-    .planta-slot{border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit;min-height:104px;justify-content:center}
-    .planta-slot.vazio{background:#2e2f36;border:2px dashed #52525b;color:#a1a1aa}
-    .planta-slot.vazio:active{transform:scale(.97)}
-    .planta-slot.cheio{background:#fff;border:2px solid #f97316;color:#111827}
-    .planta-slot img{width:100%;height:56px;object-fit:contain}
-    .planta-nome{font-size:.72rem;font-weight:800;text-align:center;line-height:1.2}
-    .planta-preco{font-size:.85rem;font-weight:900;color:#ea580c}
-    .planta-icone{width:34px;height:34px;border-radius:50%;background:#3f3f46;display:grid;place-items:center;color:#d4d4d8}
-    @media(max-width:560px){.planta{grid-template-columns:repeat(2,1fr)}.planta-slot{min-height:96px}}
-  </style>
+body{background:#17181c;color:#f3f4f6}
+.mc-pagina{max-width:1280px;margin:0 auto;padding:18px 14px 70px}
+.mc-topo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#1f2026;border:1px solid #2e2f36;border-radius:16px;padding:14px 18px;margin-bottom:14px}
+.mc-topo h1{margin:0;font-size:clamp(1.2rem,3vw,1.6rem);letter-spacing:.04em;text-transform:uppercase}
+.mc-topo h1 small{color:#fb923c;text-transform:none;letter-spacing:0}
+.mc-topo h1 .icon{width:24px;height:24px;vertical-align:-4px;color:#f97316}
+.mc-passos{display:flex;gap:6px;flex-wrap:wrap}
+.mc-passo{background:transparent;border:0;color:#cbd5e1;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer;border-bottom:3px solid transparent}
+.mc-passo.ativo{color:#fff;border-bottom-color:#f97316}
+.mc-corpo{display:grid;grid-template-columns:190px 1fr 330px;gap:14px;align-items:start}
+.mc-menu{background:#1f2026;border:1px solid #2e2f36;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.mc-menu-item{display:flex;gap:10px;align-items:center;background:transparent;border:0;color:#e5e7eb;font:inherit;font-weight:700;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer}
+.mc-menu-item .icon{width:19px;height:19px;color:#fb923c}
+.mc-menu-item.ativo{background:#2e2f36;color:#fff}
+.mc-menu-total{border-top:1px solid #2e2f36;margin-top:8px;padding:12px}
+.mc-menu-total span,.mc-menu-total small{display:block;color:#9ca3af;font-weight:700}
+.mc-menu-total strong{font-size:1.35rem;color:#fb923c}
+.mc-planta-wrap{background:#23242a;border:1px solid #2e2f36;border-radius:16px;padding:14px}
+.mc-planta{position:relative;background:#f7f3ea;border:3px solid #6b7280;border-radius:6px;aspect-ratio:4/3.4;overflow:hidden}
+.mc-rotulo{position:absolute;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#9ca3af}
+.mc-parede{position:absolute;background:#6b7280}
+.mc-parede.v{width:3px}.mc-parede.h{height:3px}
+.mc-slot{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;font:inherit;cursor:pointer;border-radius:8px;overflow:hidden}
+.mc-slot.vazio{background:rgba(107,114,128,.10);border:2px dashed #9ca3af;color:#4b5563}
+.mc-slot.cheio{background:#fff;border:2px solid #f97316;color:#111827;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.mc-slot.ativo{outline:3px solid #f97316;outline-offset:1px}
+.mc-slot.apagado{opacity:.55}
+.mc-slot img{max-width:100%;height:52%;object-fit:contain}
+.mc-mais{font-size:1.3rem;font-weight:300;line-height:1}
+.mc-slot-nome{font-size:.72rem;font-weight:800;text-align:center;line-height:1.15}
+.mc-slot-sub{font-size:.62rem;color:#9ca3af;text-align:center}
+.mc-slot-preco{font-size:.8rem;font-weight:900;color:#ea580c}
+.mc-painel{background:#fff;color:#111827;border-radius:16px;padding:16px;max-height:78vh;overflow:auto}
+.mc-painel h2{margin:0;font-size:1.05rem}
+.mc-painel-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mc-fechar{background:transparent;border:0;font-size:1.4rem;cursor:pointer;color:#6b7280}
+.mc-oferta{border:2px solid #e5e7eb;border-radius:14px;padding:10px;margin-bottom:10px}
+.mc-oferta.escolhida{border-color:#f97316;background:#fff7ed}
+.mc-oferta img{width:100%;height:130px;object-fit:contain;background:#f8fafc;border-radius:10px}
+.mc-oferta-info strong{display:block;font-size:.85rem;line-height:1.3;margin:8px 0 2px}
+.mc-antigo{color:#9ca3af;text-decoration:line-through}
+.mc-preco{display:block;font-size:1.15rem;font-weight:900}
+.mc-preco em{color:#16a34a;font-style:normal;font-size:.8rem}
+.mc-loja{display:inline-block;font-size:.7rem;font-weight:900;border-radius:999px;padding:3px 9px;background:#e5e7eb;margin:4px 0 8px}
+.mc-loja.mercadolivre{background:#ffe600}.mc-loja.shopee{background:#ffcfc2}.mc-loja.amazon{background:#ffd9a8}
+.mc-add,.mc-cta{width:100%;background:#f97316;color:#111827;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:900;cursor:pointer;min-height:46px}
+.mc-ghost{width:100%;background:transparent;border:2px solid #e5e7eb;color:#374151;border-radius:10px;padding:11px;font:inherit;font-weight:800;cursor:pointer;margin-top:8px}
+.mc-ghost.perigo{color:#b91c1c;border-color:#fca5a5}
+.mc-vazio{color:#6b7280;font-weight:600}
+.mc-total{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px;margin:12px 0}
+.mc-total span,.mc-total small{display:block;color:#9a3412;font-weight:800}
+.mc-total strong{font-size:1.7rem}
+.mc-linha{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e5e7eb;padding:9px 0}
+.mc-linha img{width:48px;height:48px;object-fit:contain}
+.mc-linha div{flex:1;min-width:0}.mc-linha strong{display:block;font-size:.85rem}
+.mc-linha small{display:block;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-linha a{color:#ea580c;font-weight:900}
+.mc-erro{background:#26272e;border-radius:16px;padding:24px;text-align:center;color:#cbd5e1}
+@media(max-width:980px){.mc-corpo{grid-template-columns:1fr}.mc-menu{flex-direction:row;overflow-x:auto}.mc-menu-item{white-space:nowrap}.mc-menu-total{display:none}.mc-painel{max-height:none}.mc-planta{aspect-ratio:4/3.8}}
+@media(max-width:560px){.mc-slot-sub{display:none}.mc-slot-nome{font-size:.6rem}.mc-slot-preco{font-size:.68rem}.mc-topo h1{font-size:1.05rem}}
+</style>
   <link rel="canonical" href="https://ofertas.kynoslabs.com.br/monte.html">
-  <meta property="og:title" content="Monte o seu — Drop de Ofertas Kynos">
-  <meta property="og:description" content="Monte sua casa cômodo por cômodo com produtos em promoção e veja o total e a economia.">
+  <meta property="og:title" content="Monte a sua casa pagando menos — Drop de Ofertas Kynos">
+  <meta property="og:description" content="Planta clicável: escolha os móveis em promoção cômodo por cômodo e veja o total e a economia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ofertas.kynoslabs.com.br/monte.html">
   <meta property="og:image" content="https://ofertas.kynoslabs.com.br/logo.jpg">
@@ -107,22 +85,13 @@
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="index.html?v=20261224-polimento33"><img src="logo.jpg?v=20261224-kynos" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-kynos" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
   </div></header>
-  <main class="monte-pagina">
-    <p class="monte-tag">MONTE O SEU</p>
-    <h1>Monte sua casa<br>pagando menos</h1>
-    <p class="monte-sub-txt">Cômodo por cômodo, já preenchido com ofertas. Total na hora. #publi</p>
-    <div class="monte-abas">
-      <span class="monte-aba"><span data-icon="home"></span> Monte sua casa</span>
-      <span class="monte-aba em-breve"><span data-icon="monitor"></span> Monte seu PC · em breve</span>
-    </div>
-    <div id="monte-app"><p class="monte-erro">Carregando as ofertas…</p></div>
-  </main>
+  <main class="mc-pagina"><div id="monte-app"><p class="mc-erro">Carregando a planta…</p></div></main>
   <div id="toast" class="toast" role="status"></div>
   <script src="header-footer.js?v=20261224-sememoji1"></script>
   <script src="icons.js?v=20261224-ideias1"></script>
-  <script src="monte.js?v=20261224-ideias1"></script>
+  <script src="monte.js?v=20261224-planta1"></script>
 </body>
 </html>
