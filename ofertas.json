@@ -26,14 +26,14 @@
       "atributos": {
         "voltagem": "127V"
       },
-      "preco": 409,
+      "preco": 259.99, "precoAntigo": 409,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
         "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
       ],
       "link": "https://meli.la/2mHEPgg",
-      "obs": "",
+      "obs": "Preço no cartão de crédito",
       "responsavel": "Carioca",
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:05.213Z",
@@ -46,7 +46,7 @@
       "categoria": "Outros",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 599.9,
+      "preco": 371.52, "precoAntigo": 599.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
@@ -69,7 +69,7 @@
       "atributos": {
         "resolucao": "4K"
       },
-      "preco": 4999,
+      "preco": 2627.99, "precoAntigo": 4999,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
@@ -77,7 +77,7 @@
       ],
       "link": "https://meli.la/2wM2bwQ",
       "avaliacao": 5,
-      "obs": "",
+      "obs": "Preço no Pix",
       "responsavel": "Carioca",
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:04.474Z",
@@ -90,7 +90,7 @@
       "categoria": "Outros",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 92.89,
+      "preco": 42.89, "precoAntigo": 92.89,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
@@ -110,7 +110,7 @@
       "categoria": "Roupas",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 179.22,
+      "preco": 71.98, "precoAntigo": 179.22,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
@@ -118,7 +118,7 @@
       ],
       "link": "https://meli.la/2HjRVSC",
       "avaliacao": 4.8,
-      "obs": "",
+      "obs": "Preço no cartão de crédito",
       "responsavel": "Carioca",
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:03.753Z",
@@ -131,7 +131,7 @@
       "categoria": "Outros",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 229.9,
+      "preco": 78.85, "precoAntigo": 229.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
@@ -139,7 +139,7 @@
       ],
       "link": "https://meli.la/1FQKjjS",
       "avaliacao": 4.6,
-      "obs": "",
+      "obs": "Preço no cartão de crédito",
       "responsavel": "Cristian",
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:03.363Z",
@@ -152,7 +152,7 @@
       "categoria": "Outros",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 84.9,
+      "preco": 23.68, "precoAntigo": 84.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
@@ -160,7 +160,7 @@
       ],
       "link": "https://meli.la/1b9xjuP",
       "avaliacao": 4.8,
-      "obs": "",
+      "obs": "Preço no Pix",
       "responsavel": "Cristian",
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:03.007Z",
@@ -173,7 +173,7 @@
       "categoria": "Esporte",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 300,
+      "preco": 76, "precoAntigo": 300,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
@@ -181,7 +181,7 @@
       ],
       "link": "https://meli.la/1RZPuun",
       "avaliacao": 4.9,
-      "obs": "",
+      "obs": "Preço no cartão de crédito",
       "responsavel": "Cristian",
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:02.612Z",
