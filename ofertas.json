@@ -1,1023 +1,1027 @@
 {
-  "lojas": {
-    "amazon": {
-      "classe": "amazon",
-      "nome": "Amazon"
-    },
-    "magalu": {
-      "classe": "magalu",
-      "nome": "Magalu"
-    },
-    "mercadolivre": {
-      "classe": "",
-      "nome": "Mercado Livre"
-    },
-    "shopee": {
-      "classe": "shopee",
-      "nome": "Shopee"
-    }
+ "lojas": {
+  "amazon": {
+   "classe": "amazon",
+   "nome": "Amazon"
   },
-  "ofertas": [
+  "magalu": {
+   "classe": "magalu",
+   "nome": "Magalu"
+  },
+  "mercadolivre": {
+   "classe": "",
+   "nome": "Mercado Livre"
+  },
+  "shopee": {
+   "classe": "shopee",
+   "nome": "Shopee"
+  }
+ },
+ "ofertas": [
+  {
+   "id": "copo-termico-grande-1200ml-com-alca-e-canudo-em-aco-inoxidav-2026-12-24",
+   "titulo": "Copo Térmico Grande 1200ML com Alça e Canudo em Aço Inoxidável",
+   "categoria": "Casa",
+   "loja": "shopee",
+   "atributos": {},
+   "preco": 52.99,
+   "precoAntigo": 80.29,
+   "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m0vqxespfs6v9e",
+   "imagens": [
+    "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m0vqxespfs6v9e"
+   ],
+   "link": "https://s.shopee.com.br/1CyqSeMfK",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T14:53:06.533Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T14:53:06.533Z"
+  },
+  {
+   "id": "creatina-monohidratada-pura-300g-dark-lab-2026-12-24",
+   "titulo": "Creatina Monohidratada Pura 300g Dark Lab",
+   "categoria": "Esporte",
+   "loja": "shopee",
+   "atributos": {},
+   "preco": 39.9,
+   "precoAntigo": 75.28,
+   "imagem": "https://darklabsuplementos.com.br/cdn/shop/files/CREATINA_300g_SELO_4.png?v=1787665504",
+   "imagens": [
+    "https://darklabsuplementos.com.br/cdn/shop/files/CREATINA_300g_SELO_4.png?v=1787665504"
+   ],
+   "link": "https://s.shopee.com.br/7Ag9NYSdz2",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T14:53:06.340Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T14:53:06.340Z"
+  },
+  {
+   "id": "jogo-de-chave-catraca-40-46-pecas-caixa-de-ferramentas-2026-12-24",
+   "titulo": "Jogo de Chave Catraca 40/46 peças Caixa de Ferramentas",
+   "categoria": "Outros",
+   "loja": "shopee",
+   "atributos": {},
+   "preco": 29.9,
+   "precoAntigo": 90.61,
+   "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lpjnwjmp2u0j29",
+   "imagens": [
+    "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lpjnwjmp2u0j29"
+   ],
+   "link": "https://s.shopee.com.br/3g6HDHpGVi",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T14:53:06.161Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T14:53:06.161Z"
+  },
+  {
+   "id": "fone-de-ouvido-sem-fio-com-cancelamento-de-ruido-bluetooth-p-2026-12-24",
+   "titulo": "Fone de Ouvido Sem Fio com Cancelamento de Ruído Bluetooth Pop-Up",
+   "categoria": "Áudio",
+   "loja": "shopee",
+   "atributos": {},
+   "preco": 59.99,
+   "precoAntigo": 199.97,
+   "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m4urtcuj6to225.webp",
+   "imagens": [
+    "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m4urtcuj6to225.webp"
+   ],
+   "link": "https://s.shopee.com.br/gSfcr673s",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T14:53:05.972Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T14:53:05.972Z"
+  },
+  {
+   "id": "ventilador-de-coluna-40cm-super-power-vsp40c-6-pas-127v-40-c-2026-12-24",
+   "titulo": "Ventilador De Coluna 40cm Super Power Vsp40c 6 Pás 127v 40 Cm Preto 127v 6 - R$ 279,99",
+   "categoria": "Casa Tech",
+   "loja": "mercadolivre",
+   "atributos": {
+    "voltagem": "127V"
+   },
+   "preco": 259.99,
+   "precoAntigo": 409,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/2mHEPgg",
+   "obs": "Preço no cartão de crédito",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T12:08:05.213Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T12:08:05.213Z"
+  },
+  {
+   "id": "aparelho-de-jantar-e-cha-ryo-maresia-20-pecas-off-white-e-ma-2026-12-24",
+   "titulo": "Aparelho de Jantar e Chá Ryo Maresia 20 Peças Off White e Marrom Oxford - R$ 371,52",
+   "categoria": "Outros",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 371.52,
+   "precoAntigo": 599.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/1JooYxo",
+   "avaliacao": 4.9,
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T12:08:04.874Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T12:08:04.874Z"
+  },
+  {
+   "id": "smart-tv-philco-60-p60crb-4k-uhd-led-roku-dolby-audio-wi-fi--2026-12-24",
+   "titulo": "Smart Tv Philco 60  P60crb 4k Uhd Led Roku Dolby Audio Wi-fi - R$ 2.627",
+   "categoria": "Casa Tech",
+   "loja": "mercadolivre",
+   "atributos": {
+    "resolucao": "4K"
+   },
+   "preco": 2627.99,
+   "precoAntigo": 4999,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/2wM2bwQ",
+   "avaliacao": 5,
+   "obs": "Preço no Pix",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T12:08:04.474Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T12:08:04.474Z"
+  },
+  {
+   "id": "kit-2-manta-soft-casal-microfibra-anti-alergica-180x200cm-es-2026-12-24",
+   "titulo": "Kit 2 Manta Soft Casal Microfibra Anti Alérgica 180x200cm Estampada Preto - R$ 42,89",
+   "categoria": "Outros",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 42.89,
+   "precoAntigo": 92.89,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/2Cm5jbw",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T12:08:04.127Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T12:08:04.127Z"
+  },
+  {
+   "id": "kit-10-pares-meia-lupo-original-masculina-cano-medio-algodao-2026-12-24",
+   "titulo": "Kit 10 Pares Meia Lupo Original Masculina Cano Médio Algodão - R$ 91,98",
+   "categoria": "Roupas",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 71.98,
+   "precoAntigo": 179.22,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/2HjRVSC",
+   "avaliacao": 4.8,
+   "obs": "Preço no cartão de crédito",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T12:08:03.753Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T12:08:03.753Z"
+  },
+  {
+   "id": "eps-3091-churrasqueira-eletrica-sem-fumaca-grill-ajuste-de-t-2026-12-24",
+   "titulo": "Eps-3091 Churrasqueira Elétrica Sem Fumaça Grill Ajuste de temperatura Epsilon - R$ 98,85",
+   "categoria": "Outros",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 78.85,
+   "precoAntigo": 229.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/1FQKjjS",
+   "avaliacao": 4.6,
+   "obs": "Preço no cartão de crédito",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T12:08:03.363Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T12:08:03.363Z"
+  },
+  {
+   "id": "balanca-digital-bioimpedancia-profissional-smart-imc-bluetoo-2026-12-24",
+   "titulo": "Balança Digital Bioimpedância Profissional smart imc Bluetooth Corporal Aparelho Alta Capacidade aplicativo App para Android e para IOS Balança De Banheiro Academia - R$ 23,68",
+   "categoria": "Outros",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 23.68,
+   "precoAntigo": 84.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/1b9xjuP",
+   "avaliacao": 4.8,
+   "obs": "Preço no Pix",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T12:08:03.007Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T12:08:03.007Z"
+  },
+  {
+   "id": "mochila-viagem-masculina-40l-grande-impermeavel-reforcada-pa-2026-12-24",
+   "titulo": "Mochila Viagem Masculina 40L Grande Impermeável Reforçada para Avião Item Pessoal Suporta até 10kg MATEIN 1159 Preto - R$ 96",
+   "categoria": "Esporte",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 76,
+   "precoAntigo": 300,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/1RZPuun",
+   "avaliacao": 4.9,
+   "obs": "Preço no cartão de crédito",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T12:08:02.612Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T12:08:02.612Z"
+  },
+  {
+   "id": "vestido-feminino-curto-alfaiataria-elegante-com-cinto-muscle-2026-12-24",
+   "titulo": "Vestido Feminino Curto Alfaiataria Elegante Com Cinto Muscle - R$ 57",
+   "categoria": "Roupas",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 57,
+   "precoAntigo": 189.99,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_983359-MLB121247228856_122026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_983359-MLB121247228856_122026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/2iDBANF",
+   "avaliacao": 4.7,
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:09.966Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:09.966Z"
+  },
+  {
+   "id": "lego-disney-princess-mini-bella-e-tiana-com-castelo-43291-r--2026-12-24",
+   "titulo": "LEGO® Disney Princess Mini Bella e Tiana com Castelo 43291 - R$ 205,43",
+   "categoria": "Brinquedos",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 205.43,
+   "precoAntigo": 349.99,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_926221-MLA100243061023_122025-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_926221-MLA100243061023_122025-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/11JPJW4",
+   "avaliacao": 4.9,
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:09.571Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:09.571Z"
+  },
+  {
+   "id": "lego-classic-maleta-criativa-com-213-pecas-brinquedo-de-mont-2026-12-24",
+   "titulo": "LEGO Classic Maleta Criativa com 213 Peças, Brinquedo de Montar para Crianças peças para Criar, Montar e Brincar! - R$ 120,36",
+   "categoria": "Brinquedos",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 120.36,
+   "precoAntigo": 199.99,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_667221-MLA87463638851_072025-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_667221-MLA87463638851_072025-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/1EQEJfx",
+   "avaliacao": 4.9,
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:09.214Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:09.214Z"
+  },
+  {
+   "id": "relogio-smartwatch-redmiwatch-5-active-xiaomi-preto-r-275-98-2026-12-24",
+   "titulo": "Relógio Smartwatch Redmiwatch 5 Active Xiaomi Preto - R$ 275,98",
+   "categoria": "Celulares",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 285.18,
+   "precoAntigo": 459.97,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_676544-MLA110358386168_052026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_676544-MLA110358386168_052026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/1guoB4U",
+   "avaliacao": 4.9,
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:08.882Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:08.882Z"
+  },
+  {
+   "id": "fone-de-ouvido-on-ear-sem-fio-jbl-tune-530bt-pure-bass-preto-2026-12-24",
+   "titulo": "Fone de Ouvido On-ear Sem Fio JBL Tune 530BT Pure Bass Preto - R$ 222,55",
+   "categoria": "Áudio",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 196,
+   "precoAntigo": 249,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_740121-MLA121516920914_122026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_740121-MLA121516920914_122026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/2pXBAMD",
+   "avaliacao": 4.9,
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:08.488Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:08.488Z"
+  },
+  {
+   "id": "cafeteira-nescafe-dolce-gusto-genio-s-basic-grafite-r-439-99-2026-12-24",
+   "titulo": "Cafeteira Nescafé Dolce Gusto Genio S Basic Grafite - R$ 439,99",
+   "categoria": "Casa Tech",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 479.9,
+   "precoAntigo": 679.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_755892-MLA117747669905_092026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_755892-MLA117747669905_092026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/2bkxXFB",
+   "avaliacao": 4.9,
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:08.101Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:08.101Z"
+  },
+  {
+   "id": "jogo-facas-tramontina-plenus-4-pecas-inox-multiuso-cozinha-p-2026-12-24",
+   "titulo": "Jogo Facas Tramontina Plenus 4 Peças Inox Multiuso Cozinha Preto - R$ 42,59",
+   "categoria": "Casa",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 42.59,
+   "precoAntigo": 54.87,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_947479-MLB90775585177_082025-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_947479-MLB90775585177_082025-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/2Y1W3yA",
+   "avaliacao": 4.9,
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:07.750Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:07.750Z"
+  },
+  {
+   "id": "kaiak-extremo-masculino-natura-desodorante-colonia-perfume-o-2026-12-24",
+   "titulo": "Kaiak Extremo Masculino Natura Desodorante Colônia Perfume Original 100ml - R$ 116,30",
+   "categoria": "Beleza",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 116.3,
+   "precoAntigo": 185.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_995385-MLB111793831194_062026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_995385-MLB111793831194_062026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/1S4sxiu",
+   "avaliacao": 4.9,
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:07.413Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:07.413Z"
+  },
+  {
+   "id": "principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60-r-85-2026-12-24",
+   "titulo": "Principia Kit Primeira Rotina C/ Gl-02 + Ah-2 + Ps-01 Fps60 - R$ 85",
+   "categoria": "Beleza",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 85,
+   "precoAntigo": 162,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_805750-MLA101175903019_122025-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_805750-MLA101175903019_122025-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/28kUzTY",
+   "avaliacao": 4.9,
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:07.018Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:07.018Z"
+  },
+  {
+   "id": "escova-secadora-mondial-1300w-es-50-r-104-2026-12-24",
+   "titulo": "Escova Secadora, Mondial, 1300W - ES-50 - R$ 104",
+   "categoria": "Beleza",
+   "loja": "mercadolivre",
+   "atributos": {
+    "potencia": "1300W"
+   },
+   "preco": 104,
+   "precoAntigo": 222.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_682090-MLA99529661816_122025-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_682090-MLA99529661816_122025-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/1rC9wtA",
+   "avaliacao": 4.7,
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:06.642Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:06.642Z"
+  },
+  {
+   "id": "presente-kit-kaiak-classico-natura-tradicional-feminino-orig-2026-12-24",
+   "titulo": "Presente Kit Kaiak Clássico Natura Tradicional Feminino Original - R$ 149,90",
+   "categoria": "Beleza",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 149.9,
+   "precoAntigo": 282.8,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_692727-MLB119659542921_102026-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_692727-MLB119659542921_102026-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/2mFngeN",
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:06.270Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:06.270Z"
+  },
+  {
+   "id": "perfume-feminino-natura-ilia-ser-deo-parfum-50ml-floral-inte-2026-12-24",
+   "titulo": "Perfume Feminino Natura Ilía Ser Deo Parfum 50ml Floral Intenso - R$ 92,75",
+   "categoria": "Beleza",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 92.75,
+   "precoAntigo": 199.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_913389-MLA84537447686_052025-F.jpg",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_913389-MLA84537447686_052025-F.jpg",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "link": "https://meli.la/1TPHNnj",
+   "avaliacao": 4.8,
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:58:05.901Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T06:58:05.901Z"
+  },
+  {
+   "id": "ar-condicionado-split-hi-wall-springer-midea-airvolution-220-2026-12-24",
+   "titulo": "Ar Condicionado Split Hi Wall Springer Midea AirVolution 22000 BTU/h Frio 42AFFCI22S5-220 Volts",
+   "categoria": "Outros",
+   "loja": "amazon",
+   "atributos": {
+    "potencia": "22000 BTUs"
+   },
+   "preco": 3294.99,
+   "precoAntigo": 4199,
+   "imagem": "https://m.media-amazon.com/images/I/41wYiwFhAfL._AC_SL1000_.jpg",
+   "link": "https://link.amazon/B0d2aPrOJ",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T04:38:41.820Z",
+   "avaliacao": 4.2,
+   "avaliacoes": 14,
+   "imagens": [
+    "https://m.media-amazon.com/images/I/41wYiwFhAfL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/31D4zvwHxkL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/514Gfdat18L._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/41--zr9IovL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/414rwrp5FvL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/51c4M64+PrL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/31L4KXJn+tL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/51D1+8k245L._AC_SL1000_.jpg"
+   ]
+  },
+  {
+   "id": "kit-10-cueca-boxer-sem-costura-microfibra-selene-masculina-r-2026-12-24",
+   "titulo": "Kit 10 Cueca Boxer Sem Costura Microfibra Selene Masculina",
+   "categoria": "Roupas",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 156.99,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_650292-MLB123146680631_122026-F.jpg",
+   "link": "https://meli.la/1TRuUiV",
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T04:38:38.521Z",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_650292-MLB123146680631_122026-P.webp",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "avaliacao": 4.8
+  },
+  {
+   "id": "perfume-club-de-nuit-intense-da-armaf-edt-105ml-masculino-r--2026-12-24",
+   "titulo": "Perfume Club De Nuit Intense Da Armaf Edt 105ml Masculino",
+   "categoria": "Beleza",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 230.3,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_887864-MLB108264754941_032026-F.jpg",
+   "link": "https://meli.la/2Qhme5H",
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T04:38:38.041Z",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_887864-MLB108264754941_032026-P.webp",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "avaliacao": 4.9
+  },
+  {
+   "id": "tenis-kappa-park-2-0-original-unissex-caminhada-academia-r-9-2026-12-24",
+   "titulo": "Tênis Kappa Park 2.0 Original Unissex Caminhada Academia",
+   "categoria": "Roupas",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 96.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_957035-MLB116464211603_082026-F.jpg",
+   "link": "https://meli.la/2fq32jX",
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "24/12/2026",
+   "criadoEm": "2026-12-24T04:38:37.535Z",
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_957035-MLB116464211603_082026-P.webp",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "avaliacao": 4.7
+  },
+  {
+   "id": "organizador-de-cabos-ajustavel-organizador-de-cabo-organizad-2026-12-23",
+   "titulo": "Organizador de Cabos, AjustáVel Organizador de Cabo, Organizador de Cabos E Fios Mesa, Calha Organizadora de Cabo, Organizador de Fios E Cabos, Esconder Fios, Organizador de Fios Sem Perfuração",
+   "categoria": "Casa Tech",
+   "loja": "amazon",
+   "atributos": {},
+   "preco": 218.49,
+   "imagem": "https://m.media-amazon.com/images/I/81FvCm7yMAL._AC_SL1500_.jpg",
+   "link": "https://amzn.to/4m69Pgp",
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T22:03:52.542383Z",
+   "historicoPreco": [
     {
-      "id": "copo-termico-grande-1200ml-com-alca-e-canudo-em-aco-inoxidav-2026-12-24",
-      "titulo": "Copo Térmico Grande 1200ML com Alça e Canudo em Aço Inoxidável",
-      "categoria": "Outros",
-      "loja": "shopee",
-      "atributos": {},
-      "preco": 52.99,
-      "precoAntigo": 80.29,
-      "imagem": "",
-      "imagens": [],
-      "link": "https://s.shopee.com.br/1CyqSeMfK",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T14:53:06.533Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T14:53:06.533Z",
-      "revisao": true
-    },
-    {
-      "id": "creatina-monohidratada-pura-300g-dark-lab-2026-12-24",
-      "titulo": "Creatina Monohidratada Pura 300g Dark Lab",
-      "categoria": "Outros",
-      "loja": "shopee",
-      "atributos": {},
-      "preco": 39.9,
-      "precoAntigo": 75.28,
-      "imagem": "",
-      "imagens": [],
-      "link": "https://s.shopee.com.br/7Ag9NYSdz2",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T14:53:06.340Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T14:53:06.340Z",
-      "revisao": true
-    },
-    {
-      "id": "jogo-de-chave-catraca-40-46-pecas-caixa-de-ferramentas-2026-12-24",
-      "titulo": "Jogo de Chave Catraca 40/46 peças Caixa de Ferramentas",
-      "categoria": "Games",
-      "loja": "shopee",
-      "atributos": {},
-      "preco": 29.9,
-      "precoAntigo": 90.61,
-      "imagem": "",
-      "imagens": [],
-      "link": "https://s.shopee.com.br/3g6HDHpGVi",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T14:53:06.161Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T14:53:06.161Z",
-      "revisao": true
-    },
-    {
-      "id": "fone-de-ouvido-sem-fio-com-cancelamento-de-ruido-bluetooth-p-2026-12-24",
-      "titulo": "Fone de Ouvido Sem Fio com Cancelamento de Ruído Bluetooth Pop-Up",
-      "categoria": "Áudio",
-      "loja": "shopee",
-      "atributos": {},
-      "preco": 59.99,
-      "precoAntigo": 199.97,
-      "imagem": "",
-      "imagens": [],
-      "link": "https://s.shopee.com.br/gSfcr673s",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T14:53:05.972Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T14:53:05.972Z",
-      "revisao": true
-    },
-    {
-      "id": "ventilador-de-coluna-40cm-super-power-vsp40c-6-pas-127v-40-c-2026-12-24",
-      "titulo": "Ventilador De Coluna 40cm Super Power Vsp40c 6 Pás 127v 40 Cm Preto 127v 6 - R$ 279,99",
-      "categoria": "Casa Tech",
-      "loja": "mercadolivre",
-      "atributos": {
-        "voltagem": "127V"
-      },
-      "preco": 259.99,
-      "precoAntigo": 409,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/2mHEPgg",
-      "obs": "Preço no cartão de crédito",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T12:08:05.213Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:05.213Z"
-    },
-    {
-      "id": "aparelho-de-jantar-e-cha-ryo-maresia-20-pecas-off-white-e-ma-2026-12-24",
-      "titulo": "Aparelho de Jantar e Chá Ryo Maresia 20 Peças Off White e Marrom Oxford - R$ 371,52",
-      "categoria": "Outros",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 371.52,
-      "precoAntigo": 599.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/1JooYxo",
-      "avaliacao": 4.9,
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T12:08:04.874Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:04.874Z"
-    },
-    {
-      "id": "smart-tv-philco-60-p60crb-4k-uhd-led-roku-dolby-audio-wi-fi--2026-12-24",
-      "titulo": "Smart Tv Philco 60  P60crb 4k Uhd Led Roku Dolby Audio Wi-fi - R$ 2.627",
-      "categoria": "Casa Tech",
-      "loja": "mercadolivre",
-      "atributos": {
-        "resolucao": "4K"
-      },
-      "preco": 2627.99,
-      "precoAntigo": 4999,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/2wM2bwQ",
-      "avaliacao": 5,
-      "obs": "Preço no Pix",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T12:08:04.474Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:04.474Z"
-    },
-    {
-      "id": "kit-2-manta-soft-casal-microfibra-anti-alergica-180x200cm-es-2026-12-24",
-      "titulo": "Kit 2 Manta Soft Casal Microfibra Anti Alérgica 180x200cm Estampada Preto - R$ 42,89",
-      "categoria": "Outros",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 42.89,
-      "precoAntigo": 92.89,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/2Cm5jbw",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T12:08:04.127Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:04.127Z"
-    },
-    {
-      "id": "kit-10-pares-meia-lupo-original-masculina-cano-medio-algodao-2026-12-24",
-      "titulo": "Kit 10 Pares Meia Lupo Original Masculina Cano Médio Algodão - R$ 91,98",
-      "categoria": "Roupas",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 71.98,
-      "precoAntigo": 179.22,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/2HjRVSC",
-      "avaliacao": 4.8,
-      "obs": "Preço no cartão de crédito",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T12:08:03.753Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:03.753Z"
-    },
-    {
-      "id": "eps-3091-churrasqueira-eletrica-sem-fumaca-grill-ajuste-de-t-2026-12-24",
-      "titulo": "Eps-3091 Churrasqueira Elétrica Sem Fumaça Grill Ajuste de temperatura Epsilon - R$ 98,85",
-      "categoria": "Outros",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 78.85,
-      "precoAntigo": 229.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/1FQKjjS",
-      "avaliacao": 4.6,
-      "obs": "Preço no cartão de crédito",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T12:08:03.363Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:03.363Z"
-    },
-    {
-      "id": "balanca-digital-bioimpedancia-profissional-smart-imc-bluetoo-2026-12-24",
-      "titulo": "Balança Digital Bioimpedância Profissional smart imc Bluetooth Corporal Aparelho Alta Capacidade aplicativo App para Android e para IOS Balança De Banheiro Academia - R$ 23,68",
-      "categoria": "Outros",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 23.68,
-      "precoAntigo": 84.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/1b9xjuP",
-      "avaliacao": 4.8,
-      "obs": "Preço no Pix",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T12:08:03.007Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:03.007Z"
-    },
-    {
-      "id": "mochila-viagem-masculina-40l-grande-impermeavel-reforcada-pa-2026-12-24",
-      "titulo": "Mochila Viagem Masculina 40L Grande Impermeável Reforçada para Avião Item Pessoal Suporta até 10kg MATEIN 1159 Preto - R$ 96",
-      "categoria": "Esporte",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 76,
-      "precoAntigo": 300,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/1RZPuun",
-      "avaliacao": 4.9,
-      "obs": "Preço no cartão de crédito",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T12:08:02.612Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:02.612Z"
-    },
-    {
-      "id": "vestido-feminino-curto-alfaiataria-elegante-com-cinto-muscle-2026-12-24",
-      "titulo": "Vestido Feminino Curto Alfaiataria Elegante Com Cinto Muscle - R$ 57",
-      "categoria": "Roupas",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 57,
-      "precoAntigo": 189.99,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_983359-MLB121247228856_122026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_983359-MLB121247228856_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/2iDBANF",
-      "avaliacao": 4.7,
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:09.966Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:09.966Z"
-    },
-    {
-      "id": "lego-disney-princess-mini-bella-e-tiana-com-castelo-43291-r--2026-12-24",
-      "titulo": "LEGO® Disney Princess Mini Bella e Tiana com Castelo 43291 - R$ 205,43",
-      "categoria": "Brinquedos",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 205.43,
-      "precoAntigo": 349.99,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_926221-MLA100243061023_122025-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_926221-MLA100243061023_122025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/11JPJW4",
-      "avaliacao": 4.9,
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:09.571Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:09.571Z"
-    },
-    {
-      "id": "lego-classic-maleta-criativa-com-213-pecas-brinquedo-de-mont-2026-12-24",
-      "titulo": "LEGO Classic Maleta Criativa com 213 Peças, Brinquedo de Montar para Crianças peças para Criar, Montar e Brincar! - R$ 120,36",
-      "categoria": "Brinquedos",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 120.36,
-      "precoAntigo": 199.99,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_667221-MLA87463638851_072025-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_667221-MLA87463638851_072025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/1EQEJfx",
-      "avaliacao": 4.9,
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:09.214Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:09.214Z"
-    },
-    {
-      "id": "relogio-smartwatch-redmiwatch-5-active-xiaomi-preto-r-275-98-2026-12-24",
-      "titulo": "Relógio Smartwatch Redmiwatch 5 Active Xiaomi Preto - R$ 275,98",
-      "categoria": "Celulares",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 285.18,
-      "precoAntigo": 459.97,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_676544-MLA110358386168_052026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_676544-MLA110358386168_052026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/1guoB4U",
-      "avaliacao": 4.9,
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:08.882Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:08.882Z"
-    },
-    {
-      "id": "fone-de-ouvido-on-ear-sem-fio-jbl-tune-530bt-pure-bass-preto-2026-12-24",
-      "titulo": "Fone de Ouvido On-ear Sem Fio JBL Tune 530BT Pure Bass Preto - R$ 222,55",
-      "categoria": "Áudio",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 196,
-      "precoAntigo": 249,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_740121-MLA121516920914_122026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_740121-MLA121516920914_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/2pXBAMD",
-      "avaliacao": 4.9,
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:08.488Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:08.488Z"
-    },
-    {
-      "id": "cafeteira-nescafe-dolce-gusto-genio-s-basic-grafite-r-439-99-2026-12-24",
-      "titulo": "Cafeteira Nescafé Dolce Gusto Genio S Basic Grafite - R$ 439,99",
-      "categoria": "Casa Tech",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 479.9,
-      "precoAntigo": 679.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_755892-MLA117747669905_092026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_755892-MLA117747669905_092026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/2bkxXFB",
-      "avaliacao": 4.9,
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:08.101Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:08.101Z"
-    },
-    {
-      "id": "jogo-facas-tramontina-plenus-4-pecas-inox-multiuso-cozinha-p-2026-12-24",
-      "titulo": "Jogo Facas Tramontina Plenus 4 Peças Inox Multiuso Cozinha Preto - R$ 42,59",
-      "categoria": "Casa",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 42.59,
-      "precoAntigo": 54.87,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_947479-MLB90775585177_082025-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_947479-MLB90775585177_082025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/2Y1W3yA",
-      "avaliacao": 4.9,
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:07.750Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:07.750Z"
-    },
-    {
-      "id": "kaiak-extremo-masculino-natura-desodorante-colonia-perfume-o-2026-12-24",
-      "titulo": "Kaiak Extremo Masculino Natura Desodorante Colônia Perfume Original 100ml - R$ 116,30",
-      "categoria": "Beleza",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 116.3,
-      "precoAntigo": 185.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_995385-MLB111793831194_062026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_995385-MLB111793831194_062026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/1S4sxiu",
-      "avaliacao": 4.9,
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:07.413Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:07.413Z"
-    },
-    {
-      "id": "principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60-r-85-2026-12-24",
-      "titulo": "Principia Kit Primeira Rotina C/ Gl-02 + Ah-2 + Ps-01 Fps60 - R$ 85",
-      "categoria": "Beleza",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 85,
-      "precoAntigo": 162,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_805750-MLA101175903019_122025-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_805750-MLA101175903019_122025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/28kUzTY",
-      "avaliacao": 4.9,
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:07.018Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:07.018Z"
-    },
-    {
-      "id": "escova-secadora-mondial-1300w-es-50-r-104-2026-12-24",
-      "titulo": "Escova Secadora, Mondial, 1300W - ES-50 - R$ 104",
-      "categoria": "Beleza",
-      "loja": "mercadolivre",
-      "atributos": {
-        "potencia": "1300W"
-      },
-      "preco": 104,
-      "precoAntigo": 222.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_682090-MLA99529661816_122025-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_682090-MLA99529661816_122025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/1rC9wtA",
-      "avaliacao": 4.7,
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:06.642Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:06.642Z"
-    },
-    {
-      "id": "presente-kit-kaiak-classico-natura-tradicional-feminino-orig-2026-12-24",
-      "titulo": "Presente Kit Kaiak Clássico Natura Tradicional Feminino Original - R$ 149,90",
-      "categoria": "Beleza",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 149.9,
-      "precoAntigo": 282.8,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_692727-MLB119659542921_102026-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_692727-MLB119659542921_102026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/2mFngeN",
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:06.270Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:06.270Z"
-    },
-    {
-      "id": "perfume-feminino-natura-ilia-ser-deo-parfum-50ml-floral-inte-2026-12-24",
-      "titulo": "Perfume Feminino Natura Ilía Ser Deo Parfum 50ml Floral Intenso - R$ 92,75",
-      "categoria": "Beleza",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 92.75,
-      "precoAntigo": 199.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_913389-MLA84537447686_052025-F.jpg",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_913389-MLA84537447686_052025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "link": "https://meli.la/1TPHNnj",
-      "avaliacao": 4.8,
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:58:05.901Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:05.901Z"
-    },
-    {
-      "id": "ar-condicionado-split-hi-wall-springer-midea-airvolution-220-2026-12-24",
-      "titulo": "Ar Condicionado Split Hi Wall Springer Midea AirVolution 22000 BTU/h Frio 42AFFCI22S5-220 Volts",
-      "categoria": "Outros",
-      "loja": "amazon",
-      "atributos": {
-        "potencia": "22000 BTUs"
-      },
-      "preco": 3294.99,
-      "precoAntigo": 4199,
-      "imagem": "https://m.media-amazon.com/images/I/41wYiwFhAfL._AC_SL1000_.jpg",
-      "link": "https://link.amazon/B0d2aPrOJ",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T04:38:41.820Z",
-      "avaliacao": 4.2,
-      "avaliacoes": 14,
-      "imagens": [
-        "https://m.media-amazon.com/images/I/41wYiwFhAfL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/31D4zvwHxkL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/514Gfdat18L._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/41--zr9IovL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/414rwrp5FvL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/51c4M64+PrL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/31L4KXJn+tL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/51D1+8k245L._AC_SL1000_.jpg"
-      ]
-    },
-    {
-      "id": "kit-10-cueca-boxer-sem-costura-microfibra-selene-masculina-r-2026-12-24",
-      "titulo": "Kit 10 Cueca Boxer Sem Costura Microfibra Selene Masculina",
-      "categoria": "Roupas",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 156.99,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_650292-MLB123146680631_122026-F.jpg",
-      "link": "https://meli.la/1TRuUiV",
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T04:38:38.521Z",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_650292-MLB123146680631_122026-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "avaliacao": 4.8
-    },
-    {
-      "id": "perfume-club-de-nuit-intense-da-armaf-edt-105ml-masculino-r--2026-12-24",
-      "titulo": "Perfume Club De Nuit Intense Da Armaf Edt 105ml Masculino",
-      "categoria": "Beleza",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 230.3,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_887864-MLB108264754941_032026-F.jpg",
-      "link": "https://meli.la/2Qhme5H",
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T04:38:38.041Z",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_887864-MLB108264754941_032026-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "avaliacao": 4.9
-    },
-    {
-      "id": "tenis-kappa-park-2-0-original-unissex-caminhada-academia-r-9-2026-12-24",
-      "titulo": "Tênis Kappa Park 2.0 Original Unissex Caminhada Academia",
-      "categoria": "Roupas",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 96.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_957035-MLB116464211603_082026-F.jpg",
-      "link": "https://meli.la/2fq32jX",
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "24/12/2026",
-      "criadoEm": "2026-12-24T04:38:37.535Z",
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_957035-MLB116464211603_082026-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "avaliacao": 4.7
-    },
-    {
-      "id": "organizador-de-cabos-ajustavel-organizador-de-cabo-organizad-2026-12-23",
-      "titulo": "Organizador de Cabos, AjustáVel Organizador de Cabo, Organizador de Cabos E Fios Mesa, Calha Organizadora de Cabo, Organizador de Fios E Cabos, Esconder Fios, Organizador de Fios Sem Perfuração",
-      "categoria": "Casa Tech",
-      "loja": "amazon",
-      "atributos": {},
-      "preco": 218.49,
-      "imagem": "https://m.media-amazon.com/images/I/81FvCm7yMAL._AC_SL1500_.jpg",
-      "link": "https://amzn.to/4m69Pgp",
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T22:03:52.542383Z",
-      "historicoPreco": [
-        {
-          "preco": 218.49,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "avaliacao": 4.1,
-      "avaliacoes": 14,
-      "imagens": [
-        "https://m.media-amazon.com/images/I/81FvCm7yMAL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/819KqzPBKwL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/81scgEr24yL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/61gq-WxSkiL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/8164lXTLOjL._AC_SL1496_.jpg",
-        "https://m.media-amazon.com/images/I/71Ap4gC2KuL._AC_SL1500_.jpg"
-      ]
-    },
-    {
-      "id": "notebook-asus-vivobook-15-intel-core-i5-16-gb-512-gb-ssd-w11-2026-12-23",
-      "titulo": "Notebook ASUS Vivobook 15, Intel Core i5, 16 GB, 512 GB SSD W11 Home, 15.6'' FHD, Quiet Blue -X1504VA-NJ1745W",
-      "categoria": "PC Gamer",
-      "loja": "amazon",
-      "atributos": {
-        "potencia": "1745W",
-        "armazenamento": "512 GB SSD"
-      },
-      "preco": 4780,
-      "imagem": "https://m.media-amazon.com/images/I/71XsKNBgSeL._AC_SL1500_.jpg",
-      "link": "https://amzn.to/49yAk6X",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T22:03:52.542383Z",
-      "precoAntigo": 5499,
-      "historicoPreco": [
-        {
-          "preco": 4780,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "avaliacao": 3,
-      "avaliacoes": 1154,
-      "imagens": [
-        "https://m.media-amazon.com/images/I/71XsKNBgSeL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/61tFulsvnxL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/61h1E1ANH6L._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/61ExcHc1Q3L._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/71SXdtYGBfL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/61Gu-PLnNTL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/61FNhnSuO2L._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/71dBQCr-XDL._AC_SL1500_.jpg"
-      ]
-    },
-    {
-      "id": "placa-mae-amd-msi-pro-b840m-b-ddr5-am5-2026-12-23",
-      "titulo": "PLACA MAE (AMD) MSI PRO B840M-B DDR5 AM5",
-      "categoria": "PC Gamer",
-      "loja": "amazon",
-      "atributos": {},
-      "preco": 503.41,
-      "imagem": "https://m.media-amazon.com/images/I/81Pjr0Y1CDL._AC_SL1500_.jpg",
-      "link": "https://amzn.to/4udh6x3",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T22:03:52.542383Z",
-      "historicoPreco": [
-        {
-          "preco": 503.41,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "avaliacao": 4.4,
-      "avaliacoes": 53,
-      "imagens": [
-        "https://m.media-amazon.com/images/I/81Pjr0Y1CDL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/81+qXJIxESL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/810crFOipfL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/71ldrkT6GyL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/81ZT-NsJzOL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/61mf8FmploL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/71hB92KwJtL._AC_SL1500_.jpg"
-      ]
-    },
-    {
-      "id": "processador-amd-ryzen-5-5600-3-5ghz-turbo-4-4ghz-32mb-cache--2026-12-23",
-      "titulo": "PROCESSADOR AMD RYZEN 5 5600 3.5GHz (TURBO 4.4GHz) 32MB CACHE AM4 100-100000927BOX, Cerâmica cinza",
-      "categoria": "PC Gamer",
-      "loja": "amazon",
-      "atributos": {},
-      "preco": 947.14,
-      "imagem": "https://m.media-amazon.com/images/I/51So7GoGvxL._AC_SL1384_.jpg",
-      "link": "https://amzn.to/49CG0gc",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T22:03:52.542383Z",
-      "precoAntigo": 1451.86,
-      "historicoPreco": [
-        {
-          "preco": 947.14,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "avaliacao": 4.8,
-      "avaliacoes": 8903,
-      "imagens": [
-        "https://m.media-amazon.com/images/I/51So7GoGvxL._AC_SL1384_.jpg"
-      ]
-    },
-    {
-      "id": "expansao-de-jogo-de-tabuleiro-avalon-hill-heroquest-2026-12-23",
-      "titulo": "Expansão de Jogo de Tabuleiro Avalon Hill HeroQuest",
-      "categoria": "Games",
-      "loja": "amazon",
-      "atributos": {},
-      "preco": 347.85,
-      "imagem": "https://m.media-amazon.com/images/I/61l4dBwbdcL._AC_SL1000_.jpg",
-      "link": "https://amzn.to/4ug82aH",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T22:03:52.542383Z",
-      "historicoPreco": [
-        {
-          "preco": 347.85,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "avaliacao": 4.8,
-      "avaliacoes": 1250,
-      "imagens": [
-        "https://m.media-amazon.com/images/I/61l4dBwbdcL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/6193CuSwb6L._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/610jRAupyoL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/61qiHaq9uQL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/51kGBVxeskL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/61jL3AkzqYL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/81pPcjoixsL._AC_SL1500_.jpg"
-      ]
-    },
-    {
-      "id": "ar-condicionado-split-inverter-ii-24000-btus-elgin-eco-com-w-2026-12-23",
-      "titulo": "Ar-Condicionado Split Inverter II 24000 BTUs Elgin Eco com Wi-Fi Integrado High Wall Quente e Frio HJQI24C2WC/HJQE24C2CC 220V",
-      "categoria": "Casa Tech",
-      "loja": "amazon",
-      "atributos": {
-        "potencia": "24000 BTUs",
-        "voltagem": "220V"
-      },
-      "preco": 3441.97,
-      "imagem": "https://m.media-amazon.com/images/I/51sQEss71rL._AC_SL1000_.jpg",
-      "link": "https://link.amazon/B05zFtT1a",
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T22:03:52.542383Z",
-      "precoAntigo": 4277.25,
-      "historicoPreco": [
-        {
-          "preco": 3441.97,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "avaliacao": 4.5,
-      "avaliacoes": 37,
-      "imagens": [
-        "https://m.media-amazon.com/images/I/51sQEss71rL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/31SOedQEGzL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/41zjv+SFE8L._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/61znAChB8HL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/31s0ITDBVGL._AC_SL1000_.jpg",
-        "https://m.media-amazon.com/images/I/41+6tPJFztL._AC_SL1000_.jpg"
-      ]
-    },
-    {
-      "id": "fonte-de-alimentacao-msi-mag-a850gls-pcie5-80-plus-gold-850w-2026-12-23",
-      "titulo": "Fonte de Alimentação MSI MAG A850GLS PCIE5, 80 Plus Gold, 850W",
-      "categoria": "PC Gamer",
-      "loja": "amazon",
-      "atributos": {
-        "potencia": "850W"
-      },
-      "preco": 642.1,
-      "imagem": "https://m.media-amazon.com/images/I/71ExG4gEKWL._AC_SL1500_.jpg",
-      "link": "https://link.amazon/B0a0NKLuF",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T22:03:52.542383Z",
-      "precoAntigo": 764.24,
-      "historicoPreco": [
-        {
-          "preco": 642.1,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "avaliacao": 4.8,
-      "avaliacoes": 318,
-      "imagens": [
-        "https://m.media-amazon.com/images/I/71ExG4gEKWL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/81KAy6xYHIL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/81JZHA2CI3L._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/81IVKDQcMeL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/81L0Nj17HmL._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/8125zV8kn6L._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/71KCk1feK7L._AC_SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/71z1YCXAjBL._AC_SL1500_.jpg"
-      ]
-    },
-    {
-      "id": "fritadeira-sem-oleo-air-fryer-4l-mondial-1500w-afn-40-bft-r--2026-12-23",
-      "titulo": "Fritadeira Sem Óleo Air Fryer 4l Mondial 1500W AFN-40-BFT - R$ 247,20",
-      "categoria": "Casa Tech",
-      "loja": "mercadolivre",
-      "atributos": {
-        "potencia": "1500W",
-        "capacidade": "4L"
-      },
-      "preco": 247.2,
-      "precoAntigo": 716.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_866262-MLA99776946004_122025-P.webp",
-      "link": "https://meli.la/23GmsVh",
-      "obs": "",
-      "responsavel": "Carioca",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T20:12:41.959Z",
-      "historicoPreco": [
-        {
-          "preco": 247.2,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_866262-MLA99776946004_122025-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "avaliacao": 4.9
-    },
-    {
-      "id": "teclado-mecanico-gamer-redragon-k617-compacto-fizz-rgb-cinza-2026-12-23",
-      "titulo": "Teclado Mecânico Gamer Redragon K617 Compacto Fizz RGB Cinza e Branco - R$ 167,99",
-      "categoria": "Periféricos",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 141.49,
-      "precoAntigo": 239.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_741411-MLA99899807745_112025-P.webp",
-      "link": "https://meli.la/1QDgkDJ",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T20:12:41.541Z",
-      "historicoPreco": [
-        {
-          "preco": 141.49,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_741411-MLA99899807745_112025-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "avaliacao": 4.9
-    },
-    {
-      "id": "mouse-otico-para-jogos-logitech-g203-lightsync-preto-r-106-6-2026-12-23",
-      "titulo": "Mouse Ótico para Jogos Logitech G203 LIGHTSYNC Preto - R$ 106,66",
-      "categoria": "Periféricos",
-      "loja": "mercadolivre",
-      "atributos": {},
-      "preco": 106.66,
-      "precoAntigo": 189.9,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_957206-MLA99870256007_112025-P.webp",
-      "link": "https://meli.la/29D8eVe",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T20:12:41.100Z",
-      "historicoPreco": [
-        {
-          "preco": 106.66,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_957206-MLA99870256007_112025-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "avaliacao": 4.9
-    },
-    {
-      "id": "monitor-gamer-samsung-com-tela-de-27-165hz-e-resolucao-qhd-p-2026-12-23",
-      "titulo": "Monitor Gamer Samsung Com Tela De 27 165hz E Resolução Qhd+ Preto - R$ 915,04",
-      "categoria": "Monitores",
-      "loja": "mercadolivre",
-      "atributos": {
-        "hz": "165Hz",
-        "resolucao": "QHD",
-        "polegadas": 27
-      },
-      "preco": 934,
-      "precoAntigo": 1999,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_929601-MLA99994006017_112025-P.webp",
-      "link": "https://meli.la/2Z1tXAy",
-      "obs": "",
-      "responsavel": "Cristian",
-      "status": "valida",
-      "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
-      "data": "23/12/2026",
-      "criadoEm": "2026-12-23T20:12:40.649Z",
-      "historicoPreco": [
-        {
-          "preco": 934,
-          "em": "2026-12-23T12:00:00-03:00",
-          "data": "2026-12-23T12:00:00-03:00"
-        }
-      ],
-      "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_929601-MLA99994006017_112025-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
-      ],
-      "avaliacao": 4.9
+     "preco": 218.49,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
     }
-  ],
-  "cupons": [],
-  "equipe": [
+   ],
+   "avaliacao": 4.1,
+   "avaliacoes": 14,
+   "imagens": [
+    "https://m.media-amazon.com/images/I/81FvCm7yMAL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/819KqzPBKwL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/81scgEr24yL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/61gq-WxSkiL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/8164lXTLOjL._AC_SL1496_.jpg",
+    "https://m.media-amazon.com/images/I/71Ap4gC2KuL._AC_SL1500_.jpg"
+   ]
+  },
+  {
+   "id": "notebook-asus-vivobook-15-intel-core-i5-16-gb-512-gb-ssd-w11-2026-12-23",
+   "titulo": "Notebook ASUS Vivobook 15, Intel Core i5, 16 GB, 512 GB SSD W11 Home, 15.6'' FHD, Quiet Blue -X1504VA-NJ1745W",
+   "categoria": "PC Gamer",
+   "loja": "amazon",
+   "atributos": {
+    "potencia": "1745W",
+    "armazenamento": "512 GB SSD"
+   },
+   "preco": 4780,
+   "imagem": "https://m.media-amazon.com/images/I/71XsKNBgSeL._AC_SL1500_.jpg",
+   "link": "https://amzn.to/49yAk6X",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T22:03:52.542383Z",
+   "precoAntigo": 5499,
+   "historicoPreco": [
     {
-      "nome": "Cristian",
-      "categorias": [
-        "Monitores",
-        "Periféricos",
-        "Áudio",
-        "PC Gamer",
-        "Celulares",
-        "Games"
-      ]
-    },
-    {
-      "nome": "Carioca",
-      "categorias": [
-        "Casa Tech"
-      ]
+     "preco": 4780,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
     }
-  ],
-  "postagens": []
+   ],
+   "avaliacao": 3,
+   "avaliacoes": 1154,
+   "imagens": [
+    "https://m.media-amazon.com/images/I/71XsKNBgSeL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/61tFulsvnxL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/61h1E1ANH6L._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/61ExcHc1Q3L._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/71SXdtYGBfL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/61Gu-PLnNTL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/61FNhnSuO2L._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/71dBQCr-XDL._AC_SL1500_.jpg"
+   ]
+  },
+  {
+   "id": "placa-mae-amd-msi-pro-b840m-b-ddr5-am5-2026-12-23",
+   "titulo": "PLACA MAE (AMD) MSI PRO B840M-B DDR5 AM5",
+   "categoria": "PC Gamer",
+   "loja": "amazon",
+   "atributos": {},
+   "preco": 503.41,
+   "imagem": "https://m.media-amazon.com/images/I/81Pjr0Y1CDL._AC_SL1500_.jpg",
+   "link": "https://amzn.to/4udh6x3",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T22:03:52.542383Z",
+   "historicoPreco": [
+    {
+     "preco": 503.41,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
+    }
+   ],
+   "avaliacao": 4.4,
+   "avaliacoes": 53,
+   "imagens": [
+    "https://m.media-amazon.com/images/I/81Pjr0Y1CDL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/81+qXJIxESL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/810crFOipfL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71ldrkT6GyL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/81ZT-NsJzOL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/61mf8FmploL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71hB92KwJtL._AC_SL1500_.jpg"
+   ]
+  },
+  {
+   "id": "processador-amd-ryzen-5-5600-3-5ghz-turbo-4-4ghz-32mb-cache--2026-12-23",
+   "titulo": "PROCESSADOR AMD RYZEN 5 5600 3.5GHz (TURBO 4.4GHz) 32MB CACHE AM4 100-100000927BOX, Cerâmica cinza",
+   "categoria": "PC Gamer",
+   "loja": "amazon",
+   "atributos": {},
+   "preco": 947.14,
+   "imagem": "https://m.media-amazon.com/images/I/51So7GoGvxL._AC_SL1384_.jpg",
+   "link": "https://amzn.to/49CG0gc",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T22:03:52.542383Z",
+   "precoAntigo": 1451.86,
+   "historicoPreco": [
+    {
+     "preco": 947.14,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
+    }
+   ],
+   "avaliacao": 4.8,
+   "avaliacoes": 8903,
+   "imagens": [
+    "https://m.media-amazon.com/images/I/51So7GoGvxL._AC_SL1384_.jpg"
+   ]
+  },
+  {
+   "id": "expansao-de-jogo-de-tabuleiro-avalon-hill-heroquest-2026-12-23",
+   "titulo": "Expansão de Jogo de Tabuleiro Avalon Hill HeroQuest",
+   "categoria": "Games",
+   "loja": "amazon",
+   "atributos": {},
+   "preco": 347.85,
+   "imagem": "https://m.media-amazon.com/images/I/61l4dBwbdcL._AC_SL1000_.jpg",
+   "link": "https://amzn.to/4ug82aH",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T22:03:52.542383Z",
+   "historicoPreco": [
+    {
+     "preco": 347.85,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
+    }
+   ],
+   "avaliacao": 4.8,
+   "avaliacoes": 1250,
+   "imagens": [
+    "https://m.media-amazon.com/images/I/61l4dBwbdcL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/6193CuSwb6L._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/610jRAupyoL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/61qiHaq9uQL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/51kGBVxeskL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/61jL3AkzqYL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/81pPcjoixsL._AC_SL1500_.jpg"
+   ]
+  },
+  {
+   "id": "ar-condicionado-split-inverter-ii-24000-btus-elgin-eco-com-w-2026-12-23",
+   "titulo": "Ar-Condicionado Split Inverter II 24000 BTUs Elgin Eco com Wi-Fi Integrado High Wall Quente e Frio HJQI24C2WC/HJQE24C2CC 220V",
+   "categoria": "Casa Tech",
+   "loja": "amazon",
+   "atributos": {
+    "potencia": "24000 BTUs",
+    "voltagem": "220V"
+   },
+   "preco": 3441.97,
+   "imagem": "https://m.media-amazon.com/images/I/51sQEss71rL._AC_SL1000_.jpg",
+   "link": "https://link.amazon/B05zFtT1a",
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T22:03:52.542383Z",
+   "precoAntigo": 4277.25,
+   "historicoPreco": [
+    {
+     "preco": 3441.97,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
+    }
+   ],
+   "avaliacao": 4.5,
+   "avaliacoes": 37,
+   "imagens": [
+    "https://m.media-amazon.com/images/I/51sQEss71rL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/31SOedQEGzL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/41zjv+SFE8L._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/61znAChB8HL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/31s0ITDBVGL._AC_SL1000_.jpg",
+    "https://m.media-amazon.com/images/I/41+6tPJFztL._AC_SL1000_.jpg"
+   ]
+  },
+  {
+   "id": "fonte-de-alimentacao-msi-mag-a850gls-pcie5-80-plus-gold-850w-2026-12-23",
+   "titulo": "Fonte de Alimentação MSI MAG A850GLS PCIE5, 80 Plus Gold, 850W",
+   "categoria": "PC Gamer",
+   "loja": "amazon",
+   "atributos": {
+    "potencia": "850W"
+   },
+   "preco": 642.1,
+   "imagem": "https://m.media-amazon.com/images/I/71ExG4gEKWL._AC_SL1500_.jpg",
+   "link": "https://link.amazon/B0a0NKLuF",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T22:03:52.542383Z",
+   "precoAntigo": 764.24,
+   "historicoPreco": [
+    {
+     "preco": 642.1,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
+    }
+   ],
+   "avaliacao": 4.8,
+   "avaliacoes": 318,
+   "imagens": [
+    "https://m.media-amazon.com/images/I/71ExG4gEKWL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/81KAy6xYHIL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/81JZHA2CI3L._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/81IVKDQcMeL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/81L0Nj17HmL._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/8125zV8kn6L._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71KCk1feK7L._AC_SL1500_.jpg",
+    "https://m.media-amazon.com/images/I/71z1YCXAjBL._AC_SL1500_.jpg"
+   ]
+  },
+  {
+   "id": "fritadeira-sem-oleo-air-fryer-4l-mondial-1500w-afn-40-bft-r--2026-12-23",
+   "titulo": "Fritadeira Sem Óleo Air Fryer 4l Mondial 1500W AFN-40-BFT - R$ 247,20",
+   "categoria": "Casa Tech",
+   "loja": "mercadolivre",
+   "atributos": {
+    "potencia": "1500W",
+    "capacidade": "4L"
+   },
+   "preco": 247.2,
+   "precoAntigo": 716.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_866262-MLA99776946004_122025-P.webp",
+   "link": "https://meli.la/23GmsVh",
+   "obs": "",
+   "responsavel": "Carioca",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T20:12:41.959Z",
+   "historicoPreco": [
+    {
+     "preco": 247.2,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
+    }
+   ],
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_866262-MLA99776946004_122025-P.webp",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "avaliacao": 4.9
+  },
+  {
+   "id": "teclado-mecanico-gamer-redragon-k617-compacto-fizz-rgb-cinza-2026-12-23",
+   "titulo": "Teclado Mecânico Gamer Redragon K617 Compacto Fizz RGB Cinza e Branco - R$ 167,99",
+   "categoria": "Periféricos",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 141.49,
+   "precoAntigo": 239.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_741411-MLA99899807745_112025-P.webp",
+   "link": "https://meli.la/1QDgkDJ",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T20:12:41.541Z",
+   "historicoPreco": [
+    {
+     "preco": 141.49,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
+    }
+   ],
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_741411-MLA99899807745_112025-P.webp",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "avaliacao": 4.9
+  },
+  {
+   "id": "mouse-otico-para-jogos-logitech-g203-lightsync-preto-r-106-6-2026-12-23",
+   "titulo": "Mouse Ótico para Jogos Logitech G203 LIGHTSYNC Preto - R$ 106,66",
+   "categoria": "Periféricos",
+   "loja": "mercadolivre",
+   "atributos": {},
+   "preco": 106.66,
+   "precoAntigo": 189.9,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_957206-MLA99870256007_112025-P.webp",
+   "link": "https://meli.la/29D8eVe",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T20:12:41.100Z",
+   "historicoPreco": [
+    {
+     "preco": 106.66,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
+    }
+   ],
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_957206-MLA99870256007_112025-P.webp",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "avaliacao": 4.9
+  },
+  {
+   "id": "monitor-gamer-samsung-com-tela-de-27-165hz-e-resolucao-qhd-p-2026-12-23",
+   "titulo": "Monitor Gamer Samsung Com Tela De 27 165hz E Resolução Qhd+ Preto - R$ 915,04",
+   "categoria": "Monitores",
+   "loja": "mercadolivre",
+   "atributos": {
+    "hz": "165Hz",
+    "resolucao": "QHD",
+    "polegadas": 27
+   },
+   "preco": 934,
+   "precoAntigo": 1999,
+   "imagem": "https://http2.mlstatic.com/D_NQ_NP_929601-MLA99994006017_112025-P.webp",
+   "link": "https://meli.la/2Z1tXAy",
+   "obs": "",
+   "responsavel": "Cristian",
+   "status": "valida",
+   "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
+   "data": "23/12/2026",
+   "criadoEm": "2026-12-23T20:12:40.649Z",
+   "historicoPreco": [
+    {
+     "preco": 934,
+     "em": "2026-12-23T12:00:00-03:00",
+     "data": "2026-12-23T12:00:00-03:00"
+    }
+   ],
+   "imagens": [
+    "https://http2.mlstatic.com/D_NQ_NP_929601-MLA99994006017_112025-P.webp",
+    "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+   ],
+   "avaliacao": 4.9
+  }
+ ],
+ "cupons": [],
+ "equipe": [
+  {
+   "nome": "Cristian",
+   "categorias": [
+    "Monitores",
+    "Periféricos",
+    "Áudio",
+    "PC Gamer",
+    "Celulares",
+    "Games"
+   ]
+  },
+  {
+   "nome": "Carioca",
+   "categorias": [
+    "Casa Tech"
+   ]
+  }
+ ],
+ "postagens": []
 }
