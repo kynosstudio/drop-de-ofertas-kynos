@@ -19,7 +19,8 @@
       { nome: "Geladeira", palavras: ["geladeira", "refrigerador"], bloqueio: ["organizador", "adesivo"] },
       { nome: "Air Fryer", palavras: ["air fryer", "fritadeira sem oleo"], bloqueio: [] },
       { nome: "Jogo de Jantar", palavras: ["aparelho de jantar", "jogo de jantar"], bloqueio: ["mesa"] },
-      { nome: "Panelas / Facas", palavras: ["jogo de panelas", "jogo de facas", "jogo facas", "cafeteira"], bloqueio: [] }
+      { nome: "Panelas / Facas", palavras: ["jogo de panelas", "panelas", "jogo de facas", "jogo facas", "facas tramontina"], bloqueio: ["cafeteira", "capsula", "cafe"] },
+      { nome: "Cafeteira", palavras: ["cafeteira"], bloqueio: ["capsula"] }
     ]},
     banheiro: { nome: "Banheiro", icone: "shower", classe: "mc-banheiro", medida: "2,0 × 1,5 m", itens: [
       { nome: "Balança", palavras: ["balanca"], bloqueio: ["cozinha"] },
@@ -39,13 +40,22 @@
     return { id: id, tipo: tipo, nome: t.nome, icone: t.icone, classe: t.classe, medida: t.medida,
       itens: t.itens.map(function (it, i) { return { id: id + "-i" + i, nome: it.nome, palavras: it.palavras, bloqueio: it.bloqueio }; }) };
   }
-  var estado = { comodos: [], escolhas: {}, desejos: {}, comodo: null, slot: null, passo: 2, medidas: false, editar: false, busca: "", painel: "item" };
+  var estado = { comodos: [], escolhas: {}, desejos: {}, comodo: null, slot: null, passo: 2, medidas: false, editar: false, busca: "", painel: "item", ordem: "desconto" };
   ["sala", "quarto", "cozinha", "banheiro", "varanda"].forEach(function (t) { estado.comodos.push(novoComodo(t)); });
   estado.comodo = estado.comodos[0].id;
   try {
     var s = JSON.parse(localStorage.getItem(CHAVE) || "null");
     if (s && s.comodos && s.comodos.length) { estado.comodos = s.comodos; estado.escolhas = s.escolhas || {}; estado.desejos = s.desejos || {}; estado.comodo = s.comodos[0].id; }
   } catch (e) {}
+  (function () { var vistos = {}, max = 100;
+    estado.comodos.forEach(function (c) {
+      var m = /-(\d+)$/.exec(c.id || ""); if (m) max = Math.max(max, Number(m[1]));
+      if (!c.id || vistos[c.id]) c.id = c.tipo + "-" + (++max);
+      vistos[c.id] = 1;
+      (c.itens || []).forEach(function (it) { if (!it.id || vistos[it.id]) it.id = c.id + "-i" + (++max); vistos[it.id] = 1; });
+    });
+    seq = max;
+  })();
   var app = document.getElementById("monte-app");
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function norm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
@@ -65,7 +75,7 @@
   }
   function candidatos(item) {
     return ofertas.filter(function (o) { return combina(o, item); })
-      .sort(function (a, b) { return (b.desconto || 0) - (a.desconto || 0); });
+      .sort(function (a, b) { return estado.ordem === "preco" ? a.preco - b.preco : (b.desconto || 0) - (a.desconto || 0); });
   }
   function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify({ comodos: estado.comodos, escolhas: estado.escolhas, desejos: estado.desejos })); } catch (e) {} }
   function prefill() {
@@ -139,18 +149,23 @@
       + '<button class="mc-ghost" data-acao="similar">Buscar similar</button>'
       + '<button class="mc-ghost" data-acao="desejo">' + (estado.desejos[sel.item.id] ? "Salvo na lista de desejo" : "Salvar na lista de desejo") + "</button>"
       + '<a class="mc-ghost" style="display:block;text-align:center;text-decoration:none" href="index.html">Ver ofertas do site</a>';
+    var atualOferta = porId[atual];
+    var preview = atualOferta ? '<div class="mc-preview"><img src="' + esc(atualOferta.imagem) + '" alt=""><div><strong>' + esc(atualOferta.titulo) + '</strong><span>' + moeda(atualOferta.preco) + '</span></div></div>' : "";
+    var ordem = '<div class="mc-ordem"><button data-acao="ordem" data-ordem="preco" class="' + (estado.ordem === "preco" ? "ativo" : "") + '">Menor preço</button><button data-acao="ordem" data-ordem="desconto" class="' + (estado.ordem === "desconto" ? "ativo" : "") + '">Maior desconto</button></div>';
     return '<aside class="mc-card mc-painel"><div class="mc-painel-topo"><div><h2>Escolha seu ' + esc(sel.item.nome) + '</h2><p class="sub">(' + cand.length + " ofertas encontradas · " + esc(sel.comodo.nome) + ')</p></div>'
       + '<button class="mc-fechar" data-acao="fechar" aria-label="Fechar"><span data-icon="x"></span></button></div>'
+      + preview + ordem
       + '<input class="mc-busca" id="mc-busca" type="search" placeholder="Buscar sofá, cama, geladeira..." value="' + esc(estado.busca) + '" aria-label="Buscar modelos">'
       + corpo
       + (atual ? '<button class="mc-ghost perigo" data-acao="remover">Retirar da planta</button>' : "")
-      + '<button class="mc-ghost perigo" data-acao="remover-espaco">Remover este espaço</button></aside>';
+      + '<button class="mc-ghost perigo" data-acao="remover-espaco">Remover este espaço</button>'
+      + '<button class="mc-ghost" data-acao="limpar-comodo">Limpar ' + esc(sel.comodo.nome) + '</button></aside>';
   }
 
   /* Planta arquitetônica em SVG: paredes, porta com arco, janela e louças/mobiliário fixo por cômodo. */
   function plantaSvg(tipo) {
-    var p = 'stroke="#7d8499" stroke-width="2.4" fill="none" stroke-linecap="round"';
-    var f = 'stroke="#565d73" stroke-width="1.6" fill="rgba(255,255,255,.03)"';
+    var p = 'stroke="#aab3c5" stroke-width="2.4" fill="none" stroke-linecap="round"';
+    var f = 'stroke="#8b93a7" stroke-width="1.6" fill="rgba(255,255,255,.03)"';
     var porta = '<path d="M8 196 L8 150 A46 46 0 0 1 54 196" ' + p + ' stroke-dasharray="0"/><line x1="8" y1="196" x2="8" y2="150" ' + p + '/>';
     var janela = '<g ' + p + '><line x1="150" y1="3" x2="250" y2="3"/><line x1="150" y1="9" x2="250" y2="9"/><line x1="200" y1="3" x2="200" y2="9"/></g>';
     var fixo = "";
@@ -168,7 +183,7 @@
     else fixo = '<g ' + f + '><rect x="320" y="10" width="66" height="66"/><circle cx="353" cy="43" r="22"/></g>'
       + '<g ' + p + '>' + [0,1,2,3,4,5,6,7].map(function (i) { return '<line x1="' + (40 + i * 44) + '" y1="190" x2="' + (40 + i * 44) + '" y2="198"/>'; }).join("") + '<line x1="20" y1="194" x2="390" y2="194"/></g>';
     return '<svg class="mc-svg" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">'
-      + '<rect x="3" y="3" width="394" height="194" fill="none" stroke="#6b7288" stroke-width="5"/>'
+      + '<rect x="3" y="3" width="394" height="194" fill="none" stroke="#aab3c5" stroke-width="5"/>'
       + janela + fixo + porta + '</svg>';
   }
   function render() {
@@ -247,6 +262,12 @@
       c4.itens.forEach(function (x) { delete estado.escolhas[x.id]; });
       estado.comodos = estado.comodos.filter(function (x) { return x.id !== c4.id; });
       estado.comodo = estado.comodos[0].id; estado.slot = null; salvar();
+    }
+    else if (acao === "ordem") estado.ordem = b.dataset.ordem;
+    else if (acao === "limpar-comodo" && estado.slot) {
+      var c5 = acharComodo(estado.slot.comodo);
+      if (c5) c5.itens.forEach(function (x) { delete estado.escolhas[x.id]; });
+      salvar();
     }
     else if (acao === "editar") estado.editar = !estado.editar;
     else if (acao === "medidas") estado.medidas = !estado.medidas;
