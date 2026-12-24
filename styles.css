@@ -1975,3 +1975,97 @@ input[type="search"],input[type="text"],select{font-size:16px}/* evita zoom auto
   .top-actions .top-btn{min-width:34px;min-height:34px}
   .mainnav-link{font-size:.62rem}
 }
+
+/* ===== home mobile simples (24/12): so <=640px, desktop intacto =====
+   Diagnostico: 9 faixas antes do 1o produto, cupom 5x, categorias 4x,
+   card com ~13 elementos. Regra da Boa Aparencia: produto cedo, preco
+   na cara, o resto some ou vira chip. */
+@media(max-width:640px){
+  /* some o enfeite e as faixas repetidas */
+  .guirlanda-real,.bloco-luzes,.papai-noel{display:none!important}
+  .confianca-strip,.faixa-aviso,.achadinhos-lojas,.em-alta{display:none!important}
+  .secao:has(>.cat-tiles),.secao:has(>.cupons){display:none!important}
+
+  /* header compacto: logo+acoes numa linha fina, busca logo abaixo */
+  .topbar{display:flex;flex-wrap:wrap}
+  .topbar-in{flex:1 1 100%;gap:4px 6px;padding-top:6px;padding-bottom:6px}
+  .brand img{width:32px!important;height:32px!important}
+  .top-actions{gap:2px}
+  .top-actions .top-btn{min-width:34px;min-height:34px;padding:4px}
+  .btn-baixar-app{padding:6px 9px;font-size:.72rem}
+  .search{min-height:40px}
+  .search input{padding:8px 12px}
+  .search button{min-width:42px;min-height:40px}
+
+  /* nav + categorias fundidas numa unica faixa de chips rolavel:
+     sistemas viram icone, categorias rolam ao lado na mesma linha */
+  .mainnav{flex:0 0 auto;border-bottom:0}
+  .catnav{flex:1 1 0;min-width:0}
+  .mainnav-in,.catnav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:4px;padding-bottom:6px;gap:5px}
+  .mainnav-in::-webkit-scrollbar,.catnav .wrap::-webkit-scrollbar{display:none}
+  .mainnav-in{padding-left:12px;padding-right:0}
+  .catnav .wrap{padding-left:5px;padding-right:12px}
+  .mainnav-link{flex:none;min-height:32px;padding:5px 9px;font-size:0;gap:0;border-radius:999px;background:rgba(255,255,255,.12)}
+  .mainnav-link .icon{width:17px;height:17px}
+  .mainnav-link .nav-badge{font-size:.62rem;margin-left:4px}
+  .mainnav-link:nth-child(5),.mainnav-link:nth-child(6){display:none}
+  .catnav button,.home-ml .catnav button{flex:none;min-height:32px;padding:5px 12px;font-size:.82rem;border-radius:999px}
+
+  /* cupom: uma faixa fina, uma linha so */
+  .cupom-banner{margin-top:8px!important}
+  .cupom-banner-in{flex-wrap:nowrap;gap:8px;padding:6px 10px;border-radius:10px;font-size:.8rem}
+  .cupom-banner-in>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+  .cupom-codigo.grande{flex:none;font-size:.78rem;padding:5px 9px}
+
+  /* toolbar fina: filtros + ordenar, sem texto de resultado */
+  .layout{padding-top:6px}
+  .toolbar{gap:6px;flex-wrap:nowrap;align-items:center;margin-bottom:4px}
+  .resultado-info{display:none}
+  .toolbar .btn-filtros{min-height:36px;padding:7px 13px;font-size:.85rem}
+  .ordenar{font-size:0;margin-left:auto}
+  .ordenar select{min-height:36px;font-size:.85rem;padding:6px 8px;border-radius:999px}
+  .chips-ativos:empty{display:none}
+
+  /* blocos empilhados enxutos, no maximo 4 itens cada */
+  .blocos-destaque{gap:10px;margin-top:8px}
+  .bloco{padding:11px 10px 10px;border-radius:16px}
+  .bloco-head{margin-bottom:8px}
+  .bloco-head h2{font-size:1rem}
+  .bloco-head p{display:none}
+  .bloco-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bloco-card:nth-child(n+5){display:none}
+  .bloco-mais{margin-top:8px;padding:7px 12px;font-size:.78rem}
+
+  /* secoes: titulo curto e produtos em grade 2 por linha (sem fileira
+     horizontal apertada; secao com poucos itens ocupa so o que precisa) */
+  .secao{margin-top:16px}
+  .secao-head h2{font-size:1.02rem}
+  .secao-head h2 .icon{width:19px;height:19px}
+  .secao-sub{display:none}
+  .fileira{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;padding:10px 0 2px}
+  .fileira .card{flex:none;min-width:0!important;max-width:none!important;width:auto}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:10px}
+
+  /* card limpo e maior: foto, titulo 2 linhas, preco antigo, preco +
+     %OFF, loja e CTA largura total. Selos: so %OFF e coracao. */
+  .card-img,.fileira .card-img,.grid .card-img{height:150px!important}
+  .card-body,.fileira .card-body,.grid .card-body{padding:9px 10px 11px;gap:3px}
+  .card-titulo{font-size:.88rem;line-height:1.3}
+  .card h3{min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .selo-numero,.gal-seta,.gal-dots,.gal-conta{display:none!important}
+  .slot-avaliacao,.atributos,.parcelas,.a-partir-card,.veredito-preco,
+  .conferido-hoje,.menor-visto,.historico-preco,.cupom-card,.mini-grafico,
+  .queda-fav{display:none!important}
+  .slot-antigo{min-height:0}
+  .preco-antigo{font-size:.76rem}
+  .preco-linha{min-height:0;gap:6px}
+  .preco,.preco-ml{font-size:1.22rem}
+  .off-ml{font-size:.72rem}
+  .frete{font-size:.76rem}
+  .card-rodape{min-height:0;margin-top:2px}
+  .loja-badge{font-size:.68rem}
+  .card-acoes{gap:0;padding-top:7px}
+  .card-acoes .btn-compartilhar,.card-acoes .btn-comparar{display:none!important}
+  .card-acoes .btn-oferta{width:100%;min-height:42px;padding:10px 8px;font-size:.9rem}
+  .fav-btn{width:30px!important;height:30px!important;min-width:30px;min-height:30px}
+}
