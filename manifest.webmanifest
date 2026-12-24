@@ -1,6 +1,6 @@
 {
- "name": "Drop de Ofertas",
- "short_name": "Drop",
+ "name": "Ofertas Kynos",
+ "short_name": "Ofertas Kynos",
  "description": "Promoções garimpadas todo dia",
  "start_url": "./index.html",
  "scope": "./",

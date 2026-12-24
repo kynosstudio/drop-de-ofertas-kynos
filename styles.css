@@ -1803,3 +1803,27 @@ html[data-tema="claro"] .tracker-main .loja-badge{color:#9a3412!important}
 .bloco-validade.urgente{color:#dc2626;background:#fee2e2;border-radius:6px;padding:2px 6px;align-self:flex-start}
 .bloco-validade.encerrada{color:#991b1b}
 .secao-termina .secao-head h2{color:#f87171}
+
+/* ===== Ajustes mobile 24/12: Em alta limpo + respiro (sensacao de afastamento) ===== */
+@media(max-width:860px){
+  /* mais margem lateral: cards/secoes um pouco menores, longe da borda */
+  .wrap{padding-left:18px;padding-right:18px}
+  .secao,.home-ml .secao{margin-top:18px!important}
+  .blocos-destaque{gap:14px;margin-top:16px}
+  .grid{gap:10px!important}
+  .fileira{gap:10px!important;padding-left:2px!important;padding-right:2px!important}
+  .fileira .card{flex-basis:min(29vw,150px)!important;min-width:min(29vw,150px)!important;max-width:min(29vw,150px)!important}
+  .fileira .card-img,.grid .card-img{height:92px!important}
+  .grade-dia{gap:10px}
+  .cat-tiles{gap:10px!important}
+  /* Em alta: quebra limpa em duas fileiras, rotulo sem partir, nada cortado */
+  .em-alta{display:flex;flex-wrap:wrap;overflow:visible;align-items:center;gap:8px;margin-top:10px!important;padding-top:4px!important;padding-bottom:2px!important}
+  .em-alta-rotulo{flex:none;white-space:nowrap}
+  .em-alta>button{flex:none;min-height:40px;padding:8px 14px;white-space:nowrap}
+  .em-alta .chips-rapidos{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%;margin-left:0}
+  .em-alta .chips-rapidos button{flex:none;min-height:40px;padding:8px 14px;white-space:nowrap}
+}
+@media(max-width:380px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .em-alta>button,.em-alta .chips-rapidos button{padding:8px 12px;font-size:.88rem}
+}
