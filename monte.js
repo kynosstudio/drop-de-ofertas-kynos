@@ -146,6 +146,31 @@
       + (atual ? '<button class="mc-ghost perigo" data-acao="remover">Retirar da planta</button>' : "")
       + '<button class="mc-ghost perigo" data-acao="remover-espaco">Remover este espaço</button></aside>';
   }
+
+  /* Planta arquitetônica em SVG: paredes, porta com arco, janela e louças/mobiliário fixo por cômodo. */
+  function plantaSvg(tipo) {
+    var p = 'stroke="#7d8499" stroke-width="2.4" fill="none" stroke-linecap="round"';
+    var f = 'stroke="#565d73" stroke-width="1.6" fill="rgba(255,255,255,.03)"';
+    var porta = '<path d="M8 196 L8 150 A46 46 0 0 1 54 196" ' + p + ' stroke-dasharray="0"/><line x1="8" y1="196" x2="8" y2="150" ' + p + '/>';
+    var janela = '<g ' + p + '><line x1="150" y1="3" x2="250" y2="3"/><line x1="150" y1="9" x2="250" y2="9"/><line x1="200" y1="3" x2="200" y2="9"/></g>';
+    var fixo = "";
+    if (tipo === "banheiro") fixo = '<g ' + f + '><rect x="300" y="14" width="86" height="86"/><circle cx="343" cy="57" r="17"/><line x1="322" y1="36" x2="364" y2="78"/><line x1="364" y1="36" x2="322" y2="78"/></g>'
+      + '<g ' + f + '><rect x="300" y="118" width="40" height="16"/><ellipse cx="320" cy="152" rx="17" ry="21"/></g>'
+      + '<g ' + f + '><rect x="238" y="14" width="48" height="34"/><ellipse cx="262" cy="31" rx="14" ry="9"/></g>';
+    else if (tipo === "cozinha") fixo = '<g ' + f + '><rect x="8" y="10" width="384" height="34"/><rect x="356" y="10" width="36" height="120"/></g>'
+      + '<g ' + f + '><rect x="150" y="15" width="64" height="24"/><ellipse cx="182" cy="27" rx="20" ry="8"/></g>'
+      + '<g ' + f + '><rect x="258" y="12" width="58" height="30"/><circle cx="272" cy="22" r="6"/><circle cx="292" cy="22" r="6"/><circle cx="272" cy="34" r="5"/><circle cx="292" cy="34" r="5"/></g>';
+    else if (tipo === "quarto") fixo = '<g ' + f + '><rect x="118" y="8" width="164" height="104"/><rect x="126" y="14" width="68" height="30"/><rect x="206" y="14" width="68" height="30"/><line x1="118" y1="92" x2="282" y2="92"/></g>'
+      + '<g ' + f + '><rect x="330" y="8" width="62" height="150"/><line x1="361" y1="8" x2="361" y2="158"/></g>';
+    else if (tipo === "sala") fixo = '<g ' + f + '><rect x="86" y="52" width="228" height="118" stroke-dasharray="5 5"/></g>'
+      + '<g ' + f + '><rect x="130" y="10" width="140" height="14"/><line x1="150" y1="17" x2="250" y2="17"/></g>'
+      + '<g ' + f + '><rect x="330" y="120" width="58" height="72"/><line x1="330" y1="138" x2="388" y2="138"/><line x1="330" y1="156" x2="388" y2="156"/><line x1="330" y1="174" x2="388" y2="174"/></g>';
+    else fixo = '<g ' + f + '><rect x="320" y="10" width="66" height="66"/><circle cx="353" cy="43" r="22"/></g>'
+      + '<g ' + p + '>' + [0,1,2,3,4,5,6,7].map(function (i) { return '<line x1="' + (40 + i * 44) + '" y1="190" x2="' + (40 + i * 44) + '" y2="198"/>'; }).join("") + '<line x1="20" y1="194" x2="390" y2="194"/></g>';
+    return '<svg class="mc-svg" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">'
+      + '<rect x="3" y="3" width="394" height="194" fill="none" stroke="#6b7288" stroke-width="5"/>'
+      + janela + fixo + porta + '</svg>';
+  }
   function render() {
     var t = totais(), sel = slotAtual();
     document.getElementById("mc-passos").innerHTML = ["1. Planta da Casa", "2. Mobiliar", "3. Finalizar & Orçar"].map(function (p, i) {
@@ -169,7 +194,7 @@
                : '<span class="mc-mais">+</span><b>' + esc(it.nome) + "</b><small>Clique para escolher</small>")
           + "</button>";
       }).join("");
-      return '<section class="mc-comodo-planta ' + c.classe + (estado.comodo === c.id ? " ativo" : "") + '"><h3>' + esc(c.nome) + "</h3>"
+      return '<section class="mc-comodo-planta ' + c.classe + (estado.comodo === c.id ? " ativo" : "") + '">' + plantaSvg(c.tipo) + '<h3>' + esc(c.nome) + "</h3>"
         + (estado.medidas ? '<span class="mc-medida">' + esc(c.medida) + "</span>" : "")
         + '<div class="mc-slots">' + slots
         + '<button class="mc-slot-add" data-acao="add-espaco" data-comodo="' + c.id + '">+<br>Adicionar espaço para produto</button></div>'
@@ -181,7 +206,7 @@
       + '<button class="mc-ferr" data-acao="add-espaco" data-comodo="' + estado.comodo + '"><span data-icon="plus"></span> Adicionar Espaço</button>'
       + '<button class="mc-ferr' + (estado.medidas ? " ativo" : "") + '" data-acao="medidas"><span data-icon="scale"></span> Ver Medidas</button>'
       + '<button class="mc-ferr" data-acao="limpar"><span data-icon="trash"></span> Limpar Planta</button></div>'
-      + '<div class="mc-planta" role="group" aria-label="Planta da casa">' + planta + "</div></section>";
+      + '<div class="mc-planta-wrap"><span class="mc-cota mc-cota-topo"><span>0</span><span>3,0 m</span><span>6,0 m</span><span>9,0 m</span></span><span class="mc-cota mc-cota-lado"><span>0</span><span>3,0 m</span><span>6,0 m</span></span><div class="mc-planta" role="group" aria-label="Planta da casa">' + planta + "</div></div></section>";
     app.innerHTML = '<div class="mc-corpo">' + esquerda + centro + painelHtml() + "</div>";
     if (window.dropIcones) window.dropIcones(document.body);
     var busca = document.getElementById("mc-busca");
