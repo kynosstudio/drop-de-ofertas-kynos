@@ -188,7 +188,7 @@ function badgeLoja(o) {
   const l = lojaDe(o);
   const logo = (window.DROP_LOGOS_LOJAS || {})[l.classe];
   const sigla = esc(l.sigla || l.nome.slice(0, 2).toUpperCase());
-  const icone = logo ? `<img src="${logo}" alt="" loading="lazy" onerror="this.parentNode.textContent='${sigla}'">` : sigla;
+  const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${sigla}'">` : sigla;
   return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`;
 }
 function limparTitulo(t){return String(t||"Oferta").replace(/AjustáVel/g,"Ajustável").replace(/\bE\b(?=\s[A-ZÁÉÍÓÚ])/g,"e").replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\s{2,}/g," ").replace(/[\s\-–—|·:]+$/,"").trim()||"Oferta";}
@@ -371,7 +371,7 @@ function galeriaHTML(o) {
   if (!fotos.length && !o.video) return `<a class="card-img" href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><div class="sem-img">${icon(ICONE_CATEGORIA[o.categoria] || "bag")}</div></a>`;
   const slides = [
     ...(o.video ? [`<span class="gal-slide"><video src="${esc(o.video)}" poster="${esc(fotos[0] || "")}" muted loop playsinline preload="none"></video></span>`] : []),
-    ...fotos.map((u, i) => `<span class="gal-slide"><img src="${esc(u)}" alt="${esc(o.titulo)}" loading="lazy" onerror="this.closest('.gal-slide').remove()"></span>`),
+    ...fotos.map((u, i) => `<span class="gal-slide"><img src="${esc(u)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.gal-slide').remove()"></span>`),
   ];
   const total = slides.length;
   return `<a class="card-img card-galeria" href="${esc(o.link)}" target="_blank" rel="noopener sponsored" data-galeria>
@@ -576,7 +576,7 @@ function blocoCardHTML(o) {
   const d = desconto(o);
   return `<a class="bloco-card" href="${esc(o.link)}" target="_blank" rel="noopener sponsored" aria-label="${esc(o.titulo)}">
     ${o.numero ? `<span class="selo-numero bloco-numero">nº ${o.numero}</span>` : ""}
-    <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off">-${d}%</span>` : ""}</span>
+    <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off">-${d}%</span>` : ""}</span>
     <span class="bloco-titulo">${esc(o.titulo)}</span>
     ${o.precoAntigo && d ? `<span class="bloco-antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}
     <span class="bloco-preco">${moeda(o.preco)}</span>
@@ -914,7 +914,7 @@ function renderFavoritos() {
   $("#fav-count").textContent = lista.length;
   $("#lista-favoritos").innerHTML = lista.length ? lista.map((o) => `
     <div class="fav-item">
-      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy">` : `<div class="fav-sem">${icon(ICONE_CATEGORIA[o.categoria] || "bag")}</div>`}
+      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">` : `<div class="fav-sem">${icon(ICONE_CATEGORIA[o.categoria] || "bag")}</div>`}
       <div>
         <h3>${esc(o.titulo)}</h3>
         ${badgeLoja(o)}
@@ -1063,7 +1063,7 @@ async function carregarAnuncios() {
     if (!topo) return;
     const el = $("#anuncio-topo");
     el.innerHTML = `<a class="anuncio-card" href="${esc(topo.link)}" target="_blank" rel="noopener sponsored" data-anuncio="${topo.id}">
-      ${topo.imagem_url ? `<img src="${esc(topo.imagem_url)}" alt="${esc(topo.titulo||"Oferta")}" loading="lazy">` : icon("tag")}
+      ${topo.imagem_url ? `<img src="${esc(topo.imagem_url)}" alt="${esc(topo.titulo||"Oferta")}" loading="lazy" decoding="async">` : icon("tag")}
       <span><span class="anuncio-tag">Publicidade</span><h3>${esc(topo.titulo)}</h3><p>${esc(topo.descricao || "")}</p></span>
     </a>`;
     el.hidden = false;
@@ -1170,7 +1170,7 @@ function ligarSugestoes() {
       semAcento(o.titulo + " " + o.categoria + " " + (o.marca || "")).includes(q)).slice(0, 6);
     if (!achadas.length) return fechar();
     caixa.innerHTML = achadas.map((o) => `<button type="button" class="sugestao" data-sug="${esc(o.titulo)}">
-      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy">` : ""}
+      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">` : ""}
       <span class="sug-txt">${esc(o.titulo)}<small>${esc(lojaDe(o).nome)} · ${esc(o.categoria)}</small></span>
       ${o.preco !== null ? `<strong>${moeda(o.preco)}</strong>` : ""}</button>`).join("");
     posicionar(); caixa.hidden = false;
@@ -1197,7 +1197,7 @@ function renderAchadinhos() {
   if (!porLoja.length) { el.hidden = true; return; }
   el.innerHTML = `<div class="secao-head"><h2>Achadinhos por loja</h2></div>
     <div class="circulos-lojas">${porLoja.map((x) => `<button type="button" class="circulo-loja" data-loja-circ="${esc(x.loja)}">
-      <span class="circulo loja-${esc(x.loja)}"><span class="circulo-badge ${esc((LOJAS[x.loja]||{}).classe || x.loja)}">${(window.DROP_LOGOS_LOJAS||{})[x.loja] ? `<img src="${(window.DROP_LOGOS_LOJAS||{})[x.loja]}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc((LOJAS[x.loja]||{}).sigla || "")}'">` : esc((LOJAS[x.loja]||{}).sigla || x.nome.slice(0,2).toUpperCase())}</span>${x.maior ? `até<br><strong>${x.maior}% OFF</strong>` : `<strong>${x.n}</strong><br>ofertas`}</span>
+      <span class="circulo loja-${esc(x.loja)}"><span class="circulo-badge ${esc((LOJAS[x.loja]||{}).classe || x.loja)}">${(window.DROP_LOGOS_LOJAS||{})[x.loja] ? `<img src="${(window.DROP_LOGOS_LOJAS||{})[x.loja]}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc((LOJAS[x.loja]||{}).sigla || "")}'">` : esc((LOJAS[x.loja]||{}).sigla || x.nome.slice(0,2).toUpperCase())}</span>${x.maior ? `até<br><strong>${x.maior}% OFF</strong>` : `<strong>${x.n}</strong><br>ofertas`}</span>
       <span>${esc(x.nome)}</span></button>`).join("")}</div>`;
   el.hidden = filtrando();
   el.querySelectorAll("[data-loja-circ]").forEach((b) => b.addEventListener("click", () => {

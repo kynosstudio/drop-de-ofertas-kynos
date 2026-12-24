@@ -1837,3 +1837,42 @@ html[data-tema="claro"] .tracker-main .loja-badge{color:#9a3412!important}
 .menor-visto{color:#3ddc84}
 .conferido-hoje{color:#8ff0b3;font-weight:600}
 .menor-visto .icon,.conferido-hoje .icon{width:15px;height:15px;flex:none}
+
+/* ===== Refino 24/12: estética e fluidez do que já existe (sem feature nova) ===== */
+:root{--foco:#ffb81c;--raio-card:14px;--sombra-card:0 1px 2px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12)}
+html{-webkit-text-size-adjust:100%}
+body{line-height:1.45;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:#f97316;color:#fff}
+a,button,[role="button"],input,select,textarea{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:6px}
+button:active,.btn:active{transform:translateY(1px)}
+button,.btn,.chip,.em-alta>button,.chips-rapidos button{transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .05s ease}
+img{max-width:100%}
+.card,.bloco-card,.comparar-card,.cupom-card,.a-partir-card,.anuncio-card{border-radius:var(--raio-card);box-shadow:var(--sombra-card);overflow:hidden}
+@media(hover:hover){
+  .card,.bloco-card,.comparar-card{transition:transform .16s ease,box-shadow .16s ease}
+  .card:hover,.bloco-card:hover,.comparar-card:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(0,0,0,.16),0 14px 30px rgba(0,0,0,.18)}
+  .card:hover .card-img img,.bloco-card:hover .bloco-img img{transform:scale(1.04)}
+}
+.card-img img,.bloco-img img,.gal-slide img{transition:transform .25s ease}
+.preco,.preco-ml,.bloco-preco,.guia-preco{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.preco-antigo{font-variant-numeric:tabular-nums}
+.card-titulo{line-height:1.3;text-wrap:balance}
+h1,h2,h3{letter-spacing:-.015em;text-wrap:balance}
+.secao-head h2{line-height:1.2}
+input[type="search"],input[type="text"],select{font-size:16px}/* evita zoom automático no iOS ao focar */
+.search input{min-height:44px}
+.em-alta>button,.chips-rapidos button,.chip{min-height:40px}
+.card-acoes button,.card-rodape button,.card-rodape a{min-height:40px}
+.fileira{scroll-padding-left:18px}
+.skeleton-card{border-radius:var(--raio-card)}
+.toast{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media(max-width:860px){
+  .card-acoes button,.card-rodape button,.card-rodape a{min-height:44px}
+  .secao{scroll-margin-top:72px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.bloco-card,.comparar-card,.card-img img,.bloco-img img,button,.btn{transition:none!important}
+  .card:hover,.bloco-card:hover,.comparar-card:hover{transform:none}
+  .card:hover .card-img img,.bloco-card:hover .bloco-img img{transform:none}
+}

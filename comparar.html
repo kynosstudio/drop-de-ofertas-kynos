@@ -7,7 +7,7 @@
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Compare o mesmo produto no Mercado Livre, Amazon, KaBuM e outras lojas: menor preço em destaque, histórico de 30 dias e link direto pra loja.">
   <link rel="icon" href="logo.jpg?v=20261224-kynos">
-  <link rel="stylesheet" href="styles.css?v=20261224-mobile2">
+  <link rel="stylesheet" href="styles.css?v=20261224-refino1">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -115,7 +115,7 @@
       shein: { nome: "SHEIN", classe: "shein", sigla: "SN" },
     };
     const lojaDe = (o) => { const chave = typeof o === "string" ? o : o.loja; const l = LOJAS[chave]; return l ? { ...l, classe: l.classe || chave } : { nome: chave || "Loja", classe: chave || "", sigla: (chave || "L").slice(0, 2).toUpperCase() }; };
-    const badgeLoja = (o) => { const l = lojaDe(o); const logo = (window.DROP_LOGOS_LOJAS || {})[l.classe]; const icone = logo ? `<img src="${logo}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc(l.sigla)}'">` : esc(l.sigla); return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`; };
+    const badgeLoja = (o) => { const l = lojaDe(o); const logo = (window.DROP_LOGOS_LOJAS || {})[l.classe]; const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc(l.sigla)}'">` : esc(l.sigla); return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`; };
     const desconto = (o) => (!o.precoAntigo || !o.preco || o.precoAntigo <= o.preco) ? 0 : Math.round((1 - o.preco / o.precoAntigo) * 100);
     let ofertas = [];
 
@@ -176,7 +176,7 @@
       const imgs=o.imagens&&o.imagens.length?o.imagens:(o.imagem?[o.imagem]:[]);
       return `<div class="loja-opcao ${menor ? "menor" : ""}">
         ${badgeLoja(o)}
-        ${imgs.length?`<div class="galeria-comp">${imgs.slice(0,6).map(u=>`<img src="${esc(u)}" alt="${esc(o.titulo)}" loading="lazy">`).join("")}</div>`:""}
+        ${imgs.length?`<div class="galeria-comp">${imgs.slice(0,6).map(u=>`<img src="${esc(u)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">`).join("")}</div>`:""}
         <strong>${esc(o.titulo)}</strong>
         ${estrelas(o)}
         ${specs.length?`<div class="specs">${specs.slice(0,6).map(x=>`<span class="spec">${esc(x.v)}</span>`).join("")}</div>`:""}
@@ -342,7 +342,7 @@
         melhores.innerHTML = destaques.length
           ? `<h2>Toque pra comparar</h2><div class="sugestoes-comp">${destaques.map((o) => `
               <button type="button" class="sugestao-comp" data-sugestao="${esc(modeloCompleto(o))}">
-                ${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy">` : ""}
+                ${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy" decoding="async">` : ""}
                 <span>${esc(o.titulo)}</span><strong>${moeda(o.preco)}</strong>
                 ${desconto(o) ? `<b class="off-ml">${desconto(o)}% OFF</b>` : ""}
               </button>`).join("")}</div>` : "";

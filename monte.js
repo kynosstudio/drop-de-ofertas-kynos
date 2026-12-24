@@ -194,7 +194,7 @@
     return '<div class="monte-item">' +
       '<div class="monte-item-nome">' + esc(item.nome) + "</div>" +
       '<a class="monte-prod" href="' + esc(o.link) + '" target="_blank" rel="noopener sponsored">' +
-      (o.imagem ? '<img src="' + esc(o.imagem) + '" alt="" loading="lazy">' : "") +
+      (o.imagem ? '<img src="' + esc(o.imagem) + '" alt="" loading="lazy" decoding="async">' : "") +
       (d ? '<span class="monte-off">-' + d + "%</span>" : "") +
       "<strong>" + esc(tituloCurto(o)) + "</strong>" +
       (o.precoAntigo && o.precoAntigo > o.preco ? '<s>' + moeda(o.precoAntigo) + "</s>" : "") +
@@ -209,7 +209,7 @@
     var d = desconto(o);
     return '<div class="monte-item"><div class="monte-item-nome">Extra</div>' +
       '<a class="monte-prod" href="' + esc(o.link) + '" target="_blank" rel="noopener sponsored">' +
-      (o.imagem ? '<img src="' + esc(o.imagem) + '" alt="" loading="lazy">' : "") +
+      (o.imagem ? '<img src="' + esc(o.imagem) + '" alt="" loading="lazy" decoding="async">' : "") +
       (d ? '<span class="monte-off">-' + d + "%</span>" : "") +
       "<strong>" + esc(tituloCurto(o)) + "</strong>" +
       '<span class="monte-preco">' + moeda(o.preco) + "</span>" +
@@ -256,7 +256,7 @@
     return lista.map(function (o) {
       var d = desconto(o);
       return '<div class="monte-resultado">' +
-        (o.imagem ? '<img src="' + esc(o.imagem) + '" alt="" loading="lazy">' : "") +
+        (o.imagem ? '<img src="' + esc(o.imagem) + '" alt="" loading="lazy" decoding="async">' : "") +
         '<div class="monte-resultado-info"><strong>' + esc(tituloCurto(o)) + "</strong>" +
         '<span class="monte-resultado-preco">' + moeda(o.preco) + "</span>" + (d ? " <s>" + moeda(o.precoAntigo) + "</s> -" + d + "%" : "") +
         "<br>" + seloLoja(o) + "</div>" +
