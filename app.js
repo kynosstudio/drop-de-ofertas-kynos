@@ -871,7 +871,7 @@ function renderFavoritos() {
   $("#fav-count").textContent = lista.length;
   $("#lista-favoritos").innerHTML = lista.length ? lista.map((o) => `
     <div class="fav-item">
-      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="">` : `<div class="fav-sem">${icon(ICONE_CATEGORIA[o.categoria] || "bag")}</div>`}
+      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy">` : `<div class="fav-sem">${icon(ICONE_CATEGORIA[o.categoria] || "bag")}</div>`}
       <div>
         <h3>${esc(o.titulo)}</h3>
         ${badgeLoja(o)}
@@ -1020,7 +1020,7 @@ async function carregarAnuncios() {
     if (!topo) return;
     const el = $("#anuncio-topo");
     el.innerHTML = `<a class="anuncio-card" href="${esc(topo.link)}" target="_blank" rel="noopener sponsored" data-anuncio="${topo.id}">
-      ${topo.imagem_url ? `<img src="${esc(topo.imagem_url)}" alt="">` : icon("tag")}
+      ${topo.imagem_url ? `<img src="${esc(topo.imagem_url)}" alt="${esc(topo.titulo||"Oferta")}" loading="lazy">` : icon("tag")}
       <span><span class="anuncio-tag">Publicidade</span><h3>${esc(topo.titulo)}</h3><p>${esc(topo.descricao || "")}</p></span>
     </a>`;
     el.hidden = false;
@@ -1127,7 +1127,7 @@ function ligarSugestoes() {
       semAcento(o.titulo + " " + o.categoria + " " + (o.marca || "")).includes(q)).slice(0, 6);
     if (!achadas.length) return fechar();
     caixa.innerHTML = achadas.map((o) => `<button type="button" class="sugestao" data-sug="${esc(o.titulo)}">
-      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="">` : ""}
+      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy">` : ""}
       <span class="sug-txt">${esc(o.titulo)}<small>${esc(lojaDe(o).nome)} · ${esc(o.categoria)}</small></span>
       ${o.preco !== null ? `<strong>${moeda(o.preco)}</strong>` : ""}</button>`).join("");
     posicionar(); caixa.hidden = false;

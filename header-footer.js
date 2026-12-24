@@ -176,7 +176,7 @@
         <a href="${urlV("index.html?cat=Brinquedos")}">Brinquedos</a></nav>
       <nav class="rodape-col" aria-label="Sobre"><h3>O Drop</h3>
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
-        <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a></nav>
+        <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
     <div class="wrap rodape-fim"><span>Preço pode mudar na loja — confira antes de fechar. Links de afiliado identificados. #publi</span><a href="${urlV("tracker.html")}">Área da equipe</a></div>`;
   const footerAntigo = document.querySelector("footer");
