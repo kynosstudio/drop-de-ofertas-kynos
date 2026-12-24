@@ -20,15 +20,14 @@
   "ofertas": [
     {
       "id": "tenis-olympikus-corre-max-turbo-corrida-4-envio-full-off-whi-2026-12-24",
-      "titulo": "Tênis Olympikus Corre Max Turbo Corrida 4 Envio Full Off White 38 Br - R$ 139,90",
+      "titulo": "Tênis Olympikus Corre Max Turbo Corrida 4 Envio Full Off White 38 Br",
       "categoria": "Roupas",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 379.9,
+      "preco": 139.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_924892-MLB122108382490_122026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_924892-MLB122108382490_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_924892-MLB122108382490_122026-F.jpg"
       ],
       "link": "https://meli.la/1eUfyqA",
       "obs": "",
@@ -36,19 +35,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:08.969Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:08.969Z"
+      "criadoEm": "2026-12-24T22:51:08.969Z",
+      "precoAntigo": 379.9,
+      "desconto": 63
     },
     {
       "id": "soprador-de-ar-portatil-woosh-recarregavel-para-limpeza-e-ac-2026-12-24",
-      "titulo": "Soprador de Ar Portátil Woosh Recarregável, Para Limpeza e Acender Churrasqueira - R$ 42,99",
+      "titulo": "Soprador de Ar Portátil Woosh Recarregável, Para Limpeza e Acender Churrasqueira",
       "categoria": "Outros",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 99.99,
+      "preco": 42.99,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_944216-MLA124283237333_122026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_944216-MLA124283237333_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_944216-MLA124283237333_122026-F.jpg"
       ],
       "link": "https://meli.la/25tCk8S",
       "avaliacao": 4.6,
@@ -57,19 +57,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:08.536Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:08.536Z"
+      "criadoEm": "2026-12-24T22:51:08.536Z",
+      "precoAntigo": 99.99,
+      "desconto": 57
     },
     {
       "id": "10-pano-de-prato-estampado-algodao-alta-absorcao-41x66-r-38--2026-12-24",
-      "titulo": "10 Pano De Prato Estampado Algodão Alta Absorção 41x66 - R$ 38,29",
-      "categoria": "Outros",
+      "titulo": "10 Pano De Prato Estampado Algodão Alta Absorção 41x66",
+      "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 70,
+      "preco": 38.29,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_894025-MLB115865758858_092026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_894025-MLB115865758858_092026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_894025-MLB115865758858_092026-F.jpg"
       ],
       "link": "https://meli.la/296rMuS",
       "avaliacao": 4.8,
@@ -78,19 +79,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:08.088Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:08.088Z"
+      "criadoEm": "2026-12-24T22:51:08.088Z",
+      "precoAntigo": 70,
+      "desconto": 45
     },
     {
       "id": "cafeteira-italiana-carneiri-de-aco-inoxidavel-para-6-xicaras-2026-12-24",
-      "titulo": "Cafeteira Italiana Carneiri de Aço Inoxidável para 6 Xícaras e Fogão de Indução - R$ 50,99",
+      "titulo": "Cafeteira Italiana Carneiri de Aço Inoxidável para 6 Xícaras e Fogão de Indução",
       "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 99.99,
+      "preco": 50.99,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_881945-MLA113523297381_062026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_881945-MLA113523297381_062026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_881945-MLA113523297381_062026-F.jpg"
       ],
       "link": "https://meli.la/1X5aMab",
       "avaliacao": 4.8,
@@ -99,19 +101,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:07.677Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:07.677Z"
+      "criadoEm": "2026-12-24T22:51:07.677Z",
+      "precoAntigo": 99.99,
+      "desconto": 49
     },
     {
       "id": "calca-jeans-pantalona-wide-leg-feminina-cintura-alta-larga-j-2026-12-24",
-      "titulo": "Calça Jeans Pantalona Wide Leg Feminina Cintura Alta Larga Jeans Marmorizado Liso 38 - R$ 58,75",
+      "titulo": "Calça Jeans Pantalona Wide Leg Feminina Cintura Alta Larga Jeans Marmorizado Liso 38",
       "categoria": "Roupas",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 119.9,
+      "preco": 58.75,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_840237-MLB110593856228_052026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_840237-MLB110593856228_052026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_840237-MLB110593856228_052026-F.jpg"
       ],
       "link": "https://meli.la/16tTAvg",
       "obs": "",
@@ -119,19 +122,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:07.181Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:07.181Z"
+      "criadoEm": "2026-12-24T22:51:07.181Z",
+      "precoAntigo": 119.9,
+      "desconto": 51
     },
     {
       "id": "cesto-de-roupa-suja-de-bambu-com-tampa-e-alcas-70-litros-beg-2026-12-24",
-      "titulo": "Cesto De Roupa Suja De Bambu Com Tampa E Alças 70 Litros Bege Liso - R$ 48,99",
-      "categoria": "Outros",
+      "titulo": "Cesto De Roupa Suja De Bambu Com Tampa E Alças 70 Litros Bege Liso",
+      "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 99.99,
+      "preco": 48.99,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_863031-MLA113347925523_062026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_863031-MLA113347925523_062026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_863031-MLA113347925523_062026-F.jpg"
       ],
       "link": "https://meli.la/2VGsFUS",
       "avaliacao": 4.9,
@@ -140,19 +144,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:06.756Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:06.756Z"
+      "criadoEm": "2026-12-24T22:51:06.756Z",
+      "precoAntigo": 99.99,
+      "desconto": 51
     },
     {
       "id": "camisa-casual-masculina-texturizada-c-botoes-old-money-off-w-2026-12-24",
-      "titulo": "Camisa Casual Masculina Texturizada C/botões Old Money Off-white M - R$ 76,60",
+      "titulo": "Camisa Casual Masculina Texturizada C/botões Old Money Off-white M",
       "categoria": "Roupas",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 137.77,
+      "preco": 76.6,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_794514-MLB120718288262_112026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_794514-MLB120718288262_112026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_794514-MLB120718288262_112026-F.jpg"
       ],
       "link": "https://meli.la/1cEUnQn",
       "obs": "",
@@ -160,19 +165,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:06.225Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:06.225Z"
+      "criadoEm": "2026-12-24T22:51:06.225Z",
+      "precoAntigo": 137.77,
+      "desconto": 44
     },
     {
       "id": "cobre-leito-matelado-queen-laura-enxovais-dupla-face-leve-co-2026-12-24",
-      "titulo": "Cobre leito matelado Queen Laura Enxovais dupla face leve confortável cor rose - R$ 45,90",
-      "categoria": "Outros",
+      "titulo": "Cobre leito matelado Queen Laura Enxovais dupla face leve confortável cor rose",
+      "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 78.9,
+      "preco": 45.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_694961-MLA109600192280_042026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_694961-MLA109600192280_042026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_694961-MLA109600192280_042026-F.jpg"
       ],
       "link": "https://meli.la/346bttV",
       "avaliacao": 4.5,
@@ -181,19 +187,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:05.824Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:05.824Z"
+      "criadoEm": "2026-12-24T22:51:05.824Z",
+      "precoAntigo": 78.9,
+      "desconto": 42
     },
     {
       "id": "tapete-refrescante-gelado-grande-60-x-90cm-caes-e-gatos-pet--2026-12-24",
-      "titulo": "Tapete Refrescante Gelado Grande 60 X 90cm Caes E Gatos Pet Azul-celeste - R$ 70",
+      "titulo": "Tapete Refrescante Gelado Grande 60 X 90cm Caes E Gatos Pet Azul-celeste",
       "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 130,
+      "preco": 70.0,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_840987-MLB122114295271_112026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_840987-MLB122114295271_112026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_840987-MLB122114295271_112026-F.jpg"
       ],
       "link": "https://meli.la/2APduxn",
       "obs": "",
@@ -201,19 +208,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:05.329Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:05.329Z"
+      "criadoEm": "2026-12-24T22:51:05.329Z",
+      "precoAntigo": 130,
+      "desconto": 46
     },
     {
       "id": "bolsa-feminina-baguete-verniz-ombro-e-mao-alca-ajustavel-r-3-2026-12-24",
-      "titulo": "Bolsa Feminina Baguete Verniz Ombro E Mão Alça Ajustável - R$ 37,46",
-      "categoria": "Outros",
+      "titulo": "Bolsa Feminina Baguete Verniz Ombro E Mão Alça Ajustável",
+      "categoria": "Roupas",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 78.99,
+      "preco": 37.46,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_677755-MLB117375803581_092026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_677755-MLB117375803581_092026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_677755-MLB117375803581_092026-F.jpg"
       ],
       "link": "https://meli.la/1ScTkJq",
       "avaliacao": 4.7,
@@ -222,19 +230,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:04.959Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:04.959Z"
+      "criadoEm": "2026-12-24T22:51:04.959Z",
+      "precoAntigo": 78.99,
+      "desconto": 53
     },
     {
       "id": "esfregao-eletrico-mop-versatil-7-em-1-limpeza-360-giratoria--2026-12-24",
-      "titulo": "Esfregão Elétrico Mop Versátil 7 Em 1  Limpeza 360 Giratória Branco - R$ 53,99",
-      "categoria": "Outros",
+      "titulo": "Esfregão Elétrico Mop Versátil 7 Em 1 Limpeza 360 Giratória Branco",
+      "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 246,
+      "preco": 53.99,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_811650-MLB76936853900_062024-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_811650-MLB76936853900_062024-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_811650-MLB76936853900_062024-F.jpg"
       ],
       "link": "https://meli.la/2bwxCYS",
       "avaliacao": 4.5,
@@ -243,11 +252,13 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T22:51:04.539Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T22:51:04.539Z"
+      "criadoEm": "2026-12-24T22:51:04.539Z",
+      "precoAntigo": 246,
+      "desconto": 78
     },
     {
       "id": "notebook-gamer-predator-helios-neo-16-phn16-73-96sw-com-ia-i-2026-12-24",
-      "titulo": "Notebook Gamer Predator Helios Neo 16 PHN16-73-96SW Com IA Intel® Core™ Ultra 9 275HX 32GB 1TB SSD Nvidia RTX5070 GDDR7 WQXGA 16 Windows 11 Home - R$ 13.999",
+      "titulo": "Notebook Gamer Predator Helios Neo 16 PHN16-73-96SW Com IA Intel® Core™ Ultra 9 275HX 32GB 1TB SSD Nvidia RTX5070 GDDR7 WQXGA 16 Windows 11 Home",
       "categoria": "PC Gamer",
       "loja": "mercadolivre",
       "atributos": {
@@ -258,8 +269,7 @@
       "desconto": 22,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_653695-MLA104541114261_012026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_653695-MLA104541114261_012026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_653695-MLA104541114261_012026-F.jpg"
       ],
       "link": "https://meli.la/2P7pPRw",
       "avaliacao": 4.9,
@@ -288,7 +298,8 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T14:53:06.533Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T14:53:06.533Z"
+      "criadoEm": "2026-12-24T14:53:06.533Z",
+      "desconto": 34
     },
     {
       "id": "creatina-monohidratada-pura-300g-dark-lab-2026-12-24",
@@ -308,7 +319,8 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T14:53:06.340Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T14:53:06.340Z"
+      "criadoEm": "2026-12-24T14:53:06.340Z",
+      "desconto": 47
     },
     {
       "id": "jogo-de-chave-catraca-40-46-pecas-caixa-de-ferramentas-2026-12-24",
@@ -328,7 +340,8 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T14:53:06.161Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T14:53:06.161Z"
+      "criadoEm": "2026-12-24T14:53:06.161Z",
+      "desconto": 67
     },
     {
       "id": "fone-de-ouvido-sem-fio-com-cancelamento-de-ruido-bluetooth-p-2026-12-24",
@@ -348,11 +361,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T14:53:05.972Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T14:53:05.972Z"
+      "criadoEm": "2026-12-24T14:53:05.972Z",
+      "desconto": 70
     },
     {
       "id": "ventilador-de-coluna-40cm-super-power-vsp40c-6-pas-127v-40-c-2026-12-24",
-      "titulo": "Ventilador De Coluna 40cm Super Power Vsp40c 6 Pás 127v 40 Cm Preto 127v 6 - R$ 279,99",
+      "titulo": "Ventilador De Coluna 40cm Super Power Vsp40c 6 Pás 127v 40 Cm Preto 127v 6",
       "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {
@@ -362,8 +376,7 @@
       "precoAntigo": 409,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg"
       ],
       "link": "https://meli.la/2mHEPgg",
       "obs": "Preço no cartão de crédito",
@@ -371,20 +384,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:05.213Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:05.213Z"
+      "criadoEm": "2026-12-24T12:08:05.213Z",
+      "desconto": 36
     },
     {
       "id": "aparelho-de-jantar-e-cha-ryo-maresia-20-pecas-off-white-e-ma-2026-12-24",
-      "titulo": "Aparelho de Jantar e Chá Ryo Maresia 20 Peças Off White e Marrom Oxford - R$ 371,52",
-      "categoria": "Outros",
+      "titulo": "Aparelho de Jantar e Chá Ryo Maresia 20 Peças Off White e Marrom Oxford",
+      "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 371.52,
       "precoAntigo": 599.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg"
       ],
       "link": "https://meli.la/1JooYxo",
       "avaliacao": 4.9,
@@ -393,11 +406,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:04.874Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:04.874Z"
+      "criadoEm": "2026-12-24T12:08:04.874Z",
+      "desconto": 38
     },
     {
       "id": "smart-tv-philco-60-p60crb-4k-uhd-led-roku-dolby-audio-wi-fi--2026-12-24",
-      "titulo": "Smart Tv Philco 60  P60crb 4k Uhd Led Roku Dolby Audio Wi-fi - R$ 2.627",
+      "titulo": "Smart TV Philco 60 P60crb 4k Uhd Led Roku Dolby Audio Wi-fi",
       "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {
@@ -407,8 +421,7 @@
       "precoAntigo": 4999,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg"
       ],
       "link": "https://meli.la/2wM2bwQ",
       "avaliacao": 5,
@@ -417,20 +430,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:04.474Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:04.474Z"
+      "criadoEm": "2026-12-24T12:08:04.474Z",
+      "desconto": 47
     },
     {
       "id": "kit-2-manta-soft-casal-microfibra-anti-alergica-180x200cm-es-2026-12-24",
-      "titulo": "Kit 2 Manta Soft Casal Microfibra Anti Alérgica 180x200cm Estampada Preto - R$ 42,89",
-      "categoria": "Outros",
+      "titulo": "Kit 2 Manta Soft Casal Microfibra Anti Alérgica 180x200cm Estampada Preto",
+      "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 42.89,
       "precoAntigo": 92.89,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg"
       ],
       "link": "https://meli.la/2Cm5jbw",
       "obs": "",
@@ -438,11 +451,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:04.127Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:04.127Z"
+      "criadoEm": "2026-12-24T12:08:04.127Z",
+      "desconto": 54
     },
     {
       "id": "kit-10-pares-meia-lupo-original-masculina-cano-medio-algodao-2026-12-24",
-      "titulo": "Kit 10 Pares Meia Lupo Original Masculina Cano Médio Algodão - R$ 91,98",
+      "titulo": "Kit 10 Pares Meia Lupo Original Masculina Cano Médio Algodão",
       "categoria": "Roupas",
       "loja": "mercadolivre",
       "atributos": {},
@@ -450,8 +464,7 @@
       "precoAntigo": 179.22,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg"
       ],
       "link": "https://meli.la/2HjRVSC",
       "avaliacao": 4.8,
@@ -460,20 +473,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:03.753Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:03.753Z"
+      "criadoEm": "2026-12-24T12:08:03.753Z",
+      "desconto": 60
     },
     {
       "id": "eps-3091-churrasqueira-eletrica-sem-fumaca-grill-ajuste-de-t-2026-12-24",
-      "titulo": "Eps-3091 Churrasqueira Elétrica Sem Fumaça Grill Ajuste de temperatura Epsilon - R$ 98,85",
-      "categoria": "Outros",
+      "titulo": "Eps-3091 Churrasqueira Elétrica Sem Fumaça Grill Ajuste de temperatura Epsilon",
+      "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 78.85,
       "precoAntigo": 229.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg"
       ],
       "link": "https://meli.la/1FQKjjS",
       "avaliacao": 4.6,
@@ -482,20 +495,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:03.363Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:03.363Z"
+      "criadoEm": "2026-12-24T12:08:03.363Z",
+      "desconto": 66
     },
     {
       "id": "balanca-digital-bioimpedancia-profissional-smart-imc-bluetoo-2026-12-24",
-      "titulo": "Balança Digital Bioimpedância Profissional smart imc Bluetooth Corporal Aparelho Alta Capacidade aplicativo App para Android e para IOS Balança De Banheiro Academia - R$ 23,68",
-      "categoria": "Outros",
+      "titulo": "Balança Digital Bioimpedância Profissional smart imc Bluetooth Corporal Aparelho Alta Capacidade aplicativo App para Android e para IOS Balança De Banheiro Academia",
+      "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 23.68,
       "precoAntigo": 84.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg"
       ],
       "link": "https://meli.la/1b9xjuP",
       "avaliacao": 4.8,
@@ -504,20 +517,20 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:03.007Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:03.007Z"
+      "criadoEm": "2026-12-24T12:08:03.007Z",
+      "desconto": 72
     },
     {
       "id": "mochila-viagem-masculina-40l-grande-impermeavel-reforcada-pa-2026-12-24",
-      "titulo": "Mochila Viagem Masculina 40L Grande Impermeável Reforçada para Avião Item Pessoal Suporta até 10kg MATEIN 1159 Preto - R$ 96",
-      "categoria": "Esporte",
+      "titulo": "Mochila Viagem Masculina 40L Grande Impermeável Reforçada para Avião Item Pessoal Suporta até 10kg MATEIN 1159 Preto",
+      "categoria": "Outros",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 76,
       "precoAntigo": 300,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg"
       ],
       "link": "https://meli.la/1RZPuun",
       "avaliacao": 4.9,
@@ -526,11 +539,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T12:08:02.612Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T12:08:02.612Z"
+      "criadoEm": "2026-12-24T12:08:02.612Z",
+      "desconto": 75
     },
     {
       "id": "vestido-feminino-curto-alfaiataria-elegante-com-cinto-muscle-2026-12-24",
-      "titulo": "Vestido Feminino Curto Alfaiataria Elegante Com Cinto Muscle - R$ 57",
+      "titulo": "Vestido Feminino Curto Alfaiataria Elegante Com Cinto Muscle",
       "categoria": "Roupas",
       "loja": "mercadolivre",
       "atributos": {},
@@ -538,8 +552,7 @@
       "precoAntigo": 189.99,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_983359-MLB121247228856_122026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_983359-MLB121247228856_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_983359-MLB121247228856_122026-F.jpg"
       ],
       "link": "https://meli.la/2iDBANF",
       "avaliacao": 4.7,
@@ -548,11 +561,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:09.966Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:09.966Z"
+      "criadoEm": "2026-12-24T06:58:09.966Z",
+      "desconto": 70
     },
     {
       "id": "lego-disney-princess-mini-bella-e-tiana-com-castelo-43291-r--2026-12-24",
-      "titulo": "LEGO® Disney Princess Mini Bella e Tiana com Castelo 43291 - R$ 205,43",
+      "titulo": "LEGO® Disney Princess Mini Bella e Tiana com Castelo 43291",
       "categoria": "Brinquedos",
       "loja": "mercadolivre",
       "atributos": {},
@@ -560,8 +574,7 @@
       "precoAntigo": 349.99,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_926221-MLA100243061023_122025-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_926221-MLA100243061023_122025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_926221-MLA100243061023_122025-F.jpg"
       ],
       "link": "https://meli.la/11JPJW4",
       "avaliacao": 4.9,
@@ -570,11 +583,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:09.571Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:09.571Z"
+      "criadoEm": "2026-12-24T06:58:09.571Z",
+      "desconto": 41
     },
     {
       "id": "lego-classic-maleta-criativa-com-213-pecas-brinquedo-de-mont-2026-12-24",
-      "titulo": "LEGO Classic Maleta Criativa com 213 Peças, Brinquedo de Montar para Crianças peças para Criar, Montar e Brincar! - R$ 120,36",
+      "titulo": "LEGO Classic Maleta Criativa com 213 Peças, Brinquedo de Montar para Crianças peças para Criar, Montar e Brincar!",
       "categoria": "Brinquedos",
       "loja": "mercadolivre",
       "atributos": {},
@@ -582,8 +596,7 @@
       "precoAntigo": 199.99,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_667221-MLA87463638851_072025-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_667221-MLA87463638851_072025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_667221-MLA87463638851_072025-F.jpg"
       ],
       "link": "https://meli.la/1EQEJfx",
       "avaliacao": 4.9,
@@ -592,11 +605,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:09.214Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:09.214Z"
+      "criadoEm": "2026-12-24T06:58:09.214Z",
+      "desconto": 40
     },
     {
       "id": "relogio-smartwatch-redmiwatch-5-active-xiaomi-preto-r-275-98-2026-12-24",
-      "titulo": "Relógio Smartwatch Redmiwatch 5 Active Xiaomi Preto - R$ 275,98",
+      "titulo": "Relógio Smartwatch Redmiwatch 5 Active Xiaomi Preto",
       "categoria": "Celulares",
       "loja": "mercadolivre",
       "atributos": {},
@@ -604,8 +618,7 @@
       "precoAntigo": 459.97,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_676544-MLA110358386168_052026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_676544-MLA110358386168_052026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_676544-MLA110358386168_052026-F.jpg"
       ],
       "link": "https://meli.la/1guoB4U",
       "avaliacao": 4.9,
@@ -614,11 +627,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:08.882Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:08.882Z"
+      "criadoEm": "2026-12-24T06:58:08.882Z",
+      "desconto": 38
     },
     {
       "id": "fone-de-ouvido-on-ear-sem-fio-jbl-tune-530bt-pure-bass-preto-2026-12-24",
-      "titulo": "Fone de Ouvido On-ear Sem Fio JBL Tune 530BT Pure Bass Preto - R$ 222,55",
+      "titulo": "Fone de Ouvido On-ear Sem Fio JBL Tune 530BT Pure Bass Preto",
       "categoria": "Áudio",
       "loja": "mercadolivre",
       "atributos": {},
@@ -626,8 +640,7 @@
       "precoAntigo": 249,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_740121-MLA121516920914_122026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_740121-MLA121516920914_122026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_740121-MLA121516920914_122026-F.jpg"
       ],
       "link": "https://meli.la/2pXBAMD",
       "avaliacao": 4.9,
@@ -636,11 +649,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:08.488Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:08.488Z"
+      "criadoEm": "2026-12-24T06:58:08.488Z",
+      "desconto": 21
     },
     {
       "id": "cafeteira-nescafe-dolce-gusto-genio-s-basic-grafite-r-439-99-2026-12-24",
-      "titulo": "Cafeteira Nescafé Dolce Gusto Genio S Basic Grafite - R$ 439,99",
+      "titulo": "Cafeteira Nescafé Dolce Gusto Genio S Basic Grafite",
       "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {},
@@ -648,8 +662,7 @@
       "precoAntigo": 679.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_755892-MLA117747669905_092026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_755892-MLA117747669905_092026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_755892-MLA117747669905_092026-F.jpg"
       ],
       "link": "https://meli.la/2bkxXFB",
       "avaliacao": 4.9,
@@ -658,11 +671,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:08.101Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:08.101Z"
+      "criadoEm": "2026-12-24T06:58:08.101Z",
+      "desconto": 29
     },
     {
       "id": "jogo-facas-tramontina-plenus-4-pecas-inox-multiuso-cozinha-p-2026-12-24",
-      "titulo": "Jogo Facas Tramontina Plenus 4 Peças Inox Multiuso Cozinha Preto - R$ 42,59",
+      "titulo": "Jogo Facas Tramontina Plenus 4 Peças Inox Multiuso Cozinha Preto",
       "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
@@ -670,8 +684,7 @@
       "precoAntigo": 54.87,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_947479-MLB90775585177_082025-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_947479-MLB90775585177_082025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_947479-MLB90775585177_082025-F.jpg"
       ],
       "link": "https://meli.la/2Y1W3yA",
       "avaliacao": 4.9,
@@ -680,11 +693,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:07.750Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:07.750Z"
+      "criadoEm": "2026-12-24T06:58:07.750Z",
+      "desconto": 22
     },
     {
       "id": "kaiak-extremo-masculino-natura-desodorante-colonia-perfume-o-2026-12-24",
-      "titulo": "Kaiak Extremo Masculino Natura Desodorante Colônia Perfume Original 100ml - R$ 116,30",
+      "titulo": "Kaiak Extremo Masculino Natura Desodorante Colônia Perfume Original 100ml",
       "categoria": "Beleza",
       "loja": "mercadolivre",
       "atributos": {},
@@ -692,8 +706,7 @@
       "precoAntigo": 185.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_995385-MLB111793831194_062026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_995385-MLB111793831194_062026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_995385-MLB111793831194_062026-F.jpg"
       ],
       "link": "https://meli.la/1S4sxiu",
       "avaliacao": 4.9,
@@ -702,11 +715,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:07.413Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:07.413Z"
+      "criadoEm": "2026-12-24T06:58:07.413Z",
+      "desconto": 37
     },
     {
       "id": "principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60-r-85-2026-12-24",
-      "titulo": "Principia Kit Primeira Rotina C/ Gl-02 + Ah-2 + Ps-01 Fps60 - R$ 85",
+      "titulo": "Principia Kit Primeira Rotina C/ Gl-02 + Ah-2 + Ps-01 Fps60",
       "categoria": "Beleza",
       "loja": "mercadolivre",
       "atributos": {},
@@ -714,8 +728,7 @@
       "precoAntigo": 162,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_805750-MLA101175903019_122025-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_805750-MLA101175903019_122025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_805750-MLA101175903019_122025-F.jpg"
       ],
       "link": "https://meli.la/28kUzTY",
       "avaliacao": 4.9,
@@ -724,11 +737,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:07.018Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:07.018Z"
+      "criadoEm": "2026-12-24T06:58:07.018Z",
+      "desconto": 48
     },
     {
       "id": "escova-secadora-mondial-1300w-es-50-r-104-2026-12-24",
-      "titulo": "Escova Secadora, Mondial, 1300W - ES-50 - R$ 104",
+      "titulo": "Escova Secadora, Mondial, 1300W - ES-50",
       "categoria": "Beleza",
       "loja": "mercadolivre",
       "atributos": {
@@ -738,8 +752,7 @@
       "precoAntigo": 222.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_682090-MLA99529661816_122025-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_682090-MLA99529661816_122025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_682090-MLA99529661816_122025-F.jpg"
       ],
       "link": "https://meli.la/1rC9wtA",
       "avaliacao": 4.7,
@@ -748,11 +761,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:06.642Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:06.642Z"
+      "criadoEm": "2026-12-24T06:58:06.642Z",
+      "desconto": 53
     },
     {
       "id": "presente-kit-kaiak-classico-natura-tradicional-feminino-orig-2026-12-24",
-      "titulo": "Presente Kit Kaiak Clássico Natura Tradicional Feminino Original - R$ 149,90",
+      "titulo": "Presente Kit Kaiak Clássico Natura Tradicional Feminino Original",
       "categoria": "Beleza",
       "loja": "mercadolivre",
       "atributos": {},
@@ -760,8 +774,7 @@
       "precoAntigo": 282.8,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_692727-MLB119659542921_102026-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_692727-MLB119659542921_102026-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_692727-MLB119659542921_102026-F.jpg"
       ],
       "link": "https://meli.la/2mFngeN",
       "obs": "",
@@ -769,11 +782,12 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:06.270Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:06.270Z"
+      "criadoEm": "2026-12-24T06:58:06.270Z",
+      "desconto": 47
     },
     {
       "id": "perfume-feminino-natura-ilia-ser-deo-parfum-50ml-floral-inte-2026-12-24",
-      "titulo": "Perfume Feminino Natura Ilía Ser Deo Parfum 50ml Floral Intenso - R$ 92,75",
+      "titulo": "Perfume Feminino Natura Ilía Ser Deo Parfum 50ml Floral Intenso",
       "categoria": "Beleza",
       "loja": "mercadolivre",
       "atributos": {},
@@ -781,8 +795,7 @@
       "precoAntigo": 199.9,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_913389-MLA84537447686_052025-F.jpg",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_913389-MLA84537447686_052025-F.jpg",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_913389-MLA84537447686_052025-F.jpg"
       ],
       "link": "https://meli.la/1TPHNnj",
       "avaliacao": 4.8,
@@ -791,12 +804,13 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T06:58:05.901Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T06:58:05.901Z"
+      "criadoEm": "2026-12-24T06:58:05.901Z",
+      "desconto": 54
     },
     {
       "id": "ar-condicionado-split-hi-wall-springer-midea-airvolution-220-2026-12-24",
       "titulo": "Ar Condicionado Split Hi Wall Springer Midea AirVolution 22000 BTU/h Frio 42AFFCI22S5-220 Volts",
-      "categoria": "Outros",
+      "categoria": "Casa Tech",
       "loja": "amazon",
       "atributos": {
         "potencia": "22000 BTUs"
@@ -822,7 +836,8 @@
         "https://m.media-amazon.com/images/I/51c4M64+PrL._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/31L4KXJn+tL._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/51D1+8k245L._AC_SL1000_.jpg"
-      ]
+      ],
+      "desconto": 22
     },
     {
       "id": "kit-10-cueca-boxer-sem-costura-microfibra-selene-masculina-r-2026-12-24",
@@ -840,8 +855,7 @@
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T04:38:38.521Z",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_650292-MLB123146680631_122026-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_650292-MLB123146680631_122026-P.webp"
       ],
       "avaliacao": 4.8
     },
@@ -861,8 +875,7 @@
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T04:38:38.041Z",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_887864-MLB108264754941_032026-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_887864-MLB108264754941_032026-P.webp"
       ],
       "avaliacao": 4.9
     },
@@ -882,14 +895,13 @@
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T04:38:37.535Z",
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_957035-MLB116464211603_082026-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_957035-MLB116464211603_082026-P.webp"
       ],
       "avaliacao": 4.7
     },
     {
       "id": "organizador-de-cabos-ajustavel-organizador-de-cabo-organizad-2026-12-23",
-      "titulo": "Organizador de Cabos, AjustáVel Organizador de Cabo, Organizador de Cabos E Fios Mesa, Calha Organizadora de Cabo, Organizador de Fios E Cabos, Esconder Fios, Organizador de Fios Sem Perfuração",
+      "titulo": "Organizador de Cabos, Ajustável Organizador de Cabo, Organizador de Cabos E Fios Mesa, Calha Organizadora de Cabo, Organizador de Fios E Cabos, Esconder Fios, Organizador de Fios Sem Perfuração",
       "categoria": "Casa Tech",
       "loja": "amazon",
       "atributos": {},
@@ -957,11 +969,12 @@
         "https://m.media-amazon.com/images/I/61Gu-PLnNTL._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/61FNhnSuO2L._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/71dBQCr-XDL._AC_SL1500_.jpg"
-      ]
+      ],
+      "desconto": 13
     },
     {
       "id": "placa-mae-amd-msi-pro-b840m-b-ddr5-am5-2026-12-23",
-      "titulo": "PLACA MAE (AMD) MSI PRO B840M-B DDR5 AM5",
+      "titulo": "Placa-mãe (AMD) MSI PRO B840M-B DDR5 AM5",
       "categoria": "PC Gamer",
       "loja": "amazon",
       "atributos": {},
@@ -995,7 +1008,7 @@
     },
     {
       "id": "processador-amd-ryzen-5-5600-3-5ghz-turbo-4-4ghz-32mb-cache--2026-12-23",
-      "titulo": "PROCESSADOR AMD RYZEN 5 5600 3.5GHz (TURBO 4.4GHz) 32MB CACHE AM4 100-100000927BOX, Cerâmica cinza",
+      "titulo": "Processador AMD RYZEN 5 5600 3.5GHz (TURBO 4.4GHz) 32MB CACHE AM4 100-100000927BOX, Cerâmica cinza",
       "categoria": "PC Gamer",
       "loja": "amazon",
       "atributos": {},
@@ -1020,7 +1033,8 @@
       "avaliacoes": 8903,
       "imagens": [
         "https://m.media-amazon.com/images/I/51So7GoGvxL._AC_SL1384_.jpg"
-      ]
+      ],
+      "desconto": 35
     },
     {
       "id": "expansao-de-jogo-de-tabuleiro-avalon-hill-heroquest-2026-12-23",
@@ -1091,7 +1105,8 @@
         "https://m.media-amazon.com/images/I/61znAChB8HL._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/31s0ITDBVGL._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/41+6tPJFztL._AC_SL1000_.jpg"
-      ]
+      ],
+      "desconto": 20
     },
     {
       "id": "fonte-de-alimentacao-msi-mag-a850gls-pcie5-80-plus-gold-850w-2026-12-23",
@@ -1129,11 +1144,12 @@
         "https://m.media-amazon.com/images/I/8125zV8kn6L._AC_SL1500_.jpg",
         "https://m.media-amazon.com/images/I/71KCk1feK7L._AC_SL1500_.jpg",
         "https://m.media-amazon.com/images/I/71z1YCXAjBL._AC_SL1500_.jpg"
-      ]
+      ],
+      "desconto": 16
     },
     {
       "id": "fritadeira-sem-oleo-air-fryer-4l-mondial-1500w-afn-40-bft-r--2026-12-23",
-      "titulo": "Fritadeira Sem Óleo Air Fryer 4l Mondial 1500W AFN-40-BFT - R$ 247,20",
+      "titulo": "Fritadeira Sem Óleo Air Fryer 4L Mondial 1500W AFN-40-BFT",
       "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {
@@ -1158,14 +1174,14 @@
         }
       ],
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_866262-MLA99776946004_122025-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_866262-MLA99776946004_122025-P.webp"
       ],
-      "avaliacao": 4.9
+      "avaliacao": 4.9,
+      "desconto": 66
     },
     {
       "id": "teclado-mecanico-gamer-redragon-k617-compacto-fizz-rgb-cinza-2026-12-23",
-      "titulo": "Teclado Mecânico Gamer Redragon K617 Compacto Fizz RGB Cinza e Branco - R$ 167,99",
+      "titulo": "Teclado Mecânico Gamer Redragon K617 Compacto Fizz RGB Cinza e Branco",
       "categoria": "Periféricos",
       "loja": "mercadolivre",
       "atributos": {},
@@ -1187,14 +1203,14 @@
         }
       ],
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_741411-MLA99899807745_112025-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_741411-MLA99899807745_112025-P.webp"
       ],
-      "avaliacao": 4.9
+      "avaliacao": 4.9,
+      "desconto": 41
     },
     {
       "id": "mouse-otico-para-jogos-logitech-g203-lightsync-preto-r-106-6-2026-12-23",
-      "titulo": "Mouse Ótico para Jogos Logitech G203 LIGHTSYNC Preto - R$ 106,66",
+      "titulo": "Mouse Ótico para Jogos Logitech G203 LIGHTSYNC Preto",
       "categoria": "Periféricos",
       "loja": "mercadolivre",
       "atributos": {},
@@ -1216,14 +1232,14 @@
         }
       ],
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_957206-MLA99870256007_112025-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_957206-MLA99870256007_112025-P.webp"
       ],
-      "avaliacao": 4.9
+      "avaliacao": 4.9,
+      "desconto": 44
     },
     {
       "id": "monitor-gamer-samsung-com-tela-de-27-165hz-e-resolucao-qhd-p-2026-12-23",
-      "titulo": "Monitor Gamer Samsung Com Tela De 27 165hz E Resolução Qhd+ Preto - R$ 915,04",
+      "titulo": "Monitor Gamer Samsung Com Tela De 27 165hz E Resolução Qhd+ Preto",
       "categoria": "Monitores",
       "loja": "mercadolivre",
       "atributos": {
@@ -1249,10 +1265,10 @@
         }
       ],
       "imagens": [
-        "https://http2.mlstatic.com/D_NQ_NP_929601-MLA99994006017_112025-P.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+        "https://http2.mlstatic.com/D_NQ_NP_929601-MLA99994006017_112025-P.webp"
       ],
-      "avaliacao": 4.9
+      "avaliacao": 4.9,
+      "desconto": 53
     }
   ],
   "cupons": [],

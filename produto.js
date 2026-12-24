@@ -150,14 +150,14 @@
       .filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem)
       .map((x) => {
         let pontos = 0;
-        if (x.categoria === o.categoria) pontos += 40;
+        if (x.categoria === o.categoria && o.categoria !== "Outros") pontos += 60; else if (x.categoria === o.categoria) pontos += 10;
         if (x.loja === o.loja) pontos += 12;
         if (o.marca && x.marca && semAcento(x.marca) === semAcento(o.marca)) pontos += 18;
         for (const p of semAcento(x.titulo).split(/[^a-z0-9]+/)) if (palavras.has(p)) pontos += 4;
         pontos += Math.min(20, desconto(x) / 3);
         return [pontos, x];
       })
-      .filter(([p]) => p > 20)
+      .filter(([p, x]) => p > 20 && (o.categoria === "Outros" || x.categoria === o.categoria || p >= 55))
       .sort((a, b) => b[0] - a[0] || desconto(b[1]) - desconto(a[1]))
       .slice(0, 8)
       .map(([, x]) => x);
@@ -260,7 +260,7 @@
 
         ${fim
           ? `<span class="btn-loja encerrada">${icon("clock")} Oferta encerrada</span>`
-          : `<a class="btn-loja" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${icon("cart")} Ver na ${esc(loja.nome)}</a>`}
+          : `<a class="btn-loja" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${icon("cart")} Ver ${loja.nome === "Mercado Livre" ? "no" : "na"} ${esc(loja.nome)}</a>`}
         <div class="acoes-produto">
           <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
           <button class="acao-produto" id="btn-compartilhar" type="button">${icon("copy")} <span>Compartilhar</span></button>
@@ -343,7 +343,7 @@
     barra.hidden = false;
     barra.innerHTML = `<span class="valor">${o.preco !== null ? moeda(o.preco) : ""}${d ? `<small>${d}% OFF na ${esc(loja.nome)}</small>` : `<small>${esc(loja.nome)}</small>`}</span>`
       + (fim ? `<a class="encerrada" href="#semelhantes">Ver semelhantes</a>`
-             : `<a href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver na ${esc(loja.nome)}</a>`);
+             : `<a href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver ${loja.nome === "Mercado Livre" ? "no" : "na"} ${esc(loja.nome)}</a>`);
 
     /* semelhantes */
     const lista = semelhantes(o, ofertas);

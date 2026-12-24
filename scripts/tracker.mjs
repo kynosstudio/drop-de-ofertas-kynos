@@ -106,6 +106,7 @@ export function parseTitulo(texto, url) {
   return "";
 }
 export function adivinharCategoria(titulo) {
+  if (/catraca|ferramenta|chave de|parafusadeira|furadeira/i.test(titulo)) return "Outros";
   return CATEGORIAS.find(([, re]) => re.test(titulo))?.[0] || "Outros";
 }
 export function adivinharAtributos(titulo) {
@@ -180,7 +181,21 @@ export async function buscarMeta(url) {
        fotos do ML (mlstatic) e da Amazon (media-amazon hiRes). */
     const limparUrlImg = (u) => String(typeof u === "object" ? (u?.url || u?.contentUrl || "") : u || "")
       .replace(/&amp;/g, "&").trim();
-    const grandeML = (u) => u.replace(/-[A-Z]\.(webp|jpg|jpeg|png)(\?.*)?$/i, "-F.jpg");
+    
+/* Foto de perfil/avatar nunca e foto de produto (bug C17: avatar do
+   vendedor entrou como foto 2 em dezenas de ofertas). */
+const IMAGENS_BLOQUEADAS = ["719465-MLA116067070050"];
+function imagemValida(url, usadasPorOutros = new Set()) {
+  if (!url || !/^https:\/\//.test(url)) return false;
+  if (IMAGENS_BLOQUEADAS.some((b) => url.includes(b))) return false;
+  if (usadasPorOutros.has(url)) return false; /* mesma foto em varios produtos = avatar/logo */
+  const m = url.match(/[?&](?:w|width)=(\d+)/i) || url.match(/_(\d+)x\d+\./);
+  if (m && Number(m[1]) < 200) return false;
+  if (/[-_](?:I|S|T|V)\.(?:jpg|jpeg|png|webp)(?:\?|$)/i.test(url) && /mlstatic/i.test(url)) return false; /* variante minuscula do ML */
+  return true;
+}
+
+const grandeML = (u) => u.replace(/-[A-Z]\.(webp|jpg|jpeg|png)(\?.*)?$/i, "-F.jpg");
     const galeriaBruta = [
       ...(Array.isArray(jsonLd.image) ? jsonLd.image : [jsonLd.image]),
       ...[...html.matchAll(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/gi)].map((m) => m[1]),
@@ -189,7 +204,7 @@ export async function buscarMeta(url) {
       ...[...html.matchAll(/data-old-hires="(https:\/\/m\.media-amazon\.com\/images\/I\/[^"]+)"/gi)].map((m) => m[1]),
     ].map(limparUrlImg).filter((u) => /^https:\/\//.test(u) && /\.(jpe?g|png|webp)(\?|$)/i.test(u));
     const vistos = new Set();
-    const imagens = galeriaBruta.filter((u) => {
+    const imagens = galeriaBruta.filter((u) => imagemValida(u)).filter((u) => {
       const chave = u.replace(/-[A-Z]\.(webp|jpg|jpeg|png)$/i, "").replace(/\._[A-Z0-9_,]+_\./i, ".");
       if (vistos.has(chave)) return false;
       vistos.add(chave); return true;
@@ -283,8 +298,9 @@ export async function processarBloco(bloco, existentes) {
     atributos: { ...adivinharAtributos(titulo), ...adivinharAtributos(meta?.descricao || "") },
     preco: precoTexto ?? meta?.preco ?? null,
     precoAntigo: (precoAntigoTexto || meta?.precoAntigo) && (precoAntigoTexto || meta?.precoAntigo) > (precoTexto ?? meta?.preco ?? 0) ? (precoAntigoTexto || meta?.precoAntigo) : undefined,
-    imagem: meta?.imagem ? meta.imagem.replace(/-[A-Z]\.(webp|jpg|jpeg|png)(\?.*)?$/i, "-F.jpg") : "",
-    imagens: (meta?.imagens || []).map((u) => u.replace(/-[A-Z]\.(webp|jpg|jpeg|png)(\?.*)?$/i, "-F.jpg")),
+    imagem: "",
+    imagens: (() => { const usadas = new Set(existentes.flatMap((o) => o.imagens || [o.imagem]).filter(Boolean));
+      return (meta?.imagens || []).map((u) => u.replace(/-[A-Z]\.(webp|jpg|jpeg|png)(\?.*)?$/i, "-F.jpg")).filter((u) => imagemValida(u, usadas)); })(),
     video: meta?.video || undefined,
     link: urlLoja,
     cupom: cupom || undefined,
@@ -299,6 +315,8 @@ export async function processarBloco(bloco, existentes) {
     criadoEm: agora.toISOString(),
     revisao: (!titulo || (precoTexto ?? meta?.preco) == null || !meta?.imagem) ? true : undefined,
   };
+  oferta.imagem = oferta.imagens[0] || "";
+  if (!oferta.imagem) oferta.revisao = true;
   return { tipo: "oferta", oferta };
 }
 

@@ -79,7 +79,9 @@
       const lojasCup = [...new Set(ativos.map(c=>c.loja).filter(Boolean))];
       document.querySelector("#filtros-cupons").innerHTML = lojasCup.length>1 ? ["",...lojasCup].map(l=>`<button type="button" class="atalho-comp" data-loja-cup="${esc(l)}">${l?esc((LOJAS[l]||[l])[0]):"Todas"}</button>`).join("") : "";
       const desenharCupons = (lojaFiltro="") => {
-      const lista = lojaFiltro ? ativos.filter(c=>c.loja===lojaFiltro) : ativos;
+      const lista = (lojaFiltro ? ativos.filter(c=>c.loja===lojaFiltro) : [...ativos]).sort((a,b)=>
+        (parseFloat(String(b.desconto||"").replace(/[^0-9,]/g,"").replace(",","."))||0)-(parseFloat(String(a.desconto||"").replace(/[^0-9,]/g,"").replace(",","."))||0)
+        || String(a.validade||"9999").localeCompare(String(b.validade||"9999")));
       document.querySelector("#lista-cupons").innerHTML = lista.length ? `<div class="cupons-grade">` + lista.map((c) => `
         <div class="cupom-linha">
           <div style="flex:1;min-width:220px">
@@ -89,7 +91,7 @@
             <p>${esc([c.desconto, c.descricao].filter(Boolean).join(" — "))}</p>
             ${c.validade ? `<span class="validade">Válido até ${new Date(c.validade).toLocaleDateString("pt-BR")}</span>` : ""}
           </div>
-          ${c.codigo ? `<button class="btn btn-oferta btn-copiar-cupom" data-copiar="${esc(c.codigo)}" type="button">Copiar e usar</button>` : ""}
+          ${c.codigo ? `<button class="btn btn-oferta btn-copiar-cupom" data-copiar="${esc(c.codigo)}" type="button">Revelar código</button>` : ""}
           ${(c.linkAtivar || c.link) ? `<a class="btn-sec" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja</a>` : ""}
         </div>`).join("") + `</div>`
         : `<div class="vazio vazio-cupons"><span class="vazio-icone">${icon("ticket")}</span><strong>Sem cupom ativo agora</strong>
@@ -97,7 +99,7 @@
             <span class="vazio-acoes"><a class="btn btn-oferta" href="index.html?v=20261224-polimento33">Ver ofertas do dia</a>
             <a class="btn-sec" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener">Entrar no canal</a></span></div>`;
       document.querySelectorAll("[data-copiar]").forEach((b) => b.onclick = async () => {
-        try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = "Copiado!"; } catch {}
+        b.textContent = b.dataset.copiar; try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = b.dataset.copiar + " · copiado"; } catch {}
       });
       };
       desenharCupons();

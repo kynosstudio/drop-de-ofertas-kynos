@@ -110,12 +110,23 @@ function telaLogin(erro = "") {
     <p>${modoCadastro ? "Cria tua conta e o Cristian libera tua missão no dashboard." : "Entra pra ver tua fila e copiar as ofertas com foto."}</p>
     ${modoCadastro ? '<div class="field"><label>Teu nome</label><input id="nome" autocomplete="name" placeholder="Ex.: Carioca"></div>' : ""}
     <div class="field"><label>E-mail</label><input id="email" type="email" autocomplete="email"></div>
-    <div class="field"><label>Senha</label><input id="senha" type="password" autocomplete="${modoCadastro ? "new-password" : "current-password"}"></div>
+    <div class="field"><label>Senha</label><div style="display:flex;gap:6px"><input id="senha" type="password" autocomplete="${modoCadastro ? "new-password" : "current-password"}" style="flex:1"><button class="link-btn" id="olho" type="button" aria-label="Mostrar senha">Mostrar</button></div></div>
     <p class="erro">${esc(erro)}</p>
     <button class="btn-main" id="entrar" type="button">${modoCadastro ? "Criar conta" : "Entrar"}</button>
     <br><button class="link-btn" id="alternar" type="button">${modoCadastro ? "Já tenho conta" : "Primeira vez? Criar conta"}</button>
+    ${modoCadastro ? "" : '<br><button class="link-btn" id="esqueci" type="button">Esqueci minha senha</button>'}
+    <br><a class="link-btn" href="index.html">‹ Voltar para as ofertas</a>
   </div></div>`;
   document.querySelector("#alternar").onclick = () => { modoCadastro = !modoCadastro; telaLogin(); };
+  const olho = document.querySelector("#olho");
+  if (olho) olho.onclick = () => { const i = document.querySelector("#senha"); i.type = i.type === "password" ? "text" : "password"; olho.textContent = i.type === "password" ? "Mostrar" : "Ocultar"; };
+  const esqueci = document.querySelector("#esqueci");
+  if (esqueci) esqueci.onclick = async () => {
+    const email = document.querySelector("#email").value.trim();
+    if (!email) return telaLogin("Coloca teu e-mail aqui em cima e clica em Esqueci minha senha de novo.");
+    try { await auth("recover", { email }); telaLogin("Se esse e-mail tiver conta, o link de redefinir senha foi enviado pra ele."); }
+    catch (e) { telaLogin(e.message); }
+  };
   document.querySelector("#entrar").onclick = async () => {
     const email = document.querySelector("#email").value.trim();
     const senha = document.querySelector("#senha").value;

@@ -2168,3 +2168,13 @@ body.home-ml .anuncio-card{background:var(--superficie);border:1px solid var(--b
   body.home-ml .cupom-banner-in{border-radius:8px}
   body.home-ml .ordenar select{border-radius:6px}
 }
+
+/* Auditoria 24/12: tema claro com contraste de verdade */
+html[data-tema="claro"] body{background:#f6f4ef;color:#1c1d21}
+html[data-tema="claro"] .card,html[data-tema="claro"] .bloco-card{background:#fff;color:#1c1d21;border-color:#ddd6c9}
+html[data-tema="claro"] .card h3,html[data-tema="claro"] .bloco-titulo,html[data-tema="claro"] .secao-head h2{color:#1c1d21}
+html[data-tema="claro"] .preco,html[data-tema="claro"] .bloco-preco{color:#b33c00}
+html[data-tema="claro"] .preco-antigo,html[data-tema="claro"] .bloco-antigo,html[data-tema="claro"] .secao-sub{color:#5c574d}
+html[data-tema="claro"] .catnav button,html[data-tema="claro"] .mainnav-link{background:#fff;color:#33302a;border-color:#ddd6c9}
+html[data-tema="claro"] .loja-badge{background:#f1ede3;color:#4a463d;border-color:#ddd6c9}
+html[data-tema="claro"] .cupom-banner-in{background:#fff7ed;color:#7c2d12;border:1px solid #fdba74}

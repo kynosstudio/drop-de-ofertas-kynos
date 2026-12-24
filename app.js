@@ -688,14 +688,15 @@ function renderFeed() {
       <div class="fileira">${terminaLogo.map(cardHTML).join("")}</div></section>`;
   }
   html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
-  const ate50 = validas.filter((o) => o.preco !== null && o.preco <= 50)
+  const jaDestaque = new Set([...terminaLogo, ...ofertasDoDia, ...ofertasNatal].map((o) => o.id));
+  const ate50 = validas.filter((o) => !jaDestaque.has(o.id) && o.preco !== null && o.preco <= 50)
     .sort((a, b) => desconto(b) - desconto(a) || a.preco - b.preco).slice(0, 12);
   if (ate50.length >= 2) {
     html += `<section class="secao" aria-label="Achados por até 50 reais">
       <div class="secao-head"><h2>${icon("wallet")} Achados por até R$ 50</h2><span class="secao-sub">${ate50.length} ofertas</span></div>
       <div class="fileira">${ate50.map(cardHTML).join("")}</div></section>`;
   }
-  html += secaoRelacionada(new Set([...ofertasDoDia, ...ofertasNatal].map((o) => o.id)));
+  html += secaoRelacionada(new Set([...jaDestaque, ...ate50].map((o) => o.id)));
   html += `<section class="secao"><div class="secao-head"><h2>Categorias</h2></div>
     <div class="cat-tiles">${tilesCategorias()}</div></section>`;
   const cuponsAtivos = cupons.filter((c) => c.status !== "expirado");
@@ -938,7 +939,7 @@ function abrirFavoritos(abrir) {
 /* ---------- WhatsApp / utilidades ---------- */
 function textoWhats(o) {
   const d = desconto(o);
-  const linhas = ["#publi 🔥 " + o.titulo, ""];
+  const linhas = ["🔥 " + o.titulo, ""];
   if (o.precoAntigo) linhas.push("De: " + moeda(o.precoAntigo));
   if (o.preco !== null) linhas.push("Por: *" + moeda(o.preco) + "*" + (d ? " (" + d + "% OFF)" : ""));
   if (o.freteGratis) linhas.push("🚚 Frete grátis");
@@ -1133,8 +1134,10 @@ function renderCupomBanner() {
   if (!el) return;
   if (!ativos.length) { el.hidden = true; return; }
   const c = ativos[0];
+  const lojaCupom = (LOJAS[c.loja] || {}).nome || c.loja || "";
+  const valorCupom = c.desconto || c.valor || "";
   el.innerHTML = `<div class="cupom-banner-in">${icon("ticket")}
-    <span><strong>Cupom ativo:</strong> ${esc(c.descricao || "desconto na loja")}</span>
+    <span><strong>${ativos.length} ${ativos.length === 1 ? "cupom ativo" : "cupons ativos"}${lojaCupom ? " na " + esc(lojaCupom) : ""}:</strong> ${esc([valorCupom, c.descricao].filter(Boolean).join(" — ") || "desconto na loja")}</span>
     <button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}">${esc(c.codigo)} ${icon('copy')}</button>
     <a href="${urlV("cupons.html")}">Ver todos os cupons ›</a></div>`;
   el.hidden = false;
