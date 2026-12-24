@@ -48,6 +48,8 @@ const ICON_PATHS = {
   utensils: '<path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2M17 2c-2 0-3 3-3 6 0 2 1 3 3 3v11"/>',
   shower: '<path d="M5 21v-8a7 7 0 0 1 14 0M12 6V4M8 17h.01M12 19h.01M16 17h.01M8 21h.01M16 21h.01"/>',
   washing: '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M11 6h4"/>',
+  chevL: '<path d="m15 18-6-6 6-6"/>',
+  chevR: '<path d="m9 18 6-6-6-6"/>',
   store: '<path d="M4 7 5.5 3h13L20 7M4 7h16v3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-4-3ZM6 13v8h12v-8"/>',
 };
 function icon(nome, classe = "") {

@@ -380,7 +380,7 @@ function galeriaHTML(o) {
   const total = slides.length;
   return `<a class="card-img card-galeria" href="${esc(o.link)}" target="_blank" rel="noopener sponsored" data-galeria>
     <span class="gal-trilho">${slides.join("")}</span>
-    ${total > 1 ? `<span class="gal-dots">${slides.map((_, i) => `<i class="${i === 0 ? "ativo" : ""}"></i>`).join("")}</span><span class="gal-conta">1/${total}</span>` : ""}
+    ${total > 1 ? `<span class="gal-seta gal-prev" data-gal-nav="-1" role="button" aria-label="Foto anterior">${icon("chevL")}</span><span class="gal-seta gal-next" data-gal-nav="1" role="button" aria-label="Próxima foto">${icon("chevR")}</span><span class="gal-dots">${slides.map((_, i) => `<i class="${i === 0 ? "ativo" : ""}"></i>`).join("")}</span><span class="gal-conta">1/${total}</span>` : ""}
   </a>`;
 }
 function cardHTML(o) {
@@ -394,9 +394,9 @@ function cardHTML(o) {
     ${galeriaHTML(o)}
     <div class="card-body">
       <a class="card-titulo" href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><h3>${esc(o.titulo)}</h3></a>
-      ${estrelas(o)}
+      <div class="slot-avaliacao">${estrelas(o)}</div>
       ${attrs ? `<div class="atributos">${esc(attrs)}</div>` : ""}
-      ${o.precoAntigo ? `<div class="preco-antigo"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
+      <div class="slot-antigo">${o.precoAntigo ? `<div class="preco-antigo"><s>${moeda(o.precoAntigo)}</s></div>` : ""}</div>
       ${o.preco !== null ? `<div class="preco-linha">${precoHTML(o.preco)}${d ? `<span class="off-ml">${d}% OFF</span>` : ""}</div>` : ""}
       ${(() => { const g = mesmoProduto(o); const n = new Set(g.map((x) => x.loja)).size; const min = Math.min(...g.map((x) => x.preco ?? Infinity)); return n > 1 && isFinite(min) ? `<div class="a-partir-card">a partir de <strong>${moeda(min)}</strong> em ${n} lojas</div>` : ""; })()}
       ${o.parcelas ? `<div class="parcelas">${esc(o.parcelas)}</div>` : ""}
@@ -432,7 +432,11 @@ function ligarGalerias(raiz) {
     let inicioX = null, moveu = false;
     g.addEventListener("pointerdown", (e) => { inicioX = e.clientX; moveu = false; });
     g.addEventListener("pointermove", (e) => { if (inicioX !== null && Math.abs(e.clientX - inicioX) > 8) moveu = true; });
-    g.addEventListener("click", (e) => { if (moveu) { e.preventDefault(); moveu = false; } });
+    g.addEventListener("click", (e) => {
+      const seta = e.target.closest("[data-gal-nav]");
+      if (seta) { e.preventDefault(); e.stopPropagation(); trilho?.scrollBy({ left: Number(seta.dataset.galNav) * trilho.clientWidth, behavior: "smooth" }); return; }
+      if (moveu) { e.preventDefault(); moveu = false; }
+    });
     trilho?.addEventListener("scroll", () => {
       const i = Math.round(trilho.scrollLeft / Math.max(1, trilho.clientWidth));
       dots.forEach((d, j) => d.classList.toggle("ativo", j === i));
@@ -448,7 +452,7 @@ function ligarGalerias(raiz) {
 }
 function ligarCards(raiz) {
   ligarGalerias(raiz);
-  raiz.querySelectorAll("[data-fav]").forEach((b) => b.addEventListener("click", () => alternarFavorito(b.dataset.fav)));
+  raiz.querySelectorAll("[data-fav]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); alternarFavorito(b.dataset.fav); }));
   raiz.querySelectorAll("[data-comparar]").forEach((b) => b.addEventListener("click", () => abrirComparacao(b.dataset.comparar)));
   raiz.querySelectorAll("[data-compartilhar]").forEach((b) => b.addEventListener("click", async () => {
     const o = ofertas.find((x) => x.id === b.dataset.compartilhar); if (!o) return;
@@ -578,11 +582,13 @@ function secaoRelacionada(excluir){
    clicavel, imagem grande, selo %OFF e preco na cara. So dado real. */
 function blocoCardHTML(o) {
   const d = desconto(o);
+  const favB = favoritos().includes(o.id);
   return `<a class="bloco-card" href="${esc(o.link)}" target="_blank" rel="noopener sponsored" aria-label="${esc(o.titulo)}">
+    <span class="fav-btn bloco-fav ${favB ? "ativo" : ""}" data-fav="${esc(o.id)}" role="button" aria-label="Favoritar">${icon(favB ? "heart-fill" : "heart")}</span>
     ${o.numero ? `<span class="selo-numero bloco-numero">nº ${o.numero}</span>` : ""}
     <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off">-${d}%</span>` : ""}</span>
     <span class="bloco-titulo">${esc(o.titulo)}</span>
-    ${o.precoAntigo && d ? `<span class="bloco-antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}
+    <span class="bloco-antigo">${o.precoAntigo && d ? `<s>${moeda(o.precoAntigo)}</s>` : ""}</span>
     <span class="bloco-preco">${moeda(o.preco)}</span>
     ${seloValidadeHTML(o, "bloco-validade")}
     <span class="bloco-loja">${esc(lojaDe(o).nome)}</span>
@@ -1210,11 +1216,7 @@ function renderAchadinhos() {
 }
 function renderEmAlta() {
   const el = $("#em-alta"); if (!el) return;
-  const FORA_EM_ALTA = new Set(["Monitores", "Periféricos", "Áudio", "PC Gamer", "Celulares", "Games"]);
-  const cats = CATEGORIAS_BASE.filter((c) => !FORA_EM_ALTA.has(c) && ofertas.some((o) => o.categoria === c && ofertaAtiva(o))).slice(0, 4);
-  if (!cats.length) return;
   el.innerHTML = `<span class="em-alta-rotulo">${icon("flame")} Em alta:</span>` +
-    cats.map((c) => `<button type="button" data-alta="${esc(c)}">${esc(c)}</button>`).join("") +
     `<span class="chips-rapidos">
        <button type="button" data-rapido="menor">Menor preço</button>
        <button type="button" data-rapido="desconto">Maior desconto</button>
@@ -1232,9 +1234,6 @@ function renderEmAlta() {
     render(); irProsResultados();
   }));
   el.hidden = false;
-  el.querySelectorAll("[data-alta]").forEach((b) => b.addEventListener("click", () => {
-    estado.categorias = new Set([b.dataset.alta]); render(); irProsResultados();
-  }));
 }
 
 async function init() {

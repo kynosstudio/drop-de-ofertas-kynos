@@ -7,12 +7,16 @@
   <title>Cupons — Drop de Ofertas Kynos</title>
   <meta name="description" content="Cupons ativos do Drop de Ofertas: copia o código, ativa na loja e aproveita o desconto.">
   <link rel="icon" href="logo.jpg?v=20261224-kynos">
-  <link rel="stylesheet" href="styles.css?v=20261224-refino1">
+  <link rel="stylesheet" href="styles.css?v=20261224-ideias1">
   <style>
     body{background:#17181c}
-    .pagina{max-width:900px;margin:0 auto;padding:28px 16px 60px}
+    .pagina{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
     .pagina h1{margin:8px 0 6px}
-    .cupom-linha{background:#fff;border:1px dashed #f97316;border-radius:16px;padding:18px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;animation:fadeUp .45s ease both}
+    .cupons-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+    @media(max-width:900px){.cupons-grade{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.cupons-grade{grid-template-columns:1fr}}
+    .cupom-linha{background:#fff;border:1px dashed #f97316;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;animation:fadeUp .45s ease both}
+    .cupom-linha .btn,.cupom-linha .btn-sec{margin-top:auto;text-align:center}
     .cupom-linha .codigo{font-size:1.3rem;font-weight:900;letter-spacing:.04em}
     .cupom-linha p{margin:4px 0;color:#4b5563}
     .validade{color:#15803d;font-weight:700;font-size:.88rem}
@@ -47,7 +51,7 @@
     <p><a href="index.html?v=20261224-polimento33">← Voltar pras ofertas</a> · <a href="guia.html?v=20261224-polimento33">Por orçamento</a> · <a href="sobre.html?v=20261224-polimento33">Sobre</a> · <a href="privacidade.html?v=20261224-polimento33">Privacidade</a></p>
   </main>
   <script src="header-footer.js?v=20261224-sememoji1"></script>
-  <script src="icons.js?v=20261224-sememoji1"></script>
+  <script src="icons.js?v=20261224-ideias1"></script>
   <script src="supabase-config.js?v=20261224-polimento33"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -76,7 +80,7 @@
       document.querySelector("#filtros-cupons").innerHTML = lojasCup.length>1 ? ["",...lojasCup].map(l=>`<button type="button" class="atalho-comp" data-loja-cup="${esc(l)}">${l?esc((LOJAS[l]||[l])[0]):"Todas"}</button>`).join("") : "";
       const desenharCupons = (lojaFiltro="") => {
       const lista = lojaFiltro ? ativos.filter(c=>c.loja===lojaFiltro) : ativos;
-      document.querySelector("#lista-cupons").innerHTML = lista.length ? lista.map((c) => `
+      document.querySelector("#lista-cupons").innerHTML = lista.length ? `<div class="cupons-grade">` + lista.map((c) => `
         <div class="cupom-linha">
           <div style="flex:1;min-width:220px">
             <span class="codigo">${esc(c.desconto || c.codigo || "Cupom")}</span>
@@ -87,7 +91,7 @@
           </div>
           ${c.codigo ? `<button class="btn btn-oferta btn-copiar-cupom" data-copiar="${esc(c.codigo)}" type="button">Copiar e usar</button>` : ""}
           ${(c.linkAtivar || c.link) ? `<a class="btn-sec" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja</a>` : ""}
-        </div>`).join("")
+        </div>`).join("") + `</div>`
         : `<div class="vazio vazio-cupons"><span class="vazio-icone">${icon("ticket")}</span><strong>Sem cupom ativo agora</strong>
             <span>Mas tem oferta boa rolando — e cupom novo cai primeiro no canal.</span>
             <span class="vazio-acoes"><a class="btn btn-oferta" href="index.html?v=20261224-polimento33">Ver ofertas do dia</a>

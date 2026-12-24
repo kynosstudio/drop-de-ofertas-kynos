@@ -13,6 +13,7 @@ let modoCadastro = false;
 const filtros = { busca: "", categoria: "todas", loja: "todas", responsavel: "todos", periodo: "tudo", ordem: "fila", agrupar: true };
 const LOTE = 20;
 let limiteFila = LOTE, limiteEnviadas = LOTE;
+let filtrosAbertos = false;
 let secaoAtual = "fila";
 const gruposFechados = new Set();
 /* secoes do tracker recolhiveis: fila abre, enviados/mensagens comecam
@@ -527,6 +528,8 @@ function render() {
       <section class="toolbar" style="margin-top:16px">
         <div class="filtros" style="width:100%">
           <input class="busca-tracker" id="busca" placeholder="Buscar oferta..." value="${esc(filtros.busca)}">
+          <button class="chip-filtro" id="toggle-filtros" type="button" aria-expanded="${filtrosAbertos}">${icon("filter")} Filtros</button>
+          <span class="filtros-extra" ${filtrosAbertos ? "" : "hidden"}>
           <button class="chip-filtro ${filtros.categoria === "todas" ? "ativo" : ""}" data-cat="todas" type="button">Todas</button>
           ${categoriasVisiveis.map((c) => `<button class="chip-filtro ${filtros.categoria === c ? "ativo" : ""}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join("")}
           <select id="periodo">
@@ -546,6 +549,7 @@ function render() {
             ${[["fila","Ordem da fila"],["menor","Menor preço"],["maior","Maior preço"],["desconto","Maior desconto"]]
               .map(([v, r]) => `<option value="${v}" ${filtros.ordem === v ? "selected" : ""}>${r}</option>`).join("")}
           </select>
+          </span>
         </div>
       </section>
 
@@ -592,6 +596,7 @@ function render() {
   document.querySelector("#ordem").onchange = (e) => { filtros.ordem = e.target.value; resetarLotes(); render(); };
   document.querySelector("#loja").onchange = (e) => { filtros.loja = e.target.value; resetarLotes(); render(); };
   document.querySelector("#responsavel").onchange = (e) => { filtros.responsavel = e.target.value; resetarLotes(); render(); };
+  document.querySelector("#toggle-filtros").onclick = () => { filtrosAbertos = !filtrosAbertos; render(); };
   document.querySelector("#agrupar").onclick = () => { filtros.agrupar = !filtros.agrupar; render(); };
   document.querySelectorAll("[data-grupo]").forEach((b) => b.onclick = () => {
     gruposFechados.has(b.dataset.grupo) ? gruposFechados.delete(b.dataset.grupo) : gruposFechados.add(b.dataset.grupo);

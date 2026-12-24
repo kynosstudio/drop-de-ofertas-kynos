@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <title>Tracker — Drop de Ofertas</title>
   <link rel="icon" href="logo.jpg?v=20261224-kynos">
-  <link rel="stylesheet" href="styles.css?v=20261224-mobile2">
+  <link rel="stylesheet" href="styles.css?v=20261224-ideias1">
   <style>
     .login-wrap{min-height:82vh;display:grid;place-items:center;padding:20px}body{animation:none!important;opacity:1!important}
     .login-card{width:min(420px,94vw);background:#111827;color:#e5e7eb;border:1px solid #1f2937;border-radius:20px;padding:30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);opacity:1}
@@ -42,6 +42,18 @@
     .toolbar{position:static;background:var(--superficie,#26282f);border:1px solid var(--borda,#3a3d46);padding:12px;border-radius:16px}
     .filtros select,.filtros .chip-filtro{min-height:44px}
     @media(max-width:640px){.busca-tracker{flex-basis:100%;min-height:48px;font-size:16px}.filtros select{flex:1;min-width:44%}}
+
+    .tracker-main{max-width:1100px;margin:0 auto;padding:14px 14px 60px}
+    .missao-compacta{padding:14px 18px}
+    .tracker-nav{display:flex;gap:8px;margin-top:14px;position:sticky;top:8px;z-index:20;background:rgba(23,24,28,.92);backdrop-filter:blur(6px);padding:8px;border-radius:999px;border:1px solid #2e2f36}
+    .tracker-nav button{flex:1;border:0;background:transparent;color:#d4d4d8;font:inherit;font-weight:800;border-radius:999px;padding:10px 6px;cursor:pointer}
+    .tracker-nav button.ativa{background:#f97316;color:#111827}
+    .tracker-nav b{background:rgba(0,0,0,.25);border-radius:999px;padding:1px 8px}
+    .filtros-extra{display:contents}
+    .filtros-extra[hidden]{display:none}
+    .tracker-secao{margin-top:18px}
+    .tracker-secao-topo{display:flex;justify-content:space-between;align-items:center;width:100%;background:#1f2026;color:#fff;border:1px solid #2e2f36;border-radius:14px;padding:14px 16px;font:inherit;font-weight:900;cursor:pointer}
+    .card-acoes .btn,.card-acoes .btn-sec{min-height:44px}
   </style>
   <meta property="og:title" content="Drop de Ofertas Kynos">
   <meta property="og:description" content="Promoções garimpadas todo dia, comparador de preços, cupons e por orçamento.">
@@ -59,8 +71,8 @@
 <body class="tema-natal">
   <div id="app"><div class="tracker-loading" role="status"><span class="tracker-spinner"></span>Carregando o tracker…</div></div>
   <div id="toast" class="toast" hidden></div>
-  <script src="icons.js?v=20261224-polimento33"></script>
+  <script src="icons.js?v=20261224-ideias1"></script>
   <script src="supabase-config.js?v=20261224-polimento33"></script>
-  <script src="tracker.js?v=20261224-jwt1"></script>
+  <script src="tracker.js?v=20261224-ideias1"></script>
 </body>
 </html>

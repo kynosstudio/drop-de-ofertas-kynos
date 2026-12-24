@@ -1884,3 +1884,24 @@ input[type="search"],input[type="text"],select{font-size:16px}/* evita zoom auto
   .card:hover,.bloco-card:hover,.comparar-card:hover{transform:none}
   .card:hover .card-img img,.bloco-card:hover .bloco-img img{transform:none}
 }
+
+/* ===== ideias 2026-12-24: coração, slides, alturas fixas ===== */
+.fav-btn{left:auto!important;right:8px!important;top:8px;z-index:5}
+.gal-conta{top:auto;bottom:6px;right:8px}
+.gal-seta{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:34px;height:34px;border-radius:50%;background:rgba(10,10,12,.5);color:#fff;display:grid;place-items:center;cursor:pointer}
+.gal-seta .icon{width:20px;height:20px}
+.gal-prev{left:6px}.gal-next{right:6px}
+.gal-seta:active{transform:translateY(-50%) scale(.92)}
+.card-body{display:flex;flex-direction:column}
+.card h3{min-height:2.7em}
+.slot-avaliacao{min-height:1.35em;display:flex;align-items:center}
+.slot-antigo{min-height:1.25em;display:flex;align-items:flex-end}
+.preco-linha{min-height:1.9em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veredito-preco,.conferido-hoje,.menor-visto,.historico-preco{min-height:1.35em}
+.card-rodape{margin-top:auto;min-height:34px;display:flex;align-items:center}
+.bloco-card{position:relative;display:flex;flex-direction:column}
+.bloco-fav{width:34px;height:34px}
+.bloco-titulo{min-height:2.6em}
+.bloco-antigo{display:block;min-height:1.25em}
+.bloco-preco{min-height:1.3em}
+@media(max-width:700px){.gal-seta{width:30px;height:30px}.fav-btn{width:34px;height:34px}}

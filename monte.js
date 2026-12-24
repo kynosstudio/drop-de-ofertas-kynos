@@ -273,6 +273,19 @@
       }).join("") + "</div>" +
       '<div class="monte-resultados" data-resultados="' + c.uid + '">' + resultadosHTML(c) + "</div></div>";
   }
+
+  function plantaHTML(c) {
+    var slots = COMODOS[c.tipo].itens.map(function (item) {
+      var id = c.itens[item.id], o = id && porId[id];
+      if (o) return '<button type="button" class="planta-slot cheio" data-acao="abrir-painel" data-uid="' + c.uid + '" data-item="' + item.id + '" title="Trocar ' + esc(item.nome) + '">' +
+        (o.imagem ? '<img src="' + esc(o.imagem) + '" alt="" loading="lazy" decoding="async">' : "") +
+        '<span class="planta-nome">' + esc(item.nome) + '</span><span class="planta-preco">' + moeda(o.preco) + "</span></button>";
+      return '<button type="button" class="planta-slot vazio" data-acao="abrir-painel" data-uid="' + c.uid + '" data-item="' + item.id + '">' +
+        '<span class="planta-icone">' + icone("plus") + '</span><span class="planta-nome">' + esc(item.nome) + "</span></button>";
+    }).join("");
+    return '<div class="planta" aria-label="Planta do ' + esc(COMODOS[c.tipo].nome.toLowerCase()) + '">' +
+      '<span class="planta-rotulo">' + icone(COMODOS[c.tipo].icone) + " " + esc(COMODOS[c.tipo].nome) + "</span>" + slots + "</div>";
+  }
   function render() {
     var raiz = document.getElementById("monte-app");
     if (!raiz) return;
@@ -287,7 +300,7 @@
       html += '<section class="monte-comodo"><header><h2>' + icone(COMODOS[c.tipo].icone) + " " + COMODOS[c.tipo].nome + "</h2>" +
         '<span class="monte-sub">' + (lista.length ? moeda(sub) : "sem itens") + "</span>" +
         '<button type="button" class="monte-remover" data-acao="remover-comodo" data-uid="' + c.uid + '">' + icone("trash") + " Remover cômodo</button></header>" +
-        '<div class="monte-grade">' +
+        plantaHTML(c) + '<div class="monte-grade">' +
         COMODOS[c.tipo].itens.map(function (item) { return cardItem(c, item); }).join("") +
         c.extras.map(function (id) { return cardExtra(c, id); }).join("") +
         "</div>";

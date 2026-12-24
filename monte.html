@@ -7,7 +7,7 @@
   <title>Monte o seu: monte sua casa com ofertas — Drop de Ofertas Kynos</title>
   <meta name="description" content="Monte sua casa cômodo por cômodo com produtos em promoção: quarto, sala, cozinha, banheiro, área externa e lavanderia, com total e economia na hora.">
   <link rel="icon" href="logo.jpg?v=20261224-kynos">
-  <link rel="stylesheet" href="styles.css?v=20261224-refino1">
+  <link rel="stylesheet" href="styles.css?v=20261224-ideias1">
   <style>
     body{background:#17181c;color:#f3f4f6}
     .monte-pagina{max-width:1100px;margin:0 auto;padding:24px 14px 70px}
@@ -79,6 +79,18 @@
     .monte-resultado .monte-add-item{flex:0 0 auto;width:auto;padding:12px 16px}
     .monte-sem-resultado{color:#9ca3af;margin:6px 0}
     @media (max-width:560px){.monte-grade{grid-template-columns:repeat(2,1fr)}.monte-prod img{height:105px}.monte-total strong{font-size:1.8rem}}
+
+    .planta{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#23242a;border:2px solid #3f3f46;border-radius:16px;padding:34px 12px 12px;margin-bottom:14px}
+    .planta-rotulo{position:absolute;top:8px;left:12px;font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#9ca3af}
+    .planta-slot{border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit;min-height:104px;justify-content:center}
+    .planta-slot.vazio{background:#2e2f36;border:2px dashed #52525b;color:#a1a1aa}
+    .planta-slot.vazio:active{transform:scale(.97)}
+    .planta-slot.cheio{background:#fff;border:2px solid #f97316;color:#111827}
+    .planta-slot img{width:100%;height:56px;object-fit:contain}
+    .planta-nome{font-size:.72rem;font-weight:800;text-align:center;line-height:1.2}
+    .planta-preco{font-size:.85rem;font-weight:900;color:#ea580c}
+    .planta-icone{width:34px;height:34px;border-radius:50%;background:#3f3f46;display:grid;place-items:center;color:#d4d4d8}
+    @media(max-width:560px){.planta{grid-template-columns:repeat(2,1fr)}.planta-slot{min-height:96px}}
   </style>
   <link rel="canonical" href="https://ofertas.kynoslabs.com.br/monte.html">
   <meta property="og:title" content="Monte o seu — Drop de Ofertas Kynos">
@@ -110,7 +122,7 @@
   </main>
   <div id="toast" class="toast" role="status"></div>
   <script src="header-footer.js?v=20261224-sememoji1"></script>
-  <script src="icons.js?v=20261224-sememoji1"></script>
-  <script src="monte.js?v=20261224-refino1"></script>
+  <script src="icons.js?v=20261224-ideias1"></script>
+  <script src="monte.js?v=20261224-ideias1"></script>
 </body>
 </html>
