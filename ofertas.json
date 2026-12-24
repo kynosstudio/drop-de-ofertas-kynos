@@ -19,6 +19,176 @@
   },
   "ofertas": [
     {
+      "id": "ventilador-de-coluna-40cm-super-power-vsp40c-6-pas-127v-40-c-2026-12-24",
+      "titulo": "Ventilador De Coluna 40cm Super Power Vsp40c 6 Pás 127v 40 Cm Preto 127v 6 - R$ 279,99",
+      "categoria": "Casa Tech",
+      "loja": "mercadolivre",
+      "atributos": {
+        "voltagem": "127V"
+      },
+      "preco": 409,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_917650-MLB123884708737_122026-F.jpg",
+        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+      ],
+      "link": "https://meli.la/2mHEPgg",
+      "obs": "",
+      "responsavel": "Carioca",
+      "status": "valida",
+      "ultimaVerificacao": "2026-12-24T12:08:05.213Z",
+      "data": "24/12/2026",
+      "criadoEm": "2026-12-24T12:08:05.213Z"
+    },
+    {
+      "id": "aparelho-de-jantar-e-cha-ryo-maresia-20-pecas-off-white-e-ma-2026-12-24",
+      "titulo": "Aparelho de Jantar e Chá Ryo Maresia 20 Peças Off White e Marrom Oxford - R$ 371,52",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "atributos": {},
+      "preco": 599.9,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_619198-MLA96107579199_102025-F.jpg",
+        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+      ],
+      "link": "https://meli.la/1JooYxo",
+      "avaliacao": 4.9,
+      "obs": "",
+      "responsavel": "Cristian",
+      "status": "valida",
+      "ultimaVerificacao": "2026-12-24T12:08:04.874Z",
+      "data": "24/12/2026",
+      "criadoEm": "2026-12-24T12:08:04.874Z"
+    },
+    {
+      "id": "smart-tv-philco-60-p60crb-4k-uhd-led-roku-dolby-audio-wi-fi--2026-12-24",
+      "titulo": "Smart Tv Philco 60  P60crb 4k Uhd Led Roku Dolby Audio Wi-fi - R$ 2.627",
+      "categoria": "Casa Tech",
+      "loja": "mercadolivre",
+      "atributos": {
+        "resolucao": "4K"
+      },
+      "preco": 4999,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_816901-MLB118627270422_102026-F.jpg",
+        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+      ],
+      "link": "https://meli.la/2wM2bwQ",
+      "avaliacao": 5,
+      "obs": "",
+      "responsavel": "Carioca",
+      "status": "valida",
+      "ultimaVerificacao": "2026-12-24T12:08:04.474Z",
+      "data": "24/12/2026",
+      "criadoEm": "2026-12-24T12:08:04.474Z"
+    },
+    {
+      "id": "kit-2-manta-soft-casal-microfibra-anti-alergica-180x200cm-es-2026-12-24",
+      "titulo": "Kit 2 Manta Soft Casal Microfibra Anti Alérgica 180x200cm Estampada Preto - R$ 42,89",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "atributos": {},
+      "preco": 92.89,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_739030-MLB115397854405_072026-F.jpg",
+        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+      ],
+      "link": "https://meli.la/2Cm5jbw",
+      "obs": "",
+      "responsavel": "Cristian",
+      "status": "valida",
+      "ultimaVerificacao": "2026-12-24T12:08:04.127Z",
+      "data": "24/12/2026",
+      "criadoEm": "2026-12-24T12:08:04.127Z"
+    },
+    {
+      "id": "kit-10-pares-meia-lupo-original-masculina-cano-medio-algodao-2026-12-24",
+      "titulo": "Kit 10 Pares Meia Lupo Original Masculina Cano Médio Algodão - R$ 91,98",
+      "categoria": "Roupas",
+      "loja": "mercadolivre",
+      "atributos": {},
+      "preco": 179.22,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_962304-MLB72535391487_102023-F.jpg",
+        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+      ],
+      "link": "https://meli.la/2HjRVSC",
+      "avaliacao": 4.8,
+      "obs": "",
+      "responsavel": "Carioca",
+      "status": "valida",
+      "ultimaVerificacao": "2026-12-24T12:08:03.753Z",
+      "data": "24/12/2026",
+      "criadoEm": "2026-12-24T12:08:03.753Z"
+    },
+    {
+      "id": "eps-3091-churrasqueira-eletrica-sem-fumaca-grill-ajuste-de-t-2026-12-24",
+      "titulo": "Eps-3091 Churrasqueira Elétrica Sem Fumaça Grill Ajuste de temperatura Epsilon - R$ 98,85",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "atributos": {},
+      "preco": 229.9,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_811121-MLA117082996653_092026-F.jpg",
+        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+      ],
+      "link": "https://meli.la/1FQKjjS",
+      "avaliacao": 4.6,
+      "obs": "",
+      "responsavel": "Cristian",
+      "status": "valida",
+      "ultimaVerificacao": "2026-12-24T12:08:03.363Z",
+      "data": "24/12/2026",
+      "criadoEm": "2026-12-24T12:08:03.363Z"
+    },
+    {
+      "id": "balanca-digital-bioimpedancia-profissional-smart-imc-bluetoo-2026-12-24",
+      "titulo": "Balança Digital Bioimpedância Profissional smart imc Bluetooth Corporal Aparelho Alta Capacidade aplicativo App para Android e para IOS Balança De Banheiro Academia - R$ 23,68",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "atributos": {},
+      "preco": 84.9,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_919925-MLA121812155216_122026-F.jpg",
+        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+      ],
+      "link": "https://meli.la/1b9xjuP",
+      "avaliacao": 4.8,
+      "obs": "",
+      "responsavel": "Cristian",
+      "status": "valida",
+      "ultimaVerificacao": "2026-12-24T12:08:03.007Z",
+      "data": "24/12/2026",
+      "criadoEm": "2026-12-24T12:08:03.007Z"
+    },
+    {
+      "id": "mochila-viagem-masculina-40l-grande-impermeavel-reforcada-pa-2026-12-24",
+      "titulo": "Mochila Viagem Masculina 40L Grande Impermeável Reforçada para Avião Item Pessoal Suporta até 10kg MATEIN 1159 Preto - R$ 96",
+      "categoria": "Esporte",
+      "loja": "mercadolivre",
+      "atributos": {},
+      "preco": 300,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_910810-MLA116816614939_082026-F.jpg",
+        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+      ],
+      "link": "https://meli.la/1RZPuun",
+      "avaliacao": 4.9,
+      "obs": "",
+      "responsavel": "Cristian",
+      "status": "valida",
+      "ultimaVerificacao": "2026-12-24T12:08:02.612Z",
+      "data": "24/12/2026",
+      "criadoEm": "2026-12-24T12:08:02.612Z"
+    },
+    {
       "id": "vestido-feminino-curto-alfaiataria-elegante-com-cinto-muscle-2026-12-24",
       "titulo": "Vestido Feminino Curto Alfaiataria Elegante Com Cinto Muscle - R$ 57",
       "categoria": "Roupas",
