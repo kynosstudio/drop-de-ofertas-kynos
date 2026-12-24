@@ -1,21 +1,2 @@
 # Cole aqui os links/textos de ofertas (um bloco por oferta, separados por uma linha com ---).
 # O tracker lê, organiza e cadastra no site sozinho. Exemplos de formato no README.
-Fone de Ouvido Sem Fio com Cancelamento de Ruído Bluetooth Pop-Up
-R$ 59,99
-De: R$ 199,97 (70% OFF)
-https://s.shopee.com.br/gSfcr673s
----
-Jogo de Chave Catraca 40/46 peças Caixa de Ferramentas
-R$ 29,90
-De: R$ 90,61 (67% OFF)
-https://s.shopee.com.br/3g6HDHpGVi
----
-Creatina Monohidratada Pura 300g Dark Lab
-R$ 39,90
-De: R$ 75,28 (47% OFF)
-https://s.shopee.com.br/7Ag9NYSdz2
----
-Copo Térmico Grande 1200ML com Alça e Canudo em Aço Inoxidável
-R$ 52,99
-De: R$ 80,29 (34% OFF)
-https://s.shopee.com.br/1CyqSeMfK
