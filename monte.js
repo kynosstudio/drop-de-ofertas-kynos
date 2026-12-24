@@ -3,9 +3,10 @@ const $=s=>document.querySelector(s);
 const BRL=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const snap=v=>Math.round(v/2.5)*2.5;
 const LOJAS={mercadolivre:"Mercado Livre",shopee:"Shopee",amazon:"Amazon",magalu:"Magalu",kabum:"KaBuM",terabyte:"Terabyte",pichau:"Pichau"};
 
-/* Slot types: keywords that match, words that block (matcher honesto) */
 const TIPOS={
  sofa:{nome:"Sofá",kw:["sofa"],block:["poltrona","manta","capa","almofada"]},
  tv:{nome:"Smart TV",kw:["smart tv","tv "],block:["suporte","rack","painel"]},
@@ -27,36 +28,48 @@ const TIPOS={
  lavadora:{nome:"Lavanderia",kw:["maquina de lavar","lavadora","tanquinho"],block:[]},
  novo:{nome:"Novo espaço",kw:[],block:[]}
 };
+/* posições iniciais pensadas por cômodo: sem sobreposição */
 const ROOM_TEMPLATES={
- sala:{nome:"Sala de Estar",slots:["sofa","mesa","tv","poltrona"]},
- quarto:{nome:"Quarto Casal",slots:["cama","guardaRoupa","ventilador","roupaCama"]},
- cozinha:{nome:"Cozinha",slots:["geladeira","airfryer","jogoJantar","panelas","cafeteira"]},
- banheiro:{nome:"Banheiro",slots:["balanca","escova","chuveiro"]},
- varanda:{nome:"Varanda / Lavanderia",slots:["churrasqueira","lavadora"]}
+ sala:{nome:"Sala de Estar",slots:[["sofa",24,38],["mesa",72,28],["tv",72,66],["poltrona",24,76]]},
+ quarto:{nome:"Quarto Casal",slots:[["cama",28,40],["guardaRoupa",74,30],["ventilador",74,70],["roupaCama",28,78]]},
+ cozinha:{nome:"Cozinha",slots:[["geladeira",26,26],["airfryer",74,26],["jogoJantar",26,60],["panelas",74,60],["cafeteira",50,86]]},
+ banheiro:{nome:"Banheiro",slots:[["balanca",50,22],["escova",50,52],["chuveiro",50,82]]},
+ varanda:{nome:"Varanda / Lavanderia",slots:[["churrasqueira",28,50],["lavadora",72,50]]}
 };
 let seq=100;
 const uid=p=>p+(seq++);
 function makeRoom(tipo,x,y,w,h){
  const t=ROOM_TEMPLATES[tipo];
- const pos=[[30,42],[68,34],[68,68],[30,74],[50,50]];
  return {id:uid("r"),tipo,nome:t.nome,x,y,w,h,visible:true,locked:false,accent:"",
-  slots:t.slots.map((s,i)=>({id:uid("s"),tipo:s,ofertaId:null,x:pos[i%pos.length][0],y:pos[i%pos.length][1]}))};
+  slots:t.slots.map(([s,px,py])=>({id:uid("s"),tipo:s,nome:"",ofertaId:null,x:px,y:py}))};
 }
 function defaultState(){
  seq=100;
  return {rooms:[
   makeRoom("sala",0,0,52,52),makeRoom("quarto",52,0,48,52),
-  makeRoom("cozinha",52,52,30,48),makeRoom("banheiro",82,52,18,48),makeRoom("varanda",0,52,52,48)
- ],selRoom:null,selSlot:null,tool:"select",zoom:1,panX:0,panY:0,grid:true,tab:"todos",sort:"off",query:""};
+  makeRoom("varanda",0,52,52,48),makeRoom("cozinha",52,52,30,48),makeRoom("banheiro",82,52,18,48)
+ ],selRoom:null,selSlot:null,tool:"select",zoom:1,panX:0,panY:0,grid:true,tab:"todos",sort:"off",query:"",planH:6.75};
 }
-let ofertas=[],byId={};
+let ofertas=[],byId={},undoStack=[];
 let S=defaultState();
-try{const saved=JSON.parse(localStorage.getItem("monte-unity-v1")||"null");
- if(saved&&Array.isArray(saved.rooms)&&saved.rooms.length){S=Object.assign(defaultState(),saved);
-  const ids=new Set();let max=100;
-  S.rooms.forEach(r=>{if(ids.has(r.id))r.id=uid("r");ids.add(r.id);
-   r.slots.forEach(s=>{if(ids.has(s.id))s.id=uid("s");ids.add(s.id);});});
- }}catch(e){}
+/* Migração v1 -> v2: mantém escolhas, corrige posições sobrepostas */
+try{
+ const saved=JSON.parse(localStorage.getItem("monte-unity-v2")||"null");
+ if(saved&&Array.isArray(saved.rooms)&&saved.rooms.length){
+  S=Object.assign(defaultState(),saved);
+ }else{
+  const old=JSON.parse(localStorage.getItem("monte-unity-v1")||"null");
+  if(old&&Array.isArray(old.rooms)){
+   const escolhas={};
+   old.rooms.forEach(r=>(r.slots||[]).forEach(s=>{if(s.ofertaId)escolhas[s.tipo]=s.ofertaId}));
+   S.rooms.forEach(r=>r.slots.forEach(s=>{if(escolhas[s.tipo])s.ofertaId=escolhas[s.tipo]}));
+  }
+ }
+ const ids=new Set();
+ S.rooms.forEach(r=>{if(ids.has(r.id))r.id=uid("r");ids.add(r.id);
+  r.slots.forEach(s=>{if(ids.has(s.id))s.id=uid("s");ids.add(s.id);
+   s.x=clamp(+s.x||50,10,90);s.y=clamp(+s.y||50,14,88);});});
+}catch(e){}
 
 function desconto(o){return o.precoAntigo&&o.precoAntigo>o.preco?Math.round((1-o.preco/o.precoAntigo)*100):0}
 function ativa(o){return o&&o.preco>0&&o.status!=="expirada"&&!(o.validade&&new Date(o.validade)<new Date())}
@@ -71,17 +84,35 @@ function prefill(){
  S.rooms.forEach(r=>r.slots.forEach(s=>{if(s.ofertaId)used.add(s.ofertaId)}));
  S.rooms.forEach(r=>r.slots.forEach(s=>{
   if(s.ofertaId&&byId[s.ofertaId])return;
+  s.ofertaId=null;
   const cand=matchSlot(s.tipo).find(o=>!used.has(o.id));
   if(cand){s.ofertaId=cand.id;used.add(cand.id);}
  }));
 }
 function selRoomObj(){return S.rooms.find(r=>r.id===S.selRoom)||S.rooms[0]}
 function selSlotObj(){const r=selRoomObj();return r?r.slots.find(s=>s.id===S.selSlot):null}
-function toast(msg){const t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3200)}
-function save(silent){try{localStorage.setItem("monte-unity-v1",JSON.stringify(S))}catch(e){}
+function slotNome(s){return s.nome||(TIPOS[s.tipo]||TIPOS.novo).nome}
+function toast(msg,undo){
+ const t=$("#toast");t.innerHTML=esc(msg)+(undo?' <button id="undoBtn">Desfazer</button>':"");
+ t.style.display="block";clearTimeout(t._h);
+ t._h=setTimeout(()=>t.style.display="none",undo?6000:3200);
+ const b=$("#undoBtn");if(b)b.onclick=()=>{doUndo();t.style.display="none"};
+}
+function pushUndo(){undoStack.push(JSON.stringify(S.rooms));if(undoStack.length>30)undoStack.shift()}
+function doUndo(){
+ const prev=undoStack.pop();if(!prev)return;
+ S.rooms=JSON.parse(prev);
+ if(!S.rooms.some(r=>r.id===S.selRoom))S.selRoom=S.rooms[0]?.id;
+ render();save(true);toast("Desfeito.");
+}
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&norm(e.key)==="z"){e.preventDefault();doUndo()}
+ if(e.key==="Escape"){rulerPts=[];drawRuler();$("#palette").classList.remove("open")}
+});
+function save(silent){try{localStorage.setItem("monte-unity-v2",JSON.stringify(S))}catch(e){}
  if(!silent)toast("Projeto salvo neste aparelho.")}
 
-/* ---------- Tools ---------- */
+/* ---------- Ferramentas ---------- */
 const ICONS={
  hand:'<path d="M8 12V5a1.5 1.5 0 0 1 3 0v6V4a1.5 1.5 0 0 1 3 0v7V5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.6-3.2A1.6 1.6 0 0 1 4.2 11L8 13"/>',
  cursor:'<path d="M5 3l14 7-6 2-2 6z"/>',wall:'<path d="M4 20V8l8-4 8 4v12"/><path d="M4 12h16M12 8v12"/>',
@@ -96,106 +127,300 @@ const ICONS={
 };
 const svg=(n,cls)=>`<svg class="${cls||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
 const TOOLS=[
- ["pan","Mover/Pan","hand"],["select","Selecionar Item","cursor"],["wall","Criar Parede","wall"],
- ["ruler","Régua/Medir","ruler"],["addRoom","Add Cômodo","plus"],["addSlot","Add Slot de Móvel","slot"],
- ["erase","Borracha/Remover","eraser"],["paint","Estilo/Pintar","paint"],["zoomTool","Zoom","zoom"],["grid","Camadas/Grid","grid"]
+ ["pan","Mover","hand"],["select","Selecionar","cursor"],["wall","Criar Parede","wall"],
+ ["ruler","Régua","ruler"],["addRoom","Add Cômodo","plus"],["addSlot","Add Espaço","slot"],
+ ["erase","Borracha","eraser"],["paint","Pintar","paint"],["zoomTool","Zoom","zoom"],["grid","Grid","grid"]
 ];
+const CORES=[["","Sem cor"],["rgba(249,115,22,.16)","Laranja"],["rgba(59,130,246,.16)","Azul"],
+ ["rgba(34,197,94,.15)","Verde"],["rgba(168,85,247,.16)","Roxo"],["rgba(236,72,153,.14)","Rosa"]];
 function renderTools(){
- $("#toolbox").innerHTML=TOOLS.map(([id,nome,ic])=>
-  `<button class="tool ${S.tool===id?"on":""}" data-tool="${id}">${svg(ic)}${nome}</button>`).join("")+
-  `<span class="toolMeta">Grid: 0,5m · Snap: On · Escala 1:50</span>`;
+ $("#toolbox").innerHTML=TOOLS.map(([id,nome,ic])=>{
+  const on=id==="grid"?S.grid:S.tool===id;
+  return `<button class="tool ${on?"on":""}" data-tool="${id}" aria-pressed="${on}">${svg(ic)}${nome}</button>`}).join("")+
+  `<span class="toolMeta">Grid ${S.grid?"ligado":"desligado"} · Snap 0,25m · Escala 1:50</span>`;
  document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>useTool(b.dataset.tool));
+ $("#viewport").classList.toggle("canPan",S.tool==="pan");
 }
 function useTool(id){
- if(id==="addRoom")return addRoom();
+ if(id==="addRoom")return chooseRoomType(t=>placeRoomFree(t));
  if(id==="addSlot")return addSlot();
- if(id==="grid"){S.grid=!S.grid;$("#viewport").classList.toggle("noGrid",!S.grid);toast(S.grid?"Grid ligado.":"Grid desligado.");return}
- if(id==="zoomTool"){setZoom(S.zoom+0.15);return}
- if(id==="paint"){const r=selRoomObj();const cores=["","rgba(249,115,22,.14)","rgba(59,130,246,.14)","rgba(34,197,94,.13)","rgba(168,85,247,.14)"];
-  r.accent=cores[(cores.indexOf(r.accent)+1)%cores.length];render();save(true);return}
- S.tool=id;renderTools();
- toast({pan:"Arraste a planta para mover.",select:"Clique num slot para selecionar. Arraste para reposicionar.",
-  wall:"Clique num cômodo para selecionar; use Add Cômodo para criar outro.",
+ if(id==="grid"){S.grid=!S.grid;renderTools();applyGrid();save(true);
+  toast(S.grid?"Grid ligado.":"Grid desligado.");return}
+ if(id==="zoomTool"){setZoom(S.zoom+0.2);return}
+ if(id==="paint"){S.tool="paint";renderTools();renderPalette();return}
+ $("#palette").classList.remove("open");
+ S.tool=id;if(id!=="ruler"){rulerPts=[];drawRuler()}
+ renderTools();
+ toast({pan:"Arraste a planta para mover a vista.",
+  select:"Clique para selecionar. Arraste o item para reposicionar no cômodo.",
+  wall:"Arraste na planta para desenhar o novo cômodo.",
   ruler:"Clique em dois pontos da planta para medir.",
-  erase:"Clique num slot para remover o item dele."}[id]||"");
+  erase:"Clique num item para remover. Dá para desfazer."}[id]||"");
+}
+function renderPalette(){
+ const r=selRoomObj();const p=$("#palette");
+ p.innerHTML=`<span>Pintar <b>${esc(r?r.nome:"")}</b>:</span>`+CORES.map(([c,n])=>
+  `<button class="swatch ${r&&r.accent===c?"on":""}" data-cor="${esc(c)}" title="${n}" aria-label="${n}"
+    style="background:${c||"#161c27"}"></button>`).join("");
+ p.classList.add("open");
+ p.querySelectorAll("[data-cor]").forEach(b=>b.onclick=()=>{
+  if(!r)return;pushUndo();r.accent=b.dataset.cor;renderPlan();renderPalette();save(true);});
 }
 
-/* ---------- Render ---------- */
+/* ---------- Planta ---------- */
 function fixture(tipo){
- if(tipo==="banheiro")return `<svg class="fixture" style="right:4px;bottom:4px;width:64px" viewBox="0 0 60 40" fill="none" stroke="currentColor"><rect x="34" y="2" width="24" height="24"/><path d="M34 2l24 24M58 2L34 26"/><ellipse cx="14" cy="26" rx="8" ry="10"/><rect x="4" y="4" width="18" height="10" rx="4"/></svg>`;
- if(tipo==="cozinha")return `<svg class="fixture" style="left:4px;bottom:4px;width:80px" viewBox="0 0 80 26" fill="none" stroke="currentColor"><rect x="2" y="4" width="76" height="18"/><circle cx="58" cy="13" r="5"/><circle cx="70" cy="13" r="4"/><rect x="8" y="8" width="24" height="10"/></svg>`;
- if(tipo==="quarto")return `<svg class="fixture" style="left:6px;top:22px;width:70px" viewBox="0 0 70 44" fill="none" stroke="currentColor"><rect x="4" y="4" width="62" height="36"/><rect x="8" y="8" width="24" height="12"/><rect x="38" y="8" width="24" height="12"/></svg>`;
- if(tipo==="sala")return `<svg class="fixture" style="left:8px;bottom:6px;width:90px" viewBox="0 0 90 30" fill="none" stroke="currentColor"><rect x="4" y="4" width="82" height="22" stroke-dasharray="4 3"/></svg>`;
+ if(tipo==="banheiro")return `<svg class="fixture" style="right:3px;bottom:3px;width:58px" viewBox="0 0 60 40" fill="none" stroke="currentColor"><rect x="34" y="2" width="24" height="24"/><path d="M34 2l24 24M58 2L34 26"/><ellipse cx="14" cy="26" rx="8" ry="10"/><rect x="4" y="4" width="18" height="10" rx="4"/></svg>`;
+ if(tipo==="cozinha")return `<svg class="fixture" style="left:3px;bottom:3px;width:74px" viewBox="0 0 80 26" fill="none" stroke="currentColor"><rect x="2" y="4" width="76" height="18"/><circle cx="58" cy="13" r="5"/><circle cx="70" cy="13" r="4"/><rect x="8" y="8" width="24" height="10"/></svg>`;
+ if(tipo==="quarto")return `<svg class="fixture" style="left:5px;top:20px;width:64px" viewBox="0 0 70 44" fill="none" stroke="currentColor"><rect x="4" y="4" width="62" height="36"/><rect x="8" y="8" width="24" height="12"/><rect x="38" y="8" width="24" height="12"/></svg>`;
+ if(tipo==="sala")return `<svg class="fixture" style="left:7px;bottom:5px;width:84px" viewBox="0 0 90 30" fill="none" stroke="currentColor"><rect x="4" y="4" width="82" height="22" stroke-dasharray="4 3"/></svg>`;
  return "";
 }
 function renderPlan(){
- const plan=$("#plan");
- plan.innerHTML=S.rooms.map(r=>`
+ $("#plan").innerHTML=S.rooms.map(r=>`
   <div class="room ${r.id===S.selRoom?"sel":""} ${r.visible?"":"hiddenRoom"}" data-room="${r.id}"
    style="left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%;${r.accent?`background:${r.accent}`:""}">
    <span class="roomName">${esc(r.nome.toUpperCase())}</span>${fixture(r.tipo)}
    <span class="door" style="left:6px;bottom:0"></span>
-   ${r.slots.map(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;const t=TIPOS[s.tipo]||TIPOS.novo;
+   ${r.slots.map(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;
     return `<button class="slot ${o?"filled":""} ${s.id===S.selSlot?"sel":""}" data-slot="${s.id}" data-roomid="${r.id}"
-      style="left:${s.x}%;top:${s.y}%" title="${esc(t.nome)}">
-     ${o?`<img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"><div class="nm">${esc(t.nome)}</div><div class="pr">${BRL(o.preco)}</div>`
-        :`<div class="plus">+</div><div class="nm">${esc(t.nome)}</div><div class="hint">Clique para escolher</div>`}
+      style="left:${s.x}%;top:${s.y}%" title="${esc(slotNome(s))}">
+     ${o?`<img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy" draggable="false"><div class="nm">${esc(slotNome(s))}</div><div class="pr">${BRL(o.preco)}</div>`
+        :`<div class="plus">+</div><div class="nm">${esc(slotNome(s))}</div><div class="hint">Clique para escolher</div>`}
     </button>`}).join("")}
   </div>`).join("");
- plan.querySelectorAll(".room").forEach(el=>el.addEventListener("pointerdown",e=>{
-  if(e.target.closest(".slot"))return;
-  selectRoom(el.dataset.room);
- }));
- plan.querySelectorAll(".slot").forEach(el=>{
+ document.querySelectorAll("#plan .slot").forEach(el=>{
   el.addEventListener("pointerdown",e=>slotPointer(e,el));
  });
- applyTransform();
+ applyTransform();drawRuler();
+}
+function applyGrid(){
+ const g=$("#gridBg");
+ g.style.display=S.grid?"block":"none";
+ const size=Math.max(10,28*S.zoom);
+ g.style.backgroundSize=size+"px "+size+"px";
+ g.style.transform=`translate(${S.panX}px,${S.panY}px)`;
 }
 function applyTransform(){
- $("#planWrap").style.transform=`translate(calc(-50% + ${S.panX}px),calc(-50% + ${S.panY}px)) scale(${S.zoom})`;
+ const wrap=$("#planWrap");
+ wrap.style.aspectRatio="9 / "+S.planH;
+ wrap.style.transform=`translate(calc(-50% + ${S.panX}px),calc(-50% + ${S.panY}px)) scale(${S.zoom})`;
  $("#zoomLabel").textContent=Math.round(S.zoom*100)+"%";
+ const rx=[];for(let m=0;m<=9;m+=1.5)rx.push(`<span>${String(m).replace(".",",")}m</span>`);
+ $("#rulerX").innerHTML=rx.join("");
+ const ry=[];for(let m=0;m<=S.planH+0.01;m+=1.5)ry.push(`<span>${String(+m.toFixed(2)).replace(".",",")}</span>`);
+ $("#rulerY").innerHTML=ry.join("");
+ applyGrid();
 }
-function setZoom(z){S.zoom=Math.min(2.2,Math.max(.45,z));applyTransform()}
-function selectRoom(id){S.selRoom=id;const r=selRoomObj();if(r&&!r.slots.some(s=>s.id===S.selSlot))S.selSlot=r.slots[0]?.id||null;render()}
-function selectSlot(roomId,slotId){S.selRoom=roomId;S.selSlot=slotId;render()}
+function setZoom(z){S.zoom=clamp(z,.4,2.4);applyTransform();save(true)}
+function markSelection(){
+ document.querySelectorAll("#plan .room").forEach(el=>el.classList.toggle("sel",el.dataset.room===S.selRoom));
+ document.querySelectorAll("#plan .slot").forEach(el=>el.classList.toggle("sel",el.dataset.slot===S.selSlot));
+}
+function selectRoom(id,keepSlot){
+ S.selRoom=id;const r=selRoomObj();
+ if(r&&!keepSlot&&!r.slots.some(s=>s.id===S.selSlot))S.selSlot=r.slots[0]?.id||null;
+ markSelection();renderTree();renderCatalog();
+}
+function selectSlot(roomId,slotId){
+ S.selRoom=roomId;S.selSlot=slotId;
+ markSelection();renderTree();renderCatalog();
+}
 
-let drag=null,rulerPts=[];
+/* ---------- Drag de slot: sem re-render da planta durante o arrasto ---------- */
 function slotPointer(e,el){
+ if(S.tool==="pan"||S.tool==="ruler"||S.tool==="wall")return; /* deixa o viewport cuidar */
  e.preventDefault();e.stopPropagation();
  const roomId=el.dataset.roomid,slotId=el.dataset.slot;
  const room=S.rooms.find(r=>r.id===roomId),slot=room.slots.find(s=>s.id===slotId);
- if(S.tool==="erase"){slot.ofertaId=null;selectSlot(roomId,slotId);save(true);toast("Item removido do slot.");return}
+ if(S.tool==="erase"){
+  pushUndo();
+  if(slot.ofertaId){slot.ofertaId=null;toast("Item removido do espaço.",true)}
+  else{room.slots=room.slots.filter(s=>s.id!==slotId);S.selSlot=room.slots[0]?.id||null;
+   toast("Espaço removido.",true)}
+  render();save(true);return;
+ }
  selectSlot(roomId,slotId);
- if(room.locked||S.tool!=="select")return;
+ if(room.locked){toast("Cômodo travado. Destrave na hierarquia para arrastar.");return}
+ if(S.tool!=="select")return;
  const roomEl=el.closest(".room"),rect=roomEl.getBoundingClientRect();
- drag={slot,rect,moved:false};
- const move=ev=>{if(!drag)return;
-  slot.x=Math.min(88,Math.max(12,(ev.clientX-rect.left)/rect.width*100));
-  slot.y=Math.min(86,Math.max(16,(ev.clientY-rect.top)/rect.height*100));
-  el.style.left=slot.x+"%";el.style.top=slot.y+"%";drag.moved=true;};
- const up=()=>{document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);
-  if(drag&&drag.moved)save(true);drag=null;};
- document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);
+ const startX=e.clientX,startY=e.clientY,origX=slot.x,origY=slot.y;
+ let moved=false;
+ el.setPointerCapture&&e.pointerId!==undefined&&el.setPointerCapture(e.pointerId);
+ const move=ev=>{
+  const dx=(ev.clientX-startX)/rect.width*100,dy=(ev.clientY-startY)/rect.height*100;
+  if(!moved&&Math.hypot(ev.clientX-startX,ev.clientY-startY)<4)return;
+  moved=true;el.classList.add("dragging");
+  slot.x=clamp(snap(origX+dx),10,90);
+  slot.y=clamp(snap(origY+dy),14,88);
+  el.style.left=slot.x+"%";el.style.top=slot.y+"%";
+ };
+ const up=()=>{
+  el.removeEventListener("pointermove",move);
+  el.removeEventListener("pointerup",up);
+  el.removeEventListener("pointercancel",up);
+  el.classList.remove("dragging");
+  if(moved)save(true);
+ };
+ el.addEventListener("pointermove",move);
+ el.addEventListener("pointerup",up);
+ el.addEventListener("pointercancel",up);
+}
+
+/* ---------- Viewport: pan, régua, parede, seleção de cômodo ---------- */
+let rulerPts=[];
+function planPoint(e){
+ const rect=$("#plan").getBoundingClientRect();
+ return {px:clamp((e.clientX-rect.left)/rect.width*100,0,100),
+         py:clamp((e.clientY-rect.top)/rect.height*100,0,100)};
+}
+function drawRuler(){
+ const svgEl=$("#rulerSvg");
+ if(!rulerPts.length){svgEl.innerHTML="";return}
+ const [a,b]=rulerPts;
+ const dist=b?Math.hypot((a.px-b.px)/100*9,(a.py-b.py)/100*S.planH):0;
+ svgEl.setAttribute("viewBox","0 0 100 100");
+ svgEl.setAttribute("preserveAspectRatio","none");
+ svgEl.innerHTML=
+  (b?`<line x1="${a.px}" y1="${a.py}" x2="${b.px}" y2="${b.py}" stroke="#f97316" stroke-width="0.5" stroke-dasharray="1.6 1.2"/>`:"")+
+  rulerPts.map(p=>`<circle cx="${p.px}" cy="${p.py}" r="1.1" fill="#f97316" stroke="#fff" stroke-width="0.35"/>`).join("")+
+  (b?`<text x="${(a.px+b.px)/2}" y="${Math.max(4,(a.py+b.py)/2-2)}" fill="#fff" font-size="3.4" font-weight="700" text-anchor="middle"
+      style="paint-order:stroke" stroke="#0b0e13" stroke-width="0.9">${dist.toFixed(2).replace(".",",")} m</text>`:"");
 }
 $("#viewport").addEventListener("pointerdown",e=>{
- if(e.target.closest(".slot"))return;
+ const slotEl=e.target.closest(".slot");
  if(S.tool==="ruler"){
-  const rect=$("#plan").getBoundingClientRect();
-  rulerPts.push([(e.clientX-rect.left)/rect.width*9,(e.clientY-rect.top)/rect.height*6.75]);
-  if(rulerPts.length===2){const d=Math.hypot(rulerPts[0][0]-rulerPts[1][0],rulerPts[0][1]-rulerPts[1][1]);
-   toast("Distância: "+d.toFixed(2).replace(".",",")+" m");rulerPts=[];}
+  e.preventDefault();
+  if(rulerPts.length>=2)rulerPts=[];
+  rulerPts.push(planPoint(e));drawRuler();
+  if(rulerPts.length===2){
+   const [a,b]=rulerPts;
+   const d=Math.hypot((a.px-b.px)/100*9,(a.py-b.py)/100*S.planH);
+   toast("Distância: "+d.toFixed(2).replace(".",",")+" m. Clique de novo para medir outra.");
+  }
   return;
  }
- if(S.tool!=="pan")return;
- const sx=e.clientX-S.panX,sy=e.clientY-S.panY;
- const move=ev=>{S.panX=ev.clientX-sx;S.panY=ev.clientY-sy;applyTransform()};
- const up=()=>{document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);save(true)};
- document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);
+ if(S.tool==="wall"&&!slotEl){
+  e.preventDefault();
+  const start=planPoint(e),prev=$("#wallPreview");
+  const move=ev=>{
+   const p=planPoint(ev);
+   const x=Math.min(start.px,p.px),y=Math.min(start.py,p.py);
+   const w=Math.abs(p.px-start.px),h=Math.abs(p.py-start.py);
+   prev.style.display="block";
+   prev.style.left=x+"%";prev.style.top=y+"%";prev.style.width=w+"%";prev.style.height=h+"%";
+   prev.dataset.rect=JSON.stringify({x,y,w,h});
+  };
+  const up=()=>{
+   document.removeEventListener("pointermove",move);
+   document.removeEventListener("pointerup",up);
+   prev.style.display="none";
+   const r=JSON.parse(prev.dataset.rect||"null");
+   if(!r||r.w<14||r.h<14){toast("Arraste um retângulo maior para criar o cômodo.");return}
+   chooseRoomType(t=>createRoomAt(t,r));
+  };
+  document.addEventListener("pointermove",move);
+  document.addEventListener("pointerup",up);
+  return;
+ }
+ if(S.tool==="pan"||e.button===1){
+  e.preventDefault();
+  const sx=e.clientX-S.panX,sy=e.clientY-S.panY;
+  $("#viewport").classList.add("panning");
+  const move=ev=>{S.panX=ev.clientX-sx;S.panY=ev.clientY-sy;applyTransform()};
+  const up=()=>{
+   document.removeEventListener("pointermove",move);
+   document.removeEventListener("pointerup",up);
+   $("#viewport").classList.remove("panning");save(true);
+  };
+  document.addEventListener("pointermove",move);
+  document.addEventListener("pointerup",up);
+  return;
+ }
+ const roomEl=e.target.closest(".room");
+ if(roomEl&&!slotEl)selectRoom(roomEl.dataset.room);
 });
-$("#zoomIn").onclick=()=>setZoom(S.zoom+.15);
-$("#zoomOut").onclick=()=>setZoom(S.zoom-.15);
+$("#viewport").addEventListener("wheel",e=>{
+ if(!e.ctrlKey&&!e.metaKey)return;
+ e.preventDefault();setZoom(S.zoom+(e.deltaY<0?0.1:-0.1));
+},{passive:false});
+$("#zoomIn").onclick=()=>setZoom(S.zoom+.2);
+$("#zoomOut").onclick=()=>setZoom(S.zoom-.2);
 $("#fitBtn").onclick=()=>{S.zoom=1;S.panX=0;S.panY=0;applyTransform();save(true)};
 
+/* ---------- Criar cômodo/espaço sem sobreposição ---------- */
+function rectsOverlap(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function findFreeRect(w,h){
+ for(let y=0;y<=100-h;y+=2)for(let x=0;x<=100-w;x+=2){
+  const r={x,y,w,h};
+  if(!S.rooms.some(o=>rectsOverlap(r,o)))return r;
+ }
+ return null;
+}
+function expandPlanForRoom(tipo){
+ /* abre uma faixa nova embaixo, reescalando os cômodos atuais */
+ const faixaH=3.2,oldH=S.planH,newH=oldH+faixaH,f=oldH/newH;
+ S.rooms.forEach(r=>{r.y*=f;r.h*=f});
+ S.planH=newH;
+ const r=makeRoom(tipo,0,oldH/newH*100,52,faixaH/newH*100);
+ return r;
+}
+function nomeUnico(tipo){
+ const base=ROOM_TEMPLATES[tipo].nome;
+ const n=S.rooms.filter(x=>x.tipo===tipo).length;
+ return n?base+" "+(n+1):base;
+}
+function finishNewRoom(r){
+ r.nome=nomeUnico(r.tipo);
+ S.rooms.push(r);S.selRoom=r.id;S.selSlot=r.slots[0]?.id||null;
+ prefill();render();save(true);
+ toast("Cômodo adicionado: "+r.nome+".");
+}
+function placeRoomFree(tipo){
+ pushUndo();
+ const free=findFreeRect(34,34)||findFreeRect(28,28);
+ if(free)finishNewRoom(makeRoom(tipo,free.x,free.y,free.w,free.h));
+ else finishNewRoom(expandPlanForRoom(tipo));
+}
+function createRoomAt(tipo,rect){
+ pushUndo();
+ const r=makeRoom(tipo,rect.x,rect.y,rect.w,rect.h);
+ if(S.rooms.some(o=>rectsOverlap(r,o))){
+  const free=findFreeRect(Math.min(rect.w,36),Math.min(rect.h,36));
+  if(free){r.x=free.x;r.y=free.y;r.w=free.w;r.h=free.h;
+   toast("Ali já tinha cômodo. Coloquei no espaço livre mais próximo.")}
+  else{const exp=expandPlanForRoom(tipo);return finishNewRoom(exp)}
+ }
+ finishNewRoom(r);
+}
+function chooseRoomType(cb){
+ $("#modalTitle").textContent="Qual cômodo você quer adicionar?";
+ $("#modalBody").innerHTML=`<div class="chooser">`+
+  Object.keys(ROOM_TEMPLATES).map(t=>
+   `<button data-roomtype="${t}">${esc(ROOM_TEMPLATES[t].nome)}</button>`).join("")+`</div>`;
+ $("#modal").style.display="flex";
+ document.querySelectorAll("[data-roomtype]").forEach(b=>b.onclick=()=>{
+  $("#modal").style.display="none";cb(b.dataset.roomtype);});
+}
+function findFreeSlotPos(room){
+ for(let y=20;y<=86;y+=11)for(let x=16;x<=86;x+=12){
+  if(!room.slots.some(s=>Math.abs(s.x-x)<20&&Math.abs(s.y-y)<24))return{x,y};
+ }
+ return{x:50,y:50};
+}
+function addSlot(){
+ const r=selRoomObj();if(!r)return;
+ const nome=(prompt("Nome do novo espaço (ex.: Sofá, Geladeira, Mesa):","")||"").trim();
+ pushUndo();
+ const pos=findFreeSlotPos(r);
+ const tipo=Object.keys(TIPOS).find(t=>norm(TIPOS[t].nome)===norm(nome))||"novo";
+ const s={id:uid("s"),tipo,nome:nome||"Novo espaço",ofertaId:null,x:pos.x,y:pos.y};
+ r.slots.push(s);S.selSlot=s.id;
+ S.query=nome;$("#catSearch").value=nome;S.tab="todos";
+ render();save(true);
+ toast("Espaço criado em "+r.nome+". Escolha um produto no catálogo.");
+}
+
+/* ---------- Hierarquia e orçamento ---------- */
 function totals(){
  let total=0,eco=0,itens=0;const porComodo={};
  S.rooms.forEach(r=>{porComodo[r.id]=0;r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;
@@ -203,73 +428,105 @@ function totals(){
    if(o.precoAntigo>o.preco)eco+=o.precoAntigo-o.preco;}})});
  return{total,eco,itens,porComodo};
 }
+const plural=(n,s,p)=>n+" "+(n===1?s:p);
 function renderTree(){
  const t=totals();
- $("#tree").innerHTML=`<div class="roomHead"><b>Casa Inteira</b><span class="muted">(${t.itens} itens)</span></div>`+
+ $("#tree").innerHTML=`<div class="roomHead"><b>Casa Inteira</b><span class="muted">(${plural(t.itens,"item","itens")})</span></div>`+
  S.rooms.map(r=>`
-  <div class="roomNode">
+  <div>
    <button class="roomHead ${r.id===S.selRoom?"sel":""}" data-tree-room="${r.id}">
-    <span>${esc(r.nome)}</span><span class="muted">(${r.slots.filter(s=>s.ofertaId).length} itens)</span>
-    <span style="margin-left:auto" data-eye="${r.id}" title="Mostrar/ocultar">${svg("eye","ic")}</span>
-    <span data-lock="${r.id}" title="Travar/destravar" style="opacity:${r.locked?1:.35}">${svg("lock","ic")}</span>
+    <span>${esc(r.nome)}</span><span class="muted">(${plural(r.slots.filter(s=>s.ofertaId).length,"item","itens")})</span>
+    <span style="margin-left:auto;opacity:${r.visible?1:.35}" data-eye="${r.id}" title="Mostrar ou ocultar">${svg("eye","ic")}</span>
+    <span data-lock="${r.id}" title="Travar ou destravar" style="opacity:${r.locked?1:.35}">${svg("lock","ic")}</span>
    </button>
-   ${r.slots.map(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;const tp=TIPOS[s.tipo]||TIPOS.novo;
+   ${r.slots.map(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;
     return `<button class="slotNode ${s.id===S.selSlot?"sel":""}" data-tree-slot="${s.id}" data-tree-roomid="${r.id}">
-     <span class="${o?"chk":"muted"}">${o?"✓":"+"}</span><span>${esc(tp.nome)}${o?"":" (vazio)"}</span>
+     <span class="${o?"chk":"muted"}">${o?"✓":"+"}</span><span>${esc(slotNome(s))}${o?"":" (vazio)"}</span>
      ${o?`<span class="pr">${BRL(o.preco)}</span>`:""}</button>`}).join("")}
   </div>`).join("");
  document.querySelectorAll("[data-tree-room]").forEach(b=>b.onclick=e=>{
   const eye=e.target.closest("[data-eye]"),lock=e.target.closest("[data-lock]");
   const r=S.rooms.find(x=>x.id===b.dataset.treeRoom);
-  if(eye){r.visible=!r.visible;render();save(true);return}
-  if(lock){r.locked=!r.locked;render();save(true);return}
+  if(eye){r.visible=!r.visible;renderPlan();renderTree();save(true);return}
+  if(lock){r.locked=!r.locked;renderTree();save(true);
+   toast(r.locked?r.nome+" travado.":r.nome+" destravado.");return}
   selectRoom(r.id);});
  document.querySelectorAll("[data-tree-slot]").forEach(b=>b.onclick=()=>selectSlot(b.dataset.treeRoomid,b.dataset.treeSlot));
  $("#total").textContent=BRL(t.total);
- $("#eco").textContent=t.itens?`Economia: ${BRL(t.eco)} · ${t.itens} itens`:"Escolha itens na planta";
+ $("#eco").textContent=t.itens?`Economia: ${BRL(t.eco)} · ${plural(t.itens,"item","itens")}`:"Escolha itens na planta";
  const max=Math.max(1,...Object.values(t.porComodo));
  $("#bars").innerHTML=S.rooms.map(r=>`<div class="barRow">${esc(r.nome)} <span class="muted">${BRL(t.porComodo[r.id]||0)}</span>
   <div class="bar"><i style="width:${(t.porComodo[r.id]||0)/max*100}%"></i></div></div>`).join("");
 }
 
-/* ---------- Catalog ---------- */
+/* ---------- Catálogo contextual ---------- */
 const TABS=[["todos","Todos"],["sofas","Sofás"],["tvs","TVs"],["eletros","Eletros"],["quarto","Quarto"],["cozinha","Cozinha"]];
-const TAB_KW={sofas:["sofa","poltrona"],tvs:["smart tv","tv "],eletros:["geladeira","air fryer","fritadeira","cafeteira","ventilador","ar condicionado","lavadora","maquina de lavar"],
- quarto:["cama","guarda-roupa","manta","colchao","ventilador"],cozinha:["geladeira","air fryer","panela","facas","cafeteira","jogo de jantar","copo"]};
+const TAB_KW={sofas:["sofa","poltrona"],tvs:["smart tv","tv "],
+ eletros:["geladeira","air fryer","fritadeira","cafeteira","ventilador","ar condicionado","lavadora","maquina de lavar"],
+ quarto:["cama","guarda-roupa","manta","colchao","ventilador"],
+ cozinha:["geladeira","air fryer","panela","facas","cafeteira","jogo de jantar","copo"]};
+const ROOM_TAB={sala:"sofas",quarto:"quarto",cozinha:"cozinha",banheiro:"todos",varanda:"eletros"};
 function catalogItems(){
- const slot=selSlotObj();let items;
- if(S.query){const q=norm(S.query);items=ofertas.filter(o=>norm(o.titulo).includes(q));}
- else if(S.tab!=="todos"){items=ofertas.filter(o=>TAB_KW[S.tab].some(k=>norm(o.titulo).includes(norm(k))));}
- else if(slot&&slot.tipo!=="novo"){items=matchSlot(slot.tipo);}
- else items=[...ofertas];
+ const slot=selSlotObj(),room=selRoomObj();let items,contexto;
+ if(S.query){
+  const q=norm(S.query);
+  items=ofertas.filter(o=>norm(o.titulo).includes(q));
+  contexto=`Busca por <b>${esc(S.query)}</b>`;
+ }else if(S.tab!=="todos"){
+  items=ofertas.filter(o=>TAB_KW[S.tab].some(k=>norm(o.titulo).includes(norm(k))));
+  contexto=`Aba <b>${esc((TABS.find(t=>t[0]===S.tab)||[])[1]||"")}</b>`;
+ }else if(slot&&slot.tipo!=="novo"){
+  items=matchSlot(slot.tipo);
+  contexto=slot.ofertaId
+   ?`Alternativas para trocar <b>${esc(slotNome(slot))}</b> em ${esc(room.nome)}`
+   :`Ofertas para <b>${esc(slotNome(slot))}</b> em ${esc(room.nome)}`;
+ }else if(slot){
+  const q=norm(slotNome(slot));
+  items=ofertas.filter(o=>norm(o.titulo).includes(q));
+  if(!items.length)items=[...ofertas];
+  contexto=`Produtos para <b>${esc(slotNome(slot))}</b> em ${esc(room.nome)}`;
+ }else{
+  items=[...ofertas];
+  contexto=`Produtos para <b>${esc(room?room.nome:"a casa")}</b>`;
+ }
  items=items.filter(ativa);
  items.sort((a,b)=>S.sort==="price"?a.preco-b.preco:desconto(b)-desconto(a));
- return items.slice(0,30);
+ return{items:items.slice(0,30),contexto};
 }
 function renderCatalog(){
  $("#tabs").innerHTML=TABS.map(([id,n])=>`<button class="tab ${S.tab===id?"on":""}" data-tab="${id}">${n}</button>`).join("");
- document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.query="";$("#catSearch").value="";renderCatalog()});
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  S.tab=b.dataset.tab;S.query="";$("#catSearch").value="";renderCatalog()});
  $("#sortPrice").classList.toggle("on",S.sort==="price");
  $("#sortOff").classList.toggle("on",S.sort==="off");
- const slot=selSlotObj(),items=catalogItems();
+ const slot=selSlotObj(),{items,contexto}=catalogItems();
+ $("#ctx").innerHTML=contexto+`<br><span class="muted">${plural(items.length,"oferta encontrada","ofertas encontradas")}</span>`;
  $("#catalog").innerHTML=items.length?items.map(o=>`
   <article class="card"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy">
    <div class="cardBody"><b>${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</b>
     ${o.precoAntigo>o.preco?`<span class="old">${BRL(o.precoAntigo)}</span><br>`:""}
     <span class="price">${BRL(o.preco)}</span> ${desconto(o)?`<span class="off">${desconto(o)}% OFF</span>`:""}
     <div class="store">${esc(LOJAS[o.loja]||o.loja||"")}</div>
-    <button class="addBtn" data-add="${o.id}">Adicionar à Planta</button><div style="clear:both"></div>
+    <button class="addBtn" data-add="${o.id}">${slot&&slot.ofertaId?"Trocar na Planta":"Adicionar à Planta"}</button>
+    <div style="clear:both"></div>
    </div></article>`).join("")
-  :`<div class="empty">Sem oferta ativa para <b>${esc(slot?(TIPOS[slot.tipo]||{}).nome||"este slot":"esta busca")}</b> no momento.<br>
+  :`<div class="empty">Sem oferta ativa para <b>${esc(slot?slotNome(slot):"esta busca")}</b> no momento.<br>
      Nada inventado por aqui. Tente outra aba, busque um similar ou veja as ofertas do site.<br><br>
      <a href="index.html" style="color:#fb923c;font-weight:700">Ver ofertas do site →</a></div>`;
  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToPlant(b.dataset.add));
 }
 function addToPlant(ofertaId){
  let slot=selSlotObj();const room=selRoomObj();
- if(!slot){slot={id:uid("s"),tipo:"novo",ofertaId:null,x:50,y:50};room.slots.push(slot);}
- slot.ofertaId=ofertaId;S.selSlot=slot.id;render();save(true);
- toast("Adicionado à planta: "+(TIPOS[slot.tipo]||TIPOS.novo).nome);
+ pushUndo();
+ if(!slot){
+  const pos=findFreeSlotPos(room);
+  slot={id:uid("s"),tipo:"novo",nome:"Novo espaço",ofertaId:null,x:pos.x,y:pos.y};
+  room.slots.push(slot);
+ }
+ const troca=!!slot.ofertaId;
+ slot.ofertaId=ofertaId;S.selSlot=slot.id;
+ render();save(true);
+ toast((troca?"Trocado na planta: ":"Adicionado à planta: ")+slotNome(slot),true);
 }
 $("#catSearch").addEventListener("input",e=>{S.query=e.target.value;renderCatalog()});
 $("#sortPrice").onclick=()=>{S.sort="price";renderCatalog()};
@@ -277,28 +534,16 @@ $("#sortOff").onclick=()=>{S.sort="off";renderCatalog()};
 $("#topSearchBtn").onclick=()=>{S.query=$("#topSearch").value;$("#catSearch").value=S.query;renderCatalog()};
 $("#topSearch").addEventListener("keydown",e=>{if(e.key==="Enter")$("#topSearchBtn").click()});
 
-/* ---------- Actions ---------- */
-function addRoom(){
- const tipos=Object.keys(ROOM_TEMPLATES);
- const tipo=tipos[S.rooms.length%tipos.length];
- const r=makeRoom(tipo,4,4,42,42);r.nome=ROOM_TEMPLATES[tipo].nome+" "+(S.rooms.filter(x=>x.tipo===tipo).length+1);
- S.rooms.push(r);S.selRoom=r.id;S.selSlot=r.slots[0]?.id;prefill();render();save(true);
- toast("Cômodo adicionado: "+r.nome+". Arraste os slots para posicionar.");
-}
-function addSlot(){
- const r=selRoomObj();if(!r)return;
- const s={id:uid("s"),tipo:"novo",ofertaId:null,x:50,y:50};
- r.slots.push(s);S.selSlot=s.id;S.tab="todos";S.query="";render();save(true);
- toast("Novo espaço criado. Escolha um produto no catálogo.");
-}
-$("#addRoomBtn").onclick=addRoom;
+/* ---------- Ações ---------- */
+$("#addRoomBtn").onclick=()=>chooseRoomType(t=>placeRoomFree(t));
 $("#saveBtn").onclick=()=>save(false);
 function budgetText(){
  const t=totals();let lines=["Monte a sua casa — Drop de Ofertas Kynos",""];
  S.rooms.forEach(r=>{const items=r.slots.map(s=>s.ofertaId?byId[s.ofertaId]:null).filter(Boolean);
   if(!items.length)return;lines.push(r.nome+":");
   items.forEach(o=>lines.push(`- ${o.titulo.replace(/\s*-\s*R\$.*$/,"")} — ${BRL(o.preco)} — ${o.link}`));});
- lines.push("",`Total: ${BRL(t.total)} · Economia: ${BRL(t.eco)}`,"Site: https://ofertas.kynoslabs.com.br/monte.html","#publi");
+ lines.push("",`Total: ${BRL(t.total)} · Economia: ${BRL(t.eco)}`,
+  "Site: https://ofertas.kynoslabs.com.br/monte.html","#publi");
  return lines.join("\n");
 }
 async function copyText(txt,msg){
@@ -312,24 +557,24 @@ $("#shareBtn").onclick=async()=>{
 };
 $("#exportBtn").onclick=()=>copyText(budgetText(),"Orçamento exportado (copiado).");
 $("#finishBtn").onclick=()=>{
- const t=totals();
- const items=[];S.rooms.forEach(r=>r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;if(o)items.push([r,o])}));
+ const t=totals();const items=[];
+ S.rooms.forEach(r=>r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;if(o)items.push([r,o])}));
+ $("#modalTitle").textContent="Seu orçamento";
  $("#modalBody").innerHTML=items.length?
   items.map(([r,o])=>`<a href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><b>${esc(r.nome)}</b> · ${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}<br><span style="color:#fb923c;font-weight:800">${BRL(o.preco)}</span> <span class="muted">${esc(LOJAS[o.loja]||"")}</span></a>`).join("")+
   `<p><b>Total: ${BRL(t.total)}</b> · Economia: ${BRL(t.eco)}</p><p class="muted">Links de afiliado. #publi</p>`
-  :`<p class="muted">Nenhum item na planta ainda. Clique num slot e adicione uma oferta.</p>`;
+  :`<p class="muted">Nenhum item na planta ainda. Clique num espaço e adicione uma oferta.</p>`;
  $("#modal").style.display="flex";
 };
 $("#modalClose").onclick=()=>$("#modal").style.display="none";
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.style.display="none"});
 
-function render(){renderTools();renderPlan();renderTree();renderCatalog();
- $("#viewport").classList.toggle("noGrid",!S.grid);}
+function render(){renderTools();renderPlan();renderTree();renderCatalog()}
 
 fetch("ofertas.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
  ofertas=(d.ofertas||d||[]).filter(ativa);
  byId={};ofertas.forEach(o=>byId[o.id]=o);
  if(!S.selRoom)S.selRoom=S.rooms[0]?.id;
  prefill();render();save(true);
-}).catch(()=>{render();toast("Não consegui carregar as ofertas agora.");});
+}).catch(()=>{render();toast("Não consegui carregar as ofertas agora.")});
 render();
