@@ -8,7 +8,7 @@ const CANAL = "https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26";
    Pra voltar, troque pra true. No lugar entra a faixa compacta abaixo. */
 const MOSTRAR_CARROSSEL = false;
 const FAIXA_AVISO = {
-  texto: "🎄 Véspera de Natal: presente por orçamento e ofertas até 70% OFF",
+  icone: "tree", texto: "Véspera de Natal: presente por orçamento, até 70% OFF",
   href: "guia.html",
 };
 const VERSAO = window.DROP_VERSAO || "20261224-polimento31";
@@ -114,14 +114,14 @@ function textoContagem(o, agora = Date.now()) {
   const t = validadeMs(o);
   if (t === null) return "";
   const ms = t - agora;
-  if (ms <= 0) return "⏰ oferta encerrada";
+  if (ms <= 0) return "oferta encerrada";
   const minTotal = Math.floor(ms / 60000);
-  if (minTotal < 1) return "⏰ termina em menos de 1 min";
-  if (minTotal < 60) return `⏰ termina em ${minTotal} min`;
+  if (minTotal < 1) return "termina em menos de 1 min";
+  if (minTotal < 60) return `termina em ${minTotal} min`;
   const h = Math.floor(minTotal / 60), min = minTotal % 60;
-  if (h < 48) return `⏰ termina em ${h}h${min ? " " + String(min).padStart(2, "0") + "min" : ""}`;
+  if (h < 48) return `termina em ${h}h${min ? " " + String(min).padStart(2, "0") + "min" : ""}`;
   const d = new Date(t);
-  return "⏰ válido até " + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
+  return "válido até " + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
     + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 }
 function classeUrgencia(o, agora = Date.now()) {
@@ -135,7 +135,7 @@ function classeUrgencia(o, agora = Date.now()) {
 }
 function seloValidadeHTML(o, classeBase = "validade-card") {
   if (validadeMs(o) === null) return "";
-  return `<div class="${classeBase}${classeUrgencia(o)}" data-validade="${esc(o.validade)}">${esc(textoContagem(o))}</div>`;
+  return `<div class="${classeBase}${classeUrgencia(o)}" data-validade="${esc(o.validade)}">${icon("clock")} <span data-contagem>${esc(textoContagem(o))}</span></div>`;
 }
 /* atualiza as contagens na tela a cada 30s; se algo expirar, re-renderiza
    pra oferta sumir dos blocos/categorias sem precisar recarregar */
@@ -149,7 +149,7 @@ function ligarContagens() {
     selos.forEach((el) => {
       const falsa = { validade: el.dataset.validade };
       if (expiradaPorValidade(falsa)) expirou = true;
-      el.textContent = textoContagem(falsa);
+      const alvo = el.querySelector("[data-contagem]"); if (alvo) alvo.textContent = textoContagem(falsa);
       el.className = el.className.replace(/\s*(urgente|acaba-hoje|encerrada)\b/g, "") + classeUrgencia(falsa);
     });
     if (expirou && !estado.mostrarInvalidas) render(false);
@@ -303,7 +303,7 @@ function abrirComparacao(id) {
   }
   modal.innerHTML = `<div class="comparar-bg" data-fechar-comparar></div>
     <div class="comparar-card" role="dialog" aria-label="Comparar preços">
-      <button class="link-btn comparar-fechar" data-fechar-comparar type="button">Fechar ✕</button>
+      <button class="link-btn comparar-fechar" data-fechar-comparar type="button">${icon("x")} Fechar</button>
       <h2>Comparar preços</h2><p class="comparar-titulo">${esc(o.titulo)}</p>
       ${lista.map((x, i) => `<div class="comparar-linha ${i === 0 ? "menor" : ""}">
         ${badgeLoja(x)}
@@ -369,11 +369,11 @@ function cardHTML(o) {
       ${o.parcelas ? `<div class="parcelas">${esc(o.parcelas)}</div>` : ""}
       ${o.freteGratis ? `<div class="frete">Frete grátis</div>` : ""}
       ${seloValidadeHTML(o)}
-      ${d >= 40 ? `<div class="veredito-preco forte">${icon("flame")} Preço forte: ${d}% abaixo do preço antigo</div>` : d >= 20 ? `<div class="veredito-preco">${icon("chart")} Desconto real de ${d}% conferido</div>` : ""}
+      ${d >= 40 ? `<div class="veredito-preco forte">${icon("flame")} Preço forte: -${d}%</div>` : d >= 20 ? `<div class="veredito-preco">${icon("chart")} Desconto de ${d}%</div>` : ""}
       ${menorPreco30d(o) !== null && o.preco != null && menorPreco30d(o) < o.preco ? `<div class="historico-preco">${icon("chart")} Menor preço em 30 dias: <strong>${moeda(menorPreco30d(o))}</strong></div>` : ""}
       ${miniGrafico(o)}
       ${fav && quedaFavorito(o) > 0 ? `<div class="queda-fav">Baixou ${moeda(quedaFavorito(o))} desde que tu salvou</div>` : ""}
-      ${o.cupom ? `<div class="cupom-card">${icon("ticket")} ${esc(o.cupom.descricao || ("Cupom " + o.cupom.codigo))}${o.cupom.codigo ? ` <button type="button" class="cupom-codigo" data-cupom="${esc(o.cupom.codigo)}">${esc(o.cupom.codigo)} ⧉</button>` : ""}</div>` : ""}
+      ${o.cupom ? `<div class="cupom-card">${icon("ticket")} ${esc(o.cupom.descricao || ("Cupom " + o.cupom.codigo))}${o.cupom.codigo ? ` <button type="button" class="cupom-codigo" data-cupom="${esc(o.cupom.codigo)}">${esc(o.cupom.codigo)} ${icon('copy')}</button>` : ""}</div>` : ""}
       <div class="card-rodape">
         ${badgeLoja(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
@@ -574,12 +574,12 @@ function blocosDestaqueHTML(natal, dia) {
   return `<div class="blocos-destaque">
     ${natal.length ? `<section class="bloco bloco-natal" aria-label="Ofertas de Natal">
       <span class="bloco-luzes" aria-hidden="true"></span>
-      <div class="bloco-head"><h2>🎄 Ofertas de Natal <span>pra você</span></h2><p>Presente bom sem estourar o bolso</p></div>
+      <div class="bloco-head"><h2>${icon("tree")} Ofertas de Natal <span>pra você</span></h2><p>Presente sem pagar caro</p></div>
       <div class="bloco-grade">${natal.map(blocoCardHTML).join("")}</div>
       <a class="bloco-mais" href="${urlV("guia.html")}">Presente por orçamento ›</a>
     </section>` : ""}
     ${dia.length ? `<section class="bloco bloco-dia" aria-label="Ofertas do dia">
-      <div class="bloco-head"><h2>🔥 Ofertas do dia</h2><p>Maiores descontos de hoje</p></div>
+      <div class="bloco-head"><h2>${icon("flame")} Ofertas do dia</h2><p>Maiores descontos de hoje</p></div>
       <div class="bloco-grade">${dia.map(blocoCardHTML).join("")}</div>
       <button class="bloco-mais" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>
     </section>` : ""}
@@ -604,7 +604,7 @@ function renderFeed() {
   if (!ofertas.length) {
     feed.innerHTML = `
       <div class="vazio"><strong>Os primeiros drops estão chegando</strong>
-        Entra no canal do WhatsApp pra ser avisado assim que a primeira oferta cair.<br><br>
+        Entra no canal pra ser avisado.<br><br>
         <a class="btn btn-whats" href="${CANAL}" target="_blank" rel="noopener">Entrar no canal</a></div>
       <section class="secao"><div class="secao-head"><h2>Comprar por categoria</h2></div>
         <div class="cat-tiles">${tilesCategorias()}</div>
@@ -617,7 +617,7 @@ function renderFeed() {
     const soParecidos = estado.busca && lista.length && lista.every((o) => relevanciaBusca(o) === 1);
     feed.innerHTML = lista.length
       ? `${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid">${[...lista].sort((a,b)=>relevanciaBusca(b)-relevanciaBusca(a)).map(cardHTML).join("")}</div>`
-      : `<div class="vazio"><strong>Não achei “${esc(estado.busca || "isso")}” no Drop ainda</strong>Procura direto nas lojas ou limpa os filtros pra ver tudo.<br><br>
+      : `<div class="vazio"><strong>Não achei “${esc(estado.busca || "isso")}” no Drop ainda</strong>Limpa os filtros ou compara nas lojas.<br><br>
         ${estado.busca ? `<a class="btn btn-laranja" href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas</a> <button class="btn btn-whats" id="pedir-canal" type="button">Pedir no canal</button> ` : ""}
         <button class="btn btn-sec" id="vazio-limpar" type="button">Limpar filtros</button></div>`;
     if (estado.busca && !lista.length) registrarEvento("busca_sem_resultado", { termo: estado.busca });
@@ -650,7 +650,7 @@ function renderFeed() {
     .sort((a, b) => validadeMs(a) - validadeMs(b));
   if (terminaLogo.length) {
     html += `<section class="secao secao-termina" aria-label="Ofertas que terminam logo">
-      <div class="secao-head"><h2>⚡ Termina logo</h2><span class="secao-sub">acaba em menos de 24h</span></div>
+      <div class="secao-head"><h2>${icon("bolt")} Termina logo</h2><span class="secao-sub">menos de 24h</span></div>
       <div class="fileira">${terminaLogo.map(cardHTML).join("")}</div></section>`;
   }
   html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
@@ -661,7 +661,7 @@ function renderFeed() {
   if (cuponsAtivos.length) {
     html += `<section class="secao"><div class="secao-head"><h2>${icon("ticket")} Cupons ativos</h2></div>
       <div class="cupons">${cuponsAtivos.map((c) => `<div class="cupom-box">
-        <button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}">${esc(c.codigo)} ⧉</button>
+        <button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}">${esc(c.codigo)} ${icon('copy')}</button>
         <p>${esc([c.desconto, c.descricao].filter(Boolean).join(" — "))}</p>
         ${(c.linkAtivar || c.link) ? `<a href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar cupom ›</a>` : ""}
       </div>`).join("")}</div></section>`;
@@ -812,7 +812,7 @@ function renderChips() {
   if (estado.soFavoritos) chips.push({ rotulo: "Favoritos", limpar: () => { estado.soFavoritos = false; } });
 
   $("#chips-ativos").innerHTML = chips.map((c, i) =>
-    `<span class="chip-ativo">${esc(c.rotulo)}<button type="button" data-chip="${i}" aria-label="Remover filtro">✕</button></span>`).join("");
+    `<span class="chip-ativo">${esc(c.rotulo)}<button type="button" data-chip="${i}" aria-label="Remover filtro">${icon("x")}</button></span>`).join("");
   $("#chips-ativos").querySelectorAll("[data-chip]").forEach((b) =>
     b.addEventListener("click", () => { chips[Number(b.dataset.chip)].limpar(); render(); }));
 
@@ -938,7 +938,7 @@ function aplicarCarrosselOuFaixa() {
     faixa.hidden = MOSTRAR_CARROSSEL;
     if (!MOSTRAR_CARROSSEL) {
       faixa.href = urlV(FAIXA_AVISO.href);
-      faixa.innerHTML = `<span>${esc(FAIXA_AVISO.texto)}</span><strong aria-hidden="true">→</strong>`;
+      faixa.innerHTML = `<span>${icon(FAIXA_AVISO.icone || "tag")} ${esc(FAIXA_AVISO.texto)}</span><strong aria-hidden="true">→</strong>`;
     }
   }
 }
@@ -1093,7 +1093,7 @@ function renderCupomBanner() {
   const c = ativos[0];
   el.innerHTML = `<div class="cupom-banner-in">${icon("ticket")}
     <span><strong>Cupom ativo:</strong> ${esc(c.descricao || "desconto na loja")}</span>
-    <button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}">${esc(c.codigo)} ⧉</button>
+    <button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}">${esc(c.codigo)} ${icon('copy')}</button>
     <a href="${urlV("cupons.html")}">Ver todos os cupons ›</a></div>`;
   el.hidden = false;
   el.querySelector("[data-cupom-banner]").addEventListener("click", async (e) => {

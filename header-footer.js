@@ -88,8 +88,8 @@
       const faixa = document.createElement("div");
       faixa.style.cssText = "background:linear-gradient(90deg,#7f1d1d,#b45309);color:#fff;text-align:center;padding:9px 12px;font-weight:800;font-size:.92rem";
       faixa.innerHTML = hoje.getDate() <= 25
-        ? `🎄 Chegou o Natal e não comprou nada? <a href="${urlV("guia.html")}" style="color:#fde68a">Presente por orçamento</a> · <a href="${urlV("cupons.html")}" style="color:#fde68a">Cupons</a>`
-        : `🎆 Ano Novo chegando: começa economizando · <a href="${urlV("cupons.html")}" style="color:#fde68a">Cupons ativos</a>`;
+        ? `<span data-icon="tree"></span> Natal: ainda dá tempo · <a href="${urlV("guia.html")}" style="color:#fde68a">Presente por orçamento</a> · <a href="${urlV("cupons.html")}" style="color:#fde68a">Cupons</a>`
+        : `<span data-icon="sparkles"></span> Ano Novo: começa economizando · <a href="${urlV("cupons.html")}" style="color:#fde68a">Cupons ativos</a>`;
       document.body.prepend(faixa);
     }
   } catch (e) {}
@@ -232,7 +232,7 @@
     painel.className = "drawer novidades-painel"; painel.hidden = true;
     painel.setAttribute("aria-label", "Novidades do Drop");
     painel.innerHTML = `<div class="drawer-head"><h2>Novidades</h2>
-      <button type="button" class="link-btn fechar-grande" id="fechar-novidades">Fechar ✕</button></div>
+      <button type="button" class="link-btn fechar-grande" id="fechar-novidades"><span data-icon="x"></span> Fechar</button></div>
       <div id="lista-novidades"></div>
       <div class="novidades-rodape">
         <button type="button" class="btn btn-oferta" id="ativar-notificacao" hidden>Ativar notificações neste aparelho</button>

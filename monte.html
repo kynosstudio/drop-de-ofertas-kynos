@@ -53,6 +53,31 @@
     .monte-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
     .monte-nota{width:100%;color:#fed7aa;font-size:.82rem;margin:0}
     .monte-erro{background:#26272e;border-radius:16px;padding:24px;text-align:center;color:#cbd5e1}
+
+    .monte-aba .icon,.monte-comodo h2 .icon{width:20px;height:20px;vertical-align:-4px}
+    .monte-loja{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:900;border-radius:999px;padding:3px 9px;color:#111827;background:#e5e7eb;width:fit-content}
+    .monte-loja.mercadolivre{background:#ffe600}.monte-loja.shopee{background:#ffcfc2}.monte-loja.amazon{background:#ffd9a8}
+    .monte-loja.magalu{background:#bfdbfe}.monte-loja.kabum{background:#ddd6fe}.monte-loja.pichau{background:#fecaca}.monte-loja.terabyte{background:#bbf7d0}
+    .monte-acao-item{display:flex;gap:8px;margin-top:auto}
+    .monte-add-item,.monte-retirar{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 8px;font-size:.95rem;font-weight:900;cursor:pointer;min-height:48px}
+    .monte-add-item{background:#f97316;color:#111827;border:2px solid #f97316;width:100%}
+    .monte-retirar{background:#fff;color:#b91c1c;border:2px solid #fca5a5}
+    .monte-retirar:hover{background:#fef2f2}
+    .monte-add-item .icon,.monte-retirar .icon{width:20px;height:20px}
+    .monte-painel{margin-top:14px;background:#26272e;border:1px solid #3f3f46;border-radius:16px;padding:14px}
+    .monte-painel h3{margin:0 0 10px;font-size:1rem;display:flex;align-items:center;gap:8px}
+    .monte-busca{width:100%;box-sizing:border-box;border:1px solid #4b5563;background:#17181c;color:#f3f4f6;border-radius:12px;padding:13px 14px;font-size:1rem;margin-bottom:10px}
+    .monte-lojas-filtro{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+    .monte-loja-chip{border:1px solid #4b5563;background:transparent;color:#e5e7eb;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+    .monte-loja-chip.ativo{background:#f97316;color:#111827;border-color:#f97316}
+    .monte-resultados{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+    .monte-resultado{display:flex;gap:10px;align-items:center;background:#fff;color:#111827;border-radius:14px;padding:8px}
+    .monte-resultado img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:#f8fafc;flex-shrink:0}
+    .monte-resultado-info{flex:1;min-width:0}
+    .monte-resultado-info strong{display:block;font-size:.85rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .monte-resultado-preco{font-weight:900;color:#ea580c}
+    .monte-resultado .monte-add-item{flex:0 0 auto;width:auto;padding:12px 16px}
+    .monte-sem-resultado{color:#9ca3af;margin:6px 0}
     @media (max-width:560px){.monte-grade{grid-template-columns:repeat(2,1fr)}.monte-prod img{height:105px}.monte-total strong{font-size:1.8rem}}
   </style>
   <meta property="og:title" content="Monte o seu — Drop de Ofertas Kynos">
@@ -74,17 +99,17 @@
   </div></header>
   <main class="monte-pagina">
     <p class="monte-tag">MONTE O SEU</p>
-    <h1>Monte sua casa<br>pagando menos 🏠</h1>
-    <p class="monte-sub-txt">Escolhe os cômodos, a gente já preenche com as ofertas do dia. Troca, remove, adiciona — o total atualiza na hora. #publi</p>
+    <h1>Monte sua casa<br>pagando menos</h1>
+    <p class="monte-sub-txt">Cômodo por cômodo, já preenchido com ofertas. Total na hora. #publi</p>
     <div class="monte-abas">
-      <span class="monte-aba">🏠 Monte sua casa</span>
-      <span class="monte-aba em-breve">🖥️ Monte seu PC · em breve</span>
+      <span class="monte-aba"><span data-icon="home"></span> Monte sua casa</span>
+      <span class="monte-aba em-breve"><span data-icon="monitor"></span> Monte seu PC · em breve</span>
     </div>
     <div id="monte-app"><p class="monte-erro">Carregando as ofertas…</p></div>
   </main>
   <div id="toast" class="toast" role="status"></div>
-  <script src="header-footer.js?v=20261224-polimento33"></script>
-  <script src="icons.js?v=20261224-polimento33"></script>
-  <script src="monte.js?v=20261224-monte1"></script>
+  <script src="header-footer.js?v=20261224-sememoji1"></script>
+  <script src="icons.js?v=20261224-sememoji1"></script>
+  <script src="monte.js?v=20261224-monte2"></script>
 </body>
 </html>

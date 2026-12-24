@@ -7,7 +7,7 @@
 
   var COMODOS = {
     quarto: {
-      nome: "Quarto", emoji: "🛏️",
+      nome: "Quarto", icone: "bed",
       itens: [
         { id: "cama", nome: "Cama / colchão", palavras: ["cama box", "colchao", "cama casal", "cama solteiro", "box casal"] },
         { id: "roupa-cama", nome: "Manta / edredom", palavras: ["manta", "edredom", "lencol", "cobertor", "jogo de cama"] },
@@ -18,7 +18,7 @@
       ]
     },
     sala: {
-      nome: "Sala", emoji: "🛋️",
+      nome: "Sala", icone: "sofa",
       itens: [
         { id: "sofa", nome: "Sofá", palavras: ["sofa", "poltrona"] },
         { id: "tv", nome: "TV", palavras: ["smart tv", "televisao", "tv 4k", "tv led"] },
@@ -29,7 +29,7 @@
       ]
     },
     cozinha: {
-      nome: "Cozinha", emoji: "🍳",
+      nome: "Cozinha", icone: "utensils",
       itens: [
         { id: "geladeira", nome: "Geladeira", palavras: ["geladeira", "refrigerador"] },
         { id: "fogao", nome: "Fogão / cooktop", palavras: ["fogao", "cooktop", "forno eletrico"] },
@@ -40,7 +40,7 @@
       ]
     },
     banheiro: {
-      nome: "Banheiro", emoji: "🚿",
+      nome: "Banheiro", icone: "shower",
       itens: [
         { id: "balanca", nome: "Balança", palavras: ["balanca"] },
         { id: "cabelo", nome: "Secador / escova", palavras: ["escova secadora", "secador de cabelo", "chapinha"] },
@@ -51,7 +51,7 @@
       ]
     },
     area: {
-      nome: "Área externa", emoji: "🌤️",
+      nome: "Área externa", icone: "sun",
       itens: [
         { id: "churrasqueira", nome: "Churrasqueira", palavras: ["churrasqueira"] },
         { id: "ventilador", nome: "Ventilador", palavras: ["ventilador", "climatizador"] },
@@ -62,7 +62,7 @@
       ]
     },
     lavanderia: {
-      nome: "Lavanderia", emoji: "🧺",
+      nome: "Lavanderia", icone: "washing",
       itens: [
         { id: "maquina", nome: "Máquina de lavar", palavras: ["maquina de lavar", "lava e seca", "lavadora"] },
         { id: "tanque", nome: "Tanque", palavras: ["tanque de lavar", "tanque"] },
@@ -120,6 +120,11 @@
   var moeda = function (v) { return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
   var LOJAS = { mercadolivre: "Mercado Livre", amazon: "Amazon", shopee: "Shopee", magalu: "Magalu", kabum: "KaBuM", pichau: "Pichau", terabyte: "TerabyteShop" };
   var CHAVE = "drop:monte-v1";
+  var icone = function (nome) { return window.icon ? window.icon(nome) : ""; };
+  function seloLoja(o) {
+    return '<span class="monte-loja ' + esc(o.loja || "") + '">' + icone("store") + esc(LOJAS[o.loja] || o.loja || "Loja") + "</span>";
+  }
+  var painel = { uid: null, item: null, busca: "", loja: "" };
   var ofertas = [], porId = {};
   var estado = null;
 
@@ -179,12 +184,12 @@
     if (!id || !porId[id]) {
       return '<div class="monte-item vazio"><div class="monte-item-nome">' + esc(item.nome) + '</div>' +
         '<p>Sem oferta no momento</p>' +
-        (alt.length ? '<button type="button" class="monte-btn" data-acao="preencher" data-uid="' + c.uid + '" data-item="' + item.id + '">Pegar sugestão</button>' : "") +
+        '<button type="button" class="monte-add-item" data-acao="abrir-painel" data-uid="' + c.uid + '" data-item="' + item.id + '">' + icone("plus") + " Adicionar</button>" +
         "</div>";
     }
     var o = porId[id], d = desconto(o);
     var opcoes = alt.map(function (a) {
-      return '<option value="' + esc(a.id) + '"' + (a.id === id ? " selected" : "") + ">" + esc(tituloCurto(a).slice(0, 42)) + " · " + moeda(a.preco) + "</option>";
+      return '<option value="' + esc(a.id) + '"' + (a.id === id ? " selected" : "") + ">" + esc(tituloCurto(a).slice(0, 36)) + " · " + moeda(a.preco) + " · " + esc(LOJAS[a.loja] || a.loja || "") + "</option>";
     }).join("");
     return '<div class="monte-item">' +
       '<div class="monte-item-nome">' + esc(item.nome) + "</div>" +
@@ -194,9 +199,9 @@
       "<strong>" + esc(tituloCurto(o)) + "</strong>" +
       (o.precoAntigo && o.precoAntigo > o.preco ? '<s>' + moeda(o.precoAntigo) + "</s>" : "") +
       '<span class="monte-preco">' + moeda(o.preco) + "</span>" +
-      '<small>' + esc(LOJAS[o.loja] || o.loja || "") + "</small></a>" +
-      (alt.length > 1 ? '<label class="monte-trocar">Trocar por<select data-acao="trocar" data-uid="' + c.uid + '" data-item="' + item.id + '">' + opcoes + "</select></label>" : "") +
-      '<button type="button" class="monte-remover" data-acao="remover-item" data-uid="' + c.uid + '" data-item="' + item.id + '">Remover</button>' +
+      "</a>" + seloLoja(o) +
+      (alt.length > 1 ? '<label class="monte-trocar">Trocar (todas as lojas)<select data-acao="trocar" data-uid="' + c.uid + '" data-item="' + item.id + '">' + opcoes + "</select></label>" : "") +
+      '<div class="monte-acao-item"><button type="button" class="monte-retirar" data-acao="remover-item" data-uid="' + c.uid + '" data-item="' + item.id + '">' + icone("trash") + " Retirar</button></div>" +
       "</div>";
   }
   function cardExtra(c, id) {
@@ -208,8 +213,8 @@
       (d ? '<span class="monte-off">-' + d + "%</span>" : "") +
       "<strong>" + esc(tituloCurto(o)) + "</strong>" +
       '<span class="monte-preco">' + moeda(o.preco) + "</span>" +
-      '<small>' + esc(LOJAS[o.loja] || o.loja || "") + "</small></a>" +
-      '<button type="button" class="monte-remover" data-acao="remover-extra" data-uid="' + c.uid + '" data-id="' + esc(id) + '">Remover</button></div>';
+      "</a>" + seloLoja(o) +
+      '<div class="monte-acao-item"><button type="button" class="monte-retirar" data-acao="remover-extra" data-uid="' + c.uid + '" data-id="' + esc(id) + '">' + icone("trash") + " Retirar</button></div></div>";
   }
   function poolExtras(c) {
     var dentro = {};
@@ -222,49 +227,91 @@
     });
     return pool.sort(function (a, b) { return desconto(b) - desconto(a); }).slice(0, 6);
   }
+
+  function resultadosPainel(c) {
+    var dentro = {};
+    itensDoComodo(c).forEach(function (o) { dentro[o.id] = true; });
+    var termo = normalizar(painel.busca);
+    var base;
+    if (termo) {
+      base = ofertas.filter(function (o) { return normalizar(o.titulo).indexOf(termo) !== -1 || normalizar(o.categoria).indexOf(termo) !== -1; });
+    } else if (painel.item) {
+      var item = COMODOS[c.tipo].itens.filter(function (i) { return i.id === painel.item; })[0];
+      base = item ? alternativas(ofertas, item) : [];
+      var resto = poolExtras(c).filter(function (o) { return base.indexOf(o) === -1; });
+      base = base.concat(resto);
+    } else {
+      base = poolExtras(c);
+      var outros = ofertas.filter(function (o) { return base.indexOf(o) === -1; })
+        .sort(function (a, b) { return desconto(b) - desconto(a); });
+      base = base.concat(outros);
+    }
+    return base.filter(function (o) {
+      return !dentro[o.id] && (!painel.loja || o.loja === painel.loja);
+    }).slice(0, 30);
+  }
+  function resultadosHTML(c) {
+    var lista = resultadosPainel(c);
+    if (!lista.length) return '<p class="monte-sem-resultado">Nada aqui. Tenta outro nome ou outra loja.</p>';
+    return lista.map(function (o) {
+      var d = desconto(o);
+      return '<div class="monte-resultado">' +
+        (o.imagem ? '<img src="' + esc(o.imagem) + '" alt="" loading="lazy">' : "") +
+        '<div class="monte-resultado-info"><strong>' + esc(tituloCurto(o)) + "</strong>" +
+        '<span class="monte-resultado-preco">' + moeda(o.preco) + "</span>" + (d ? " <s>" + moeda(o.precoAntigo) + "</s> -" + d + "%" : "") +
+        "<br>" + seloLoja(o) + "</div>" +
+        '<button type="button" class="monte-add-item" data-acao="add-painel" data-uid="' + c.uid + '" data-id="' + esc(o.id) + '">' + icone("plus") + " Adicionar</button></div>";
+    }).join("");
+  }
+  function painelHTML(c) {
+    var lojas = ["", "mercadolivre", "shopee", "amazon", "magalu", "kabum", "pichau", "terabyte"]
+      .filter(function (l) { return !l || ofertas.some(function (o) { return o.loja === l; }); });
+    return '<div class="monte-painel"><h3>' + icone("plus") + " Adicionar ao " + esc(COMODOS[c.tipo].nome.toLowerCase()) + " — todas as lojas</h3>" +
+      '<input class="monte-busca" type="search" placeholder="Buscar qualquer oferta do site..." value="' + esc(painel.busca) + '" data-busca-painel="' + c.uid + '" aria-label="Buscar oferta pra adicionar">' +
+      '<div class="monte-lojas-filtro">' + lojas.map(function (l) {
+        return '<button type="button" class="monte-loja-chip' + (painel.loja === l ? " ativo" : "") + '" data-acao="loja-painel" data-uid="' + c.uid + '" data-loja="' + l + '">' + (l ? esc(LOJAS[l]) : "Todas as lojas") + "</button>";
+      }).join("") + "</div>" +
+      '<div class="monte-resultados" data-resultados="' + c.uid + '">' + resultadosHTML(c) + "</div></div>";
+  }
   function render() {
     var raiz = document.getElementById("monte-app");
     if (!raiz) return;
     var t = totais();
     var html = '<div class="monte-add"><span>Adicionar cômodo:</span>' +
       Object.keys(COMODOS).map(function (tipo) {
-        return '<button type="button" class="monte-chip" data-acao="add-comodo" data-tipo="' + tipo + '">' + COMODOS[tipo].emoji + " " + COMODOS[tipo].nome + "</button>";
+        return '<button type="button" class="monte-chip" data-acao="add-comodo" data-tipo="' + tipo + '">' + icone("plus") + " " + icone(COMODOS[tipo].icone) + " " + COMODOS[tipo].nome + "</button>";
       }).join("") + "</div>";
     estado.comodos.forEach(function (c) {
       var lista = itensDoComodo(c);
       var sub = lista.reduce(function (s, o) { return s + o.preco; }, 0);
-      html += '<section class="monte-comodo"><header><h2>' + COMODOS[c.tipo].emoji + " " + COMODOS[c.tipo].nome + "</h2>" +
+      html += '<section class="monte-comodo"><header><h2>' + icone(COMODOS[c.tipo].icone) + " " + COMODOS[c.tipo].nome + "</h2>" +
         '<span class="monte-sub">' + (lista.length ? moeda(sub) : "sem itens") + "</span>" +
-        '<button type="button" class="monte-remover" data-acao="remover-comodo" data-uid="' + c.uid + '">Remover cômodo</button></header>' +
+        '<button type="button" class="monte-remover" data-acao="remover-comodo" data-uid="' + c.uid + '">' + icone("trash") + " Remover cômodo</button></header>" +
         '<div class="monte-grade">' +
         COMODOS[c.tipo].itens.map(function (item) { return cardItem(c, item); }).join("") +
         c.extras.map(function (id) { return cardExtra(c, id); }).join("") +
         "</div>";
-      var pool = poolExtras(c);
-      if (pool.length) {
-        html += '<div class="monte-extras"><span>Adicionar ao ' + COMODOS[c.tipo].nome.toLowerCase() + ":</span>" +
-          pool.map(function (o) {
-            return '<button type="button" class="monte-chip" data-acao="add-extra" data-uid="' + c.uid + '" data-id="' + esc(o.id) + '">+ ' + esc(tituloCurto(o).slice(0, 30)) + " · " + moeda(o.preco) + "</button>";
-          }).join("") + "</div>";
-      }
+      html += '<div class="monte-extras"><button type="button" class="monte-add-item" style="width:auto;padding:14px 22px" data-acao="abrir-painel" data-uid="' + c.uid + '">' +
+        icone("plus") + " Adicionar item (todas as lojas)</button></div>";
+      if (painel.uid === c.uid) html += painelHTML(c);
       html += "</section>";
     });
     html += '<section class="monte-total"><div><span>Total estimado (' + t.n + (t.n === 1 ? " item" : " itens") + ')</span><strong>' + moeda(t.total) + "</strong>" +
-      (t.economia > 0 ? '<small>Você economiza ' + moeda(t.economia) + " vs preço antigo</small>" : "") + "</div>" +
+      (t.economia > 0 ? '<small>Economia: ' + moeda(t.economia) + " vs preço antigo</small>" : "") + "</div>" +
       '<div class="monte-acoes"><button type="button" class="monte-btn grande" data-acao="compartilhar">Compartilhar lista</button>' +
       '<button type="button" class="monte-btn grande sec" data-acao="copiar">Copiar lista</button>' +
       '<button type="button" class="monte-remover" data-acao="recomecar">Recomeçar</button></div>' +
-      '<p class="monte-nota">Preço pode mudar na loja — confira antes de fechar. Links de afiliado. #publi</p></section>';
+      '<p class="monte-nota">Preço pode mudar na loja. Links de afiliado. #publi</p></section>';
     raiz.innerHTML = html;
     salvar();
   }
   function textoLista() {
     var t = totais();
-    var linhas = ["🏠 Minha casa no Drop de Ofertas Kynos", ""];
+    var linhas = ["Minha casa no Drop de Ofertas Kynos", ""];
     estado.comodos.forEach(function (c) {
       var lista = itensDoComodo(c);
       if (!lista.length) return;
-      linhas.push(COMODOS[c.tipo].emoji + " " + COMODOS[c.tipo].nome);
+      linhas.push(COMODOS[c.tipo].nome + ":");
       lista.forEach(function (o) { linhas.push("• " + tituloCurto(o) + " — " + moeda(o.preco) + "\n  " + o.link); });
       linhas.push("");
     });
@@ -289,6 +336,16 @@
       var alt = alternativas(ofertas, item).filter(function (o) { return !usados[o.id]; });
       comodo.itens[item.id] = alt.length ? alt[0].id : null;
     }
+    else if (acao === "abrir-painel" && comodo) {
+      if (painel.uid === comodo.uid && painel.item === (b.dataset.item || null)) { painel.uid = null; painel.item = null; }
+      else { painel.uid = comodo.uid; painel.item = b.dataset.item || null; painel.busca = ""; painel.loja = ""; }
+    }
+    else if (acao === "loja-painel" && comodo) { painel.loja = b.dataset.loja || ""; }
+    else if (acao === "add-painel" && comodo) {
+      if (painel.item && COMODOS[comodo.tipo].itens.some(function (i) { return i.id === painel.item; })) comodo.itens[painel.item] = b.dataset.id;
+      else if (comodo.extras.indexOf(b.dataset.id) === -1) comodo.extras.push(b.dataset.id);
+      toast("Item adicionado!");
+    }
     else if (acao === "add-extra" && comodo) comodo.extras.push(b.dataset.id);
     else if (acao === "remover-extra" && comodo) comodo.extras = comodo.extras.filter(function (id) { return id !== b.dataset.id; });
     else if (acao === "recomecar") { try { localStorage.removeItem(CHAVE); } catch (err) {} estado = carregar(); }
@@ -304,6 +361,13 @@
     } else return;
     if (!estado.comodos.length) { var u = {}; estado.comodos = [novoComodo("quarto", u)]; }
     render();
+  });
+  document.addEventListener("input", function (e) {
+    var inp = e.target.closest("[data-busca-painel]"); if (!inp || !estado) return;
+    painel.busca = inp.value;
+    var comodo = estado.comodos.filter(function (c) { return c.uid === inp.dataset.buscaPainel; })[0];
+    var caixa = document.querySelector('[data-resultados="' + inp.dataset.buscaPainel + '"]');
+    if (comodo && caixa) caixa.innerHTML = resultadosHTML(comodo);
   });
   document.addEventListener("change", function (e) {
     var s = e.target.closest('select[data-acao="trocar"]'); if (!s || !estado) return;

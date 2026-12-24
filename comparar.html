@@ -96,8 +96,8 @@
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261224-polimento33"></script>
-  <script src="icons.js?v=20261224-polimento33"></script>
+  <script src="header-footer.js?v=20261224-sememoji1"></script>
+  <script src="icons.js?v=20261224-sememoji1"></script>
   <script src="supabase-config.js?v=20261224-polimento33"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -169,7 +169,7 @@
       const cap=t.match(/(\d+(?:[.,]\d+)?)\s*(?:l|litros)\b/i); add("capacidade",cap?cap[1]+"L":"");
       return Object.entries(a).filter(([,v])=>v!=null&&v!=="").map(([k,v])=>({k,v:String(v),n:parseFloat(String(v).replace(",","."))||0}));
     }
-    const estrelas=(o)=>o.avaliacao?`<span class="estrelas">★ ${String(o.avaliacao).replace(".",",")}</span>${o.avaliacoes?` <span class="mini">(${Number(o.avaliacoes).toLocaleString("pt-BR")})</span>`:""}`:"";
+    const estrelas=(o)=>o.avaliacao?`<span class="estrelas">${icon("star")} ${String(o.avaliacao).replace(".",",")}</span>${o.avaliacoes?` <span class="mini">(${Number(o.avaliacoes).toLocaleString("pt-BR")})</span>`:""}`:"";
     function opcaoHTML(o, menor) {
       const d = desconto(o); const hist = menorPreco30d(o); const specs=specsDe(o);
       const imgs=o.imagens&&o.imagens.length?o.imagens:(o.imagem?[o.imagem]:[]);
