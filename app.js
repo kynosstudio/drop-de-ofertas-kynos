@@ -466,6 +466,56 @@ function secaoRelacionada(excluir){
   return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Relacionado ao que você pesquisou</h2><span class="secao-sub">${esc(rotulo)}</span></div><div class="fileira">${lista.map(cardHTML).join("")}</div></section>`;
 }
 
+/* Blocos grandes estilo vitrine (Natal / Ofertas do dia): card inteiro
+   clicavel, imagem grande, selo %OFF e preco na cara. So dado real. */
+function blocoCardHTML(o) {
+  const d = desconto(o);
+  return `<a class="bloco-card" href="${esc(o.link)}" target="_blank" rel="noopener sponsored" aria-label="${esc(o.titulo)}">
+    <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off">-${d}%</span>` : ""}</span>
+    <span class="bloco-titulo">${esc(o.titulo)}</span>
+    ${o.precoAntigo && d ? `<span class="bloco-antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}
+    <span class="bloco-preco">${moeda(o.preco)}</span>
+    <span class="bloco-loja">${esc(lojaDe(o).nome)}</span>
+  </a>`;
+}
+const CATS_PRESENTE = new Set(["Beleza", "Roupas", "Brinquedos", "Esporte", "Casa", "Casa Tech", "Áudio", "Periféricos", "Games", "Celulares", "Monitores"]);
+function selecionarNatal(validas, excluir) {
+  const pontuar = (o) => desconto(o)
+    + (CATS_PRESENTE.has(o.categoria) ? 25 : 0)
+    + (/perfume|presente|kit|mochila|vestido|escova|manta|fone|headset|smart tv|monitor|air fryer|fritadeira|brinquedo|lego|pel[úu]cia|smartwatch|echo|alexa/i.test(o.titulo) ? 20 : 0)
+    + (o.preco <= 150 ? 12 : o.preco <= 300 ? 8 : o.preco <= 600 ? 4 : 0);
+  const ordenadas = validas.filter((o) => !excluir.has(o.id))
+    .sort((a, b) => pontuar(b) - pontuar(a) || desconto(b) - desconto(a));
+  const escolhidas = [], porCat = {};
+  for (const o of ordenadas) {
+    if (escolhidas.length >= 4) break;
+    if ((porCat[o.categoria] || 0) >= 2) continue;
+    porCat[o.categoria] = (porCat[o.categoria] || 0) + 1;
+    escolhidas.push(o);
+  }
+  for (const o of ordenadas) {
+    if (escolhidas.length >= 4) break;
+    if (!escolhidas.includes(o)) escolhidas.push(o);
+  }
+  return escolhidas;
+}
+function blocosDestaqueHTML(natal, dia) {
+  if (!natal.length && !dia.length) return "";
+  return `<div class="blocos-destaque">
+    ${natal.length ? `<section class="bloco bloco-natal" aria-label="Ofertas de Natal">
+      <span class="bloco-luzes" aria-hidden="true"></span>
+      <div class="bloco-head"><h2>🎄 Ofertas de Natal <span>pra você</span></h2><p>Presente bom sem estourar o bolso</p></div>
+      <div class="bloco-grade">${natal.map(blocoCardHTML).join("")}</div>
+      <a class="bloco-mais" href="${urlV("guia.html")}">Presente por orçamento ›</a>
+    </section>` : ""}
+    ${dia.length ? `<section class="bloco bloco-dia" aria-label="Ofertas do dia">
+      <div class="bloco-head"><h2>🔥 Ofertas do dia</h2><p>Maiores descontos de hoje</p></div>
+      <div class="bloco-grade">${dia.map(blocoCardHTML).join("")}</div>
+      <button class="bloco-mais" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>
+    </section>` : ""}
+  </div>`;
+}
+
 function renderFeed() {
   document.body.classList.toggle("filtrando", filtrando());
   const ach = $("#achadinhos-lojas"); if (ach && ach.innerHTML) ach.hidden = filtrando(); const alta=$("#em-alta"); if(alta&&alta.innerHTML) alta.hidden=filtrando();
@@ -512,23 +562,21 @@ function renderFeed() {
     return;
   }
 
-  /* vitrine na ordem estilo Mercado Livre:
-     Ofertas do dia -> Categorias -> Cupons -> seções por categoria */
+  /* vitrine: blocos Natal + Ofertas do dia -> Categorias -> Cupons ->
+     seções por categoria com TODAS as ofertas validas da categoria */
   let html = "";
-  const vistosDia = new Set();
+  const vistos = new Set();
   const distintos = ordenarLista(ofertas).filter((o) => {
-    const k = (o.link || "") + "|" + o.titulo.toLowerCase();
-    if (vistosDia.has(k) || vistosDia.has(o.titulo.toLowerCase())) return false;
-    vistosDia.add(k); vistosDia.add(o.titulo.toLowerCase()); return true;
+    const k = o.link && o.link !== "#" ? "l:" + o.link : "i:" + o.id;
+    if (vistos.has(k)) return false;
+    vistos.add(k); return true;
   });
-  const destaques = distintos.filter((o) => o.destaque || desconto(o) >= 30);
-  const ofertasDoDia = [...destaques, ...distintos.filter((o) => !destaques.includes(o))].slice(0, 10);
-  if (ofertasDoDia.length) {
-html += `<section class="secao secao-dia"><div class="secao-head"><h2>Ofertas do dia</h2>
-      <button class="link-btn" data-ver-tudo type="button">Mostrar todas as ofertas</button></div>
-      <div class="grade-dia">${ofertasDoDia.map(cardHTML).join("")}</div></section>`;
-    html += secaoRelacionada(new Set(ofertasDoDia.map((o) => o.id)));
-  }
+  const validas = distintos.filter((o) => o.status !== "invalida" && o.status !== "expirada");
+  const comFoto = validas.filter((o) => o.imagem && o.preco !== null && o.link && o.link !== "#");
+  const ofertasDoDia = [...comFoto].sort((a, b) => desconto(b) - desconto(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
+  const ofertasNatal = selecionarNatal(comFoto, new Set(ofertasDoDia.map((o) => o.id)));
+  html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
+  html += secaoRelacionada(new Set([...ofertasDoDia, ...ofertasNatal].map((o) => o.id)));
   html += `<section class="secao"><div class="secao-head"><h2>Categorias</h2></div>
     <div class="cat-tiles">${tilesCategorias()}</div></section>`;
   const cuponsAtivos = cupons.filter((c) => c.status !== "expirado");
@@ -540,10 +588,13 @@ html += `<section class="secao secao-dia"><div class="secao-head"><h2>Ofertas do
         ${(c.linkAtivar || c.link) ? `<a href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar cupom ›</a>` : ""}
       </div>`).join("")}</div></section>`;
   }
-  const jaMostradas = new Set(ofertasDoDia.map((o) => o.id));
-  const cats = [...new Set(ofertas.map((o) => o.categoria))];
+  /* toda oferta valida aparece na sua categoria, mesmo se ja esta
+     num bloco de destaque la em cima */
+  const catsPresentes = [...new Set(validas.map((o) => o.categoria))];
+  const cats = [...CATEGORIAS_BASE.filter((c) => catsPresentes.includes(c)),
+    ...catsPresentes.filter((c) => !CATEGORIAS_BASE.includes(c)).sort((a, b) => a.localeCompare(b, "pt-BR"))];
   for (const cat of cats) {
-    const daCat = ordenarLista(ofertas.filter((o) => o.categoria === cat && !jaMostradas.has(o.id)));
+    const daCat = ordenarLista(validas.filter((o) => o.categoria === cat));
     if (!daCat.length) continue;
     html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)}</h2>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
@@ -568,7 +619,8 @@ html += `<section class="secao secao-dia"><div class="secao-head"><h2>Ofertas do
   ligarCards(feed);
 }
 function tilesCategorias() {
-  const com = CATEGORIAS_BASE.map((c) => [c, ofertas.filter((o) => o.categoria === c && o.status !== "invalida" && o.status !== "expirada").length]);
+  const extras = [...new Set(ofertas.map((o) => o.categoria))].filter((c) => c && !CATEGORIAS_BASE.includes(c));
+  const com = [...CATEGORIAS_BASE, ...extras].map((c) => [c, ofertas.filter((o) => o.categoria === c && o.status !== "invalida" && o.status !== "expirada").length]);
   const cheias = com.filter(([, n]) => n > 0), vazias = com.filter(([, n]) => !n);
   return [...cheias, ...vazias].map(([c, n]) =>
     `<button class="cat-tile${n ? "" : " vazia"}" data-cat-tile="${esc(c)}" type="button" ${n ? "" : 'aria-label="' + esc(c) + ' (em breve)"'}><span>${icon(ICONE_CATEGORIA[c] || "bag")}</span>${esc(c)}<small>${n ? n + (n === 1 ? " oferta" : " ofertas") : "em breve"}</small></button>`).join("");
