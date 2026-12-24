@@ -2083,3 +2083,88 @@ input[type="search"],input[type="text"],select{font-size:16px}/* evita zoom auto
 
 /* icone de categoria na catnav e so do mobile; desktop como antes */
 @media(min-width:641px){.catnav button:not(.cat-todas) .cat-icone{display:none}}
+
+/* ===== anti-AI-slop na home (24/12): linguagem de loja real
+   (KaBuM/Pichau/Buscape). Cor solida, sem gradiente decorativo,
+   raio curto, sem sombra teatral, sem enfeite sazonal, poucos
+   selos. Foto e preco mandam; um elemento de marca por tela
+   (a linha laranja do topo). So body.home-ml (index). ===== */
+body.home-ml{animation:none}
+body.home-ml .guirlanda-real,body.home-ml .papai-noel,body.home-ml .luzinha,
+body.home-ml .bloco-luzes{display:none!important}
+body.home-ml .bloco-natal::after{content:none!important}
+
+/* topo: grafite solido, uma linha laranja e acabou */
+body.home-ml .topbar{background:var(--grafite);border-bottom:2px solid var(--laranja);box-shadow:none}
+body.home-ml .mainnav,body.home-ml .catnav{background:var(--grafite2);box-shadow:none}
+body.home-ml .search{border-radius:6px;box-shadow:none;border:1px solid var(--borda)}
+body.home-ml .search:focus-within{box-shadow:none;border-color:var(--laranja)}
+body.home-ml .mainnav-link,body.home-ml .catnav button{border-radius:6px;box-shadow:none}
+body.home-ml .mainnav-link.ativa,body.home-ml .catnav button.ativa,
+body.home-ml .catnav button.ativa{background:var(--laranja2);color:#fff;box-shadow:none;transform:none}
+
+/* faixas: fina e reta, sem gradiente nem selo generico */
+body.home-ml .faixa-aviso{background:var(--grafite2);border-bottom:1px solid var(--borda);
+  color:var(--texto);font-weight:600;padding:8px 16px}
+body.home-ml .faixa-aviso:hover{filter:none;text-decoration:underline}
+body.home-ml .confianca-strip{display:none!important}
+body.home-ml .cupom-banner-in{background:var(--superficie);border:1px solid var(--borda);
+  border-left:3px solid var(--laranja);border-radius:8px;box-shadow:none;animation:none;color:var(--texto)}
+body.home-ml .em-alta>button,body.home-ml .chips-rapidos button,body.home-ml .chip{
+  background:var(--superficie);border:1px solid var(--borda);border-radius:6px;box-shadow:none}
+body.home-ml .circulo-loja{box-shadow:none;border:1px solid var(--borda)}
+
+/* blocos Natal/Dia: painel solido igual pros dois, titulo direto */
+body.home-ml .bloco,body.home-ml .bloco-natal,body.home-ml .bloco-dia{
+  background:var(--superficie);border:1px solid var(--borda);border-radius:10px;box-shadow:none}
+body.home-ml .bloco-head h2{font-size:1.3rem;font-weight:800;color:var(--texto)}
+body.home-ml .bloco-head h2 span{display:inline;color:var(--laranja)}
+body.home-ml .bloco-head p{display:none}
+body.home-ml .bloco-card{background:#fff;border:1px solid #e7e5e4;border-radius:8px;
+  box-shadow:none;animation:none;transition:border-color .15s ease}
+body.home-ml .bloco-card:hover{transform:none;box-shadow:none;border-color:var(--laranja)}
+body.home-ml .bloco-img{border-radius:6px}
+body.home-ml .bloco-off,body.home-ml .bloco-natal .bloco-off{background:#c81e1e;
+  border-radius:4px;box-shadow:none}
+body.home-ml .bloco-mais{background:transparent;border:1px solid var(--borda);
+  color:var(--texto);border-radius:6px;font-weight:700}
+body.home-ml .bloco-mais:hover{background:var(--superficie2)}
+
+/* secoes: titulo curto, sem subtitulo generico */
+body.home-ml .secao-head h2{font-size:1.3rem;font-weight:800}
+body.home-ml .secao-sub{display:none}
+body.home-ml .cat-tile{border:1px solid var(--borda);border-radius:8px;box-shadow:none}
+body.home-ml .cat-tile:hover{transform:none;box-shadow:none;border-color:var(--laranja)}
+
+/* card de produto: foto, titulo, preco. Selo so %OFF (+ numero util) */
+body.home-ml .card{border:1px solid var(--borda);border-radius:8px;box-shadow:none;animation:none;
+  transition:border-color .15s ease}
+body.home-ml .card:hover{transform:none;box-shadow:none;border-color:var(--laranja)}
+body.home-ml .veredito-preco,body.home-ml .conferido-hoje,body.home-ml .mini-grafico,
+body.home-ml .historico-preco{display:none!important}
+body.home-ml .off-ml,body.home-ml .selo-numero{border-radius:4px;box-shadow:none}
+body.home-ml .fav-btn{box-shadow:none;border:1px solid var(--borda)}
+body.home-ml .btn-oferta,body.home-ml .btn-laranja{background:var(--laranja2);
+  border-radius:6px;box-shadow:none}
+body.home-ml .btn-oferta:hover,body.home-ml .btn-laranja:hover{transform:none;box-shadow:none;filter:brightness(1.07)}
+body.home-ml .btn-sec{border-radius:6px;box-shadow:none}
+body.home-ml .btn-sec:hover{transform:none;box-shadow:none}
+
+/* laterais e caixas: reta e solida */
+body.home-ml .sidebar,body.home-ml .toolbar,body.home-ml .how,body.home-ml .dif-card,
+body.home-ml .vazio,body.home-ml .cupom-box{border:1px solid var(--borda);border-radius:8px;box-shadow:none;animation:none}
+body.home-ml .dif-card:hover{transform:none;box-shadow:none;border-color:var(--laranja)}
+body.home-ml .anuncio-card{background:var(--superficie);border:1px solid var(--borda);
+  border-radius:8px;box-shadow:none;animation:none}
+
+/* mobile: mesmo desenho, chip ativo solido sem brilho */
+@media(max-width:640px){
+  body.home-ml .mainnav-link,body.home-ml .catnav button,body.home-ml .home-ml .catnav button{
+    border-radius:6px;background:var(--superficie);border:1px solid var(--borda)}
+  body.home-ml .mainnav-link.ativa,body.home-ml .catnav button.ativa{
+    background:var(--laranja2);border-color:var(--laranja2);box-shadow:none}
+  body.home-ml .bloco{border-radius:10px;padding:12px 10px 10px}
+  body.home-ml .bloco-head h2{font-size:1.05rem}
+  body.home-ml .cupom-banner-in{border-radius:8px}
+  body.home-ml .ordenar select{border-radius:6px}
+}
