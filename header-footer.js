@@ -96,7 +96,7 @@
   const canal = "https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26";
   const insta = "https://www.instagram.com/promoskynos/";
   const youtube = "https://www.youtube.com/@promoskynos";
-  const tiktok = "https://www.tiktok.com/@ofertas.kynos";
+  const tiktok = "https://www.tiktok.com/@kynos680";
   const link = (href, icone, texto, extra = "") =>
     `<a class="mainnav-link${pagina === href ? " ativa" : ""}" href="${urlV(href)}"><span data-icon="${icone}"></span>${texto}${extra}</a>`;
   const favs = (() => { try { return JSON.parse(localStorage.getItem("drop:favoritos") || "[]").length; } catch { return 0; } })();
@@ -175,7 +175,7 @@
         <a href="${urlV("index.html?cat=Brinquedos")}">Brinquedos</a></nav>
       <nav class="rodape-col" aria-label="Sobre"><h3>O Drop</h3>
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
-        <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @ofertas.kynos</a></nav>
+        <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a></nav>
     </div>
     <div class="wrap rodape-fim"><span>Preço pode mudar na loja — confira antes de fechar. Links de afiliado identificados. #publi</span><a href="${urlV("tracker.html")}">Área da equipe</a></div>`;
   const footerAntigo = document.querySelector("footer");
