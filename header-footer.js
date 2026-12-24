@@ -122,6 +122,7 @@
         <a class="top-btn" id="btn-favoritos" href="${urlV("index.html#favoritos")}"><span data-icon="heart"></span> <span>Favoritos</span> <b id="fav-count">${favs}</b></a>
         <a class="top-btn insta" href="${insta}" target="_blank" rel="noopener" aria-label="Instagram @promoskynos"><span data-icon="instagram"></span> <span>@promoskynos</span></a>
         <a class="top-btn whats" href="${canal}" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
+        <button class="btn-baixar-app" id="btn-baixar-app" type="button" aria-label="Baixar o aplicativo Ofertas Kynos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Baixar app</button>
       </nav>
     </div>
     <nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in">
@@ -150,6 +151,37 @@
       const novo = document.documentElement.dataset.tema === "claro" ? "escuro" : "claro";
       try { localStorage.setItem("drop:tema", novo); } catch (e) {}
       aplicar(novo);
+    });
+  })();
+
+
+  /* ---------- baixar app (PWA Ofertas Kynos) ---------- */
+  (function baixarApp() {
+    const btn = header.querySelector("#btn-baixar-app");
+    if (!btn) return;
+    if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) { btn.remove(); return; }
+    let promptInstalar = null;
+    addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); promptInstalar = e; });
+    addEventListener("appinstalled", () => { promptInstalar = null; btn.remove(); });
+    btn.addEventListener("click", async () => {
+      if (promptInstalar) {
+        promptInstalar.prompt();
+        try { await promptInstalar.userChoice; } catch (e) {}
+        promptInstalar = null;
+        return;
+      }
+      document.querySelector(".instalar-ajuda")?.remove();
+      const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const caixa = document.createElement("div");
+      caixa.className = "instalar-ajuda";
+      caixa.setAttribute("role", "dialog");
+      caixa.innerHTML = "<strong>Baixar o app Ofertas Kynos</strong>" +
+        (ios
+          ? "No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início."
+          : "No menu do navegador, toque em Instalar aplicativo ou Adicionar à tela inicial.") +
+        '<br><button type="button">Entendi</button>';
+      caixa.querySelector("button").addEventListener("click", () => caixa.remove());
+      document.body.appendChild(caixa);
     });
   })();
 
