@@ -26,7 +26,9 @@
       "atributos": {
         "armazenamento": "1TB"
       },
-      "preco": null,
+      "preco": 13999,
+      "precoAntigo": 17999,
+      "desconto": 22,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_653695-MLA104541114261_012026-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_653695-MLA104541114261_012026-F.jpg",
@@ -39,8 +41,7 @@
       "status": "valida",
       "ultimaVerificacao": "2026-12-24T19:22:13.339Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T19:22:13.339Z",
-      "revisao": true
+      "criadoEm": "2026-12-24T19:22:13.339Z"
     },
     {
       "id": "copo-termico-grande-1200ml-com-alca-e-canudo-em-aco-inoxidav-2026-12-24",
