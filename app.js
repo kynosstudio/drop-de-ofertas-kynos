@@ -94,6 +94,30 @@ function desconto(o) {
   return Math.round((1 - o.preco / o.precoAntigo) * 100);
 }
 
+/* Numeracao do dia: ordem estavel por maior desconto (ofertas do dia = 1..4).
+   Busca aceita "12", "nº 12" ou "#12". */
+function numerarOfertas() {
+  [...ofertas].filter((o) => ofertaAtiva(o) && o.preco !== null)
+    .sort((a, b) => desconto(b) - desconto(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12) || String(a.id).localeCompare(String(b.id)))
+    .forEach((o, i) => { o.numero = i + 1; });
+}
+function numeroBuscado() {
+  const m = semAcento(estado.busca).trim().match(/^(?:n[oº°.]?\s*|#\s*)?(\d{1,3})$/);
+  return m ? Number(m[1]) : null;
+}
+function conferidoHoje(o) {
+  if (!o.ultimaVerificacao) return false;
+  const d = new Date(o.ultimaVerificacao); if (!Number.isFinite(d.getTime())) return false;
+  const hoje = new Date();
+  return d.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) === hoje.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+}
+function menorPrecoJaVisto(o) {
+  const pts = (o.historicoPreco || []).map((h) => Number(h?.preco ?? h?.valor)).filter((v) => v > 0);
+  if (pts.length < 2 || o.preco == null) return null;
+  const min = Math.min(...pts);
+  return o.preco <= min ? min : null;
+}
+
 /* ---------- validade / urgencia ----------
    Campo no ofertas.json: "validade": "2026-12-24T23:59:00-03:00" (ISO).
    Tambem aceita expiraEm/expira_em. Sem o campo = sem prazo, nada muda.
@@ -197,6 +221,8 @@ function normalizar(o) {
     cupom: o.cupom || null,
     validade: o.validade || o.expira_em || o.expiraEm || "",
     historicoPreco: o.historicoPreco || o.historico_preco || [],
+    ultimaVerificacao: o.ultimaVerificacao || o.ultima_verificacao || o.verificadoEm || "",
+    numero: null,
   };
 }
 function atributosDaOferta(o) {
@@ -217,6 +243,8 @@ function nomeAtributo(chave) {
 const semAcento = (t) => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 /* 2 = termo é o produto (título começa com ele ou é a categoria); 1 = só aparece no meio (parecido); 0 = nada */
 function relevanciaBusca(o) {
+  const nb = numeroBuscado();
+  if (nb !== null) return o.numero === nb ? 2 : 0;
   const termos = semAcento(estado.busca).split(/\s+/).filter(Boolean);
   if (!termos.length) return 2;
   const titulo = semAcento(o.titulo), cat = semAcento(o.categoria);
@@ -358,6 +386,7 @@ function cardHTML(o) {
   const attrs = Object.entries(atributosDaOferta(o)).map(([k, v]) => rotuloAtributo(k, v)).join(" · ");
   return `<article class="card" data-categoria="${esc(o.categoria)}">
     <button class="fav-btn ${fav ? "ativo" : ""}" data-fav="${esc(o.id)}" type="button" aria-label="Favoritar">${icon(fav ? "heart-fill" : "heart")}</button>
+    ${o.numero ? `<span class="selo-numero" title="Busque por este número">nº ${o.numero}</span>` : ""}
     ${galeriaHTML(o)}
     <div class="card-body">
       <a class="card-titulo" href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><h3>${esc(o.titulo)}</h3></a>
@@ -370,7 +399,8 @@ function cardHTML(o) {
       ${o.freteGratis ? `<div class="frete">Frete grátis</div>` : ""}
       ${seloValidadeHTML(o)}
       ${d >= 40 ? `<div class="veredito-preco forte">${icon("flame")} Preço forte: -${d}%</div>` : d >= 20 ? `<div class="veredito-preco">${icon("chart")} Desconto de ${d}%</div>` : ""}
-      ${menorPreco30d(o) !== null && o.preco != null && menorPreco30d(o) < o.preco ? `<div class="historico-preco">${icon("chart")} Menor preço em 30 dias: <strong>${moeda(menorPreco30d(o))}</strong></div>` : ""}
+      ${menorPrecoJaVisto(o) !== null ? `<div class="menor-visto">${icon("chart")} Menor preço que já vimos</div>` : menorPreco30d(o) !== null && o.preco != null && menorPreco30d(o) < o.preco ? `<div class="historico-preco">${icon("chart")} Menor preço em 30 dias: <strong>${moeda(menorPreco30d(o))}</strong></div>` : ""}
+      ${conferidoHoje(o) ? `<div class="conferido-hoje">${icon("check")} Preço conferido hoje</div>` : ""}
       ${miniGrafico(o)}
       ${fav && quedaFavorito(o) > 0 ? `<div class="queda-fav">Baixou ${moeda(quedaFavorito(o))} desde que tu salvou</div>` : ""}
       ${o.cupom ? `<div class="cupom-card">${icon("ticket")} ${esc(o.cupom.descricao || ("Cupom " + o.cupom.codigo))}${o.cupom.codigo ? ` <button type="button" class="cupom-codigo" data-cupom="${esc(o.cupom.codigo)}">${esc(o.cupom.codigo)} ${icon('copy')}</button>` : ""}</div>` : ""}
@@ -418,7 +448,12 @@ function ligarCards(raiz) {
   raiz.querySelectorAll("[data-comparar]").forEach((b) => b.addEventListener("click", () => abrirComparacao(b.dataset.comparar)));
   raiz.querySelectorAll("[data-compartilhar]").forEach((b) => b.addEventListener("click", async () => {
     const o = ofertas.find((x) => x.id === b.dataset.compartilhar); if (!o) return;
-    const texto = "🔥 " + o.titulo + (o.preco != null ? " por " + moeda(o.preco) : "") + " no Drop de Ofertas #publi";
+    const d = desconto(o);
+    const texto = (o.numero ? "Oferta nº " + o.numero + " — " : "") + o.titulo
+      + (o.precoAntigo && d ? " de " + moeda(o.precoAntigo) : "")
+      + (o.preco != null ? " por " + moeda(o.preco) + (d ? " (" + d + "% OFF)" : "") : "")
+      + (o.cupom?.codigo ? " com cupom " + o.cupom.codigo : "")
+      + " no Drop de Ofertas Kynos #publi";
     if (navigator.share) { try { await navigator.share({ title: o.titulo, text: texto, url: o.link }); return; } catch {} }
     const escolha = prompt("Compartilhar: digite 1 WhatsApp, 2 Telegram, 3 copiar link", "1");
     if (escolha === "1") window.open("https://wa.me/?text=" + encodeURIComponent(texto + "\n" + o.link), "_blank");
@@ -540,6 +575,7 @@ function secaoRelacionada(excluir){
 function blocoCardHTML(o) {
   const d = desconto(o);
   return `<a class="bloco-card" href="${esc(o.link)}" target="_blank" rel="noopener sponsored" aria-label="${esc(o.titulo)}">
+    ${o.numero ? `<span class="selo-numero bloco-numero">nº ${o.numero}</span>` : ""}
     <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off">-${d}%</span>` : ""}</span>
     <span class="bloco-titulo">${esc(o.titulo)}</span>
     ${o.precoAntigo && d ? `<span class="bloco-antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}
@@ -654,6 +690,13 @@ function renderFeed() {
       <div class="fileira">${terminaLogo.map(cardHTML).join("")}</div></section>`;
   }
   html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
+  const ate50 = validas.filter((o) => o.preco !== null && o.preco <= 50)
+    .sort((a, b) => desconto(b) - desconto(a) || a.preco - b.preco).slice(0, 12);
+  if (ate50.length >= 2) {
+    html += `<section class="secao" aria-label="Achados por até 50 reais">
+      <div class="secao-head"><h2>${icon("wallet")} Achados por até R$ 50</h2><span class="secao-sub">${ate50.length} ofertas</span></div>
+      <div class="fileira">${ate50.map(cardHTML).join("")}</div></section>`;
+  }
   html += secaoRelacionada(new Set([...ofertasDoDia, ...ofertasNatal].map((o) => o.id)));
   html += `<section class="secao"><div class="secao-head"><h2>Categorias</h2></div>
     <div class="cat-tiles">${tilesCategorias()}</div></section>`;
@@ -1236,6 +1279,7 @@ async function init() {
     }
   } catch { /* banco fora do ar: site segue com o ofertas.json */ }
 
+  numerarOfertas();
   $("#search-form").addEventListener("submit", (e) => { e.preventDefault(); estado.busca = $("#busca").value.trim(); if (estado.busca) registrarEvento("busca", { termo: estado.busca }); render(); irProsResultados(); });
   /* digitar só mostra sugestões: sem render nem rolagem até Enter ou clique numa sugestão */
   $("#ordenar").addEventListener("change", (e) => { estado.ordenar = e.target.value; render(false); renderChips(); renderFeed(); });

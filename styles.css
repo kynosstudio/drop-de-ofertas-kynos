@@ -1827,3 +1827,13 @@ html[data-tema="claro"] .tracker-main .loja-badge{color:#9a3412!important}
   .wrap{padding-left:16px;padding-right:16px}
   .em-alta>button,.em-alta .chips-rapidos button{padding:8px 12px;font-size:.88rem}
 }
+
+/* Numeracao do dia + selos de confianca (sem emoji, so SVG) */
+.card{position:relative}
+.selo-numero{position:absolute;top:8px;left:8px;z-index:3;background:#131921;color:#ffb81c;font-weight:800;font-size:.78rem;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,184,28,.55)}
+.bloco-card{position:relative}
+.bloco-numero{top:8px;left:8px}
+.menor-visto,.conferido-hoje{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.8rem;font-weight:700}
+.menor-visto{color:#3ddc84}
+.conferido-hoje{color:#8ff0b3;font-weight:600}
+.menor-visto .icon,.conferido-hoje .icon{width:15px;height:15px;flex:none}
