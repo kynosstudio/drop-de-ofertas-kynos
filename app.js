@@ -13,6 +13,8 @@ const FAIXA_AVISO = {
 };
 const VERSAO = window.DROP_VERSAO || "20261224-polimento31";
 const urlV = window.dropUrl || ((href) => href + (href.includes("?") ? "&" : "?") + "v=" + VERSAO);
+/* Feed limpo: card abre a pagina do produto; loja oficial so la dentro */
+const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
 
 const LOJAS_PADRAO = {
   mercadolivre: { nome: "Mercado Livre", classe: "mercadolivre", sigla: "ML" },
@@ -372,13 +374,13 @@ function miniGrafico(o) {
    contador), vídeo direto quando existe. 1 foto = card normal de sempre. */
 function galeriaHTML(o) {
   const fotos = (o.imagens && o.imagens.length ? o.imagens : (o.imagem ? [o.imagem] : [])).slice(0, 8);
-  if (!fotos.length && !o.video) return `<a class="card-img" href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><div class="sem-img">${icon(ICONE_CATEGORIA[o.categoria] || "bag")}</div></a>`;
+  if (!fotos.length && !o.video) return `<a class="card-img" href="${esc(urlProduto(o))}"><div class="sem-img">${icon(ICONE_CATEGORIA[o.categoria] || "bag")}</div></a>`;
   const slides = [
     ...(o.video ? [`<span class="gal-slide"><video src="${esc(o.video)}" poster="${esc(fotos[0] || "")}" muted loop playsinline preload="none"></video></span>`] : []),
     ...fotos.map((u, i) => `<span class="gal-slide"><img src="${esc(u)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.gal-slide').remove()"></span>`),
   ];
   const total = slides.length;
-  return `<a class="card-img card-galeria" href="${esc(o.link)}" target="_blank" rel="noopener sponsored" data-galeria>
+  return `<a class="card-img card-galeria" href="${esc(urlProduto(o))}" data-galeria>
     <span class="gal-trilho">${slides.join("")}</span>
     ${total > 1 ? `<span class="gal-seta gal-prev" data-gal-nav="-1" role="button" aria-label="Foto anterior">${icon("chevL")}</span><span class="gal-seta gal-next" data-gal-nav="1" role="button" aria-label="Próxima foto">${icon("chevR")}</span><span class="gal-dots">${slides.map((_, i) => `<i class="${i === 0 ? "ativo" : ""}"></i>`).join("")}</span><span class="gal-conta">1/${total}</span>` : ""}
   </a>`;
@@ -386,38 +388,24 @@ function galeriaHTML(o) {
 function cardHTML(o) {
   const d = desconto(o);
   const fav = favoritos().includes(o.id);
-  const loja = lojaDe(o);
-  const attrs = Object.entries(atributosDaOferta(o)).map(([k, v]) => rotuloAtributo(k, v)).join(" · ");
+  /* Feed limpo: foto, titulo, preco, loja. Detalhe (cupom, parcelas,
+     frete, historico, compartilhar, comparar) mora na pagina do produto. */
   return `<article class="card" data-categoria="${esc(o.categoria)}">
     <button class="fav-btn ${fav ? "ativo" : ""}" data-fav="${esc(o.id)}" type="button" aria-label="Favoritar">${icon(fav ? "heart-fill" : "heart")}</button>
     ${o.numero ? `<span class="selo-numero" title="Busque por este número">nº ${o.numero}</span>` : ""}
     ${galeriaHTML(o)}
     <div class="card-body">
-      <a class="card-titulo" href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><h3>${esc(o.titulo)}</h3></a>
+      <a class="card-titulo" href="${esc(urlProduto(o))}"><h3>${esc(o.titulo)}</h3></a>
       <div class="slot-avaliacao">${estrelas(o)}</div>
-      ${attrs ? `<div class="atributos">${esc(attrs)}</div>` : ""}
-      <div class="slot-antigo">${o.precoAntigo ? `<div class="preco-antigo"><s>${moeda(o.precoAntigo)}</s></div>` : ""}</div>
+      <div class="slot-antigo">${o.precoAntigo && d ? `<div class="preco-antigo"><s>${moeda(o.precoAntigo)}</s></div>` : ""}</div>
       ${o.preco !== null ? `<div class="preco-linha">${precoHTML(o.preco)}${d ? `<span class="off-ml">${d}% OFF</span>` : ""}</div>` : ""}
-      ${(() => { const g = mesmoProduto(o); const n = new Set(g.map((x) => x.loja)).size; const min = Math.min(...g.map((x) => x.preco ?? Infinity)); return n > 1 && isFinite(min) ? `<div class="a-partir-card">a partir de <strong>${moeda(min)}</strong> em ${n} lojas</div>` : ""; })()}
-      ${o.parcelas ? `<div class="parcelas">${esc(o.parcelas)}</div>` : ""}
-      ${o.freteGratis ? `<div class="frete">Frete grátis</div>` : ""}
       ${seloValidadeHTML(o)}
-      ${d >= 40 ? `<div class="veredito-preco forte">${icon("flame")} Preço forte: -${d}%</div>` : d >= 20 ? `<div class="veredito-preco">${icon("chart")} Desconto de ${d}%</div>` : ""}
-      ${menorPrecoJaVisto(o) !== null ? `<div class="menor-visto">${icon("chart")} Menor preço que já vimos</div>` : menorPreco30d(o) !== null && o.preco != null && menorPreco30d(o) < o.preco ? `<div class="historico-preco">${icon("chart")} Menor preço em 30 dias: <strong>${moeda(menorPreco30d(o))}</strong></div>` : ""}
-      ${conferidoHoje(o) ? `<div class="conferido-hoje">${icon("check")} Preço conferido hoje</div>` : ""}
-      ${miniGrafico(o)}
-      ${fav && quedaFavorito(o) > 0 ? `<div class="queda-fav">Baixou ${moeda(quedaFavorito(o))} desde que tu salvou</div>` : ""}
-      ${o.cupom ? `<div class="cupom-card">${icon("ticket")} ${esc(o.cupom.descricao || ("Cupom " + o.cupom.codigo))}${o.cupom.codigo ? ` <button type="button" class="cupom-codigo" data-cupom="${esc(o.cupom.codigo)}">${esc(o.cupom.codigo)} ${icon('copy')}</button>` : ""}</div>` : ""}
       <div class="card-rodape">
         ${badgeLoja(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
       </div>
       <div class="card-acoes">
-        <a class="btn btn-oferta" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver oferta</a>
-        <button class="btn-sec btn-compartilhar" data-compartilhar="${esc(o.id)}" type="button" aria-label="Compartilhar oferta">Compartilhar</button>
-        ${new Set(mesmoProduto(o).map((x) => x.loja)).size > 1
-          ? `<button class="btn-sec btn-comparar" data-comparar="${esc(o.id)}" type="button">${icon("scale")} Comparar preços</button>`
-          : `<a class="btn-sec btn-comparar" href="${urlV("comparar.html?q=" + encodeURIComponent(o.titulo.split(/\s+/).slice(0, 4).join(" ")))}">${icon("scale")} Comparar preços</a>`}
+        <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto</a>
       </div>
     </div>
   </article>`;
@@ -545,9 +533,9 @@ function registrarEvento(tipo, dados = {}) {
   } catch {}
 }
 document.addEventListener("click", (e) => {
-  const a = e.target.closest?.("a.btn-oferta, a.card-img, a.card-galeria");
+  const a = e.target.closest?.("a.btn-oferta, a.card-img, a.card-galeria, a.card-titulo, a.bloco-card");
   if (!a) return;
-  const card = a.closest(".card");
+  const card = a.closest(".card, .bloco-card");
   registrarEvento("clique_produto", { produto: card?.querySelector(".card-titulo,h3")?.textContent?.trim(), categoria: card?.dataset?.categoria });
 }, true);
 
@@ -583,7 +571,7 @@ function secaoRelacionada(excluir){
 function blocoCardHTML(o) {
   const d = desconto(o);
   const favB = favoritos().includes(o.id);
-  return `<a class="bloco-card" href="${esc(o.link)}" target="_blank" rel="noopener sponsored" aria-label="${esc(o.titulo)}">
+  return `<a class="bloco-card" href="${esc(urlProduto(o))}" aria-label="${esc(o.titulo)}">
     <span class="fav-btn bloco-fav ${favB ? "ativo" : ""}" data-fav="${esc(o.id)}" role="button" aria-label="Favoritar">${icon(favB ? "heart-fill" : "heart")}</span>
     ${o.numero ? `<span class="selo-numero bloco-numero">nº ${o.numero}</span>` : ""}
     <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off">-${d}%</span>` : ""}</span>
@@ -931,7 +919,7 @@ function renderFavoritos() {
         ${o.preco !== null ? `<div class="preco">${moeda(o.preco)}</div>` : ""}
         ${quedaFavorito(o) > 0 ? `<div class="queda-fav">Baixou ${moeda(quedaFavorito(o))} desde que tu salvou</div>` : ""}
         <div class="fav-acoes">
-          <a class="btn btn-oferta" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ir pra loja ›</a>
+          <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto ›</a>
           <button class="btn-sec" data-desfav="${esc(o.id)}" type="button">Remover</button>
         </div>
       </div>

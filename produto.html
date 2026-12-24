@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
+  <title>Produto — Drop de Ofertas Kynos</title>
+  <meta name="description" content="Detalhes da oferta, preço, loja oficial e produtos semelhantes no Drop de Ofertas Kynos.">
+  <link rel="icon" href="logo.jpg?v=20261224-kynos">
+  <link rel="preconnect" href="https://http2.mlstatic.com">
+  <link rel="preconnect" href="https://m.media-amazon.com">
+  <link rel="preconnect" href="https://down-br.img.susercontent.com">
+  <link rel="stylesheet" href="styles.css?v=20261224-antislop1">
+  <style>
+    /* Pagina do produto: loja real, cor solida, foto e preco mandam */
+    .pagina-produto{max-width:1180px;margin:0 auto;padding:18px 14px 84px}
+    .voltar{display:inline-flex;align-items:center;gap:6px;color:var(--texto2);font-weight:700;text-decoration:none;margin-bottom:14px}
+    .voltar:hover{color:var(--dourado)}
+    .voltar .icon{width:18px;height:18px}
+    .produto-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:22px;align-items:start}
+    .galeria-produto{background:#f7f4ec;border:1px solid var(--borda);border-radius:8px;overflow:hidden}
+    .foto-principal{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:#f7f4ec}
+    .foto-principal img,.foto-principal video{width:100%;height:100%;object-fit:contain;display:block}
+    .gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:6px;border:1px solid #d8d2c4;background:#fff;color:#17181c;display:grid;place-items:center;cursor:pointer}
+    .gal-nav:hover{border-color:var(--laranja)}
+    .gal-nav .icon{width:22px;height:22px}
+    .gal-ant{left:10px}.gal-prox{right:10px}
+    .gal-conta-produto{position:absolute;right:10px;bottom:10px;background:#17181c;color:#fff;border-radius:4px;padding:2px 8px;font-size:.8rem;font-weight:700}
+    .miniaturas{display:flex;gap:8px;padding:10px;overflow-x:auto;background:var(--superficie)}
+    .miniatura{flex:0 0 64px;width:64px;height:64px;padding:0;border:2px solid var(--borda);border-radius:6px;overflow:hidden;background:#f7f4ec;cursor:pointer}
+    .miniatura.ativa{border-color:var(--laranja)}
+    .miniatura img{width:100%;height:100%;object-fit:contain;display:block}
+    .sem-foto{min-height:320px;display:grid;place-items:center;color:#8a8578}
+    .sem-foto .icon{width:72px;height:72px}
+    .info-produto{background:var(--superficie);border:1px solid var(--borda);border-radius:8px;padding:22px}
+    .info-topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .categoria-produto{color:var(--texto2);font-size:.88rem;font-weight:700}
+    .info-produto h1{font-size:1.65rem;line-height:1.25;margin:0 0 10px;font-weight:800}
+    .avaliacao-produto{color:var(--dourado);font-weight:800;display:flex;align-items:center;gap:4px;margin-bottom:14px}
+    .avaliacao-produto .icon{width:18px;height:18px}
+    .avaliacao-produto span{color:var(--texto2);font-weight:600}
+    .preco-antigo-produto{color:var(--texto2);font-size:1rem}
+    .preco-linha-produto{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:2px 0 6px}
+    .preco-produto{font-size:2.35rem;line-height:1;font-weight:900;letter-spacing:-.02em}
+    .off-produto{background:#c81e1e;color:#fff;border-radius:4px;padding:3px 8px;font-weight:900}
+    .economia{color:var(--verde-off);font-weight:800;margin-bottom:8px}
+    .detalhe-linha{color:var(--texto2);margin:5px 0;display:flex;gap:7px;align-items:center}
+    .detalhe-linha .icon{width:18px;height:18px;color:var(--laranja);flex:0 0 auto}
+    .detalhe-linha strong{color:var(--texto)}
+    .validade-produto{color:#ffb81c;font-weight:800}
+    .cupom-produto{border:1px dashed var(--laranja);border-radius:8px;padding:12px;margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .cupom-produto .icon{width:22px;height:22px;color:var(--laranja)}
+    .btn-loja{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--laranja2);color:#fff;text-decoration:none;font-weight:900;font-size:1.08rem;border-radius:6px;padding:16px 18px;margin:18px 0 10px}
+    .btn-loja:hover{filter:brightness(1.07)}
+    .btn-loja .icon{width:22px;height:22px}
+    .btn-loja.encerrada{background:var(--superficie2);color:var(--texto2);pointer-events:none}
+    .acoes-produto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .acao-produto{display:flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid var(--borda);color:var(--texto);border-radius:6px;padding:11px 8px;font-weight:800;text-decoration:none;cursor:pointer;font-size:.92rem}
+    .acao-produto:hover{border-color:var(--laranja)}
+    .acao-produto .icon{width:19px;height:19px;color:var(--dourado)}
+    .acao-produto.ativo{border-color:var(--laranja);color:var(--dourado)}
+    .aviso-loja{color:var(--texto2);font-size:.84rem;line-height:1.5;margin:12px 0 0}
+    .specs-produto{margin-top:18px;border-top:1px solid var(--borda);padding-top:14px}
+    .specs-produto h2{font-size:1rem;margin:0 0 10px}
+    .spec-linha{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .spec-linha dt{color:var(--texto2)} .spec-linha dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+    .outras-lojas{margin-top:18px;border-top:1px solid var(--borda);padding-top:14px}
+    .outras-lojas h2{font-size:1rem;margin:0 0 10px}
+    .outra-loja{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .outra-loja strong{margin-left:auto}
+    .outra-loja a{color:var(--dourado);font-weight:800;text-decoration:none}
+    .semelhantes{margin-top:34px}
+    .semelhantes h2{font-size:1.35rem;margin:0 0 14px}
+    .grade-semelhantes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .card-semelhante{background:var(--superficie);border:1px solid var(--borda);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--texto);display:flex;flex-direction:column}
+    .card-semelhante:hover{border-color:var(--laranja)}
+    .card-semelhante .foto{aspect-ratio:1/1;background:#f7f4ec;display:grid;place-items:center;position:relative}
+    .card-semelhante .foto img{width:100%;height:100%;object-fit:contain;display:block}
+    .card-semelhante .off{position:absolute;left:8px;bottom:8px;background:#c81e1e;color:#fff;border-radius:4px;padding:2px 7px;font-weight:900;font-size:.82rem}
+    .card-semelhante .corpo{padding:12px;display:flex;flex-direction:column;gap:5px;flex:1}
+    .card-semelhante h3{font-size:.95rem;line-height:1.35;margin:0;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card-semelhante .antigo{color:var(--texto2);font-size:.85rem}
+    .card-semelhante .preco{font-size:1.25rem;font-weight:900}
+    .card-semelhante .loja{color:var(--texto2);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-top:auto}
+    .estado-produto{background:var(--superficie);border:1px solid var(--borda);border-radius:8px;padding:44px 22px;text-align:center}
+    .estado-produto h1{margin:0 0 8px;font-size:1.5rem}
+    .estado-produto p{color:var(--texto2)}
+    .barra-compra{display:none}
+    @media(max-width:860px){
+      .produto-grid{grid-template-columns:1fr;gap:14px}
+      .grade-semelhantes{grid-template-columns:repeat(2,1fr)}
+      .info-produto{padding:18px 16px}
+      .info-produto h1{font-size:1.35rem}
+      .preco-produto{font-size:2rem}
+      .spec-linha{grid-template-columns:118px 1fr}
+      .barra-compra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:12px;background:var(--grafite2);border-top:1px solid var(--borda);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+      .barra-compra .valor{font-weight:900;font-size:1.15rem;white-space:nowrap}
+      .barra-compra .valor small{display:block;color:var(--verde-off);font-size:.75rem}
+      .barra-compra a{flex:1;background:var(--laranja2);color:#fff;text-align:center;text-decoration:none;font-weight:900;border-radius:6px;padding:13px 10px}
+      .barra-compra a.encerrada{background:var(--superficie2);color:var(--texto2);pointer-events:none}
+    }
+    @media(max-width:420px){.acoes-produto{grid-template-columns:1fr 1fr}.acoes-produto .acao-produto:last-child{grid-column:1/-1}}
+  </style>
+  <meta property="og:title" content="Drop de Ofertas Kynos">
+  <meta property="og:description" content="Detalhes da oferta e link pra loja oficial.">
+  <meta property="og:type" content="product">
+  <meta property="og:image" content="https://ofertas.kynoslabs.com.br/logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="Ofertas Kynos">
+  <meta name="apple-mobile-web-app-title" content="Ofertas Kynos">
+  <meta name="theme-color" content="#f97316">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4039651654349639" crossorigin="anonymous"></script>
+</head>
+<body class="home-ml">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-kynos" alt="Drop de Ofertas Kynos" width="52" height="52">
+        <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
+      <nav class="top-actions">
+        <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
+      </nav>
+    </div>
+    <nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons</a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="monte.html"><span data-icon="home"></span>Monte o seu</a><a class="mainnav-link" href="index.html#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav>
+  </header>
+
+  <main class="pagina-produto">
+    <a class="voltar" href="index.html"><span data-icon="chevL"></span> Voltar pras ofertas</a>
+    <div id="produto"><div class="estado-produto"><h1>Carregando produto…</h1><p>Buscando a oferta.</p></div></div>
+    <section class="semelhantes" id="semelhantes" hidden>
+      <h2>Produtos semelhantes</h2>
+      <div class="grade-semelhantes" id="grade-semelhantes"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="brand"><img src="logo.jpg?v=20261224-kynos" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <span><a href="index.html">Ofertas</a> · <a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
+    </div>
+  </footer>
+  <div class="barra-compra" id="barra-compra" hidden></div>
+
+  <script src="header-footer.js?v=20261224-nav-mobile1"></script>
+  <script src="icons.js?v=20261224-ideias1"></script>
+  <script src="supabase-config.js?v=20261224-polimento33"></script>
+  <script src="produto.js?v=20261224-produto1"></script>
+</body>
+</html>
