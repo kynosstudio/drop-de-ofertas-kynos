@@ -97,8 +97,8 @@
   const insta = "https://www.instagram.com/promoskynos/";
   const youtube = "https://www.youtube.com/@promoskynos";
   const tiktok = "https://www.tiktok.com/@kynos680";
-  const link = (href, icone, texto, extra = "") =>
-    `<a class="mainnav-link${pagina === href ? " ativa" : ""}" href="${urlV(href)}"><span data-icon="${icone}"></span>${texto}${extra}</a>`;
+  const link = (href, icone, texto, extra = "", curto = texto) =>
+    `<a class="mainnav-link${pagina === href ? " ativa" : ""}" href="${urlV(href)}"><span data-icon="${icone}"></span><span class="nav-rotulo" data-curto="${curto}">${texto}</span>${extra}</a>`;
   const favs = (() => { try { return JSON.parse(localStorage.getItem("drop:favoritos") || "[]").length; } catch { return 0; } })();
   const placeholders = {
     "cupons.html": "Buscar cupom ou loja...",
@@ -127,10 +127,10 @@
     </div>
     <nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in">
       ${link("index.html", "home", "Início")}
-      ${link("comparar.html", "scale", "Comparar preços")}
+      ${link("comparar.html", "scale", "Comparar preços", "", "Comparar")}
       ${link("cupons.html", "ticket", "Cupons", '<b class="nav-badge" id="nav-cupons-count" hidden></b>')}
-      ${link("guia.html", "wallet", "Por orçamento")}
-      ${link("monte.html", "home", "Monte o seu")}
+      ${link("guia.html", "wallet", "Por orçamento", "", "Orçamento")}
+      ${link("monte.html", "home", "Monte o seu", "", "Monte")}
     </div></nav>`;
 
   const antigo = document.querySelector("header.topbar");

@@ -1048,8 +1048,9 @@ function renderCatnav() {
   const qtdCat = (c) => ofertas.filter((o) => o.categoria === c && ofertaAtiva(o)).length;
   const cats = ["Todas", ...new Set([...CATEGORIAS_BASE, ...ofertas.map((o) => o.categoria)])]
     .filter((c) => c === "Todas" || qtdCat(c) > 0 || estado.categorias.has(c));
+  const ICONE_CAT = { "Monitores": "monitor", "Periféricos": "keyboard", "Áudio": "headphones", "PC Gamer": "bolt", "Celulares": "phone", "Games": "gamepad", "Casa Tech": "sparkles", "Roupas": "shirt", "Casa": "sofa", "Beleza": "sparkles", "Esporte": "dumbbell", "Mobilidade": "bike", "Brinquedos": "blocks" };
   $("#catnav").innerHTML = cats.map((c) =>
-    `<button type="button" data-navcat="${esc(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && !estado.categorias.size) || estado.categorias.has(c) ? "ativa" : ""}">${c === "Todas" ? icon("menu") + " Todas" : esc(c) + ` <small>${qtdCat(c)}</small>`}</button>`).join("");
+    `<button type="button" data-navcat="${esc(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && !estado.categorias.size) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const ativa = $("#catnav").querySelector("button.ativa");
   if (ativa) $("#catnav").scrollTo({ left: ativa.offsetLeft - $("#catnav").clientWidth / 2 + ativa.clientWidth / 2, behavior: "smooth" });
   $("#catnav").querySelectorAll("[data-navcat]").forEach((b) => b.addEventListener("click", () => {

@@ -1997,19 +1997,30 @@ input[type="search"],input[type="text"],select{font-size:16px}/* evita zoom auto
   .search input{padding:8px 12px}
   .search button{min-width:42px;min-height:40px}
 
-  /* nav + categorias fundidas numa unica faixa de chips rolavel:
-     sistemas viram icone, categorias rolam ao lado na mesma linha */
-  .mainnav{flex:0 0 auto;border-bottom:0}
-  .catnav{flex:1 1 0;min-width:0}
-  .mainnav-in,.catnav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:4px;padding-bottom:6px;gap:5px}
+  /* faixa do topo com cara de Drop: grafite, icone dourado + rotulo
+     curto, chip ativo laranja. Sistemas numa fileira, categorias
+     rolando logo abaixo, mesmo desenho de chip nas duas. */
+  .mainnav,.catnav{flex:1 1 100%;min-width:0;background:#101114;border-bottom:0}
+  .mainnav-in,.catnav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:7px}
   .mainnav-in::-webkit-scrollbar,.catnav .wrap::-webkit-scrollbar{display:none}
-  .mainnav-in{padding-left:12px;padding-right:0}
-  .catnav .wrap{padding-left:5px;padding-right:12px}
-  .mainnav-link{flex:none;min-height:32px;padding:5px 9px;font-size:0;gap:0;border-radius:999px;background:rgba(255,255,255,.12)}
-  .mainnav-link .icon{width:17px;height:17px}
-  .mainnav-link .nav-badge{font-size:.62rem;margin-left:4px}
-  .mainnav-link:nth-child(5),.mainnav-link:nth-child(6){display:none}
-  .catnav button,.home-ml .catnav button{flex:none;min-height:32px;padding:5px 12px;font-size:.82rem;border-radius:999px}
+  .mainnav-in{padding:9px 12px 3px}
+  .catnav .wrap{padding:5px 12px 10px}
+  .mainnav-link,.catnav button,.home-ml .catnav button{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    min-height:36px;padding:7px 13px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,184,28,.28);
+    color:#f5f1e8;font-size:.84rem;font-weight:700;line-height:1;white-space:nowrap}
+  .mainnav-link .icon,.catnav button .icon{width:16px;height:16px;color:var(--dourado);flex:none}
+  .cat-icone{display:inline-flex}
+  .mainnav-link .nav-rotulo{font-size:0}
+  .mainnav-link .nav-rotulo::after{content:attr(data-curto);font-size:.84rem}
+  .mainnav-link .nav-badge{font-size:.66rem;margin-left:1px}
+  .catnav button small{color:var(--dourado);font-size:.7rem;font-weight:800;opacity:1}
+  .mainnav-link.ativa,.catnav button.ativa,.home-ml .catnav button.ativa{
+    background:linear-gradient(90deg,var(--laranja2),var(--laranja));
+    border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(242,92,5,.45);transform:none}
+  .mainnav-link.ativa .icon,.catnav button.ativa .icon{color:#fff}
+  .catnav button.ativa small{color:#ffe9c4}
 
   /* cupom: uma faixa fina, uma linha so */
   .cupom-banner{margin-top:8px!important}
@@ -2069,3 +2080,6 @@ input[type="search"],input[type="text"],select{font-size:16px}/* evita zoom auto
   .card-acoes .btn-oferta{width:100%;min-height:42px;padding:10px 8px;font-size:.9rem}
   .fav-btn{width:30px!important;height:30px!important;min-width:30px;min-height:30px}
 }
+
+/* icone de categoria na catnav e so do mobile; desktop como antes */
+@media(min-width:641px){.catnav button:not(.cat-todas) .cat-icone{display:none}}
