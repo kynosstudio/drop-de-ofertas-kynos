@@ -114,6 +114,7 @@ function save(silent){try{localStorage.setItem("monte-unity-v2",JSON.stringify(S
 
 /* ---------- Drawers mobile: painéis escondidos, planta é o foco ---------- */
 const isMobile=()=>window.matchMedia("(max-width:820px)").matches;
+if(isMobile())S.tool="select";
 function openDrawer(side){
  if(!isMobile())return;
  document.querySelector(".panel.left").classList.toggle("open",side==="left");
@@ -123,13 +124,47 @@ function openDrawer(side){
 function closeDrawers(){
  document.querySelectorAll(".panel.open").forEach(p=>p.classList.remove("open"));
  const b=$("#backdrop");if(b)b.classList.remove("show");
+ if(isMobile()&&activeStep>2&&typeof setStep==="function")setStep(2);
 }
-$("#openLeft").onclick=()=>openDrawer("left");
-$("#openRight").onclick=()=>openDrawer("right");
+$("#openLeft").onclick=()=>{setStep(4);openDrawer("left")};
+$("#openRight").onclick=()=>{setStep(3);openDrawer("right")};
+$("#barTotalBtn").onclick=()=>{setStep(4);openDrawer("left")};
 $("#backdrop").onclick=closeDrawers;
 document.querySelectorAll("[data-close-drawer]").forEach(b=>b.onclick=closeDrawers);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawers()});
 window.addEventListener("resize",()=>{if(!isMobile())closeDrawers()});
+
+/* ---------- Fluxo simples no celular: cômodo, espaço, produto, total ---------- */
+let activeStep=1;
+const STEP_HINTS={1:"Escolha um cômodo para começar.",2:"Toque num espaço na planta.",3:"Escolha o produto para este espaço.",4:"Confira o total. Toque em Finalizar quando estiver pronto."};
+function renderSteps(){
+ const el=$("#steps");if(!el)return;
+ const labels=["Cômodo","Espaço","Produto","Total"];
+ el.innerHTML=labels.map((n,i)=>{const step=i+1;
+  return `<button class="step ${step===activeStep?"on":step<activeStep?"done":""}" data-step="${step}" aria-current="${step===activeStep}"><i>${step<activeStep?"✓":step}</i>${n}</button>`}).join("");
+ const hint=$("#stepHint");if(hint)hint.textContent=STEP_HINTS[activeStep];
+ el.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>goStep(+b.dataset.step));
+}
+function setStep(n){activeStep=n;renderSteps()}
+function goStep(n){
+ if(n===3){setStep(3);openDrawer("right");return}
+ if(n===4){setStep(4);openDrawer("left");return}
+ closeDrawers();setStep(n);
+}
+function renderRoomChips(){
+ const el=$("#roomChips");if(!el)return;
+ el.innerHTML=S.rooms.map(r=>{
+  const n=r.slots.filter(s=>s.ofertaId).length;
+  return `<button class="roomChip ${r.id===S.selRoom?"on":""}" data-chip-room="${r.id}">${esc(r.nome)} <small>${n}/${r.slots.length}</small></button>`}).join("");
+ el.querySelectorAll("[data-chip-room]").forEach(b=>b.onclick=()=>{
+  selectRoom(b.dataset.chipRoom);setStep(2);});
+}
+$("#toolsToggle").onclick=()=>{
+ const c=document.querySelector(".center");
+ const open=c.classList.toggle("toolsOpen");
+ $("#toolsToggle").setAttribute("aria-expanded",open);
+ if(open)toast("Ferramentas avançadas abertas. Toque de novo para esconder.");
+};
 
 /* ---------- Ferramentas ---------- */
 const ICONS={
@@ -238,11 +273,11 @@ function markSelection(){
 function selectRoom(id,keepSlot){
  S.selRoom=id;const r=selRoomObj();
  if(r&&!keepSlot&&!r.slots.some(s=>s.id===S.selSlot))S.selSlot=r.slots[0]?.id||null;
- markSelection();renderTree();renderCatalog();
+ markSelection();renderTree();renderCatalog();renderRoomChips();
 }
 function selectSlot(roomId,slotId){
  S.selRoom=roomId;S.selSlot=slotId;
- markSelection();renderTree();renderCatalog();
+ markSelection();renderTree();renderCatalog();renderRoomChips();
 }
 
 /* ---------- Drag de slot: sem re-render da planta durante o arrasto ---------- */
@@ -279,7 +314,7 @@ function slotPointer(e,el){
   el.removeEventListener("pointercancel",up);
   el.classList.remove("dragging");
   if(moved)save(true);
-  else if(isMobile())openDrawer("right");
+  else if(isMobile()){setStep(3);openDrawer("right")}
  };
  el.addEventListener("pointermove",move);
  el.addEventListener("pointerup",up);
@@ -471,7 +506,7 @@ function renderTree(){
   if(lock){r.locked=!r.locked;renderTree();save(true);
    toast(r.locked?r.nome+" travado.":r.nome+" destravado.");return}
   selectRoom(r.id);});
- document.querySelectorAll("[data-tree-slot]").forEach(b=>b.onclick=()=>{selectSlot(b.dataset.treeRoomid,b.dataset.treeSlot);if(isMobile())openDrawer("right")});
+ document.querySelectorAll("[data-tree-slot]").forEach(b=>b.onclick=()=>{selectSlot(b.dataset.treeRoomid,b.dataset.treeSlot);if(isMobile()){setStep(3);openDrawer("right")}});
  $("#total").textContent=BRL(t.total);
  const tc=$("#totalChip");if(tc)tc.textContent=BRL(t.total);
  const bt=$("#barTotal");if(bt)bt.textContent=BRL(t.total);
@@ -547,7 +582,7 @@ function addToPlant(ofertaId){
  }
  const troca=!!slot.ofertaId;
  slot.ofertaId=ofertaId;S.selSlot=slot.id;
- render();save(true);closeDrawers();
+ render();save(true);closeDrawers();if(isMobile())setStep(4);
  toast((troca?"Trocado na planta: ":"Adicionado à planta: ")+slotNome(slot),true);
 }
 $("#catSearch").addEventListener("input",e=>{S.query=e.target.value;renderCatalog()});
@@ -558,6 +593,9 @@ $("#topSearch").addEventListener("keydown",e=>{if(e.key==="Enter")$("#topSearchB
 
 /* ---------- Ações ---------- */
 $("#addRoomBtn").onclick=()=>chooseRoomType(t=>placeRoomFree(t));
+$("#addSlotBtnM").onclick=()=>{closeDrawers();addSlot()};
+$("#shareBtnM").onclick=()=>$("#shareBtn").click();
+$("#exportBtnM").onclick=()=>$("#exportBtn").click();
 $("#saveBtn").onclick=()=>save(false);
 function budgetText(){
  const t=totals();let lines=["Monte a sua casa — Drop de Ofertas Kynos",""];
@@ -591,7 +629,7 @@ $("#finishBtn").onclick=()=>{
 $("#modalClose").onclick=()=>$("#modal").style.display="none";
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.style.display="none"});
 
-function render(){renderTools();renderPlan();renderTree();renderCatalog()}
+function render(){renderTools();renderPlan();renderTree();renderCatalog();renderSteps();renderRoomChips()}
 
 fetch("ofertas.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
  ofertas=(d.ofertas||d||[]).filter(ativa);
