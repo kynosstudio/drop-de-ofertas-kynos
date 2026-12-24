@@ -12,7 +12,8 @@ let postagens = [];
 let modoCadastro = false;
 const filtros = { busca: "", categoria: "todas", loja: "todas", responsavel: "todos", periodo: "tudo", ordem: "fila", agrupar: true };
 const LOTE = 20;
-let limiteFila = LOTE, limiteEnviadas = LOTE;
+let limiteFila = LOTE, limiteEnviadas = LOTE, limiteSite = LOTE;
+let postagensOk = true;
 let filtrosAbertos = false;
 let secaoAtual = "fila";
 const gruposFechados = new Set();
@@ -192,15 +193,15 @@ async function carregar() {
   await carregarGanchos();
   const [dados, posts] = await Promise.all([
     fetch("ofertas.json?t=" + Date.now()).then((r) => r.json()),
-    api("postagens?select=*&order=quando.desc&limit=1000").catch(() => []),
+    api("postagens?select=*&order=quando.desc&limit=1000").catch(() => { postagensOk = false; return []; }),
   ]);
   ofertas = (Array.isArray(dados) ? dados : dados.ofertas || [])
-    .map((o) => ({ ...o, titulo: limparTitulo(o.titulo) }));
+    .map((o) => ({ ...o, titulo: limparTitulo(o.titulo), origem: "ofertas.json" }));
   try {
     const doBanco = await api("ofertas_site?select=*&order=criado_em.desc&limit=500");
     const links = new Set(ofertas.map((o) => o.link));
     ofertas = [...doBanco.filter((o) => !String(o.id || "").startsWith("__") && o.status !== "pendente" && o.status !== "erro" && !links.has(o.link)).map((o) => ({
-      ...o, titulo: limparTitulo(o.titulo), precoAntigo: o.preco_antigo, freteGratis: o.frete_gratis, criadoEm: o.criado_em,
+      ...o, titulo: limparTitulo(o.titulo), precoAntigo: o.preco_antigo, freteGratis: o.frete_gratis, criadoEm: o.criado_em, origem: "site (banco)",
     })), ...ofertas];
   } catch { /* sem banco, segue só com o ofertas.json */ }
   try {
@@ -216,12 +217,12 @@ async function carregar() {
 const minhasCategorias = () => perfil?.categorias || [];
 const postadaPor = (id) => postagens.find((p) => p.oferta_id === id && p.acao === "postou");
 
-function listaFiltrada() {
+function listaFiltrada(ignorarMissao = false) {
   const cats = minhasCategorias();
   const agora = Date.now();
   const limite = { "3h": 3, "5h": 5, "1d": 24, "1s": 24 * 7 }[filtros.periodo];
   let lista = ofertas.filter((o) => {
-    if (cats.length && !cats.includes(o.categoria)) return false;
+    if (!ignorarMissao && cats.length && !cats.includes(o.categoria)) return false;
     if (filtros.categoria !== "todas" && o.categoria !== filtros.categoria) return false;
     if (filtros.loja !== "todas" && (o.loja || "") !== filtros.loja) return false;
     if (filtros.responsavel !== "todos" && (o.responsavel || "") !== filtros.responsavel) return false;
@@ -405,7 +406,7 @@ async function copiarImagemPromo(m) {
     ctx.fillStyle = "#fdba74"; ctx.font = "700 44px Arial, sans-serif";
     ctx.fillText(m.imagem[2], 540, 810, 960);
     ctx.fillStyle = "#9ca3af"; ctx.font = "400 36px Arial, sans-serif";
-    ctx.fillText("cristiansant17.github.io/drop-de-ofertas-kynos", 540, 950, 960);
+    ctx.fillText("ofertas.kynoslabs.com.br", 540, 950, 960);
     const png = await new Promise((res) => canvas.toBlob(res, "image/png"));
     await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
     toast("Imagem copiada! Cola no canal (Ctrl+V), depois volta e copia a legenda.");
@@ -434,12 +435,13 @@ function render() {
   const feitas = minhaFila.filter((o) => postadaPor(o.id)).length;
   const lista = listaFiltrada();
   const fila = lista.filter((o) => !postadaPor(o.id));
+  const siteSemCanal = listaFiltrada(true).filter((o) => !postadaPor(o.id));
   const enviadas = lista.filter((o) => postadaPor(o.id))
     .sort((a, b) => new Date(postadaPor(b.id).quando || 0) - new Date(postadaPor(a.id).quando || 0));
   const lojasVisiveis = [...new Set(minhaFila.map((o) => o.loja).filter(Boolean))];
   const responsaveisVisiveis = [...new Set(minhaFila.map((o) => o.responsavel).filter(Boolean))];
   const agrupar = filtros.agrupar && filtros.categoria === "todas";
-  function secaoCards(itens, limite, enviada, chaveLimite) {
+  function secaoCards(itens, limite, modo, chaveLimite) {
     if (!itens.length) return "";
     const visiveis = itens.slice(0, limite);
     let html;
@@ -448,15 +450,15 @@ function render() {
       visiveis.forEach((o) => { (grupos[o.categoria || "Outros"] ||= []).push(o); });
       html = Object.entries(grupos).map(([cat, doGrupo]) => {
         const totalGrupo = itens.filter((o) => (o.categoria || "Outros") === cat).length;
-        const fechado = gruposFechados.has((enviada ? "e:" : "f:") + cat);
+        const fechado = gruposFechados.has(modo + ":" + cat);
         return `<div class="tracker-grupo">
-          <button class="tracker-grupo-topo" data-grupo="${enviada ? "e" : "f"}:${esc(cat)}" type="button" aria-expanded="${!fechado}">
+          <button class="tracker-grupo-topo" data-grupo="${modo}:${esc(cat)}" type="button" aria-expanded="${!fechado}">
             <span>${fechado ? "▸" : "▾"} ${esc(cat)}</span><span class="secao-count">${totalGrupo}</span></button>
-          ${fechado ? "" : `<div class="grid">${doGrupo.map((o) => card(o, itens.indexOf(o), enviada)).join("")}</div>`}
+          ${fechado ? "" : `<div class="grid">${doGrupo.map((o) => card(o, itens.indexOf(o), modo)).join("")}</div>`}
         </div>`;
       }).join("");
     } else {
-      html = `<div class="grid">${visiveis.map((o, i) => card(o, i, enviada)).join("")}</div>`;
+      html = `<div class="grid">${visiveis.map((o, i) => card(o, i, modo)).join("")}</div>`;
     }
     if (itens.length > limite) {
       html += `<div style="text-align:center;margin:18px 0">
@@ -466,15 +468,17 @@ function render() {
     return html;
   }
 
-  const card = (o, i, enviada) => {
+  const card = (o, i, modo) => {
+    const enviada = modo === "enviado";
     const feita = postadaPor(o.id);
     const d = desconto(o);
     return `<article class="card ${enviada ? "postada" : ""}" style="animation-delay:${Math.min(i, 8) * 0.05}s">
       ${enviada ? `<span class="postada-badge">Enviada por ${esc(feita.quem)}</span>` : `<span class="ordem-badge">${i + 1}</span>`}
+      ${modo === "site" ? `<span class="conferir-badge">No site · a conferir no canal</span>` : ""}
       ${d ? `<span class="badge-off">-${d}%</span>` : ""}
       <div class="card-img">${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy">` : ""}</div>
       <div class="card-body">
-        <span class="loja-badge">${esc(o.categoria)}${o.loja ? " · " + esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}</span>
+        <span class="loja-badge">${esc(o.categoria)}${o.loja ? " · " + esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}${modo === "site" && o.origem ? " · " + esc(o.origem) : ""}</span>
         <h3 title="${esc(limparTitulo(o.titulo))}">${esc(limparTitulo(o.titulo))}</h3>
         ${o.precoAntigo ? `<div class="preco-antigo">De: <s>${moeda(o.precoAntigo)}</s></div>` : ""}
         ${o.preco != null ? `<div class="preco"><small>R$</small> ${moeda(o.preco).replace("R$", "").trim()}</div>` : ""}
@@ -491,14 +495,14 @@ function render() {
     </article>`;
   };
 
-  const secaoTracker = (id, icone, titulo, conta, conteudo) => {
+  const secaoTracker = (id, icone, titulo, conta, conteudo, descricao = "") => {
     const fechada = secoesFechadas.has(id);
     return `<section class="tracker-secao" id="sec-${id}">
       <button class="tracker-secao-topo" data-secao="${id}" type="button" aria-expanded="${!fechada}">
         <span>${icon(icone)} ${titulo}</span>
         <span class="tracker-secao-meta">${conta !== null ? `<span class="secao-count">${conta}</span>` : ""}<span aria-hidden="true">${fechada ? "▸" : "▾"}</span></span>
       </button>
-      ${fechada ? "" : `<div class="tracker-secao-corpo">${conteudo}</div>`}
+      ${fechada ? "" : `<div class="tracker-secao-corpo">${descricao ? `<p class="tracker-secao-desc">${descricao}</p>` : ""}${conteudo}</div>`}
     </section>`;
   };
 
@@ -521,6 +525,7 @@ function render() {
       </section>
       <nav class="tracker-nav" aria-label="Seções do tracker">
         <button type="button" data-ir="fila" class="${secaoAtual==="fila"?"ativa":""}" aria-current="${secaoAtual==="fila"}">Fila <b>${fila.length}</b></button>
+        <button type="button" data-ir="site" class="${secaoAtual==="site"?"ativa":""}" aria-current="${secaoAtual==="site"}">No site, sem canal <b>${siteSemCanal.length}</b></button>
         <button type="button" data-ir="enviados" class="${secaoAtual==="enviados"?"ativa":""}" aria-current="${secaoAtual==="enviados"}">Enviados <b>${enviadas.length}</b></button>
         <button type="button" data-ir="mensagens" class="${secaoAtual==="mensagens"?"ativa":""}" aria-current="${secaoAtual==="mensagens"}">Mensagens <b>${MENSAGENS_PRONTAS.length}</b></button>
       </nav>
@@ -554,12 +559,21 @@ function render() {
       </section>
 
       ${secaoTracker("fila", "flame", "Na fila pra enviar", fila.length,
-        fila.length ? secaoCards(fila, limiteFila, false, "fila")
-          : `<div class="vazio vazio-compacto"><strong>Fila zerada</strong><br>Nada esperando envio nessa missão. Boa!</div>`)}
+        fila.length ? secaoCards(fila, limiteFila, "fila", "fila")
+          : `<div class="vazio vazio-compacto"><strong>Fila zerada</strong><br>Nada esperando envio nessa missão. Boa!</div>`,
+        "Tua missão: ofertas das tuas categorias esperando envio pro canal, na ordem da fila.")}
+
+      ${secaoTracker("site", "flame", "No site, ainda não no canal", siteSemCanal.length,
+        siteSemCanal.length ? secaoCards(siteSemCanal, limiteSite, "site", "site")
+          : `<div class="vazio vazio-compacto"><strong>Tudo que está no site já tem envio registrado</strong><br>Nada pendente de controle por aqui.</div>`,
+        postagensOk
+          ? "Controle geral, de todas as categorias: ofertas que estão no site e ainda não têm envio registrado no tracker. Postagem feita fora do tracker não aparece como enviada, então confere no canal antes de postar pra não repetir. Copia foto e legenda, posta e confirma o envio."
+          : "Não consegui ler os registros de envio agora, então esta lista está a conferir: pode incluir oferta que já foi pro canal. Confere antes de postar.")}
 
       ${secaoTracker("enviados", "check", "Já enviados", enviadas.length,
-        enviadas.length ? secaoCards(enviadas, limiteEnviadas, true, "enviadas")
-          : `<div class="vazio vazio-compacto"><strong>Nada enviado ainda</strong><br>Quando confirmar um envio, o produto aparece aqui.</div>`)}
+        enviadas.length ? secaoCards(enviadas, limiteEnviadas, "enviado", "enviadas")
+          : `<div class="vazio vazio-compacto"><strong>Nada enviado ainda</strong><br>Quando confirmar um envio, o produto aparece aqui.</div>`,
+        "Envios já confirmados no tracker, do mais recente pro mais antigo.")}
 
       ${secaoTracker("mensagens", "flame", "Mensagens prontas pro canal", MENSAGENS_PRONTAS.length, `
         <div class="grid">
@@ -585,7 +599,7 @@ function render() {
     render();
     document.querySelector("#sec-" + b.dataset.ir)?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  const resetarLotes = () => { limiteFila = LOTE; limiteEnviadas = LOTE; };
+  const resetarLotes = () => { limiteFila = LOTE; limiteEnviadas = LOTE; limiteSite = LOTE; };
   document.querySelector("#busca").oninput = (e) => {
     filtros.busca = e.target.value; resetarLotes(); render();
     const b = document.querySelector("#busca"); b.focus();
@@ -603,7 +617,7 @@ function render() {
     render();
   });
   document.querySelectorAll("[data-mais]").forEach((b) => b.onclick = () => {
-    if (b.dataset.mais === "fila") limiteFila += LOTE; else limiteEnviadas += LOTE;
+    if (b.dataset.mais === "fila") limiteFila += LOTE; else if (b.dataset.mais === "site") limiteSite += LOTE; else limiteEnviadas += LOTE;
     render();
   });
   document.querySelectorAll("[data-msg-texto]").forEach((b) => b.onclick = () => copiarMensagem(MENSAGENS_PRONTAS.find((m) => m.id === b.dataset.msgTexto)));
