@@ -19,6 +19,30 @@
   },
   "ofertas": [
     {
+      "id": "notebook-gamer-predator-helios-neo-16-phn16-73-96sw-com-ia-i-2026-12-24",
+      "titulo": "Notebook Gamer Predator Helios Neo 16 PHN16-73-96SW Com IA Intel® Core™ Ultra 9 275HX 32GB 1TB SSD Nvidia RTX5070 GDDR7 WQXGA 16 Windows 11 Home - R$ 13.999",
+      "categoria": "PC Gamer",
+      "loja": "mercadolivre",
+      "atributos": {
+        "armazenamento": "1TB"
+      },
+      "preco": null,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_653695-MLA104541114261_012026-F.jpg",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_653695-MLA104541114261_012026-F.jpg",
+        "https://http2.mlstatic.com/D_NQ_NP_719465-MLA116067070050_092026-F.jpg"
+      ],
+      "link": "https://meli.la/2P7pPRw",
+      "avaliacao": 4.9,
+      "obs": "",
+      "responsavel": "Cristian",
+      "status": "valida",
+      "ultimaVerificacao": "2026-12-24T19:22:13.339Z",
+      "data": "24/12/2026",
+      "criadoEm": "2026-12-24T19:22:13.339Z",
+      "revisao": true
+    },
+    {
       "id": "copo-termico-grande-1200ml-com-alca-e-canudo-em-aco-inoxidav-2026-12-24",
       "titulo": "Copo Térmico Grande 1200ML com Alça e Canudo em Aço Inoxidável",
       "categoria": "Casa",
