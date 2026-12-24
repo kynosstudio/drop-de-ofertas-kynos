@@ -1,2 +1,5 @@
 # Cole aqui os links/textos de ofertas (um bloco por oferta, separados por uma linha com ---).
 # O tracker lê, organiza e cadastra no site sozinho. Exemplos de formato no README.
+# Oferta com prazo (ex. Amazon): adicione no bloco uma linha
+#   Validade: 2026-12-24T23:59   ou   Expira em: 11h
+# e o site mostra contagem regressiva e esconde a oferta quando vencer.

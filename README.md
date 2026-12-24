@@ -83,5 +83,12 @@ texto colado e `revisao: true`. Comentários individuais não são coletados.
   quem postou e quando. "Sincronizar quem postou" gera blocos `POSTAGEM|...`
   pra colar na inbox — o robô grava em `postagens` (o GitHub é o banco grátis).
 - Filtros de período (3h/5h/1 dia/1 semana) e validade no site e no tracker.
+- Oferta com prazo (ex.: Amazon "termina em 11h"): campo `validade` ISO no
+  `ofertas.json` ou linha no bloco do `inbox/links.txt` — `Validade: 2026-12-24T23:59`,
+  `Validade: 24/12/2026 23:59` ou `Expira em: 11h`. O site mostra contagem
+  regressiva no card (vermelho se <12h), seção "⚡ Termina logo" se <24h e
+  esconde a oferta sozinho quando o prazo vence.
+- Carrossel grande da home escondido atrás de `MOSTRAR_CARROSSEL=false` no
+  `app.js` (código mantido); no lugar, faixa compacta de aviso (`FAIXA_AVISO`).
 - `scripts/revalidar.mjs` roda a cada 6h no Actions: confere preço/status,
   marca oferta inválida/expirada, cupom vencido e guarda histórico de preço.

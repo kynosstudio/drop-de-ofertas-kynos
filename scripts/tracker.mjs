@@ -61,11 +61,45 @@ export function parseCupom(texto) {
   }
   return null;
 }
+
+/* Validade da oferta (prazo da loja, ex. Amazon "termina em 11h").
+   Formatos aceitos no bloco do inbox:
+     Validade: 2026-12-24T23:59        (ISO, fuso America/Sao_Paulo se sem offset)
+     Validade: 24/12/2026 23:59
+     Expira em: 11h   /   Termina em: 11h30   /   Expira em: 45min
+   Retorna ISO com offset -03:00 ou undefined (sem prazo inventado). */
+export function parseValidade(texto, agora = new Date()) {
+  const linha = texto.split("\n").find((l) => /validade|expira|termina/i.test(l));
+  if (!linha) return undefined;
+  const iso = linha.match(/(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2})?)(Z|[+-]\d{2}:?\d{2})?/);
+  if (iso) {
+    const bruto = iso[1] + "T" + (iso[2].length === 5 ? iso[2] + ":00" : iso[2]) + (iso[3] || "-03:00");
+    const d = new Date(bruto);
+    return Number.isFinite(d.getTime()) ? d.toISOString() : undefined;
+  }
+  const br = linha.match(/(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{1,2})[:h](\d{2})?)?/);
+  if (br) {
+    const [, dd, mm, yyyy, hh = "23", min = "59"] = br;
+    const d = new Date(`${yyyy}-${mm}-${dd}T${String(hh).padStart(2, "0")}:${min}:00-03:00`);
+    return Number.isFinite(d.getTime()) ? d.toISOString() : undefined;
+  }
+  const rel = linha.match(/(?:expira|termina|validade)[^\d]*(?:em\s*)?(\d+)\s*h(?:\s*(\d+)\s*(?:min|m)\b)?/i)
+    || linha.match(/(?:expira|termina|validade)[^\d]*(?:em\s*)?(\d+)\s*(?:min|minutos)\b/i);
+  if (rel) {
+    const soMin = /min|minutos/i.test(rel[0]) && !/\dh/i.test(rel[0].replace(/\s/g, ""));
+    const ms = soMin ? Number(rel[1]) * 60000
+      : (Number(rel[1]) * 60 + Number(rel[2] || 0)) * 60000;
+    if (ms > 0) return new Date(agora.getTime() + ms).toISOString();
+  }
+  return undefined;
+}
+
 export function parseTitulo(texto, url) {
   for (const linhaBruta of texto.split("\n")) {
     const linha = linhaBruta.replace(/[*_~]/g, "").trim();
     if (!linha || linha.includes(url) || /^https?:/i.test(linha)) continue;
     if (/cupom|compre aqui|entre no|grupo de ofertas|anúncio|telegram|whatsapp/i.test(linha)) continue;
+    if (/^(validade|expira|termina)\b/i.test(linha)) continue;
     const semPreco = linha.replace(/\s*(por|de)\s*R\$.*$/i, "").trim();
     if (semPreco.length >= 8) return semPreco;
   }
@@ -254,6 +288,7 @@ export async function processarBloco(bloco, existentes) {
     video: meta?.video || undefined,
     link: urlLoja,
     cupom: cupom || undefined,
+    validade: parseValidade(bloco, agora),
     avaliacao: meta?.avaliacao || undefined,
     avaliacoes: meta?.avaliacoes || undefined,
     obs: cupom?.descricao || "",
