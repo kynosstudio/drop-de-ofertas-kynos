@@ -112,6 +112,25 @@ document.addEventListener("keydown",e=>{
 function save(silent){try{localStorage.setItem("monte-unity-v2",JSON.stringify(S))}catch(e){}
  if(!silent)toast("Projeto salvo neste aparelho.")}
 
+/* ---------- Drawers mobile: painéis escondidos, planta é o foco ---------- */
+const isMobile=()=>window.matchMedia("(max-width:820px)").matches;
+function openDrawer(side){
+ if(!isMobile())return;
+ document.querySelector(".panel.left").classList.toggle("open",side==="left");
+ document.querySelector(".panel.right").classList.toggle("open",side==="right");
+ $("#backdrop").classList.add("show");
+}
+function closeDrawers(){
+ document.querySelectorAll(".panel.open").forEach(p=>p.classList.remove("open"));
+ const b=$("#backdrop");if(b)b.classList.remove("show");
+}
+$("#openLeft").onclick=()=>openDrawer("left");
+$("#openRight").onclick=()=>openDrawer("right");
+$("#backdrop").onclick=closeDrawers;
+document.querySelectorAll("[data-close-drawer]").forEach(b=>b.onclick=closeDrawers);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawers()});
+window.addEventListener("resize",()=>{if(!isMobile())closeDrawers()});
+
 /* ---------- Ferramentas ---------- */
 const ICONS={
  hand:'<path d="M8 12V5a1.5 1.5 0 0 1 3 0v6V4a1.5 1.5 0 0 1 3 0v7V5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-1.6-3.2A1.6 1.6 0 0 1 4.2 11L8 13"/>',
@@ -260,6 +279,7 @@ function slotPointer(e,el){
   el.removeEventListener("pointercancel",up);
   el.classList.remove("dragging");
   if(moved)save(true);
+  else if(isMobile())openDrawer("right");
  };
  el.addEventListener("pointermove",move);
  el.addEventListener("pointerup",up);
@@ -451,8 +471,10 @@ function renderTree(){
   if(lock){r.locked=!r.locked;renderTree();save(true);
    toast(r.locked?r.nome+" travado.":r.nome+" destravado.");return}
   selectRoom(r.id);});
- document.querySelectorAll("[data-tree-slot]").forEach(b=>b.onclick=()=>selectSlot(b.dataset.treeRoomid,b.dataset.treeSlot));
+ document.querySelectorAll("[data-tree-slot]").forEach(b=>b.onclick=()=>{selectSlot(b.dataset.treeRoomid,b.dataset.treeSlot);if(isMobile())openDrawer("right")});
  $("#total").textContent=BRL(t.total);
+ const tc=$("#totalChip");if(tc)tc.textContent=BRL(t.total);
+ const bt=$("#barTotal");if(bt)bt.textContent=BRL(t.total);
  $("#eco").textContent=t.itens?`Economia: ${BRL(t.eco)} · ${plural(t.itens,"item","itens")}`:"Escolha itens na planta";
  const max=Math.max(1,...Object.values(t.porComodo));
  $("#bars").innerHTML=S.rooms.map(r=>`<div class="barRow">${esc(r.nome)} <span class="muted">${BRL(t.porComodo[r.id]||0)}</span>
@@ -525,7 +547,7 @@ function addToPlant(ofertaId){
  }
  const troca=!!slot.ofertaId;
  slot.ofertaId=ofertaId;S.selSlot=slot.id;
- render();save(true);
+ render();save(true);closeDrawers();
  toast((troca?"Trocado na planta: ":"Adicionado à planta: ")+slotNome(slot),true);
 }
 $("#catSearch").addEventListener("input",e=>{S.query=e.target.value;renderCatalog()});
