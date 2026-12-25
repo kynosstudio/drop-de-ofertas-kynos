@@ -113,6 +113,7 @@ function save(silent){try{localStorage.setItem("monte-unity-v2",JSON.stringify(S
  if(!silent)toast("Projeto salvo neste aparelho.")}
 
 /* ---------- Drawers mobile: painéis escondidos, planta é o foco ---------- */
+S.tab="todos";S.query=""; /* aba persistida nao sequestra a entrada */
 const isMobile=()=>window.matchMedia("(max-width:820px)").matches;
 if(isMobile())S.tool="select";
 function openDrawer(side){
@@ -271,12 +272,14 @@ function markSelection(){
  document.querySelectorAll("#plan .slot").forEach(el=>el.classList.toggle("sel",el.dataset.slot===S.selSlot));
 }
 function selectRoom(id,keepSlot){
+ S.tab="todos";S.query="";const _cs=$("#catSearch");if(_cs)_cs.value="";const _ts=$("#topSearch");if(_ts)_ts.value="";
  S.selRoom=id;const r=selRoomObj();
  if(r&&!keepSlot&&!r.slots.some(s=>s.id===S.selSlot))S.selSlot=r.slots[0]?.id||null;
  markSelection();renderTree();renderCatalog();renderRoomChips();
  if(typeof setStep==="function")setStep(S.selSlot?3:2);
 }
 function selectSlot(roomId,slotId){
+ S.tab="todos";S.query="";const _cs=$("#catSearch");if(_cs)_cs.value="";const _ts=$("#topSearch");if(_ts)_ts.value="";
  S.selRoom=roomId;S.selSlot=slotId;
  markSelection();renderTree();renderCatalog();renderRoomChips();
  if(typeof setStep==="function")setStep(3);
@@ -565,8 +568,8 @@ function renderCatalog(){
  const slot=selSlotObj(),{items,contexto}=catalogItems();
  $("#ctx").innerHTML=contexto+`<br><span class="muted">${plural(items.length,"oferta encontrada","ofertas encontradas")}</span>`;
  $("#catalog").innerHTML=items.length?items.map(o=>`
-  <article class="card"><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento46" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
-   <div class="cardBody"><b><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento46">${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
+  <article class="card"><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento47" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
+   <div class="cardBody"><b><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento47">${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
     ${o.precoAntigo>o.preco?`<span class="old">${BRL(o.precoAntigo)}</span><br>`:""}
     <span class="price">${BRL(o.preco)}</span> ${desconto(o)?`<span class="off">${desconto(o)}% OFF</span>`:""}
     <div class="store">${esc(LOJAS[o.loja]||o.loja||"")}</div>

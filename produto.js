@@ -256,7 +256,7 @@
       </section>
 
       <section class="info-produto">
-        <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="index.html?v=20261224-polimento46">Início</a> <span aria-hidden="true">›</span> <a href="index.html?cat=${encodeURIComponent(o.categoria)}&v=20261224-polimento46">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${desconto(o) >= 65 ? `<span class="selo-dado selo-conferir">preço antigo a conferir na loja</span>` : ""}</div>
+        <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="index.html?v=20261224-polimento47">Início</a> <span aria-hidden="true">›</span> <a href="index.html?cat=${encodeURIComponent(o.categoria)}&v=20261224-polimento47">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${desconto(o) >= 65 ? `<span class="selo-dado selo-conferir">preço antigo a conferir na loja</span>` : ""}</div>
         <h1>${esc(o.titulo)}</h1>
         ${o.avaliacao ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")}${o.avaliacoes ? `<span>(${esc(o.avaliacoes)} avaliações na loja)</span>` : ""}</div>` : ""}
         ${o.precoAntigo && d ? `<div class="preco-antigo-produto"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
@@ -285,7 +285,7 @@
         <div class="acoes-produto">
           <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
           <button class="acao-produto" id="btn-compartilhar" type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
-          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}&v=20261224-polimento46">${icon("scale")} <span>Comparar</span></a>
+          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}&v=20261224-polimento47">${icon("scale")} <span>Comparar</span></a>
         </div>
         <p class="aviso-loja">O botão leva pro anúncio oficial da loja por um <strong>link de afiliado</strong>: se você comprar, o Drop pode ganhar uma comissão, sem custo extra pra você. Preço pode mudar na loja — confira vendedor, frete e prazo lá. #publi</p>
 
