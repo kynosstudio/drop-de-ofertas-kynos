@@ -1,6 +1,6 @@
 "use strict";
 const $=s=>document.querySelector(s);
-const BRL=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const BRL=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -274,10 +274,12 @@ function selectRoom(id,keepSlot){
  S.selRoom=id;const r=selRoomObj();
  if(r&&!keepSlot&&!r.slots.some(s=>s.id===S.selSlot))S.selSlot=r.slots[0]?.id||null;
  markSelection();renderTree();renderCatalog();renderRoomChips();
+ if(typeof setStep==="function")setStep(S.selSlot?3:2);
 }
 function selectSlot(roomId,slotId){
  S.selRoom=roomId;S.selSlot=slotId;
  markSelection();renderTree();renderCatalog();renderRoomChips();
+ if(typeof setStep==="function")setStep(3);
 }
 
 /* ---------- Drag de slot: sem re-render da planta durante o arrasto ---------- */
@@ -517,7 +519,7 @@ function renderTree(){
 }
 
 /* ---------- Catálogo contextual ---------- */
-const TABS=[["todos","Para o cômodo"],["sofas","Sofás"],["tvs","TVs"],["eletros","Eletros"],["quarto","Quarto"],["cozinha","Cozinha"]];
+const TABS=[["todos","Para o cômodo"],["sofas","Sofás (fora do cômodo)"],["tvs","TVs (fora do cômodo)"],["eletros","Eletros (fora do cômodo)"],["quarto","Quarto (fora do cômodo)"],["cozinha","Cozinha (fora do cômodo)"]];
 const TAB_KW={sofas:["sofa","poltrona"],tvs:["smart tv","tv "],
  eletros:["geladeira","air fryer","fritadeira","cafeteira","ventilador","ar condicionado","lavadora","maquina de lavar"],
  quarto:["cama","guarda-roupa","manta","colchao","ventilador"],
@@ -531,7 +533,7 @@ function catalogItems(){
   contexto=`Busca por <b>${esc(S.query)}</b>`;
  }else if(S.tab!=="todos"){
   items=ofertas.filter(o=>TAB_KW[S.tab].some(k=>norm(o.titulo).includes(norm(k))));
-  contexto=`Aba <b>${esc((TABS.find(t=>t[0]===S.tab)||[])[1]||"")}</b>`;
+  contexto=`Fora do cômodo: aba <b>${esc(((TABS.find(t=>t[0]===S.tab)||[])[1]||"").replace(" (fora do cômodo)",""))}</b> — toque em "Para o cômodo" pra voltar`;
  }else if(slot&&slot.tipo!=="novo"){
   items=matchSlot(slot.tipo);
   contexto=slot.ofertaId
@@ -570,9 +572,12 @@ function renderCatalog(){
     <button class="addBtn" data-add="${o.id}">${slot&&slot.ofertaId?"Trocar na Planta":"Adicionar à Planta"}</button>
     <div style="clear:both"></div>
    </div></article>`).join("")
-  :`<div class="empty">Sem oferta ativa para <b>${esc(slot?slotNome(slot):"esta busca")}</b> no momento.<br>
-     Nada inventado por aqui. Tente outra aba, busque um similar ou veja as ofertas do site.<br><br>
+  :`<div class="empty">Sem oferta ativa para <b>${esc(slot?slotNome(slot):"esta busca")}</b> no momento — nada inventado por aqui.<br>
+     ${(()=>{const room=selRoomObj();const comOferta=(room?room.slots:[]).filter(s=>s.tipo!=="novo"&&matchSlot(s.tipo).filter(ativa).length);
+       return comOferta.length?`Neste cômodo tem oferta pra: ${comOferta.map(s=>`<button type="button" class="mini" data-ir-slot="${s.id}">${esc(slotNome(s))} (${matchSlot(s.tipo).filter(ativa).length})</button>`).join(" ")}<br><br>`:""})()}
+     Ou busque um similar na caixa acima, veja as abas fora do cômodo, ou as ofertas do site.<br><br>
      <a href="index.html" style="color:#fb923c;font-weight:700">Ver ofertas do site →</a></div>`;
+ document.querySelectorAll("[data-ir-slot]").forEach(b=>b.onclick=()=>{selectSlot(S.selRoom,b.dataset.irSlot)});
  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToPlant(b.dataset.add));
 }
 function addToPlant(ofertaId){

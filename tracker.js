@@ -3,7 +3,7 @@ const CANAL = "https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26";
 const CFG = window.DROP_SUPABASE || {};
 const app = document.querySelector("#app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const moeda = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const moeda = (v) => window.dropMoeda ? window.dropMoeda(v || 0) : "R$ " + Number(v||0).toFixed(2).replace(".",",");
 let sessao = null;
 try { sessao = JSON.parse(localStorage.getItem("drop:sessao") || "null"); } catch { sessao = null; }
 let perfil = null;

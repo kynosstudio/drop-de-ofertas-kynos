@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento38";
+const VERSAO = window.DROP_VERSAO || "20261224-polimento39";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -55,6 +55,7 @@ const estado = {
   precoMax: null,
   descontoMin: 0,
   freteGratis: false,
+  comCupom: false,
   soFavoritos: false,
   soPendentes: false,
   periodoHoras: null,
@@ -75,13 +76,13 @@ const postadas = () => lerLS("drop:postadas");
 
 function moeda(v) {
   if (v === null || v === undefined || v === "") return "";
-  return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  return window.dropMoeda ? window.dropMoeda(v) : "R$ " + Number(v).toFixed(2).replace(".",",");
 }
 function desconto(o) {
   if (!o.precoAntigo || !o.preco || o.precoAntigo <= o.preco) return 0;
   return Math.round((1 - o.preco / o.precoAntigo) * 100);
 }
-/* Credibilidade do desconto (polimento38): desconto de 65%+ costuma
+/* Credibilidade do desconto (polimento39): desconto de 65%+ costuma
    ser preco de lista inflado do vendedor. Nao apaga nem inventa preco:
    sai dos destaques (dia/Natal/ate R$50/achadinhos) e ganha selo
    "preco a conferir" ate a equipe conferir na loja. Preco suspeito
@@ -109,6 +110,13 @@ function selosDadosHTML(o) {
   ].join("");
 }
 
+/* Cupom aplicavel de verdade: cupom colado na oferta OU cupom ativo
+   da mesma loja (fonte unica cuponsAtivos). Selo e filtro leem daqui. */
+function cupomAplicavel(o){
+  if(o.cupom?.codigo)return o.cupom;
+  try{return cuponsAtivosTodos().find(c=>c.loja===o.loja&&c.codigo)||null}catch{return null}
+}
+function seloCupomHTML(o){const c=cupomAplicavel(o);return c?`<span class="selo-cupom-loja" title="Copie o codigo na secao de cupons">Cupom: ${esc(c.codigo)}</span>`:""}
 /* Numeracao do dia: ordem estavel por maior desconto (ofertas do dia = 1..4).
    Busca aceita "12", "nº 12" ou "#12". */
 function numerarOfertas() {
@@ -286,6 +294,7 @@ function passa(o) {
   if (e.precoMax !== null && (o.preco === null || o.preco > e.precoMax)) return false;
   if (e.descontoMin && desconto(o) < e.descontoMin) return false;
   if (e.freteGratis && !o.freteGratis) return false;
+  if (e.comCupom && !cupomAplicavel(o)) return false;
   if (e.soFavoritos && !favoritos().includes(o.id)) return false;
   if (!e.mostrarInvalidas && !ofertaAtiva(o)) return false;
   if (e.periodoHoras && o.criadoEm && (Date.now() - new Date(o.criadoEm)) > e.periodoHoras * 3600000) return false;
@@ -304,7 +313,7 @@ function ordenarLista(lista) {
 function filtrando() {
   const e = estado;
   return !!(e.modoBusca || e.busca || e.categorias.size || e.lojas.size || e.precoMin !== null || e.precoMax !== null
-    || e.descontoMin || e.freteGratis || e.soFavoritos || e.soPendentes || e.periodoHoras || e.mostrarInvalidas
+    || e.descontoMin || e.freteGratis || e.comCupom || e.soFavoritos || e.soPendentes || e.periodoHoras || e.mostrarInvalidas
     || Object.values(e.atributos).some((s) => s.size));
 }
 
@@ -399,6 +408,12 @@ function galeriaHTML(o) {
     ${total > 1 ? `<span class="gal-seta gal-prev" data-gal-nav="-1" role="button" aria-label="Foto anterior">${icon("chevL")}</span><span class="gal-seta gal-next" data-gal-nav="1" role="button" aria-label="Próxima foto">${icon("chevR")}</span><span class="gal-dots">${slides.map((_, i) => `<i class="${i === 0 ? "ativo" : ""}"></i>`).join("")}</span><span class="gal-conta">1/${total}</span>` : ""}
   </a>`;
 }
+function termoComparar(o){
+  const t=String(o.titulo||"").replace(/\s*-\s*R\$.*$/,"");
+  const modelo=t.match(/\b[A-Za-z]{1,6}-?\d{2,}[A-Za-z0-9-]*\b/);
+  const palavras=t.split(/\s+/).filter(p=>p.length>2&&!/^(com|para|sem|novo|nova)$/i.test(p));
+  return [...new Set([palavras[0],o.marca,modelo?modelo[0]:palavras[1]].filter(Boolean))].join(" ");
+}
 function cardHTML(o) {
   const d = desconto(o);
   const fav = favoritos().includes(o.id);
@@ -415,11 +430,12 @@ function cardHTML(o) {
       ${o.preco !== null ? `<div class="preco-linha">${precoHTML(o.preco)}${d ? `<span class="off-ml">${d}% OFF</span>` : ""}</div>` : ""}
       ${seloValidadeHTML(o)}
       <div class="card-rodape">
-        ${badgeLoja(o)}${selosDadosHTML(o)}
+        ${badgeLoja(o)}${seloCupomHTML(o)}${selosDadosHTML(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
       </div>
       <div class="card-acoes">
         <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto</a>
+        <a class="btn-sec btn-comparar" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}" aria-label="Comparar ${esc(o.titulo)} em outras lojas">${icon("scale")} Comparar</a>
       </div>
     </div>
   </article>`;
@@ -432,11 +448,12 @@ function ligarGalerias(raiz) {
     const dots = [...g.querySelectorAll(".gal-dots i")];
     const conta = g.querySelector(".gal-conta");
     let inicioX = null, moveu = false;
+    g.querySelectorAll(".gal-slide img").forEach((im,i)=>{if(i>0){const p=new Image();p.src=im.src}});
     g.addEventListener("pointerdown", (e) => { inicioX = e.clientX; moveu = false; });
     g.addEventListener("pointermove", (e) => { if (inicioX !== null && Math.abs(e.clientX - inicioX) > 8) moveu = true; });
     g.addEventListener("click", (e) => {
       const seta = e.target.closest("[data-gal-nav]");
-      if (seta) { e.preventDefault(); e.stopPropagation(); trilho?.scrollBy({ left: Number(seta.dataset.galNav) * trilho.clientWidth, behavior: "smooth" }); return; }
+      if (seta) { e.preventDefault(); e.stopPropagation(); trilho?.scrollBy({ left: Number(seta.dataset.galNav) * trilho.clientWidth, behavior: "auto" }); return; }
       if (moveu) { e.preventDefault(); moveu = false; }
     });
     trilho?.addEventListener("scroll", () => {
@@ -918,6 +935,7 @@ function renderChips() {
     chips.push({ rotulo: `Preço: ${estado.precoMin !== null ? moeda(estado.precoMin) : "…"} – ${estado.precoMax !== null ? moeda(estado.precoMax) : "…"}`, limpar: () => { estado.precoMin = estado.precoMax = null; } });
   if (estado.descontoMin) chips.push({ rotulo: `${estado.descontoMin}% OFF+`, limpar: () => { estado.descontoMin = 0; } });
   if (estado.freteGratis) chips.push({ rotulo: "Frete grátis", limpar: () => { estado.freteGratis = false; } });
+  if (estado.comCupom) chips.push({ rotulo: "Com cupom", limpar: () => { estado.comCupom = false; } });
   if (estado.soFavoritos) chips.push({ rotulo: "Favoritos", limpar: () => { estado.soFavoritos = false; } });
 
   $("#chips-ativos").innerHTML = chips.map((c, i) =>
@@ -954,7 +972,8 @@ function limparFiltros() {
   Object.values(estado.atributos).forEach((s) => s.clear());
   estado.precoMin = estado.precoMax = null;
   estado.descontoMin = 0;
-  estado.freteGratis = estado.soFavoritos = estado.soPendentes = false;
+  estado.freteGratis = estado.comCupom = estado.soFavoritos = estado.soPendentes = false;
+  estado.ordenar = "relevancia"; const selOrd = $("#ordenar"); if (selOrd) selOrd.value = "relevancia";
   estado.periodoHoras = null; estado.mostrarInvalidas = false; estado.modoBusca = false;
   render();
 }
@@ -1310,22 +1329,23 @@ function renderAchadinhos() {
 }
 function renderEmAlta() {
   const el = $("#em-alta"); if (!el) return;
+  const temCupom = ofertas.some((o) => cupomAplicavel(o));
   el.innerHTML = `<span class="em-alta-rotulo">${icon("flame")} Em alta:</span>` +
     `<span class="chips-rapidos">
-       <button type="button" data-rapido="menor">Menor preço</button>
-       <button type="button" data-rapido="desconto">Maior desconto</button>
-       ${ofertas.some((o) => o.freteGratis) ? `<button type="button" data-rapido="frete">Frete grátis</button>` : ""}
-       <button type="button" data-rapido="cupom">Com cupom</button>
+       <button type="button" data-rapido="menor" class="${estado.ordenar==="menor-preco"?"ativo":""}" aria-pressed="${estado.ordenar==="menor-preco"}">Menor preço</button>
+       <button type="button" data-rapido="desconto" class="${estado.ordenar==="maior-desconto"?"ativo":""}" aria-pressed="${estado.ordenar==="maior-desconto"}">Maior desconto</button>
+       ${ofertas.some((o) => o.freteGratis) ? `<button type="button" data-rapido="frete" class="${estado.freteGratis?"ativo":""}" aria-pressed="${estado.freteGratis}">Frete grátis</button>` : ""}
+       ${temCupom ? `<button type="button" data-rapido="cupom" class="${estado.comCupom?"ativo":""}" aria-pressed="${estado.comCupom}">Com cupom</button>` : ""}
      </span>`;
   el.querySelectorAll("[data-rapido]").forEach((b) => b.addEventListener("click", () => {
     const tipo = b.dataset.rapido;
-    if (tipo === "menor") estado.ordenar = "menor-preco";
-    if (tipo === "desconto") estado.ordenar = "maior-desconto";
-    if (tipo === "frete") estado.freteGratis = true;
-    if (tipo === "cupom") estado.descontoMin = 1;
-    estado.modoBusca = true;
+    if (tipo === "menor") estado.ordenar = estado.ordenar === "menor-preco" ? "relevancia" : "menor-preco";
+    if (tipo === "desconto") estado.ordenar = estado.ordenar === "maior-desconto" ? "relevancia" : "maior-desconto";
+    if (tipo === "frete") estado.freteGratis = !estado.freteGratis;
+    if (tipo === "cupom") estado.comCupom = !estado.comCupom;
+    estado.modoBusca = filtrando() || estado.ordenar !== "relevancia";
     const sel = $("#ordenar"); if (sel) sel.value = estado.ordenar;
-    render(); irProsResultados();
+    render(); /* sem irProsResultados: clique nao joga a rolagem pra longe */
   }));
   el.hidden = false;
 }

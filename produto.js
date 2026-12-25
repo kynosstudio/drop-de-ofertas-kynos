@@ -15,7 +15,7 @@
     shein: { nome: "SHEIN", classe: "shein", sigla: "SN" },
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const moeda = (v) => v == null || v === "" ? "" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const moeda = (v) => window.dropMoeda ? window.dropMoeda(v) : "";
   const desconto = (o) => (!o.precoAntigo || !o.preco || o.precoAntigo <= o.preco) ? 0 : Math.round((1 - o.preco / o.precoAntigo) * 100);
   const semAcento = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const lojaDe = (o) => {
@@ -349,10 +349,16 @@
 
     /* semelhantes */
     const lista = semelhantes(o, ofertas);
-    if (lista.length) {
+    if (lista.length >= 2) {
       document.querySelector("#semelhantes").hidden = false;
       document.querySelector("#semelhantes h2").textContent = "Produtos semelhantes";
       document.querySelector("#grade-semelhantes").innerHTML = lista.map(cardSemelhante).join("");
+    } else if (lista.length === 1) {
+      const resto = ofertas.filter((x) => x.id !== o.id && x.id !== lista[0].id && !encerrada(x) && x.preco !== null && x.imagem)
+        .sort((a, b) => desconto(b) - desconto(a)).slice(0, 7);
+      document.querySelector("#semelhantes").hidden = false;
+      document.querySelector("#semelhantes h2").textContent = "Um semelhante e mais ofertas pra você";
+      document.querySelector("#grade-semelhantes").innerHTML = [...lista, ...resto].map(cardSemelhante).join("");
     } else {
       const mais = ofertas.filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem)
         .sort((a, b) => desconto(b) - desconto(a)).slice(0, 8);

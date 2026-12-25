@@ -12,7 +12,7 @@ window.DROP_SUPABASE = {
 window.DROP_CATEGORIAS_BASE = ["Monitores","Periféricos","Áudio","PC Gamer","Informática","Celulares","Games","Casa Tech","Casa","Ferramentas","Roupas","Beleza","Esporte","Mobilidade","Brinquedos","Outros"];
 window.DROP_CATEGORIAS_ID = "__categorias__";
 
-/* ===== Classificacao unica (polimento38) =====
+/* ===== Classificacao unica (polimento39) =====
    Regra unica pra home, tracker, dashboard e produto. Ordem importa:
    a primeira regra forte que casa com o titulo vence, mesmo se a
    categoria gravada estiver errada. Sem regra forte, mantem a gravada;
@@ -174,3 +174,7 @@ window.DROP_GANCHOS_PADRAO = {
   "familia": "🎄 Pra família toda aproveitar — Natal bom é Natal com desconto.",
   "ano-novo": "🎆 Começa o ano novo economizando — preço baixo pra entrar no ano no azul.",
 };
+
+/* Formatacao de preco UNICA do site: "R$ 503,41" (com espaco) em toda
+   pagina. Antes cada pagina tinha a sua e o cupom mostrava sem espaco. */
+window.dropMoeda = (v) => v == null || v === "" ? "" : "R$ " + Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});

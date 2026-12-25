@@ -7,6 +7,8 @@
 <meta name="description" content="Editor de planta da casa: escolha cômodos, espaços e ofertas reais, veja o total e a economia.">
 <link rel="canonical" href="https://ofertas.kynoslabs.com.br/monte.html">
 <link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="styles.css?v=20261224-polimento39">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e13;color:#e8ecf3;overflow-x:hidden}
@@ -146,13 +148,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:in
  .mobileBar .barTotal{border:0;background:none;color:inherit}
 }
 
-/* polimento38: header padrao, entrada guiada, ferramentas sob demanda */
+/* polimento39: header padrao, entrada guiada, ferramentas sob demanda */
 .mainnav-monte{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:7px 14px;background:#11151d;border-bottom:1px solid #232a38;position:relative}
 .mainnav-monte::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background-image:radial-gradient(circle,#ffb81c 1.6px,transparent 2.2px),radial-gradient(circle,#ff4d6d 1.6px,transparent 2.2px),radial-gradient(circle,#3ddc84 1.6px,transparent 2.2px);background-size:54px 3px,54px 3px,54px 3px;background-position:0 0,18px 0,36px 0;opacity:.75}
 .mainnav-monte a{flex:none;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:700;color:#c4cddd}
 .mainnav-monte a:hover{color:#fff;background:#1a2130}
 .mainnav-monte a.ativa{background:#f97316;color:#161006}
-.editor{height:calc(100vh - 94px)}
+.editor{height:calc(100dvh - 230px);min-height:560px}.top{position:static}
 .steps{display:flex;gap:4px;padding:8px 10px 2px;background:#0d1118}
 .step{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 2px;border:1px solid #232a38;border-radius:8px;background:#11151d;color:#8b97ab;font-size:11.5px;font-weight:700;white-space:nowrap}
 .step i{font-style:normal;width:17px;height:17px;border-radius:50%;background:#232a38;color:#c4cddd;display:flex;align-items:center;justify-content:center;font-size:10px;flex:none}
@@ -164,22 +166,15 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:in
 @media(max-width:820px){.mainnav-monte{display:none}.editor{height:calc(100dvh - 45px - 58px)}}
 </style>
 </head>
-<body>
-<header class="top">
-  <a class="ghost" href="index.html" aria-label="Voltar para as ofertas">‹ Voltar</a>
-  <a class="brand" href="index.html"><img src="logo.jpg" alt="Drop de Ofertas Kynos"><span><b>Drop de Ofertas Kynos</b><small>PROMOÇÕES TODO DIA</small></span></a>
+<body class="tema-natal home-ml">
+<div class="top" role="toolbar" aria-label="Ações do Monte a sua casa">
   <div class="search"><input id="topSearch" placeholder="Buscar produto no catálogo"><button id="topSearchBtn" aria-label="Buscar">Buscar</button></div>
   <span class="pill hideM"><b>1</b> Cômodo · <b>2</b> Espaço · <b>3</b> Produto</span>
   <button class="ghost" id="saveBtn">Salvar</button>
   <button class="ghost" id="shareBtn">Compartilhar</button>
   <button class="cta" id="exportBtn">Exportar Orçamento</button>
   <span class="totalChip" id="totalChip">R$ 0,00</span>
-</header>
-<nav class="mainnav-monte" aria-label="Drop de Ofertas">
-  <a href="index.html">Início</a><a href="comparar.html">Comparar preços</a><a href="cupons.html">Cupons</a>
-  <a href="guia.html">Por orçamento</a><a class="ativa" href="monte.html" aria-current="page">Monte o seu</a>
-  <a href="index.html#favoritos">Favoritos</a>
-</nav>
+</div>
 
 <div id="guideBar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 14px;background:#151b26;border-bottom:1px solid #232a38;font-size:13px;color:#c4cddd"><span><strong style="color:#fff">Comece simples:</strong> escolha um cômodo, clique num espaço e pegue uma oferta do catálogo filtrado pra ele. Nada é comprado aqui.</span><button id="guideSuggest" class="ghost" type="button">Usar sugestão pronta</button><button id="guideEmpty" class="ghost" type="button">Começar vazio</button><button id="guideClose" class="ghost" type="button" aria-label="Fechar guia">Fechar</button></div>
 <main class="editor">
@@ -238,6 +233,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:in
 
 <div class="modal" id="modal"><div class="modalBox"><h3 style="margin-top:0" id="modalTitle">Seu orçamento</h3><div id="modalBody"></div><button class="bigBtn" id="modalClose">Fechar</button></div></div>
 <div class="toast" id="toast"></div>
-<script src="monte.js?v=20261224-polimento38"></script>
+<script src="header-footer.js?v=20261224-polimento39"></script>
+<script src="icons.js?v=20261224-polimento39"></script>
+<script src="monte.js?v=20261224-polimento39"></script>
 </body>
 </html>

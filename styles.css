@@ -2646,3 +2646,69 @@ html[data-tema="claro"] .selo-tamanho{background:#fff1e6;color:#92400e}
   .cupons:has(> :only-child) .cupom-valor{grid-row:auto}
   .cat-tile{flex:1 1 96px}
 }
+
+/* ===== polimento39: contraste auditado nos dois temas (WCAG AA) =====
+   Causa raiz: regras antigas de um tema vazavam pro outro (ex.: .codigo
+   branco do escuro sobre card branco do claro; gaveta escura com texto
+   escuro herdado do redesign claro). Bloco final explicito por tema. */
+html[data-tema="escuro"] .drawer,html[data-tema="escuro"] .novidades-painel{background:#1f2126!important;color:#f5f1e8!important}
+html[data-tema="escuro"] .drawer-head h2,html[data-tema="escuro"] .fav-item h3,html[data-tema="escuro"] .novidade-txt strong{color:#f5f1e8!important}
+html[data-tema="escuro"] .fav-item,html[data-tema="escuro"] .novidade-item{border-color:#3a3d46!important;color:#f5f1e8!important}
+html[data-tema="escuro"] .drawer .btn-sec,html[data-tema="escuro"] .fav-acoes .btn-sec{background:#26282f!important;border:1px solid #4a4e5a!important;color:#ffb81c!important}
+html[data-tema="escuro"] .drawer .vazio{background:#26282f!important;color:#c9c4b8!important}
+html[data-tema="escuro"] .drawer .vazio strong{color:#f5f1e8!important}
+html[data-tema="claro"] .drawer,html[data-tema="claro"] .novidades-painel{background:#fffdf8!important;color:#292524!important}
+html[data-tema="claro"] .drawer-head h2,html[data-tema="claro"] .fav-item h3,html[data-tema="claro"] .novidade-txt strong{color:#292524!important}
+html[data-tema="claro"] .fav-item,html[data-tema="claro"] .novidade-item{border-color:#e8dfcf!important;color:#292524!important}
+html[data-tema="claro"] .drawer .btn-sec,html[data-tema="claro"] .fav-acoes .btn-sec{background:#fff3e2!important;border:1px solid #d9c9a8!important;color:#9a3412!important}
+html[data-tema="claro"] .drawer .vazio{background:#fffdf8!important;color:#57534e!important}
+html[data-tema="claro"] .drawer .vazio strong{color:#292524!important}
+html[data-tema="escuro"] .cupom-linha .codigo,html[data-tema="escuro"] .cupom-valor{color:#ffb81c!important}
+html[data-tema="claro"] .cupom-linha .codigo,html[data-tema="claro"] .cupom-valor{color:#9a3412!important}
+html[data-tema="claro"] .cupom-linha,html[data-tema="claro"] .cupom-box{color:#292524!important}
+html[data-tema="claro"] .cupom-linha p,html[data-tema="claro"] .cupom-box p,html[data-tema="claro"] .cupom-ctx,html[data-tema="claro"] .cupom-loja-info{color:#57534e!important}
+html[data-tema="escuro"] .cupom-ctx,html[data-tema="escuro"] .cupom-loja-info{color:#c9c4b8!important}
+html[data-tema="escuro"] .busca-comp input,html[data-tema="escuro"] .busca-comp select{background:#101114!important;color:#f5f1e8!important;border-color:#4a4e5a!important}
+html[data-tema="claro"] .busca-comp input,html[data-tema="claro"] .busca-comp select{background:#fff!important;color:#292524!important;border-color:#d9c9a8!important}
+.busca-comp input::placeholder{opacity:1}
+html[data-tema="escuro"] .busca-comp input::placeholder{color:#a8a294!important}
+html[data-tema="claro"] .busca-comp input::placeholder{color:#6b6459!important}
+html[data-tema="escuro"] input,html[data-tema="escuro"] select,html[data-tema="escuro"] textarea{color:#f5f1e8}
+html[data-tema="claro"] input,html[data-tema="claro"] select,html[data-tema="claro"] textarea{color:#292524}
+html[data-tema="escuro"] input::placeholder,html[data-tema="escuro"] textarea::placeholder{color:#a8a294;opacity:1}
+html[data-tema="claro"] input::placeholder,html[data-tema="claro"] textarea::placeholder{color:#6b6459;opacity:1}
+.rodape-insta{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:999px;font-weight:900;text-decoration:none}
+html[data-tema="escuro"] .rodape-insta{background:#26282f!important;border:1px solid #ffb81c!important;color:#ffb81c!important}
+html[data-tema="claro"] .rodape-insta{background:#fffdf8!important;border:1px solid #ffb81c!important;color:#9a3412!important}
+html[data-tema="claro"] .pagina a,html[data-tema="claro"] .comp-wrap a,html[data-tema="claro"] .cupons-wrap a,html[data-tema="claro"] .guia-wrap a{color:#9a3412}
+html[data-tema="escuro"] .pagina a,html[data-tema="escuro"] .comp-wrap a,html[data-tema="escuro"] .cupons-wrap a,html[data-tema="escuro"] .guia-wrap a{color:#ffb81c}
+html[data-tema="escuro"] .sidebar,html[data-tema="escuro"] .home-ml .sidebar{background:#1f2126!important;color:#f5f1e8!important}
+html[data-tema="escuro"] .sidebar h3,html[data-tema="escuro"] .filtro-grupo h4,html[data-tema="escuro"] .ordenar{color:#f5f1e8!important}
+html[data-tema="escuro"] .filtro-grupo label{color:#c9c4b8!important}
+html[data-tema="escuro"] .home-ml .filtro-grupo label:has(input:checked),html[data-tema="escuro"] .filtro-grupo label:has(input:checked){background:rgba(255,184,28,.18)!important;color:#fff!important}
+html[data-tema="claro"] .sidebar,html[data-tema="claro"] .home-ml .sidebar{background:#fffdf8!important;color:#292524!important}
+html[data-tema="claro"] .sidebar h3,html[data-tema="claro"] .filtro-grupo h4,html[data-tema="claro"] .ordenar{color:#292524!important}
+html[data-tema="claro"] .filtro-grupo label{color:#44403c!important}
+html[data-tema="claro"] .home-ml .filtro-grupo label:has(input:checked),html[data-tema="claro"] .filtro-grupo label:has(input:checked){background:#ffedd5!important;color:#7c2d12!important}
+html[data-tema="escuro"] .ordenar select,html[data-tema="escuro"] .preco-inputs input{background:#101114!important;color:#f5f1e8!important;border-color:#4a4e5a!important}
+html[data-tema="claro"] .ordenar select,html[data-tema="claro"] .preco-inputs input{background:#fff!important;color:#292524!important;border-color:#d9c9a8!important}
+html[data-tema="claro"] .sugestao-comp strong,html[data-tema="claro"] .guia-preco,html[data-tema="claro"] .preco,html[data-tema="claro"] .home-ml .preco-ml{color:#1c1917!important}
+html[data-tema="claro"] .preco-antigo,html[data-tema="claro"] .home-ml .preco-antigo,html[data-tema="claro"] .antigo{color:#6b6459!important}
+html[data-tema="escuro"] .preco-antigo,html[data-tema="escuro"] .home-ml .preco-antigo,html[data-tema="escuro"] .antigo{color:#b8b2a4!important}
+html[data-tema="claro"] .secao-sub,html[data-tema="claro"] .mini,html[data-tema="claro"] .meta{color:#57534e!important}
+html[data-tema="escuro"] .secao-sub,html[data-tema="escuro"] .meta{color:#c9c4b8!important}
+html[data-tema="claro"] .link-btn{color:#9a3412!important}
+html[data-tema="escuro"] .link-btn{color:#ffb81c!important}
+html[data-tema="claro"] .btn-sec,html[data-tema="claro"] .btn-comparar{background:#fff3e2!important;border-color:#d9c9a8!important;color:#9a3412!important}
+html[data-tema="escuro"] .btn-sec,html[data-tema="escuro"] .btn-comparar{background:#26282f!important;border-color:#4a4e5a!important;color:#ffb81c!important}
+.chips-rapidos button.ativo{background:linear-gradient(90deg,#f25c05,#ff7a1a)!important;color:#fff!important;border-color:transparent!important}
+.selo-cupom-loja{background:rgba(61,220,132,.16);color:#14532d;border:1px solid rgba(20,83,45,.4);border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:900}
+html[data-tema="escuro"] .selo-cupom-loja{color:#8ff0b3;border-color:rgba(61,220,132,.5)}
+.gal-slide{background:#f7f4ec}
+.btn-topo{position:fixed;right:16px;bottom:18px;z-index:90;width:48px;height:48px;border-radius:50%;border:2px solid #ffb81c;background:#1f2126;color:#ffb81c;font-size:1.3rem;font-weight:900;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s}
+.btn-topo.mostra{opacity:1;pointer-events:auto}
+html[data-tema="claro"] .btn-topo{background:#fffdf8;color:#9a3412}
+body.rolou .topbar .brand-txt small{display:none}
+body.rolou .topbar-in{padding-top:3px!important;padding-bottom:3px!important}
+body.rolou .mainnav-link{padding-top:4px!important;padding-bottom:4px!important}
+:focus-visible{outline:3px solid #ffb81c;outline-offset:2px}
