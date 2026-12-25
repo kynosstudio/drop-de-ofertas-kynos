@@ -3548,5 +3548,30 @@ html[data-tema="claro"] .hero-slide{background:linear-gradient(115deg,#fff7ed 55
 .hero-acoes{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.hero-in{grid-template-columns:1fr auto;min-height:190px;gap:12px}.hero-visual .hero-logo{width:92px!important;height:92px!important}.hero-visual-icones .icon{width:44px;height:44px}.hero-txt h1,.hero-titulo{font-size:1.55rem!important}}
 
-/* polimento61 Shopee inativa cinza nao clicavel */
+/* polimento62 Shopee inativa cinza nao clicavel */
 .loja-inativa{opacity:.45;filter:grayscale(1);cursor:not-allowed;pointer-events:none}
+
+/* polimento62: correcoes visuais Andy dois temas */
+html[data-tema="claro"] .guirlanda-real,html[data-tema="claro"] .guirlanda,html[data-tema="claro"] .tema-natal::before,html[data-tema="claro"] .tema-natal::after,html[data-tema="claro"] body.tema-natal::before,html[data-tema="claro"] body.tema-natal::after,html[data-tema="claro"] .hero-slide::before,html[data-tema="claro"] .luzinha{display:none!important;content:none!important;filter:none!important;box-shadow:none!important}
+.guirlanda-real{filter:none!important;box-shadow:none!important}
+.top-btn.tema-btn{background:#fff7ed!important;color:#c2410c!important;border:1px solid #fdba74!important;border-radius:999px!important;width:42px!important;height:42px!important;padding:0!important;display:inline-grid!important;place-items:center!important}
+html[data-tema="escuro"] .top-btn.tema-btn{background:#2e3038!important;color:#ffb81c!important;border-color:#57534e!important}
+.top-btn.tema-btn [data-icon]{display:grid!important;place-items:center;width:22px;height:22px}
+.top-btn.tema-btn svg{width:22px!important;height:22px!important;stroke:currentColor!important;fill:none!important;opacity:1!important}
+.btn-redes{gap:7px!important;padding:0 9px!important}
+.btn-redes .rede-icone{display:grid;place-items:center;width:24px;height:24px;border-radius:50%}
+.btn-redes .rede-icone svg{width:21px!important;height:21px!important;display:block}
+.rede-whatsapp{color:#25d366}.rede-telegram{color:#2aabee}.rede-instagram{color:#e1306c}
+.catnav .wrap{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;row-gap:2px}
+.catnav button{flex:none;white-space:nowrap;padding:4px 9px!important;font-size:.84rem!important}
+.catnav button.cat-todas{position:static!important}
+.catnav button.cat-todas::before{display:none!important}
+.hero-visual .hero-logo{width:150px!important;height:150px!important;aspect-ratio:1!important;object-fit:cover!important;flex:none}
+html[data-tema="claro"] .hero-slide .hero-titulo,html[data-tema="claro"] .hero-slide h1{color:#292524!important}
+html[data-tema="claro"] .hero-slide .hero-titulo span,html[data-tema="claro"] .hero-slide h1 span{color:#c2410c!important}
+html[data-tema="claro"] .hero-slide .hero-sub{color:#44403c!important}
+html[data-tema="claro"] .hero-slide .hero-tag{color:#9a3412!important}
+.hero-slide::before{top:0!important;height:22px!important;opacity:.45!important;pointer-events:none}
+.hero-divulgue .hero-visual-icones{display:grid!important;grid-template-columns:repeat(2,92px);gap:16px;justify-content:center}
+.hero-divulgue .hero-visual-icones .icon{width:92px!important;height:92px!important;padding:18px;border-radius:24px;background:rgba(255,122,26,.14);border:1px solid rgba(255,184,28,.45)}
+@media(max-width:760px){.catnav .wrap{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important}.hero-visual .hero-logo{width:92px!important;height:92px!important}.hero-divulgue .hero-visual-icones{grid-template-columns:repeat(2,54px);gap:8px}.hero-divulgue .hero-visual-icones .icon{width:54px!important;height:54px!important;padding:10px}}
