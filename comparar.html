@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento71">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento71">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento72">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento72">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento71" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento72" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -77,9 +77,9 @@
   <main class="pagina pagina-comp">
     <a class="voltar-comp" href="./"><span data-icon="chevL"></span> Voltar</a>
     <h1><span data-icon="scale"></span> <span id="titulo-comp">Comparar sem enrolação</span></h1>
-    <form class="busca-comp busca-grande" id="form-busca" role="search">
-      <input id="busca-comp" type="search" placeholder="Buscar oferta..." autocomplete="off" aria-label="Buscar produto pra comparar">
-      <button class="btn btn-oferta" type="submit">Comparar</button>
+    <form class="busca-comp" id="form-busca" role="search">
+      <div class="search busca-natal busca-comp-search"><input id="busca-comp" type="search" placeholder="Buscar produto pra comparar..." autocomplete="off" aria-label="Buscar produto pra comparar">
+      <button type="submit" aria-label="Comparar" title="Comparar"><span data-icon="search"></span></button></div>
       <select id="categoria" aria-label="Categoria"><option value="">Todas</option></select>
       <p class="erro-comp" id="erro-comp" role="alert" hidden></p>
     </form>
@@ -94,14 +94,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261225-polimento71" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento72" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261225-polimento71"></script>
-  <script src="icons.js?v=20261225-polimento71"></script>
-  <script src="supabase-config.js?v=20261225-polimento71"></script>
+  <script src="header-footer.js?v=20261225-polimento72"></script>
+  <script src="icons.js?v=20261225-polimento72"></script>
+  <script src="supabase-config.js?v=20261225-polimento72"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -204,7 +204,7 @@
         <div class="comp-corpo">${vitrineLoja(o)}
         <strong class="comp-titulo" title="${esc(o.titulo)}">${esc(o.titulo)}</strong>
         <span class="comp-preco-linha">${o.precoAntigo && d ? `<span class="antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}<span class="preco">${moeda(o.preco)}</span>${d ? `<span class="off-ml">${d}% OFF</span>` : ""}${menor ? `<span class="selo-menor">menor preço</span>` : ""}</span>
-        ${seloConferir(o)}${o.freteGratis ? `<span class="extra">Frete grátis</span>` : ""}${o.cupom?.codigo ? `<span class="extra">Cupom ${esc(o.cupom.codigo)}</span>` : ""}
+        ${seloConferir(o)}${o.parcelas ? `<span class="extra">${esc(o.parcelas)}</span>` : ""}${o.freteGratis ? `<span class="extra">Frete grátis</span>` : ""}${o.cupom?.codigo ? `<span class="extra">Cupom ${esc(o.cupom.codigo)}</span>` : ""}
         <a class="btn btn-oferta comp-btn" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver na ${esc(lojaDe(o).nome)}</a></div>
       </article>`;
     }
@@ -267,8 +267,8 @@
         <h3>${esc(titulo)}</h3>
         <p class="meta">${esc(ordenada[0].categoria)} · ${lojas === 1 ? "anúncio em 1 loja" : lojas + " lojas, menor preço primeiro"} ${veredito(ordenada[0])}</p>
         ${lojas > 1 ? `<p class="a-partir">A partir de <strong>${moeda(ordenada[0].preco)}</strong> em ${lojas} lojas</p>` : ""}
-        <div class="versus">${ordenada.slice(0, 4).map((o, i) => opcaoHTML(o, i === 0 && lojas > 1, true)).join("")}</div>${pontosHTML(ordenada.slice(0,4))}
-        ${ordenada.length > 4 ? `<details class="caras-recolhidas"><summary>Ver mais ${ordenada.length - 4} ${ordenada.length - 4 === 1 ? "loja" : "lojas"} (mais caras)</summary><div class="versus">${ordenada.slice(4).map((o) => opcaoHTML(o, false, true)).join("")}</div></details>` : ""}
+        <div class="comp-grade" data-qtd="${Math.min(ordenada.length,4)}">${ordenada.slice(0, 4).map((o, i) => opcaoHTML(o, i === 0 && lojas > 1, true)).join("")}</div>
+        ${ordenada.length > 4 ? `<details class="caras-recolhidas"><summary>Ver mais ${ordenada.length - 4} ${ordenada.length - 4 === 1 ? "loja" : "lojas"} (mais caras)</summary><div class="comp-grade">${ordenada.slice(4).map((o) => opcaoHTML(o, false, true)).join("")}</div></details>` : ""}
       </section>`;
     }
     /* Mesmo produto na mesma loja (ex.: JSON + banco) entra uma vez só,
@@ -363,19 +363,19 @@
       const el = document.querySelector("#buscar-lojas");
       const outras = BUSCA_LOJAS.filter(([chave]) => !conferidas.has(lojaDe(chave).nome));
       if (!termo) { el.innerHTML = ""; return; }
-      el.innerHTML = `<div id="outras-lojas-api"></div>
-        <p class="reserva-titulo">Buscar em outras lojas</p>
-        <div class="lojas-cards-busca">${outras.map(([nome,url])=>cardLojaBusca(nome,url,termo)).join("")}</div>`;
+      /* polimento72 modelo Buscape: loja sem produto e preco reais fica
+         fora da tela; so entra card com produto lido da API */
+      el.innerHTML = `<div id="outras-lojas-api"></div>`;
       outrasLojasAPI(termo).then((pacote) => {
         const alvo = document.querySelector("#outras-lojas-api");
         if (!alvo || !pacote) return;
         const hora = new Date(pacote.quando).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
         const itens = [...pacote.itens].sort((a,b)=>a.preco-b.preco).map(i=>normalizar({
           titulo:i.titulo, loja:(i.loja||"").toLowerCase().replace(/[^a-z]/g,"")||"loja", preco:i.preco,
-          precoAntigo:i.precoAntigo||i.preco_antigo||null, imagem:i.imagem||"", link:i.link, conferirPreco:true,
+          precoAntigo:i.precoAntigo||i.preco_antigo||null, imagem:i.imagem||"", link:i.link, conferirPreco:true, parcelas:i.parcelas||"", freteGratis:!!(i.freteGratis??i.frete_gratis),
         }));
         itens.forEach(o=>{o.fonteExterna=pacote.fonte;o.horaLeitura=hora;});
-        alvo.innerHTML = `<h2>Outras lojas</h2>` + gradeCards(itens, true);
+        alvo.innerHTML = `<h2>Mesmo produto em outras lojas</h2><p class="mini">Menor preço primeiro.</p>` + gradeCards(itens, true);
       });
     }
     function render() {
@@ -424,9 +424,17 @@
         : "Busque um produto e compare o preço.";
 
 if (busca || cat) {
-        resultado.innerHTML = lista.length
-          ? `<h2>${window.__cmpOrd === "desconto" ? "Maior desconto primeiro" : "Menor preço primeiro"}</h2>` + gradeCards(lista, true)
-          : `<div class="vazio vazio-comp"><strong>Não achei “${esc(busca)}” no Drop ainda.</strong><span>Vê nas outras lojas abaixo.</span></div>`;
+        if (lista.length) {
+          /* polimento72 Buscape: mesmo produto em lojas diferentes junto,
+             menor primeiro e destacado; resto em grade de ofertas */
+          const emMulti = new Set(multi.flat().map((o) => o.id));
+          const resto = lista.filter((o) => !emMulti.has(o.id));
+          resultado.innerHTML =
+            (multi.length ? `<h2>Mesmo produto em lojas diferentes</h2>` + multi.map((g) => grupoHTML(g)).join("") : "") +
+            (resto.length ? `<h2>${multi.length ? "Outras ofertas do Drop" : window.__cmpOrd === "desconto" ? "Maior desconto primeiro" : "Menor preço primeiro"}</h2>` + gradeCards(resto, !multi.length) : "");
+        } else {
+          resultado.innerHTML = `<div class="vazio vazio-comp"><strong>Não achei “${esc(busca)}” no Drop ainda.</strong></div>`;
+        }
         melhores.innerHTML = "";
       } else {
         const destaques = [...lista].sort((a,b)=>descontoConfiavel(b)-descontoConfiavel(a)).slice(0,8);
