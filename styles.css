@@ -3630,7 +3630,7 @@ html[data-tema="claro"] .hero-natal .hero-sub{color:#44403c!important}
  .btn-redes .rede-icone{width:22px;height:22px}
 }
 
-/* polimento64: prints celular Cristian */
+/* polimento65: prints celular Cristian */
 @media(max-width:760px){
  /* enfeite nunca sobre interface no celular; claro sem guirlanda */
  .guirlanda-real{display:none!important}
