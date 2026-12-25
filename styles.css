@@ -4510,3 +4510,124 @@ body.home-ml .dots.hero-dots button.ativo{width:32px!important;background:#f25c0
 body.home-ml .hero-dots{bottom:14px!important;top:auto!important}
 @media(max-width:760px){body.home-ml .dots.hero-dots button{width:10px!important;height:10px!important}body.home-ml .dots.hero-dots button.ativo{width:26px!important}body.home-ml .hero-dots{bottom:8px!important;padding:5px 10px!important}}
 body.home-ml .dots.hero-dots button{min-width:0!important;min-height:0!important}
+
+/* ===== polimento87 correcao mobile ===== */
+/* 5 icones header legiveis no claro (celular e desktop) */
+html[data-tema="claro"] .top-btn{color:#292524!important;background:rgba(255,255,255,.72)!important;border:1px solid rgba(41,37,36,.28)!important}
+html[data-tema="claro"] .top-btn svg,html[data-tema="claro"] .top-btn .icon{color:#292524!important;stroke:#292524!important;opacity:1!important}
+html[data-tema="claro"] .btn-baixar-app{color:#292524!important;border-color:rgba(41,37,36,.35)!important;background:rgba(255,255,255,.72)!important}
+/* 6 bloco dia grafite/laranja/dourado, sem marrom pesado */
+.bloco-dia{background:linear-gradient(150deg,#14171d 0%,#22262f 58%,#3d2708 135%)!important;border:1px solid rgba(255,122,26,.55)!important}
+.bloco-dia .bloco-head h2{color:#ffb81c!important}
+@media(max-width:760px){
+  /* 1 menos faixas: topo compacto, produto na primeira tela */
+  header.topbar{padding:4px 8px 0!important;gap:4px!important}
+  .topbar-in{gap:6px!important;padding:0!important}
+  .brand-logo-wrap img,.brand img{width:38px!important;height:38px!important}
+  .top-btn{min-width:38px!important;min-height:38px!important;padding:5px 6px!important}
+  .search{height:40px!important;min-height:40px!important}
+  .search input{font-size:.95rem!important}
+  .mainnav-in{padding:2px 26px 2px 4px!important;gap:5px!important}
+  .mainnav-link{flex-direction:row!important;align-items:center!important;gap:5px!important;
+    min-height:34px!important;padding:5px 10px!important;font-size:.84rem!important}
+  .mainnav-link .icon{width:16px!important;height:16px!important}
+  .catnav .wrap{padding:2px 26px 4px 4px!important;gap:5px!important}
+  .catnav button{min-height:32px!important;padding:4px 10px!important;font-size:.82rem!important}
+  .hero-in{padding:14px 42px 40px!important;gap:10px!important}
+  .hero-txt h1,.hero-titulo{font-size:1.38rem!important;line-height:1.12!important}
+  .hero-tag{font-size:.62rem!important;margin-bottom:5px!important}
+  .hero-preco{margin-top:7px!important}
+  .hero-preco strong{font-size:1.42rem!important}
+  .hero-sub{font-size:.8rem!important;line-height:1.35!important;margin:7px 0 11px!important;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .btn-hero,.btn-hero-sec{min-height:40px!important;padding:8px 17px!important;font-size:.9rem!important}
+  .hero-produto{width:102px!important;padding:7px!important}
+  .hero-cards{width:120px!important}
+  .hero-logo{width:94px!important}
+  .hero-carrossel{min-height:0!important}
+  .frescor{display:none!important}
+  .faixa-rapida{margin:0 auto!important}
+  .cupom-banner{margin-top:6px!important}
+  .cupom-banner-in{padding:7px 10px!important;font-size:.86rem!important}
+  .bloco{padding:10px 10px 10px!important}
+  .bloco-head{margin:0 0 8px!important}
+  .bloco-head h2{font-size:1.06rem!important;margin:0!important}
+  .bloco-head p{display:none!important}
+  .blocos-destaque{gap:10px!important;margin-top:8px!important}
+  /* 3 fileira rolavel com sinal claro de que ha mais */
+  .mainnav,.catnav{position:relative}
+  .mainnav::after,.catnav::after{content:"›";position:absolute;right:0;top:0;bottom:0;width:28px;
+    display:grid;place-items:center;font-size:1.25rem;font-weight:900;pointer-events:none;z-index:3;
+    color:#ffb81c;background:linear-gradient(90deg,transparent,rgba(16,14,12,.92) 55%)}
+  html[data-tema="claro"] .mainnav::after,html[data-tema="claro"] .catnav::after{
+    color:#9a3412;background:linear-gradient(90deg,transparent,rgba(255,248,238,.95) 55%)}
+  /* 2 header rolado: logo + lupa + icones, nav inteira embaixo */
+  body.header-compacto .topbar-in,body.rolou .topbar-in{flex-wrap:nowrap!important;gap:6px!important}
+  body.header-compacto .brand,body.rolou .brand{margin-left:0!important;flex:none}
+  body.header-compacto .search,body.rolou .search{order:0!important;flex:0 0 42px!important;
+    min-width:42px!important;width:42px;height:40px!important;min-height:40px!important}
+  body.header-compacto .search input,body.rolou .search input{display:none!important}
+  body.header-compacto .search button,body.rolou .search button{width:42px!important;height:40px!important;flex:none}
+  body.header-compacto .mainnav,body.rolou .mainnav{flex:none!important;width:100%!important}
+  body.header-compacto .top-actions,body.rolou .top-actions{margin-left:auto}
+  /* busca aberta pela lupa: inteira, linha propria */
+  body.busca-aberta .topbar-in{flex-wrap:wrap!important}
+  body.busca-aberta .search{order:3!important;flex:1 1 100%!important;width:auto!important;min-width:0!important}
+  body.busca-aberta .search input{display:block!important;flex:1;min-width:0;padding:8px 12px!important}
+  /* 4 filtro flutuante menor, recolhe rolando pra baixo */
+  .filtros-flutuante{width:42px!important;height:42px!important;min-height:42px!important;
+    left:10px!important;right:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;
+    font-size:0!important;opacity:.95}
+  .filtros-flutuante .icon{width:19px!important;height:19px!important}
+  /* 6 bola da busca fora da margem/logo */
+  body.home-ml.tema-natal .busca-natal::before,body.home-ml.tema-natal .busca-natal::after{display:none!important}
+  .hero-seta{width:32px!important;height:32px!important}
+  .hero-prev{left:4px!important}.hero-next{right:4px!important}
+}
+@media(max-width:760px){
+  .topbar-in{row-gap:4px!important}
+  .search{height:38px!important;min-height:38px!important}
+  .mainnav-link{min-height:32px!important}
+  .catnav button{min-height:30px!important}
+  .hero-in{padding:12px 40px 38px!important}
+  .hero-txt h1,.hero-titulo{font-size:1.3rem!important}
+  .hero-cards{width:108px!important}
+  .hero-card strong{font-size:.76rem!important}
+  body.header-compacto header.topbar,body.rolou header.topbar{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  body.header-compacto .topbar-in,body.rolou .topbar-in{width:100%!important;box-sizing:border-box}
+  body.header-compacto .mainnav,body.rolou .mainnav{order:2;width:100%!important;flex:none!important}
+  body.header-compacto .search,body.rolou .search{background:transparent!important;border:0!important;box-shadow:none!important}
+  body.header-compacto .search button,body.rolou .search button{border-radius:50%!important}
+  body.busca-aberta .search{background:var(--grafite2,#fff)!important}
+}
+@media(max-width:760px){
+  .mainnav::after,.catnav::after{z-index:10!important}
+  .hero-in{padding-right:44px!important}
+  .hero-cards{width:100px!important}
+  body.header-compacto .search button,body.rolou .search button{
+    background:#f25c05!important;color:#fff!important;border:0!important}
+  body.header-compacto .search button svg,body.rolou .search button svg{color:#fff!important;stroke:#fff!important}
+}
+@media(max-width:760px){
+  .mainnav-in,.catnav .wrap{
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+  body.header-compacto .search button span,body.rolou .search button span,
+  body.header-compacto .search button svg *,body.rolou .search button svg *{
+    color:#fff!important;stroke:#fff!important}
+}
+@media(max-width:760px){
+  body.header-compacto .search button svg,body.rolou .search button svg{
+    width:21px!important;height:21px!important;display:block!important;margin:auto!important}
+}
+@media(max-width:760px){
+  body.header-compacto .search button,body.rolou .search button{
+    display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+  body.header-compacto .search button span,body.rolou .search button span{
+    width:21px!important;height:21px!important;flex:none!important;display:block!important}
+}
+@media(max-width:760px){
+  html[data-tema] body.header-compacto .search button,html[data-tema] body.rolou .search button{
+    background:#f25c05!important;color:#fff!important}
+}

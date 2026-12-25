@@ -789,7 +789,6 @@ function blocosDestaqueHTML(natal, dia) {
       <span class="bloco-luzes" aria-hidden="true"></span>
       <div class="bloco-head"><h2>${icon("sparkles")} Ofertas de Natal <span>pra você</span></h2><p>Preço conferido no garimpo</p></div>
       <div class="bloco-grade">${natal.map(blocoCardHTML).join("")}</div>
-      <a class="bloco-mais" href="${urlV("guia.html")}">Por orçamento ›</a>
     </section>` : ""}
     ${dia.length ? `<section class="bloco bloco-dia" aria-label="Ofertas do dia">
       <div class="bloco-head"><h2>${icon("flame")} Ofertas do dia</h2><p>Maiores descontos de hoje</p></div>
@@ -1478,9 +1477,9 @@ function ligarCarrossel() {
     [...trilho.children].forEach((sl, j) => sl.classList.toggle("slide-ativo", atual === j));
   };
   const ir = (i) => { atual = (i + total) % total; pintar(); reiniciar(); };
-  const reiniciar = () => { clearInterval(timer); timer = setInterval(() => { const h=trilho.closest(".hero-carrossel"); if (!document.hidden && !arrastando && !h?.matches(":hover,:focus-within")) ir(atual + 1); }, 6000); };
-  dots.forEach((d) => d.addEventListener("click", () => ir(Number(d.dataset.dot))));
-  document.querySelectorAll("[data-hero-nav]").forEach((b) => b.addEventListener("click", () => ir(atual + Number(b.dataset.heroNav))));
+  const reiniciar = () => { clearInterval(timer); timer = setInterval(() => { const h=trilho.closest(".hero-carrossel"); if (!document.hidden && !arrastando && !h?.matches(":hover")) ir(atual + 1); }, 5000); };
+  dots.forEach((d) => d.addEventListener("click", () => { ir(Number(d.dataset.dot)); d.blur(); }));
+  document.querySelectorAll("[data-hero-nav]").forEach((b) => b.addEventListener("click", () => { ir(atual + Number(b.dataset.heroNav)); b.blur(); }));
   trilho.addEventListener("pointerdown", (e) => {
     arrastando = true; inicioX = e.clientX; deltaX = 0;
     trilho.classList.add("arrastando"); trilho.setPointerCapture(e.pointerId);
@@ -1502,15 +1501,17 @@ function ligarCarrossel() {
   }, true);
   const heroEl = trilho.closest(".hero-carrossel");
   let pausaAte = 0;
-  const pausar = (ms = 9000) => { clearInterval(timer); pausaAte = Date.now() + ms;
-    setTimeout(() => { if (Date.now() >= pausaAte && !heroEl?.matches(":hover,:focus-within")) reiniciar(); }, ms + 50); };
+  const pausar = (ms = 1500) => { clearInterval(timer); pausaAte = Date.now() + ms;
+    const tentar = () => { if (Date.now() < pausaAte) return;
+      if (heroEl?.matches(":hover")) { setTimeout(tentar, 800); return; } reiniciar(); };
+    setTimeout(tentar, ms + 50); };
   heroEl?.addEventListener("mouseenter", () => { clearInterval(timer); pintar(); });
   heroEl?.addEventListener("mouseleave", () => { pintar(); reiniciar(); });
   window.addEventListener("resize", pintar);
   heroEl?.addEventListener("focusin", () => clearInterval(timer));
-  heroEl?.addEventListener("focusout", () => pausar(4000));
-  heroEl?.addEventListener("pointerdown", () => pausar(9000), { passive: true });
-  heroEl?.addEventListener("touchstart", () => pausar(9000), { passive: true });
+  heroEl?.addEventListener("focusout", () => pausar(1500));
+  heroEl?.addEventListener("pointerdown", () => pausar(1500), { passive: true });
+  heroEl?.addEventListener("touchstart", () => pausar(1500), { passive: true });
   pintar(); reiniciar();
 }
 
@@ -1977,6 +1978,7 @@ async function init() {
   const flutuante = document.createElement("button");
   flutuante.type = "button"; flutuante.id = "filtros-flutuante"; flutuante.className = "filtros-flutuante";
   flutuante.innerHTML = `${icon("filter")} Filtros`;
+  flutuante.classList.add("recolhe");
   document.body.appendChild(flutuante);
   const aplicar = document.createElement("button");
   aplicar.type = "button"; aplicar.className = "btn btn-oferta aplicar-filtros"; aplicar.textContent = "Aplicar filtros";
@@ -1994,8 +1996,8 @@ async function init() {
   let ultimoYFlut = scrollY;
   addEventListener("scroll", () => {
     const y = scrollY;
-    if (Math.abs(y - ultimoYFlut) > 24) {
-      flutuante.classList.toggle("recolhe", y > ultimoYFlut && y > 320);
+    if (Math.abs(y - ultimoYFlut) > 8) {
+      flutuante.classList.toggle("recolhe", y < 600 || y > ultimoYFlut);
       ultimoYFlut = y;
     }
   }, { passive: true });
