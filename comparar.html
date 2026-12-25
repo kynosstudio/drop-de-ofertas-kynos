@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento70">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento70">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento71">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento71">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento70" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento71" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -94,14 +94,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261225-polimento70" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento71" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261225-polimento70"></script>
-  <script src="icons.js?v=20261225-polimento70"></script>
-  <script src="supabase-config.js?v=20261225-polimento70"></script>
+  <script src="header-footer.js?v=20261225-polimento71"></script>
+  <script src="icons.js?v=20261225-polimento71"></script>
+  <script src="supabase-config.js?v=20261225-polimento71"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -116,11 +116,18 @@
       temu: { nome: "Temu", classe: "temu", sigla: "TM" },
       shein: { nome: "SHEIN", classe: "shein", sigla: "SN" },
       casasbahia: { nome: "Casas Bahia", classe: "casasbahia", sigla: "CB" },
-      ponto: { nome: "Ponto", classe: "ponto", sigla: "PT" },
+      ponto: { nome: "Pontofrio", classe: "ponto", sigla: "PF" },
       extra: { nome: "Extra", classe: "extra", sigla: "EX" },
     };
     const lojaDe = (o) => { const chave = typeof o === "string" ? o : o.loja; const l = LOJAS[chave]; return l ? { ...l, classe: l.classe || chave } : { nome: chave || "Loja", classe: chave || "", sigla: (chave || "L").slice(0, 2).toUpperCase() }; };
-    const badgeLoja = (o) => { const l = lojaDe(o); const logo = (window.DROP_LOGOS_LOJAS || {})[l.classe]; const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc(l.sigla)}'">` : esc(l.sigla); return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`; };
+    const logoLojaHTML = (l) => { const logo = (window.DROP_LOGOS_LOJAS || {})[l.classe]; return logo ? `<img src="${logo}" alt="Logo ${esc(l.nome)}" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc(l.sigla)}'">` : esc(l.sigla); };
+    const badgeLoja = (o) => { const l = lojaDe(o); return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${logoLojaHTML(l)}</i>${esc(l.nome)}</span>`; };
+    /* mini-vitrine da loja dentro do card do produto: identidade da loja
+       (logo em destaque + cores dela), produto/preco reais do card */
+    const vitrineLoja = (o) => { const l = lojaDe(o); return `<div class="loja-vitrine loja-${esc(l.classe)}"><span class="loja-vitrine-logo">${logoLojaHTML(l)}</span><span class="loja-vitrine-txt"><strong>${esc(l.nome)}</strong><small>oferta na loja</small></span></div>`; };
+    /* card proprio da loja sem produto/preco lidos: vitrine + buscar la,
+       rotulado sem preco conferido, nunca comparacao fingida */
+    const cardLojaBusca = (chave, url, termo) => { const l = lojaDe(chave); return `<a class="loja-card-busca loja-${esc(l.classe)}" href="${url(termo)}" target="_blank" rel="noopener" aria-label="Buscar ${esc(termo)} na ${esc(l.nome)} (sem preço conferido)"><span class="loja-card-topo"><span class="loja-vitrine-logo">${logoLojaHTML(l)}</span><span class="loja-vitrine-txt"><strong>${esc(l.nome)}</strong><small>sem preço conferido</small></span></span><span class="loja-card-acao">Buscar na loja <span aria-hidden="true">›</span></span></a>`; };
     const desconto = (o) => (!o.precoAntigo || !o.preco || o.precoAntigo <= o.preco) ? 0 : Math.round((1 - o.preco / o.precoAntigo) * 100);
     /* polimento49: preco antigo nao confiavel nao vira %OFF/veredito */
     const precoAConferir = (o) => !!(o.conferirPreco || o.revisao) || desconto(o) >= 65
@@ -194,7 +201,7 @@
       const fonte = o.fonteExterna ? esc(o.fonteExterna) + (o.horaLeitura ? " · lido às " + esc(o.horaLeitura) : "") : "Drop de Ofertas" + quando;
       return `<article class="comp-card ${menor ? "menor" : ""}">
         ${img ? `<a class="comp-foto-wrap" href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><img class="comp-foto" src="${esc(img)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>` : ""}
-        <div class="comp-corpo">${badgeLoja(o)}
+        <div class="comp-corpo">${vitrineLoja(o)}
         <strong class="comp-titulo" title="${esc(o.titulo)}">${esc(o.titulo)}</strong>
         <span class="comp-preco-linha">${o.precoAntigo && d ? `<span class="antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}<span class="preco">${moeda(o.preco)}</span>${d ? `<span class="off-ml">${d}% OFF</span>` : ""}${menor ? `<span class="selo-menor">menor preço</span>` : ""}</span>
         ${seloConferir(o)}${o.freteGratis ? `<span class="extra">Frete grátis</span>` : ""}${o.cupom?.codigo ? `<span class="extra">Cupom ${esc(o.cupom.codigo)}</span>` : ""}
@@ -358,7 +365,7 @@
       if (!termo) { el.innerHTML = ""; return; }
       el.innerHTML = `<div id="outras-lojas-api"></div>
         <p class="reserva-titulo">Buscar em outras lojas</p>
-        <div class="reserva-lojas">${outras.map(([nome,url])=>`<a href="${url(termo)}" target="_blank" rel="noopener">${esc(lojaDe(nome).nome)}</a>`).join("")}</div>`;
+        <div class="lojas-cards-busca">${outras.map(([nome,url])=>cardLojaBusca(nome,url,termo)).join("")}</div>`;
       outrasLojasAPI(termo).then((pacote) => {
         const alvo = document.querySelector("#outras-lojas-api");
         if (!alvo || !pacote) return;

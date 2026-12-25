@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento70";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento71";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -1791,7 +1791,7 @@ function renderAchadinhos() {
   el.innerHTML = `<div class="secao-head"><h2>Achadinhos por loja</h2></div>
     <div class="circulos-lojas">${porLoja.map((x) => `<button type="button" class="circulo-loja" data-loja-circ="${esc(x.loja)}">
       <span class="circulo loja-${esc(x.loja)}"><span class="circulo-badge ${esc((LOJAS[x.loja]||{}).classe || x.loja)}">${(window.DROP_LOGOS_LOJAS||{})[x.loja] ? `<img src="${(window.DROP_LOGOS_LOJAS||{})[x.loja]}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc((LOJAS[x.loja]||{}).sigla || "")}'">` : esc((LOJAS[x.loja]||{}).sigla || x.nome.slice(0,2).toUpperCase())}</span></span>
-      <span class="circulo-nome">${esc(x.nome)}</span><span class="circulo-off">${x.maior ? `até ${x.maior}% OFF` : `${x.n} ofertas`}</span></button>`).join("")}<button type="button" class="circulo-loja loja-inativa" disabled aria-disabled="true" title="Shopee temporariamente inativa"><span class="circulo loja-shopee"><span class="circulo-badge shopee">SH</span></span><span class="circulo-nome">Shopee</span><span class="circulo-off">inativa</span></button></div>`;
+      <span class="circulo-nome">${esc(x.nome)}</span><span class="circulo-off">${x.maior ? `até ${x.maior}% OFF` : `${x.n} ofertas`}</span></button>`).join("")}<button type="button" class="circulo-loja loja-inativa" disabled aria-disabled="true" title="Shopee temporariamente inativa"><span class="circulo loja-shopee"><span class="circulo-badge shopee">${(window.DROP_LOGOS_LOJAS||{}).shopee ? `<img src="${(window.DROP_LOGOS_LOJAS||{}).shopee}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='SH'">` : "SH"}</span></span><span class="circulo-nome">Shopee</span><span class="circulo-off">inativa</span></button></div>`;
   el.hidden = filtrando();
   el.querySelectorAll("[data-loja-circ]").forEach((b) => b.addEventListener("click", () => {
     estado.lojas = new Set([b.dataset.lojaCirc]); estado.modoBusca = true; render(); irProsResultados();

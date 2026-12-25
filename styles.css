@@ -3691,7 +3691,7 @@ html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
 #resultado,#buscar-lojas,#melhores{scroll-margin-top:170px}
 @media(max-width:640px){.comp-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.comp-foto{height:140px}.comp-preco-linha .preco{font-size:1.25rem}.comp-card{padding:9px}}
 
-/* polimento70: Comparar refeito mobile primeiro, padrao Buscape/KaBuM.
+/* polimento71: Comparar refeito mobile primeiro, padrao Buscape/KaBuM.
    Card largura util inteira no celular, foto grande, preco grande,
    botao numa linha so, nada de metade vazia nem textao interno. */
 .pagina{max-width:1180px;padding:18px 14px 48px}
@@ -3719,7 +3719,7 @@ html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
   .busca-comp input{min-width:0}
 }
 
-/* polimento70 whatsapp glifo certo, título comparar, botão uma linha, selo menor preço */
+/* polimento71 whatsapp glifo certo, título comparar, botão uma linha, selo menor preço */
 html{scroll-padding-top:190px}
 .pagina h1,#resultado h2{scroll-margin-top:190px}
 @media(max-width:760px){html{scroll-padding-top:170px}.pagina h1,#resultado h2{scroll-margin-top:170px}}
@@ -3731,7 +3731,7 @@ html{scroll-padding-top:190px}
 
 .comp-btn{white-space:nowrap}
 
-/* polimento70: correcao Comparar (re-revisao Andy/Cristian)
+/* polimento71: correcao Comparar (re-revisao Andy/Cristian)
    titulo inteiro sob header, secao acompanha ordenacao, titulo do
    card legivel sem cortar palavra, um voltar so, desktop largo
    aproveitado sem esticar card esparso. */
@@ -3758,4 +3758,78 @@ html{scroll-padding-top:220px}
   .pagina-comp{max-width:100%}
   .pagina-comp .comp-grade{grid-template-columns:1fr}
   .comp-titulo{min-height:0}
+}
+
+/* polimento71 etapa1: logos reais das lojas + mini-vitrine por loja.
+   Selo neutro (fora pilula amarela), logo grande contain sem corte nem
+   distorcao, nome legivel nos dois temas, acento na cor da loja. */
+.loja-badge{display:inline-flex!important;align-items:center;gap:8px;width:max-content;max-width:100%;min-height:34px;padding:3px 12px 3px 4px!important;border-radius:10px!important;background:#fff!important;color:#292524!important;border:1px solid #e7e0d2!important;border-left:4px solid #d6d3d1!important;box-shadow:0 1px 4px rgba(0,0,0,.08)!important;font-size:.8rem!important;font-weight:850;letter-spacing:0;line-height:1.2}
+html[data-tema="escuro"] .loja-badge{background:#24262d!important;color:#f5f1e8!important;border-color:#3a3d46!important}
+.loja-badge .loja-logo{width:40px!important;min-width:40px!important;height:28px!important;padding:2px!important;border-radius:7px!important;background:#fff!important;color:#292524!important;overflow:hidden!important;display:grid!important;place-items:center;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)!important}
+.loja-badge .loja-logo img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:0!important;background:transparent!important;padding:0!important;margin:0!important;display:block}
+.loja-badge.loja-mercadolivre{border-left-color:#ffe600!important}.loja-badge.loja-mercadolivre .loja-logo{background:#ffe600!important}
+.loja-badge.loja-amazon{border-left-color:#ff9900!important}.loja-badge.loja-kabum{border-left-color:#003399!important}
+.loja-badge.loja-pichau{border-left-color:#e30613!important}.loja-badge.loja-terabyte{border-left-color:#ff6a00!important}
+.loja-badge.loja-shopee{border-left-color:#ee4d2d!important}.loja-badge.loja-magalu{border-left-color:#0086ff!important}
+.loja-badge.loja-temu{border-left-color:#fb7701!important}.loja-badge.loja-shein{border-left-color:#111!important}
+.loja-badge.loja-casasbahia{border-left-color:#0032c5!important}.loja-badge.loja-ponto{border-left-color:#ff6a00!important}
+.loja-badge.loja-extra{border-left-color:#e30613!important}
+/* circulos Achadinhos: logo inteiro, sem crop circular */
+.circulo-badge img{object-fit:contain!important;border-radius:8px!important;background:#fff!important}
+.circulo-badge.mercadolivre img{object-fit:contain!important;background:#ffe600!important}
+/* mini-vitrine da loja no card do produto comparado */
+.loja-vitrine{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#faf7f0;border:1px solid #e7e0d2;border-left:5px solid #d6d3d1;min-width:0}
+html[data-tema="escuro"] .loja-vitrine{background:#24262d;border-color:#3a3d46}
+.loja-vitrine-logo{width:64px;height:44px;flex:none;display:grid;place-items:center;background:#fff;border-radius:9px;padding:4px;box-sizing:border-box;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);font-weight:1000;color:#292524}
+.loja-vitrine-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.loja-vitrine-txt{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.loja-vitrine-txt strong{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loja-vitrine-txt small{font-size:.74rem;opacity:.72;font-weight:700}
+.loja-vitrine.loja-mercadolivre,.loja-card-busca.loja-mercadolivre{border-left-color:#ffe600}.loja-vitrine.loja-mercadolivre .loja-vitrine-logo,.loja-card-busca.loja-mercadolivre .loja-vitrine-logo{background:#ffe600}
+.loja-vitrine.loja-amazon,.loja-card-busca.loja-amazon{border-left-color:#ff9900}
+.loja-vitrine.loja-kabum,.loja-card-busca.loja-kabum{border-left-color:#003399}
+.loja-vitrine.loja-pichau,.loja-card-busca.loja-pichau{border-left-color:#e30613}
+.loja-vitrine.loja-terabyte,.loja-card-busca.loja-terabyte{border-left-color:#ff6a00}
+.loja-vitrine.loja-shopee,.loja-card-busca.loja-shopee{border-left-color:#ee4d2d}
+.loja-vitrine.loja-magalu,.loja-card-busca.loja-magalu{border-left-color:#0086ff}
+.loja-vitrine.loja-temu,.loja-card-busca.loja-temu{border-left-color:#fb7701}
+.loja-vitrine.loja-shein,.loja-card-busca.loja-shein{border-left-color:#111}
+.loja-vitrine.loja-casasbahia,.loja-card-busca.loja-casasbahia{border-left-color:#0032c5}
+.loja-vitrine.loja-ponto,.loja-card-busca.loja-ponto{border-left-color:#ff6a00}
+.loja-vitrine.loja-extra,.loja-card-busca.loja-extra{border-left-color:#e30613}
+/* outras lojas: card proprio mini-vitrine, sem preco fingido */
+.lojas-cards-busca{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 4px}
+.loja-card-busca{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:14px;background:#fff;border:1px solid #e7e0d2;border-left:5px solid #d6d3d1;color:inherit!important;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .2s ease,box-shadow .2s ease}
+html[data-tema="escuro"] .loja-card-busca{background:#1d1e23;border-color:#34363e}
+.loja-card-busca:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.loja-card-topo{display:flex;align-items:center;gap:10px;min-width:0}
+.loja-card-busca .loja-vitrine-logo{width:76px;height:52px}
+.loja-card-acao{margin-top:auto;font-weight:900;color:#c2410c;white-space:nowrap}
+html[data-tema="escuro"] .loja-card-acao{color:#ffb81c}
+@media(max-width:700px){
+  .lojas-cards-busca{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .loja-card-busca{padding:11px;gap:9px}
+  .loja-card-busca .loja-vitrine-logo{width:56px;height:42px}
+  .loja-vitrine{padding:6px 8px;gap:8px}
+  .loja-vitrine-logo{width:52px;height:38px}
+  .loja-vitrine-txt strong{font-size:.92rem}
+}
+/* polimento71 largura Comparar: causa da coluna metade era o <style>
+   inline da pagina (.pagina max-width:1100px depois do link do CSS)
+   vencendo o .pagina-comp externo. Especificidade maior + largura
+   larga de verdade, grade preenchendo sem faixa morta. */
+main.pagina.pagina-comp{width:min(1600px,calc(100vw - 48px));max-width:min(1600px,calc(100vw - 48px));margin:0 auto;padding:20px 0 52px;box-sizing:border-box}
+.pagina-comp .busca-comp{width:100%}
+.pagina-comp .comp-grade{grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px;width:100%}
+.pagina-comp .lojas-cards-busca{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+@media(min-width:901px){
+  .pagina-comp .comp-grade[data-qtd="1"]{grid-template-columns:minmax(0,880px);justify-content:center}
+  .pagina-comp .comp-grade[data-qtd="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-foto{min-height:280px}
+  .pagina-comp .comp-preco-linha .preco{font-size:1.85rem}
+}
+@media(max-width:700px){
+  main.pagina.pagina-comp{width:100%;max-width:100%;padding:14px 10px 44px}
+  .pagina-comp .comp-grade{grid-template-columns:1fr}
+  .pagina-comp .lojas-cards-busca{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
