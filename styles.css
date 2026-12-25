@@ -2416,3 +2416,106 @@ body.home-ml.tema-natal footer .arvore-natal{position:absolute;left:12px;bottom:
   body.home-ml.tema-natal .hero-logo{animation:none}
   body.home-ml.tema-natal .luzinha{display:none!important}
 }
+
+/* ===== polimento36: preco na primeira tela + correcoes da re-revisao =====
+   A1/R1 topo compacto, A2 grade que preenche, A3 frescor visivel,
+   A4 cupom obvio, R2 Noel personagem, R3 arte nos slides 2/3,
+   R4 magia nas secoes e na busca, R5 alvo dos pontinhos. */
+/* topo enxuto de verdade */
+.topbar-in{padding-top:4px;padding-bottom:4px}
+.brand img{width:38px;height:38px}
+.mainnav-link{padding:3px 10px;font-size:.85rem}
+.catnav button{padding:2px 9px;font-size:.84rem}
+/* hero mais curto, sem perder o Natal */
+body.home-ml.tema-natal .hero-in{min-height:148px;padding-top:14px;padding-bottom:26px;gap:16px}
+body.home-ml.tema-natal .hero-txt h1{font-size:clamp(1.45rem,2.6vw,2rem)}
+body.home-ml.tema-natal .hero-sub{margin:6px 0 10px;font-size:.95rem}
+body.home-ml.tema-natal .hero-acoes .btn{padding:8px 18px;font-size:.95rem}
+body.home-ml.tema-natal .hero-logo{width:min(104px,18vw);border-width:3px}
+body.home-ml.tema-natal .hero-tag{margin-bottom:4px;font-size:.75rem}
+/* arvore inteira dentro do slide, sem corte na borda */
+body.home-ml.tema-natal .hero-slide .arvore-natal{left:26px;bottom:4px;width:84px}
+/* slides 2 e 3 com arte natalina: neve/luzinhas de fundo, arvore maior
+   a direita e medalhao menor, sem degradê vazio */
+body.home-ml.tema-natal .hero-canal{background:
+  radial-gradient(6px 6px at 12% 22%,rgba(255,243,196,.9) 60%,transparent 61%),
+  radial-gradient(5px 5px at 30% 68%,rgba(255,184,28,.85) 60%,transparent 61%),
+  radial-gradient(6px 6px at 55% 18%,rgba(74,222,128,.8) 60%,transparent 61%),
+  radial-gradient(5px 5px at 72% 62%,rgba(255,82,82,.85) 60%,transparent 61%),
+  radial-gradient(6px 6px at 88% 28%,rgba(255,243,196,.9) 60%,transparent 61%),
+  radial-gradient(760px 360px at 85% 15%,rgba(255,184,28,.28),transparent 60%),
+  radial-gradient(600px 320px at 8% 90%,rgba(46,139,79,.42),transparent 60%),
+  linear-gradient(115deg,#0b2e1a,#14532d 52%,#7c2d12)!important}
+body.home-ml.tema-natal .hero-comparador{background:
+  radial-gradient(6px 6px at 14% 66%,rgba(255,184,28,.9) 60%,transparent 61%),
+  radial-gradient(5px 5px at 34% 20%,rgba(255,82,82,.85) 60%,transparent 61%),
+  radial-gradient(6px 6px at 58% 70%,rgba(255,243,196,.9) 60%,transparent 61%),
+  radial-gradient(5px 5px at 76% 24%,rgba(74,222,128,.8) 60%,transparent 61%),
+  radial-gradient(6px 6px at 90% 64%,rgba(255,184,28,.9) 60%,transparent 61%),
+  radial-gradient(760px 360px at 85% 15%,rgba(255,122,26,.32),transparent 60%),
+  radial-gradient(600px 320px at 8% 90%,rgba(255,184,28,.2),transparent 60%),
+  linear-gradient(115deg,#17181c,#3a1c05 55%,#c2410c)!important}
+body.home-ml.tema-natal .hero-canal .arvore-natal,
+body.home-ml.tema-natal .hero-comparador .arvore-natal{left:auto;right:118px;width:96px;opacity:.98}
+body.home-ml.tema-natal .hero-canal .hero-logo,
+body.home-ml.tema-natal .hero-comparador .hero-logo{width:min(88px,15vw)}
+/* faixa rapida + cupom finos; frescor visivel na faixa (fora da toolbar escondida) */
+.faixa-rapida{margin-top:6px;gap:14px}
+.faixa-rapida .circulo{width:44px;height:44px;font-size:.56rem}
+.faixa-rapida .circulo strong{font-size:.7rem}
+.faixa-rapida .circulo-badge{width:19px;height:19px;font-size:.52rem}
+.faixa-rapida .circulos-lojas{gap:8px}
+.faixa-rapida .em-alta button{padding:4px 10px;font-size:.83rem}
+.faixa-rapida .frescor{margin-left:auto;font-size:.8rem}
+.cupom-banner{margin-top:6px}
+.cupom-banner-in{padding:6px 12px;gap:8px;font-size:.92rem}
+.layout{padding-top:6px}
+.blocos-destaque{margin-top:8px}
+.bloco{padding:10px 12px}
+/* A2: categoria com 1-2 ofertas preenche a largura (grade, nao flex com teto) */
+@media(min-width:641px){
+  .fileira.poucos{display:grid;gap:12px;overflow:visible;padding:12px 2px 6px}
+  .fileira.poucos-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fileira.poucos-1{grid-template-columns:minmax(0,1fr)}
+  .fileira.poucos .card{flex:none;min-width:0;max-width:none;width:auto}
+  .fileira.poucos-1 .card{display:grid;grid-template-columns:minmax(220px,340px) 1fr;align-items:stretch}
+  .fileira.poucos-1 .card-img{height:100%;min-height:210px}
+  .fileira.poucos-1 .card-body{justify-content:center}
+  .cupons{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+}
+.secao-qtd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;
+  border-radius:999px;background:var(--superficie2,#26282f);color:#ffb81c;
+  font-size:.8rem;font-weight:900;vertical-align:2px}
+/* R2: Papai Noel personagem espiando, sem tampar logo/busca */
+body.home-ml.tema-natal .papai-noel{width:64px;height:64px;top:-22px;left:-30px;z-index:3}
+.brand{margin-left:18px}
+/* R4: magia discreta nos titulos de secao + busca com bolinha visivel */
+body.home-ml.tema-natal .secao-head h2{position:relative;padding-left:16px}
+body.home-ml.tema-natal .secao-head h2::before{content:"";position:absolute;left:0;top:50%;
+  width:9px;height:9px;border-radius:50%;transform:translateY(-50%);
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#ffb81c 55%,#b45309);
+  box-shadow:0 0 9px rgba(255,184,28,.9)}
+body.home-ml.tema-natal .secao-head{border-bottom:1px solid rgba(255,184,28,.28);padding-bottom:6px}
+body.home-ml.tema-natal .busca-natal::before{left:-9px;top:-13px;width:21px;height:21px;z-index:6}
+body.home-ml.tema-natal .busca-natal::after{left:0;top:-21px;height:9px;z-index:6}
+.search input::placeholder{color:#c9c2b4;opacity:1}
+html[data-tema="claro"] .search input::placeholder{color:#57534e}
+/* R5: pontinhos com alvo de toque maior, visual igual */
+body.home-ml.tema-natal .hero-dots button{width:48px;height:44px;background:transparent;position:relative}
+body.home-ml.tema-natal .hero-dots button::after{content:"";position:absolute;left:50%;top:50%;
+  width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);
+  transform:translate(-50%,-50%);transition:all .3s}
+body.home-ml.tema-natal .hero-dots button.ativo::after{width:36px;border-radius:999px;background:var(--laranja)}
+@media(max-width:760px){
+  body.home-ml.tema-natal .hero-in{min-height:132px;padding-top:12px;padding-bottom:24px}
+  body.home-ml.tema-natal .hero-txt{margin-left:52px}
+  body.home-ml.tema-natal .hero-txt h1{font-size:1.28rem}
+  body.home-ml.tema-natal .hero-slide .arvore-natal{left:10px;bottom:3px;width:62px}
+  body.home-ml.tema-natal .hero-canal .arvore-natal,
+  body.home-ml.tema-natal .hero-comparador .arvore-natal{right:8px;width:66px}
+  body.home-ml.tema-natal .hero-logo{display:none}
+  body.home-ml.tema-natal .papai-noel{width:48px;height:48px;top:-16px;left:-22px}
+  .brand{margin-left:12px}
+  .faixa-rapida .circulo{width:40px;height:40px}
+  .faixa-rapida .frescor{font-size:.72rem}
+}

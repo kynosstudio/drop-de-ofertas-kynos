@@ -260,22 +260,25 @@ function ganchoDe(o){
   return GANCHOS[o.categoria] || "";
 }
 function textoWhats(o) {
+  /* Template restaurado a pedido do Cristian (formato do print do canal):
+     gancho / titulo / preco com antigo riscado / cupom em bloco proprio /
+     link / #publi. Sem negrito, sem link do canal. */
   const d = desconto(o);
   const titulo = limparTitulo(o.titulo);
-  const gancho = ganchoDe(o); const linhas = [...(gancho ? [gancho, ""] : []), "🔥 *" + titulo + "*", ""];
+  const gancho = (ganchoDe(o) || "🔥 Oferta boa não espera — garante a tua pagando menos.").replace(/\*/g, "");
+  const linhas = [gancho, "", "🔥 " + titulo, ""];
   if (o.preco != null) {
-    linhas.push("💵 *" + moeda(o.preco) + "*"
-      + (o.precoAntigo ? " ~" + moeda(o.precoAntigo) + "~" : "")
+    linhas.push("💵 " + moeda(o.preco)
+      + (o.precoAntigo && o.precoAntigo > o.preco ? " ~" + moeda(o.precoAntigo) + "~" : "")
       + (d ? " (" + d + "% OFF)" : ""));
   }
-  if (o.freteGratis) linhas.push("🚚 Frete grátis");
   if (o.cupom?.codigo) {
-    linhas.push("", "🎟️ *CUPOM: " + o.cupom.codigo + "*");
-    linhas.push("👉 Usa o cupom *" + o.cupom.codigo + "* na hora de pagar pra garantir o desconto"
-      + (o.cupom.descricao ? " (" + o.cupom.descricao + ")" : "")
-      + (o.cupom.validade ? " — válido até " + o.cupom.validade : "") + ".");
-  } else if (o.cupom?.descricao) linhas.push("🎟️ " + o.cupom.descricao);
-  if (o.obs && o.obs !== o.cupom?.descricao) linhas.push("", o.obs);
+    linhas.push("", "🎟️ Cupom: " + o.cupom.codigo
+      + (o.cupom.descricao ? " — " + o.cupom.descricao : "")
+      + (o.cupom.validade ? " (válido até " + o.cupom.validade + ")" : ""));
+  } else if (o.cupom?.descricao) {
+    linhas.push("", "🎟️ " + o.cupom.descricao);
+  }
   linhas.push("", "✨ Link do produto:", o.link, "", "#publi");
   return linhas.join("\n");
 }
@@ -391,8 +394,17 @@ async function carregarMensagensProntas() {
     }
   } catch { /* fica o padrão */ }
 }
+function textoMensagemPronta(m) {
+  /* A mensagem "oferta" e o template do canal: preenche com uma oferta
+     real (a cafeteira Dolce Gusto se estiver na base) em vez de copiar
+     os placeholders crus. */
+  if (m.id !== "oferta") return m.texto;
+  const exemplo = ofertas.find((o) => /dolce gusto/i.test(o.titulo || ""))
+    || ofertas.find((o) => o.preco != null && o.link && o.link !== "#");
+  return exemplo ? textoWhats(exemplo) : m.texto;
+}
 async function copiarMensagem(m) {
-  try { await navigator.clipboard.writeText(m.texto); toast("Legenda copiada! Cola no canal."); }
+  try { await navigator.clipboard.writeText(textoMensagemPronta(m)); toast("Legenda copiada! Cola no canal."); }
   catch { toast("Não consegui copiar. Tenta de novo."); }
 }
 async function copiarImagemPromo(m) {
@@ -519,7 +531,7 @@ function render() {
 
   app.innerHTML = `
     <header class="topbar"><div class="wrap topbar-in">
-      <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-leitura1" alt="" width="52" height="52">
+      <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento36" alt="" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas</strong><small>TRACKER DA EQUIPE</small></span></a>
       <div style="flex:1"></div>
       <span style="font-weight:800">${esc(perfil.nome)}</span>
@@ -590,7 +602,7 @@ function render() {
         <div class="grid">
           ${MENSAGENS_PRONTAS.map((m) => `<article class="card msg-card"><div class="card-body">
             <strong>${esc(m.titulo)}</strong>
-            <pre class="msg-texto">${esc(m.texto)}</pre>
+            <pre class="msg-texto">${esc(textoMensagemPronta(m))}</pre>
             <div class="msg-acoes">
               ${m.imagem ? `<button class="chip-filtro" data-msg-foto="${m.id}" type="button">Copiar imagem</button>` : ""}
               <button class="chip-filtro" data-msg-texto="${m.id}" type="button">Copiar legenda</button>

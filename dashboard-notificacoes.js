@@ -111,8 +111,29 @@
     const salvas = window.dropCarregarConfig ? await window.dropCarregarConfig("__mensagens__") : null;
     const atuais = padrao.map((p) => {
       const e = Array.isArray(salvas) ? salvas.find((x) => x && x.id === p.id) : null;
+      /* "oferta" e o template do canal restaurado: o texto salvo antigo
+         nao sobrescreve o formato (gancho se edita na secao de ganchos) */
+      if (p.id === "oferta") return { ...p, titulo: e?.titulo || p.titulo, padrao: true };
       return { ...p, titulo: e?.titulo || p.titulo, texto: e?.texto || p.texto, padrao: true };
     });
+    /* previa do template com oferta real do ofertas.json */
+    let previaOferta = "";
+    try {
+      const dados = await (await fetch("ofertas.json?t=" + Date.now())).json();
+      const lista = Array.isArray(dados) ? dados : (dados.ofertas || []);
+      const o = lista.find((x) => /dolce gusto/i.test(x.titulo || ""))
+        || lista.find((x) => x.preco != null && x.link);
+      if (o) {
+        const moeda = (v) => Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        const d = o.precoAntigo && o.preco && o.precoAntigo > o.preco
+          ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
+        const ganchos = window.DROP_GANCHOS_PADRAO || {};
+        const gancho = (ganchos[o.categoria] || "🔥 Oferta boa não espera — garante a tua pagando menos.").replace(/\*/g, "");
+        previaOferta = [gancho, "", "🔥 " + o.titulo, "",
+          "💵 " + moeda(o.preco) + (d ? " ~" + moeda(o.precoAntigo) + "~ (" + d + "% OFF)" : ""),
+          "", "✨ Link do produto:", o.link, "", "#publi"].join("\n");
+      }
+    } catch { /* sem previa, segue o editor */ }
     const extras = (Array.isArray(salvas) ? salvas : [])
       .filter((x) => x && x.id && !padrao.some((p) => p.id === x.id))
       .map((x) => ({ id: x.id, titulo: x.titulo || "", texto: x.texto || "", imagem: x.imagem || null, padrao: false }));
@@ -127,6 +148,8 @@
           ${m.padrao ? "" : `<button class="mini" data-msg-apagar="${esc(m.id)}" type="button" style="margin-bottom:10px">Apagar esta mensagem</button>`}
           <div class="field"><label>Texto que vai pro canal</label>
             <textarea data-msg-texto rows="7" style="width:100%;padding:12px;border-radius:10px;border:1px solid #374151;background:#0b1220;color:#fff;font-size:1rem;font-family:inherit">${esc(m.texto)}</textarea></div>
+          ${m.id === "oferta" && previaOferta ? `<div class="field"><label>Prévia do template com oferta real (é isso que o tracker copia)</label>
+            <pre style="white-space:pre-wrap;background:#0b1220;border:1px solid #374151;border-radius:10px;padding:12px;color:#fff;font-family:inherit;margin:0">${esc(previaOferta)}</pre></div>` : ""}
         </div>`).join("")}
       <h3 style="color:#fff;margin:22px 0 10px">Criar mensagem nova</h3>
       <div class="dash-msg">
