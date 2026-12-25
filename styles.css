@@ -3690,3 +3690,31 @@ html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
 .voltar-comp{display:inline-flex;gap:4px;align-items:center;font-weight:800;text-decoration:none;margin:4px 0 2px}
 #resultado,#buscar-lojas,#melhores{scroll-margin-top:170px}
 @media(max-width:640px){.comp-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.comp-foto{height:140px}.comp-preco-linha .preco{font-size:1.25rem}.comp-card{padding:9px}}
+
+/* polimento68: Comparar refeito mobile primeiro, padrao Buscape/KaBuM.
+   Card largura util inteira no celular, foto grande, preco grande,
+   botao numa linha so, nada de metade vazia nem textao interno. */
+.pagina{max-width:1180px;padding:18px 14px 48px}
+.comp-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:10px 0 6px}
+.comp-card{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;border-radius:14px;min-width:0;width:100%;box-sizing:border-box}
+.comp-foto-wrap{display:block;background:#fff}
+.comp-foto{width:100%;height:220px;object-fit:contain;background:#fff;border-radius:0;padding:12px;box-sizing:border-box;display:block}
+.comp-corpo{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;flex:1;min-width:0}
+.comp-titulo{font-size:1rem;min-height:2.6em}
+.comp-preco-linha .preco{font-size:1.7rem;line-height:1.05}
+.comp-btn{margin-top:auto;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:13px 10px;font-size:1rem}
+.reserva-titulo{margin:26px 0 8px;font-weight:800;font-size:.95rem;opacity:.75}
+.reserva-lojas{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.reserva-lojas a{font-size:.85rem;padding:7px 12px;border:1px solid var(--borda,#d6d3d1);border-radius:999px;text-decoration:none}
+@media(max-width:700px){
+  .pagina{padding:14px 10px 44px}
+  .comp-grade{grid-template-columns:1fr;gap:10px}
+  .comp-card{flex-direction:row;align-items:stretch}
+  .comp-foto-wrap{flex:0 0 38%;max-width:160px;display:flex;align-items:center}
+  .comp-foto{height:100%;min-height:150px;padding:8px}
+  .comp-corpo{padding:10px 12px 12px;gap:5px}
+  .comp-titulo{font-size:.95rem;min-height:0}
+  .comp-preco-linha .preco{font-size:1.45rem}
+  .comp-btn{padding:11px 8px;font-size:.95rem}
+  .busca-comp input{min-width:0}
+}
