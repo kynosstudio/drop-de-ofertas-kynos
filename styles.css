@@ -3575,3 +3575,57 @@ html[data-tema="claro"] .hero-slide .hero-tag{color:#9a3412!important}
 .hero-divulgue .hero-visual-icones{display:grid!important;grid-template-columns:repeat(2,92px);gap:16px;justify-content:center}
 .hero-divulgue .hero-visual-icones .icon{width:92px!important;height:92px!important;padding:18px;border-radius:24px;background:rgba(255,122,26,.14);border:1px solid rgba(255,184,28,.45)}
 @media(max-width:760px){.catnav .wrap{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important}.hero-visual .hero-logo{width:92px!important;height:92px!important}.hero-divulgue .hero-visual-icones{grid-template-columns:repeat(2,54px);gap:8px}.hero-divulgue .hero-visual-icones .icon{width:54px!important;height:54px!important;padding:10px}}
+
+/* polimento63: Instagram visivel, hero sem corte/luz no texto, preco na dobra */
+/* causa raiz Instagram: regra antiga escondia o ultimo span das acoes */
+.top-actions .btn-redes>span:last-child{display:grid!important}
+.btn-redes{flex:none!important;overflow:visible!important}
+.btn-redes .rede-instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff!important}
+.btn-redes .rede-whatsapp{background:#25d366;color:#fff!important}
+.btn-redes .rede-telegram{background:#2aabee;color:#fff!important}
+.btn-redes .rede-icone svg{width:15px!important;height:15px!important;stroke-width:2.2}
+/* luzinhas fora de todo texto do hero; claro sem pontinhos */
+.hero-slide::before,body.home-ml.tema-natal .hero-slide::before{display:none!important;content:none!important}
+html[data-tema="claro"] .bloco-luzes,html[data-tema="claro"] .luzes-produto{display:none!important}
+/* logo slide 1 quadrada, contain, sem oval/corte */
+.hero-visual{min-width:0}
+.hero-visual .hero-logo{width:132px!important;height:132px!important;min-width:132px;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;border-radius:50%;flex:none!important;background:#fff}
+/* slide 1 claro legivel AA */
+html[data-tema="claro"] .hero-natal{background:linear-gradient(115deg,#fff7ed 55%,#ffedd5)!important}
+html[data-tema="claro"] .hero-natal .hero-tag{color:#9a3412!important}
+html[data-tema="claro"] .hero-natal h1{color:#292524!important}
+html[data-tema="claro"] .hero-natal h1 span{color:#c2410c!important}
+html[data-tema="claro"] .hero-natal .hero-sub{color:#44403c!important}
+/* slide 3 equilibrado: visual perto do texto, centro ocupado */
+.hero-divulgue .hero-in{grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr)}
+.hero-divulgue .hero-visual{justify-content:center!important}
+.hero-divulgue .hero-visual-icones{margin-inline:auto}
+/* preco inteiro primeira tela: hero/faixas/cards enxutos */
+@media(min-width:761px){
+ .hero-in{min-height:154px!important;padding:8px 0!important;gap:18px!important}
+ .hero-visual .hero-logo{width:112px!important;height:112px!important;min-width:112px}
+ .hero-txt h1,.hero-titulo{font-size:clamp(1.45rem,2.6vw,2.15rem)!important;margin:2px 0 4px!important}
+ .hero-sub{margin:2px 0 7px!important;font-size:.92rem!important}
+ .hero-acoes .btn{padding:7px 16px!important}
+ .hero-divulgue .hero-visual-icones{grid-template-columns:repeat(2,72px);gap:12px}
+ .hero-divulgue .hero-visual-icones .icon{width:72px!important;height:72px!important;padding:14px}
+ .faixa-rapida .achadinhos-lojas{margin-top:4px!important}
+ .faixa-rapida .circulos-lojas{padding:2px 4px 0!important}
+ .faixa-rapida .circulo{width:38px!important;height:38px!important}
+ .faixa-rapida .em-alta{margin-top:3px!important;padding-top:3px!important}
+ .cupom-banner{margin-top:5px!important}
+ .cupom-banner-in{padding:6px 12px!important}
+ .toolbar{padding-top:4px!important;padding-bottom:4px!important}
+ .home-ml .card-img{height:118px!important}
+}
+@media(max-width:760px){
+ .hero-in{min-height:146px!important;padding:8px 0!important;gap:10px!important}
+ .hero-visual .hero-logo{width:76px!important;height:76px!important;min-width:76px}
+ .hero-txt h1,.hero-titulo{font-size:1.32rem!important}
+ .hero-sub{font-size:.84rem!important;margin:2px 0 6px!important}
+ .hero-acoes .btn{padding:7px 12px!important;font-size:.88rem!important}
+ .hero-divulgue .hero-visual-icones{grid-template-columns:repeat(2,48px)}
+ .hero-divulgue .hero-visual-icones .icon{width:48px!important;height:48px!important;padding:9px}
+ .home-ml .card-img{height:104px!important}
+ .btn-redes .rede-icone{width:22px;height:22px}
+}
