@@ -185,7 +185,7 @@ function slotNome(s){return s.nome||(TIPOS[s.tipo]||TIPOS.novo).nome}
 function toast(msg,undo){
  const t=$("#toast");t.innerHTML=esc(msg)+(undo?' <button id="undoBtn">Desfazer</button>':"");
  t.style.display="block";clearTimeout(t._h);
- t._h=setTimeout(()=>t.style.display="none",undo?6000:3200);
+ t._h=setTimeout(()=>t.style.display="none",undo?6000:5000);
  const b=$("#undoBtn");if(b)b.onclick=()=>{doUndo();t.style.display="none"};
 }
 function pushUndo(){undoStack.push(JSON.stringify(S.rooms));if(undoStack.length>30)undoStack.shift()}
@@ -723,9 +723,13 @@ $("#topSearch").addEventListener("keydown",e=>{if(e.key==="Enter")$("#topSearchB
 $("#addRoomBtn").onclick=()=>chooseRoomType(t=>placeRoomFree(t));
 $("#addSlotBtnM").onclick=()=>{closeDrawers();addSlot()};
 $("#shareBtnM").onclick=()=>$("#shareBtn").click();
+$("#saveBtnM").onclick=()=>$("#saveBtn").click();
 $("#exportBtnM").onclick=()=>$("#exportBtn").click();
-$("#saveBtn").onclick=()=>{save(true);
+$("#saveBtn").onclick=(e)=>{save(true);
  try{history.replaceState(null,"",shareUrl())}catch(e){}
+ const b=e.currentTarget,antes=b.textContent;b.textContent="Salvo ✓";b.classList.add("confirmado");
+ const bm=$("#saveBtnM");if(bm){bm.textContent="Salvo ✓";bm.classList.add("confirmado")}
+ setTimeout(()=>{b.textContent=antes;b.classList.remove("confirmado");if(bm){bm.textContent="Salvar";bm.classList.remove("confirmado")}},3500);
  toast("Montagem salva neste aparelho. O link na barra de endereço carrega esta montagem — é só copiar.");};
 function budgetText(){
  const t=totals();let lines=["Monte a sua casa — Drop de Ofertas Kynos",""];
@@ -741,12 +745,16 @@ async function copyText(txt,msg){
  try{await navigator.clipboard.writeText(txt);toast(msg)}
  catch(e){prompt("Copie seu orçamento:",txt)}
 }
-$("#shareBtn").onclick=async()=>{
+$("#shareBtn").onclick=async(e)=>{
  const url=shareUrl(),txt=budgetText();
+ const b=e.currentTarget,antes=b.textContent;
+ const confirmar=(rotulo)=>{b.textContent=rotulo;b.classList.add("confirmado");
+  const bm=$("#shareBtnM");if(bm)bm.textContent=rotulo;
+  setTimeout(()=>{b.textContent=antes;b.classList.remove("confirmado");if(bm)bm.textContent="Compartilhar"},3500)};
  try{history.replaceState(null,"",url)}catch(e){}
  if(navigator.share){try{await navigator.share({title:"Monte a sua casa",text:txt,url});
-   toast("Compartilhado com o link da montagem.");return}catch(e){if(e&&e.name==="AbortError")return}}
- copyText(url+"\n\n"+txt,"Link da montagem copiado — quem abrir vê os mesmos itens e o total.");
+   confirmar("Compartilhado ✓");toast("Compartilhado com o link da montagem.");return}catch(e){if(e&&e.name==="AbortError")return}}
+ confirmar("Link copiado ✓");copyText(url+"\n\n"+txt,"Link da montagem copiado — quem abrir vê os mesmos itens e o total.");
 };
 $("#exportBtn").onclick=()=>copyText(budgetText(),"Orçamento copiado, com o link da montagem.");
 function openFinish(){

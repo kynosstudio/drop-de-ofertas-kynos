@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Por orçamento: tem até R$ 200? Ache aqui — Drop de Ofertas Kynos</title>
   <meta name="description" content="Tem até R$ 200, R$ 500 ou R$ 1.000 pra gastar? Escolhe a faixa e vê as ofertas reais do Drop num clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento53">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento53">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento54">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento54">
   <style>
     body{background:#17181c}
     .pagina{max-width:900px;margin:0 auto;padding:28px 16px 60px;line-height:1.65}
@@ -35,7 +35,7 @@
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento53" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento54" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
   </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link ativa" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="./#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina guia-visual">
@@ -54,9 +54,9 @@
     <div id="guia-ofertas"><div class="skeleton-grade" aria-hidden="true"><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div></div><p class="carregando-txt">Garimpando as ofertas…</p></div>
     <section class="anuncio" id="anuncio-topo" hidden></section>
   </main>
-  <script src="header-footer.js?v=20261225-polimento53"></script>
-  <script src="icons.js?v=20261225-polimento53"></script>
-  <script src="supabase-config.js?v=20261225-polimento53"></script>
+  <script src="header-footer.js?v=20261225-polimento54"></script>
+  <script src="icons.js?v=20261225-polimento54"></script>
+  <script src="supabase-config.js?v=20261225-polimento54"></script>
   <script>
     function limparTitulo(t){return window.dropLimparTitulo?window.dropLimparTitulo(t):String(t||"Oferta").trim();}
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -122,7 +122,7 @@
           && !(o.precoAntigo && Number(o.preco) >= Number(o.precoAntigo));
       });
       const _vistosGuia = new Set();
-      const validasUnicas = validasUnicas.filter((o) => { const k = o.link || o.id;
+      const validasUnicas = validas.filter((o) => { const k = o.link || o.id;
         if (_vistosGuia.has(k)) return false; _vistosGuia.add(k); return true; });
       document.querySelector("#guia-chips").innerHTML = FAIXAS.map(([nome, min, max], i) => {
         const n = validasUnicas.filter((o) => o.preco >= min && o.preco < max).length;
@@ -210,12 +210,14 @@
       e.preventDefault();
       const input = document.querySelector("#guia-valor");
       const erro = document.querySelector("#guia-erro");
-      const valor = Number(String(input.value).trim().replace(/\./g, "").replace(",", "."));
-      if (!input.value.trim() || !Number.isFinite(valor) || valor <= 0) {
+      const bruto = String(input.value).trim().replace(/^R\$\s*/i, "") || input.placeholder || "";
+      const valor = Number(bruto.replace(/\./g, "").replace(",", "."));
+      if (!Number.isFinite(valor) || valor <= 0) {
         erro.textContent = "Digite um valor válido, tipo 350 ou 1.200,50.";
         erro.hidden = false; input.setAttribute("aria-invalid", "true"); input.focus(); return;
       }
       erro.hidden = true; input.removeAttribute("aria-invalid");
+      if (!input.value.trim()) input.value = bruto;
       ateValor = Math.round(valor * 100) / 100; faixaAtiva = null;
       mostrando.ate = PASSO;
       sincronizarURLGuia(true); render();

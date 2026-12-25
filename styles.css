@@ -3295,3 +3295,15 @@ body.filtrando #feed{animation:entra-card .35s ease both}
   .card:hover .card-img img,.card:hover .gal-slide img{transform:none}
   .fileira-dica{animation:none}
 }
+
+/* polimento54: faixa de lojas sem corte — icone inteiro no circulo,
+   nome e desconto em linhas proprias abaixo, nada sobreposto */
+.faixa-rapida .circulos-lojas{padding:8px 2px 4px!important;align-items:flex-start}
+.faixa-rapida .circulo-loja{gap:4px;min-width:64px}
+.faixa-rapida .circulo{width:52px!important;height:52px!important;padding:4px!important;box-sizing:border-box;overflow:visible}
+.faixa-rapida .circulo-badge{width:38px!important;height:38px!important;margin:0!important;flex:none}
+.faixa-rapida .circulo-badge img{width:30px!important;height:30px!important}
+.faixa-rapida .circulo-nome{font-size:.82rem;font-weight:850;line-height:1.15}
+.faixa-rapida .circulo-off{font-size:.72rem;font-weight:900;color:#15803d;line-height:1.15;white-space:nowrap}
+html[data-tema="escuro"] .faixa-rapida .circulo-off{color:#4ade80}
+@media(max-width:760px){.faixa-rapida .circulo{width:48px!important;height:48px!important}.faixa-rapida .circulo-badge{width:34px!important;height:34px!important}.faixa-rapida .circulo-badge img{width:27px!important;height:27px!important}}
