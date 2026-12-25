@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento84";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento85";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -866,7 +866,7 @@ function renderFeed() {
     estado.busca ? `Busca: “${estado.busca}”` : "",
     estado.soFavoritos ? "Meus favoritos" : "",
   ].filter(Boolean);
-  /* polimento84: titulo sempre diz a ordenacao ativa */
+  /* polimento85: titulo sempre diz a ordenacao ativa */
   const rotuloOrdem = estado.ordenar === "menor-preco" ? "Menor preço primeiro"
     : estado.ordenar === "maior-desconto" ? "Maior desconto primeiro"
     : estado.ordenar === "maior-preco" ? "Maior preço primeiro"
