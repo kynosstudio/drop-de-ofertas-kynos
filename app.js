@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento63";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento64";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -1618,9 +1618,8 @@ function renderFrescor() {
   const tz = { timeZone: "America/Sao_Paulo" };
   const hoje = new Date().toLocaleDateString("pt-BR", tz) === d.toLocaleDateString("pt-BR", tz);
   const hora = d.toLocaleTimeString("pt-BR", { ...tz, hour: "2-digit", minute: "2-digit" });
-  el.textContent = (hoje ? `Preços conferidos hoje às ${hora}`
-    : `Preços conferidos em ${d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" })} às ${hora}`)
-    + " · preço e estoque podem mudar na loja";
+  el.textContent = hoje ? `Preços conferidos hoje às ${hora} · podem mudar na loja`
+    : "Preços do garimpo · confira na loja, podem mudar";
   el.hidden = false;
 }
 function renderDiferencial() {

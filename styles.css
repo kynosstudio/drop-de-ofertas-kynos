@@ -3629,3 +3629,42 @@ html[data-tema="claro"] .hero-natal .hero-sub{color:#44403c!important}
  .home-ml .card-img{height:104px!important}
  .btn-redes .rede-icone{width:22px;height:22px}
 }
+
+/* polimento64: prints celular Cristian */
+@media(max-width:760px){
+ /* enfeite nunca sobre interface no celular; claro sem guirlanda */
+ .guirlanda-real{display:none!important}
+ /* hero inteiro com respiro pras setas, sem corte esquerda */
+ .hero-in{padding-left:42px!important;padding-right:42px!important;min-height:124px!important;grid-template-columns:minmax(0,1fr) auto!important}
+ .hero-txt{min-width:0}
+ .hero-txt h1,.hero-titulo{overflow-wrap:break-word}
+ .hero-acoes{gap:6px!important}
+ .hero-acoes .btn{white-space:normal;text-align:center}
+ .hero-seta{width:30px!important;height:30px!important;opacity:.9}
+ .hero-prev{left:4px!important}.hero-next{right:4px!important}
+ .hero-visual .hero-logo{width:62px!important;height:62px!important;min-width:62px}
+ /* quatro faixas enxutas sem esconder servicos */
+ .topbar-in{padding-top:4px!important;padding-bottom:4px!important;gap:6px!important}
+ .mainnav-in{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;scrollbar-width:none;padding-top:2px!important;padding-bottom:2px!important}
+ .mainnav-in::-webkit-scrollbar{display:none}
+ .mainnav-link{flex:none;padding:3px 8px!important;font-size:.82rem!important}
+ .catnav .wrap{padding-top:2px!important;padding-bottom:4px!important}
+ .catnav button{padding:3px 9px!important;font-size:.8rem!important}
+ .faixa-rapida .circulo{width:34px!important;height:34px!important}
+ .faixa-rapida .circulo-nome{font-size:.7rem}
+ .faixa-rapida .circulo-off{font-size:.62rem}
+ /* filtro flutuante pequeno, nunca sobre preco */
+ .filtros-flutuante{width:44px!important;height:44px!important;min-height:44px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;opacity:.92}
+ .filtros-flutuante .icon{width:20px!important;height:20px!important}
+ /* coracao discreto no canto */
+ .fav-btn{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;top:5px!important;right:5px!important;background:rgba(255,255,255,.92)!important;border:1px solid rgba(0,0,0,.08)!important;box-shadow:0 1px 4px rgba(0,0,0,.16)!important}
+ .fav-btn .icon{width:14px!important;height:14px!important}
+ /* frescor frase inteira */
+ .frescor{display:block;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35;margin-top:4px}
+ /* secao: titulo + Ver tudo, sem lotar */
+ .secao-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+ .secao-head h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .secao-head .fileira-dica,.secao-head .dica-arrasta{display:none!important}
+ .secao-head .link-btn{flex:none;white-space:nowrap}
+}
+html[data-tema="claro"] .guirlanda-real{display:none!important}
