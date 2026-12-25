@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento39";
+const VERSAO = window.DROP_VERSAO || "20261224-polimento40";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -35,7 +35,9 @@ let CATEGORIAS_BASE = [...(window.DROP_CATEGORIAS_BASE || ["Monitores", "Perifé
 function inferirCategoria(titulo, atual) {
   return window.dropClassificarCategoria ? window.dropClassificarCategoria(titulo, atual) : (atual || "Outros");
 }
-const ICONE_CATEGORIA = { "Monitores": "monitor", "Periféricos": "keyboard", "Áudio": "headphones", "PC Gamer": "bolt", "Informática": "monitor", "Celulares": "phone", "Games": "gamepad", "Casa Tech": "sparkles", "Casa": "sofa", "Ferramentas": "tag", "Roupas": "shirt", "Beleza": "sparkles", "Esporte": "dumbbell", "Mobilidade": "bike", "Brinquedos": "blocks", "Outros": "bag" };
+/* P0 polimento40: nao redeclarar ICONE_CATEGORIA (ja existe em icons.js;
+   a redeclaracao era SyntaxError e matava a home inteira) */
+const ICONE_CATEGORIA_HOME = { "Monitores": "monitor", "Periféricos": "keyboard", "Áudio": "headphones", "PC Gamer": "bolt", "Informática": "monitor", "Celulares": "phone", "Games": "gamepad", "Casa Tech": "sparkles", "Casa": "sofa", "Ferramentas": "tag", "Roupas": "shirt", "Beleza": "sparkles", "Esporte": "dumbbell", "Mobilidade": "bike", "Brinquedos": "blocks", "Outros": "bag" };
 
 const FAIXAS_PRECO = [
   { rotulo: "Até R$ 100", min: null, max: 100 },
@@ -397,7 +399,7 @@ function miniGrafico(o) {
    contador), vídeo direto quando existe. 1 foto = card normal de sempre. */
 function galeriaHTML(o) {
   const fotos = (o.imagens && o.imagens.length ? o.imagens : (o.imagem ? [o.imagem] : [])).slice(0, 8);
-  if (!fotos.length && !o.video) return `<a class="card-img" href="${esc(urlProduto(o))}"><div class="sem-img">${icon(ICONE_CATEGORIA[o.categoria] || "bag")}</div></a>`;
+  if (!fotos.length && !o.video) return `<a class="card-img" href="${esc(urlProduto(o))}"><div class="sem-img">${icon(ICONE_CATEGORIA_HOME[o.categoria] || "bag")}</div></a>`;
   const slides = [
     ...(o.video ? [`<span class="gal-slide"><video src="${esc(o.video)}" poster="${esc(fotos[0] || "")}" muted loop playsinline preload="none"></video></span>`] : []),
     ...fotos.map((u, i) => `<span class="gal-slide"><img src="${esc(u)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.gal-slide').remove()"></span>`),
@@ -827,7 +829,7 @@ function tilesCategorias() {
   const validasTiles = ofertasValidasDistintas();
   const com = [...CATEGORIAS_BASE, ...extras].map((c) => [c, validasTiles.filter((o) => o.categoria === c).length]);
   return com.filter(([, n]) => n > 0).map(([c, n]) =>
-    `<button class="cat-tile" data-cat-tile="${esc(c)}" type="button"><span>${icon(ICONE_CATEGORIA[c] || "bag")}</span>${esc(c)}<small>${n + (n === 1 ? " oferta" : " ofertas")}</small></button>`).join("");
+    `<button class="cat-tile" data-cat-tile="${esc(c)}" type="button"><span>${icon(ICONE_CATEGORIA_HOME[c] || "bag")}</span>${esc(c)}<small>${n + (n === 1 ? " oferta" : " ofertas")}</small></button>`).join("");
 }
 function ligarTiles(raiz) {
   raiz.querySelectorAll("[data-cat-tile]").forEach((b) => b.addEventListener("click", () => {
@@ -998,7 +1000,7 @@ function renderFavoritos() {
   $("#fav-count").textContent = lista.length;
   $("#lista-favoritos").innerHTML = lista.length ? lista.map((o) => `
     <div class="fav-item">
-      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">` : `<div class="fav-sem">${icon(ICONE_CATEGORIA[o.categoria] || "bag")}</div>`}
+      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">` : `<div class="fav-sem">${icon(ICONE_CATEGORIA_HOME[o.categoria] || "bag")}</div>`}
       <div>
         <h3>${esc(o.titulo)}</h3>
         ${badgeLoja(o)}
@@ -1127,7 +1129,7 @@ function renderCatnav() {
   const qtdCat = (c) => validasNav.filter((o) => o.categoria === c).length;
   const cats = ["Todas", ...new Set([...CATEGORIAS_BASE, ...ofertas.map((o) => o.categoria)])]
     .filter((c) => c === "Todas" || qtdCat(c) > 0 || estado.categorias.has(c));
-  const ICONE_CAT = ICONE_CATEGORIA;
+  const ICONE_CAT = ICONE_CATEGORIA_HOME;
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && !estado.categorias.size) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const ativa = $("#catnav").querySelector("button.ativa");
@@ -1367,7 +1369,7 @@ async function init() {
       cupons = dados.cupons || [];
     }
   } catch { ofertas = []; }
-
+  const falhouDados = () => !ofertas.length;
   /* ofertas coladas pelo dashboard (Supabase) entram junto das do ofertas.json */
   try {
     const cfg = window.DROP_SUPABASE;
@@ -1397,6 +1399,13 @@ async function init() {
     }
   } catch { /* banco fora do ar: site segue com o ofertas.json */ }
 
+  if (falhouDados()) {
+    /* P0: nunca home vazia silenciosa (bundle/cache velho ou dados fora) */
+    const feed = $("#feed");
+    if (feed) feed.innerHTML = `<div class="vazio" role="alert"><strong>Não consegui carregar as ofertas agora.</strong><span>Pode ser conexão ou cache antigo do navegador.</span><p><button class="btn btn-oferta" type="button" id="tentar-de-novo">Tentar de novo</button> <a class="btn-sec" href="index.html?v=${VERSAO}">Recarregar a vitrine</a></p></div>`;
+    document.querySelector("#tentar-de-novo")?.addEventListener("click", () => location.reload());
+    return;
+  }
   numerarOfertas();
   $("#search-form").addEventListener("submit", (e) => { e.preventDefault(); estado.busca = $("#busca").value.trim(); if (estado.busca) registrarEvento("busca", { termo: estado.busca }); render(); irProsResultados(); });
   /* digitar só mostra sugestões: sem render nem rolagem até Enter ou clique numa sugestão */
@@ -1452,4 +1461,4 @@ async function init() {
   renderCupomBanner();
   if (location.hash === "#favoritos") abrirFavoritos(true);
 }
-init();
+init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261224-polimento40">Recarregar a vitrine</a></p></div>`; });

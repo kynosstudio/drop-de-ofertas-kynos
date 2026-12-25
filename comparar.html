@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261224-polimento39">
-  <link rel="stylesheet" href="styles.css?v=20261224-polimento39">
+  <link rel="icon" href="logo.jpg?v=20261224-polimento40">
+  <link rel="stylesheet" href="styles.css?v=20261224-polimento40">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento39" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento40" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -92,14 +92,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261224-polimento39" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261224-polimento40" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261224-polimento39"></script>
-  <script src="icons.js?v=20261224-polimento39"></script>
-  <script src="supabase-config.js?v=20261224-polimento39"></script>
+  <script src="header-footer.js?v=20261224-polimento40"></script>
+  <script src="icons.js?v=20261224-polimento40"></script>
+  <script src="supabase-config.js?v=20261224-polimento40"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -325,8 +325,7 @@
       const melhores = document.querySelector("#melhores");
 
       const nLojas = new Set(lista.map((o) => o.loja)).size;
-      document.querySelector("#titulo-comp").textContent =
-        (busca || cat) && nLojas <= 1 ? "Preço conferido no Drop" : "Comparar sem enrolação";
+      document.querySelector("#titulo-comp").textContent = "Comparar sem enrolação"; /* h2 abaixo ja diz preco conferido: sem duplicar */
       document.querySelector("#resumo").textContent = busca || cat
         ? `${lista.length} ${lista.length === 1 ? "oferta conferida" : "ofertas conferidas"} no Drop · ${nLojas} ${nLojas === 1 ? "loja" : "lojas"}${multi.length ? ` · ${multi.length} ${multi.length === 1 ? "produto" : "produtos"} em mais de uma loja` : ""}`
         : "Preço conferido no Drop primeiro. Não achou? Vê nas outras lojas em um clique.";
@@ -400,9 +399,11 @@
       if (q) document.querySelector("#busca-comp").value = q;
       render();
     }
+    const qInicial = new URLSearchParams(location.search).get("q");
+    if (qInicial) document.querySelector("#busca-comp").value = qInicial;
     document.querySelector("#form-busca").addEventListener("submit", (e) => e.preventDefault());
     document.querySelector("#busca-comp").addEventListener("input", () => { const v = document.querySelector("#busca-comp").value.trim();
-      history.replaceState(null, "", v ? "?q=" + encodeURIComponent(v) : location.pathname); render(); });
+      history.replaceState(null, "", v ? "?q=" + encodeURIComponent(v) + "&v=20261224-polimento40" : location.pathname); render(); });
     document.querySelector("#categoria").addEventListener("change", render);
     carregar();
   </script>

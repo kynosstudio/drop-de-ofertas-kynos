@@ -97,6 +97,16 @@
     if (!modelo) return "";
     return "m:" + ((o.marca || "").toLowerCase() || t.split(/\s+/)[0]) + ":" + modelo[0];
   }
+  function termoComparar(o) {
+    /* tipo + marca + modelo, sem truncar nas primeiras palavras */
+    const t = String(o.titulo || "").replace(/\s+/g, " ").trim();
+    const palavras = t.split(" ");
+    const modelo = palavras.find((p) => /[a-z]{1,6}-?\d{2,}/i.test(p)) || "";
+    const tipo = palavras.slice(0, 3).join(" ");
+    const partes = [tipo, o.marca || "", modelo];
+    const termo = [...new Set(partes.join(" ").split(" ").filter(Boolean))].join(" ");
+    return termo.length >= 8 ? termo : palavras.slice(0, 8).join(" ");
+  }
   const favoritos = () => { try { return JSON.parse(localStorage.getItem("drop:favoritos") || "[]"); } catch { return []; } };
 
   async function carregarOfertas() {
@@ -208,6 +218,12 @@
       specs.push([nomeAtributo(k), k === "polegadas" ? v + '"' : String(v)]);
     }
     specs.push(["Categoria", o.categoria], ["Loja", loja.nome]);
+    if (o.vendedor) specs.push(["Vendedor", o.vendedor]);
+    if (o.avaliacao) specs.push(["Avaliação na loja", String(o.avaliacao).replace(".", ",") + (o.avaliacoes ? " (" + o.avaliacoes + " avaliações)" : "")]);
+    if (o.freteGratis) specs.push(["Frete", "Frete grátis no anúncio"]);
+    if (o.parcelas) specs.push(["Parcelas", o.parcelas]);
+    if (d) specs.push(["Desconto", d + "% OFF sobre o preço antigo do anúncio"]);
+    if (o.cupom && o.cupom.codigo) specs.push(["Cupom", o.cupom.codigo]);
     if (o.ultimaVerificacao) {
       const dt = new Date(o.ultimaVerificacao);
       if (Number.isFinite(dt.getTime())) specs.push(["Preço conferido em", dt.toLocaleDateString("pt-BR")]);
@@ -240,7 +256,7 @@
       </section>
 
       <section class="info-produto">
-        <div class="info-topo">${badgeLoja(o)}<span class="categoria-produto">${esc(o.categoria)}</span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${desconto(o) >= 65 ? `<span class="selo-dado selo-conferir">preço antigo a conferir na loja</span>` : ""}</div>
+        <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="index.html?v=20261224-polimento40">Início</a> <span aria-hidden="true">›</span> <a href="index.html?cat=${encodeURIComponent(o.categoria)}&v=20261224-polimento40">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${desconto(o) >= 65 ? `<span class="selo-dado selo-conferir">preço antigo a conferir na loja</span>` : ""}</div>
         <h1>${esc(o.titulo)}</h1>
         ${o.avaliacao ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")}${o.avaliacoes ? `<span>(${esc(o.avaliacoes)} avaliações na loja)</span>` : ""}</div>` : ""}
         ${o.precoAntigo && d ? `<div class="preco-antigo-produto"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
@@ -251,7 +267,10 @@
         ${d && o.precoAntigo ? `<div class="economia">Você economiza ${moeda(o.precoAntigo - o.preco)}</div>` : ""}
         ${o.vendedor ? `<p class="detalhe-linha"><span>Vendedor: <strong>${esc(o.vendedor)}</strong></span></p>` : ""}
         ${o.parcelas ? `<p class="detalhe-linha">${icon("wallet")} <span>${esc(o.parcelas)}</span></p>` : ""}
-        ${o.freteGratis ? `<p class="detalhe-linha">${icon("truck")} <strong>Frete grátis</strong></p>` : ""}
+        ${o.freteGratis ? `<p class="detalhe-linha">${icon("truck")} <strong>Frete grátis</strong> <span>no anúncio</span></p>`
+          : `<p class="detalhe-linha">${icon("truck")} <span>Frete: <strong>a confirmar na loja</strong> (varia pelo seu CEP)</span></p>`}
+        ${!o.parcelas && o.preco !== null ? `<p class="detalhe-linha">${icon("wallet")} <span>Parcelas e formas de pagamento: <strong>confira na loja</strong></span></p>` : ""}
+        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>Preço garimpado e conferido${o.ultimaVerificacao ? " em " + new Date(o.ultimaVerificacao).toLocaleDateString("pt-BR") : ""} no anúncio oficial da ${esc(loja.nome)}${o.avaliacao ? "" : " · sem avaliação registrada aqui"}${o.vendedor ? "" : " · vendedor você confere no anúncio"}. Estoque e prazo também são da loja.</span></p>
         ${o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span id="validade-texto">${esc(textoValidade(o))}</span></p>` : ""}
         ${fim && !o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span>Esta oferta saiu do ar. Veja os semelhantes abaixo.</span></p>` : ""}
         ${o.obs ? `<p class="detalhe-linha"><span>${esc(o.obs)}</span></p>` : ""}
@@ -265,10 +284,10 @@
           : `<a class="btn-loja" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${icon("cart")} Ver ${loja.nome === "Mercado Livre" ? "no" : "na"} ${esc(loja.nome)}</a>`}
         <div class="acoes-produto">
           <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
-          <button class="acao-produto" id="btn-compartilhar" type="button">${icon("copy")} <span>Compartilhar</span></button>
-          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(o.titulo.split(/\s+/).slice(0, 4).join(" "))}">${icon("scale")} <span>Comparar</span></a>
+          <button class="acao-produto" id="btn-compartilhar" type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
+          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}&v=20261224-polimento40">${icon("scale")} <span>Comparar</span></a>
         </div>
-        <p class="aviso-loja">Preço conferido no garimpo e pode mudar na loja. A compra é feita no anúncio da loja. Confira vendedor, frete e prazo lá. #publi</p>
+        <p class="aviso-loja">O botão leva pro anúncio oficial da loja por um <strong>link de afiliado</strong>: se você comprar, o Drop pode ganhar uma comissão, sem custo extra pra você. Preço pode mudar na loja — confira vendedor, frete e prazo lá. #publi</p>
 
         ${outras.length ? `<div class="outras-lojas"><h2>Mesmo produto em outra loja</h2>
           ${outras.map((x) => `<div class="outra-loja">${badgeLoja(x)}<strong>${x.preco !== null ? moeda(x.preco) : "ver na loja"}</strong><a href="${esc(x.link)}" target="_blank" rel="noopener sponsored">Ir pra loja</a></div>`).join("")}
@@ -280,9 +299,10 @@
       </section>
     </div>`;
 
-    /* galeria */
+    /* galeria: delegacao no container (P0 setas mortas) + zoom */
     let atual = 0;
     const grande = document.querySelector("#foto-grande");
+    fotos.forEach((u) => { const im = new Image(); im.src = u; });
     const mostrar = (i) => {
       if (!grande || !fotos.length) return;
       atual = (i + fotos.length) % fotos.length;
@@ -291,11 +311,19 @@
       if (conta) conta.textContent = (atual + 1) + "/" + fotos.length;
       document.querySelectorAll("[data-foto]").forEach((b) => b.classList.toggle("ativa", Number(b.dataset.foto) === atual));
     };
-    document.querySelector("#gal-ant")?.addEventListener("click", () => mostrar(atual - 1));
-    document.querySelector("#gal-prox")?.addEventListener("click", () => mostrar(atual + 1));
-    document.querySelectorAll("[data-foto]").forEach((b) => b.addEventListener("click", () => mostrar(Number(b.dataset.foto))));
-    let toqueX = null;
     const palco = document.querySelector("#foto-principal");
+    palco?.addEventListener("click", (e) => {
+      if (e.target.closest("#gal-ant")) { e.preventDefault(); mostrar(atual - 1); return; }
+      if (e.target.closest("#gal-prox")) { e.preventDefault(); mostrar(atual + 1); return; }
+      if (e.target === grande) abrirZoom();
+    });
+    document.querySelectorAll("[data-foto]").forEach((b) => b.addEventListener("click", () => mostrar(Number(b.dataset.foto))));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") mostrar(atual - 1);
+      if (e.key === "ArrowRight") mostrar(atual + 1);
+      if (e.key === "Escape") fecharZoom();
+    });
+    let toqueX = null;
     palco?.addEventListener("touchstart", (e) => { toqueX = e.touches[0].clientX; }, { passive: true });
     palco?.addEventListener("touchend", (e) => {
       if (toqueX === null || fotos.length < 2) return;
@@ -303,6 +331,35 @@
       if (Math.abs(dx) > 40) mostrar(atual + (dx < 0 ? 1 : -1));
       toqueX = null;
     }, { passive: true });
+    function fecharZoom() { document.querySelector(".zoom-foto")?.remove(); document.body.classList.remove("zoom-aberto"); }
+    function abrirZoom() {
+      if (!fotos.length) return;
+      fecharZoom();
+      const z = document.createElement("div");
+      z.className = "zoom-foto"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", "Foto ampliada do produto");
+      z.innerHTML = `<button type="button" class="zoom-fechar" aria-label="Fechar foto ampliada">×</button>
+        ${fotos.length > 1 ? `<button type="button" class="zoom-nav zoom-ant" aria-label="Foto anterior">‹</button><button type="button" class="zoom-nav zoom-prox" aria-label="Próxima foto">›</button>` : ""}
+        <img src="${esc(fotos[atual])}" alt="${esc(o.titulo)}">
+        <span class="zoom-conta">${atual + 1}/${fotos.length} · toque pra fechar</span>`;
+      const imgZ = z.querySelector("img");
+      const sincronizar = () => { imgZ.src = fotos[atual]; z.querySelector(".zoom-conta").textContent = (atual + 1) + "/" + fotos.length + " · toque pra fechar"; };
+      z.addEventListener("click", (e) => {
+        if (e.target.closest(".zoom-ant")) { mostrar(atual - 1); sincronizar(); return; }
+        if (e.target.closest(".zoom-prox")) { mostrar(atual + 1); sincronizar(); return; }
+        fecharZoom();
+      });
+      let zx = null;
+      z.addEventListener("touchstart", (e) => { zx = e.touches[0].clientX; }, { passive: true });
+      z.addEventListener("touchend", (e) => {
+        if (zx === null) return;
+        const dx = e.changedTouches[0].clientX - zx;
+        if (Math.abs(dx) > 40) { mostrar(atual + (dx < 0 ? 1 : -1)); sincronizar(); }
+        zx = null;
+      }, { passive: true });
+      document.body.appendChild(z);
+      document.body.classList.add("zoom-aberto");
+    }
+    if (grande) { grande.title = "Clique pra ampliar"; grande.style.cursor = "zoom-in"; }
 
     /* validade ao vivo */
     if (o.validade) {
@@ -328,6 +385,7 @@
       } catch {}
       e.currentTarget.classList.toggle("ativo", !tinha);
       e.currentTarget.innerHTML = `${icon(!tinha ? "heart-fill" : "heart")} <span>${!tinha ? "Favoritado" : "Favoritar"}</span>`;
+      if (window.__atualizarFavCount) window.__atualizarFavCount();
     });
 
     /* compartilhar a pagina do produto */
@@ -337,7 +395,7 @@
       if (navigator.share) {
         try { await navigator.share({ title: o.titulo, text: texto, url: urlProduto }); return; } catch {}
       }
-      await copiar(urlProduto, e.currentTarget, "Link copiado!");
+      await copiar(urlProduto, e.currentTarget, "Link copiado!"); /* sem navigator.share: botao ja nasce "Copiar link" */
     });
 
     /* barra de compra no celular */
