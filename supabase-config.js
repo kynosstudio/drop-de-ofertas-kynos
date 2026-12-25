@@ -178,3 +178,8 @@ window.DROP_GANCHOS_PADRAO = {
 /* Formatacao de preco UNICA do site: "R$ 503,41" (com espaco) em toda
    pagina. Antes cada pagina tinha a sua e o cupom mostrava sem espaco. */
 window.dropMoeda = (v) => v == null || v === "" ? "" : "R$ " + Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* Comparar em outras lojas: endpoint do proxy (Supabase Edge Function) que
+   guarda a chave oficial (Mercado Livre/Lomadee) no servidor. Vazio = so
+   links de busca, sem preco de fora. Nunca colocar chave secreta aqui. */
+window.DROP_COMPARAR_API = "";

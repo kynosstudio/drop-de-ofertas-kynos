@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261224-polimento41">
-  <link rel="stylesheet" href="styles.css?v=20261224-polimento41">
+  <link rel="icon" href="logo.jpg?v=20261224-polimento42">
+  <link rel="stylesheet" href="styles.css?v=20261224-polimento42">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento41" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento42" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -92,14 +92,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261224-polimento41" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261224-polimento42" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261224-polimento41"></script>
-  <script src="icons.js?v=20261224-polimento41"></script>
-  <script src="supabase-config.js?v=20261224-polimento41"></script>
+  <script src="header-footer.js?v=20261224-polimento42"></script>
+  <script src="icons.js?v=20261224-polimento42"></script>
+  <script src="supabase-config.js?v=20261224-polimento42"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -297,14 +297,51 @@
       ["temu", (q) => "https://www.temu.com/search_result.html?search_key=" + encodeURIComponent(q)],
       ["shein", (q) => "https://br.shein.com/pdsearch/" + encodeURIComponent(q) + "/"],
     ];
+    /* Outras lojas via API oficial (Mercado Livre/Lomadee) atraves de proxy
+       com a chave guardada no servidor (Supabase Edge Function).
+       Sem endpoint configurado ou sem resultado: fallback = links de busca. */
+    async function outrasLojasAPI(termo) {
+      const endpoint = window.DROP_COMPARAR_API;
+      if (!endpoint || !termo) return null;
+      const chaveCache = "drop:comparar:" + termo.toLowerCase();
+      try {
+        const cache = JSON.parse(sessionStorage.getItem(chaveCache) || "null");
+        if (cache && Date.now() - cache.quando < 10 * 60 * 1000) return cache;
+      } catch {}
+      try {
+        const r = await fetch(endpoint + "?q=" + encodeURIComponent(termo), { signal: AbortSignal.timeout(6000) });
+        if (!r.ok) return null;
+        const dados = await r.json();
+        const itens = (dados.itens || []).filter((i) => i && i.titulo && i.preco > 0 && i.link).slice(0, 8);
+        if (!itens.length) return null;
+        const pacote = { itens, fonte: dados.fonte || "API oficial da loja", quando: Date.now() };
+        try { sessionStorage.setItem(chaveCache, JSON.stringify(pacote)); } catch {}
+        return pacote;
+      } catch { return null; }
+    }
     function buscarNasLojas(termo, conferidas = new Set()) {
       const el = document.querySelector("#buscar-lojas");
       const outras = BUSCA_LOJAS.filter(([chave]) => !conferidas.has(lojaDe(chave).nome));
       if (!termo || !outras.length) { el.innerHTML = ""; return; }
-      el.innerHTML = `<h2>Buscar “${esc(termo)}” nas outras lojas</h2>
+      el.innerHTML = `<div id="outras-lojas-api"></div><h2>Buscar “${esc(termo)}” nas outras lojas</h2>
         <p class="mini">Aqui a gente não conferiu o preço — abre a busca direto na loja e compara.</p>
         <div class="lojas-busca">${outras.map(([nome, url]) =>
           `<a class="loja-busca-card loja-${nome}" href="${url(termo)}" target="_blank" rel="noopener">${badgeLoja(nome)}<span>buscar na loja ›</span></a>`).join("")}</div>`;
+      outrasLojasAPI(termo).then((pacote) => {
+        const alvo = document.querySelector("#outras-lojas-api");
+        if (!alvo || !pacote) return;
+        const hora = new Date(pacote.quando).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        alvo.innerHTML = `<h2>Em outras lojas agora</h2>
+          <p class="mini">Preço da fonte: ${esc(pacote.fonte)} · consultado às ${hora}. Confira na loja antes de fechar.</p>
+          <div class="grid grid-resultados">${pacote.itens.map((i) => `
+            <article class="card">
+              ${i.imagem ? `<a class="card-img" href="${esc(i.link)}" target="_blank" rel="noopener sponsored"><img src="${esc(i.imagem)}" alt="${esc(i.titulo)}" loading="lazy" decoding="async"></a>` : ""}
+              <div class="card-corpo"><h3 class="card-titulo">${esc(i.titulo)}</h3>
+              <p class="mini">${esc(i.loja || pacote.fonte)}</p>
+              <p class="preco">${moeda(i.preco)}</p>
+              <a class="btn btn-oferta" href="${esc(i.link)}" target="_blank" rel="noopener sponsored">Ver na loja</a></div>
+            </article>`).join("")}</div>`;
+      });
     }
     function render() {
       const busca = document.querySelector("#busca-comp").value.trim().toLowerCase();
@@ -403,7 +440,7 @@
     if (qInicial) document.querySelector("#busca-comp").value = qInicial;
     document.querySelector("#form-busca").addEventListener("submit", (e) => e.preventDefault());
     document.querySelector("#busca-comp").addEventListener("input", () => { const v = document.querySelector("#busca-comp").value.trim();
-      history.replaceState(null, "", v ? "?q=" + encodeURIComponent(v) + "&v=20261224-polimento41" : location.pathname); render(); });
+      history.replaceState(null, "", v ? "?q=" + encodeURIComponent(v) + "&v=20261224-polimento42" : location.pathname); render(); });
     document.querySelector("#categoria").addEventListener("change", render);
     carregar();
   </script>
