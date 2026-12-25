@@ -3898,3 +3898,62 @@ html[data-tema="escuro"] .pagina-comp .mini{color:#d6d3d1}
 /* polimento76 input Comparar = header, sem enfeite sobreposto */
 .busca-comp-search{flex:1 1 320px;min-width:min(320px,100%)}
 .busca-comp-search::before,.busca-comp-search::after{content:none!important;display:none!important}
+
+/* polimento77 etapa1: identidade da loja de verdade nos DOIS temas.
+   Causa do apagado: bloco final do 76 punha texto escuro sobre fundo
+   escuro da loja (claro) e o fundo cinza do tema escuro vencia a cor
+   da loja por especificidade. Aqui fundo+texto da loja vencem sempre. */
+html[data-tema] .loja-card-busca,html[data-tema] .loja-vitrine{border:0}
+html[data-tema] .loja-card-busca.loja-mercadolivre,html[data-tema] .loja-vitrine.loja-mercadolivre{background:#ffe600;color:#2d3277!important}
+html[data-tema] .loja-card-busca.loja-amazon,html[data-tema] .loja-vitrine.loja-amazon{background:#131921;color:#fff!important}
+html[data-tema] .loja-card-busca.loja-kabum,html[data-tema] .loja-vitrine.loja-kabum{background:#003399;color:#fff!important}
+html[data-tema] .loja-card-busca.loja-pichau,html[data-tema] .loja-vitrine.loja-pichau{background:#111;color:#fff!important}
+html[data-tema] .loja-card-busca.loja-terabyte,html[data-tema] .loja-vitrine.loja-terabyte{background:#1a1a1a;color:#fff!important}
+html[data-tema] .loja-card-busca.loja-magalu,html[data-tema] .loja-vitrine.loja-magalu{background:#0086ff;color:#fff!important}
+html[data-tema] .loja-card-busca.loja-temu,html[data-tema] .loja-vitrine.loja-temu{background:#fb7701;color:#1c0a00!important}
+html[data-tema] .loja-card-busca.loja-shein,html[data-tema] .loja-vitrine.loja-shein{background:#000;color:#fff!important}
+html[data-tema] .loja-card-busca.loja-casasbahia,html[data-tema] .loja-vitrine.loja-casasbahia{background:#0032c5;color:#fff!important}
+html[data-tema] .loja-card-busca.loja-ponto,html[data-tema] .loja-vitrine.loja-ponto{background:#ff6a00;color:#1c0a00!important}
+html[data-tema] .loja-card-busca.loja-extra,html[data-tema] .loja-vitrine.loja-extra{background:#e30613;color:#fff!important}
+html[data-tema] .loja-card-busca.loja-shopee,html[data-tema] .loja-vitrine.loja-shopee{background:#9ca3af;color:#1c1917!important;filter:grayscale(1)}
+html[data-tema] .loja-vitrine-txt strong,html[data-tema] .loja-card-busca .loja-card-acao{color:inherit!important}
+html[data-tema] .loja-vitrine-txt small{color:inherit!important;opacity:.94;font-weight:800}
+html[data-tema] .loja-card-busca .loja-vitrine-logo,html[data-tema] .loja-vitrine .loja-vitrine-logo{background:#fff}
+html[data-tema] .loja-card-busca.loja-mercadolivre .loja-vitrine-logo,html[data-tema] .loja-vitrine.loja-mercadolivre .loja-vitrine-logo{background:#ffe600}
+/* produto dentro do card da loja oficial */
+.loja-card-produto{display:flex;gap:10px;align-items:center;background:#fff;color:#1c1917;border-radius:12px;padding:10px;min-width:0}
+.loja-card-produto img{width:76px;height:76px;flex:none;object-fit:contain;background:#fff;border-radius:8px}
+.loja-card-produto-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.loja-card-produto-txt strong{font-size:.92rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.loja-card-produto-txt small{font-size:.8rem;font-weight:900;color:#b45309}
+@media(max-width:700px){.loja-card-produto{flex-direction:column;align-items:stretch}.loja-card-produto img{width:100%;height:110px}}
+/* polimento77 input Comparar igual ao header (branco, raio 10, botao
+   laranja), sem fundo escuro vazando do tema nem pill desencontrada */
+.pagina-comp .busca-comp-search{display:flex;align-items:stretch;background:#fff;border:2px solid #f25c05;border-radius:10px;overflow:hidden;min-height:52px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pagina-comp .busca-comp-search input{flex:1;min-width:0;background:#fff!important;color:#1c1917!important;border:0!important;border-radius:0!important;padding:14px 16px;font-size:1.05rem;outline:none}
+.pagina-comp .busca-comp-search input::placeholder{color:#78716c}
+.pagina-comp .busca-comp-search button{background:#f25c05;color:#fff;border:0;min-width:58px;display:grid;place-items:center;cursor:pointer;border-radius:0}
+.pagina-comp .busca-comp-search:focus-within{box-shadow:0 0 0 3px rgba(242,92,5,.4)}
+.pagina-comp .busca-comp select{background:#fff!important;color:#1c1917!important;border:2px solid #e7e0d2!important;border-radius:10px!important;padding:0 16px;min-height:52px;font-size:1rem}
+/* polimento77 ajustes vistos na tela: nome da loja nao corta, input
+   da pagina primeiro no celular, texto do header legivel nos temas */
+.loja-vitrine-txt strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+html[data-tema] .topbar .search{background:#fff}
+html[data-tema] .topbar .search input{background:#fff!important;color:#1c1917!important}
+html[data-tema] .topbar .search input::placeholder{color:#78716c}
+html[data-tema] .topbar .search button{background:#f25c05;color:#fff}
+@media(max-width:700px){
+  .pagina-comp .busca-comp{flex-direction:column;flex-wrap:nowrap}
+  .pagina-comp .busca-comp-search{order:1;width:100%;flex:none}
+  .pagina-comp .busca-comp select{order:2;width:100%}
+  .loja-card-busca .loja-vitrine-logo{width:62px;height:46px;padding:4px}
+  .loja-card-topo{gap:7px}
+  .loja-vitrine-txt strong{font-size:.9rem}
+}
+/* polimento77: vence a regra antiga do tema escuro (especificidade) */
+html[data-tema] .pagina-comp .busca-comp-search{background:#fff;border-color:#f25c05}
+html[data-tema] .pagina-comp .busca-comp-search input{background:#fff!important;color:#1c1917!important}
+html[data-tema] .pagina-comp .busca-comp select{background:#fff!important;color:#1c1917!important;border-color:#e7e0d2!important}
+.loja-vitrine-txt strong{overflow-wrap:normal;word-break:normal}
+.loja-card-busca .loja-vitrine-logo{width:88px;height:52px}
+@media(max-width:700px){.loja-card-busca .loja-vitrine-logo{width:62px;height:46px}}
