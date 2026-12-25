@@ -17,6 +17,18 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const moeda = (v) => window.dropMoeda ? window.dropMoeda(v) : "";
   const desconto = (o) => (!o.precoAntigo || !o.preco || o.precoAntigo <= o.preco) ? 0 : Math.round((1 - o.preco / o.precoAntigo) * 100);
+  /* polimento49: mesma regra da home — preco antigo nao confiavel nao
+     vira %OFF/economia; ganha selo "preço a conferir" em toda trilha. */
+  const precoAConferir = (o) => !!(o.conferirPreco || o.revisao) || desconto(o) >= 65
+    || (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150);
+  const descontoConfiavel = (o) => precoAConferir(o) ? 0 : desconto(o);
+  const seloConferir = (o) => precoAConferir(o) ? `<span class="selo-dado selo-conferir">preço a conferir</span>` : "";
+  const quandoConferido = (o) => {
+    const dt = o.ultimaVerificacao ? new Date(o.ultimaVerificacao) : null;
+    if (!dt || !Number.isFinite(dt.getTime())) return "";
+    const tz = { timeZone: "America/Sao_Paulo" };
+    return dt.toLocaleDateString("pt-BR", tz) + " às " + dt.toLocaleTimeString("pt-BR", { ...tz, hour: "2-digit", minute: "2-digit" });
+  };
   const semAcento = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const lojaDe = (o) => {
     const chave = typeof o === "string" ? o : o.loja;
@@ -64,6 +76,7 @@
       validade: o.validade || o.expira_em || o.expiraEm || "",
       historicoPreco: o.historicoPreco || o.historico_preco || [],
       ultimaVerificacao: o.ultimaVerificacao || o.ultima_verificacao || o.verificadoEm || "",
+      conferirPreco: !!(o.conferirPreco || o.revisao),
       data: o.data || "",
     };
   }
@@ -169,20 +182,20 @@
         return [pontos, x, comuns];
       })
       .filter(([p, x, comuns]) => p >= 70 && comuns >= 1 && (o.categoria === "Outros" ? comuns >= 3 : x.categoria === o.categoria))
-      .sort((a, b) => b[0] - a[0] || desconto(b[1]) - desconto(a[1]))
+      .sort((a, b) => b[0] - a[0] || descontoConfiavel(b[1]) - descontoConfiavel(a[1]))
       .slice(0, 8)
       .map(([, x]) => x);
   }
 
   function cardSemelhante(x) {
-    const d = desconto(x);
+    const d = descontoConfiavel(x);
     return `<a class="card-semelhante" href="produto.html?id=${encodeURIComponent(x.id)}">
       <span class="foto"><img src="${esc(x.imagem)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.card-semelhante').remove()">${d ? `<span class="off">-${d}%</span>` : ""}</span>
       <span class="corpo">
         <h3>${esc(x.titulo)}</h3>
         ${x.precoAntigo && d ? `<span class="antigo"><s>${moeda(x.precoAntigo)}</s></span>` : ""}
         <span class="preco">${moeda(x.preco)}</span>
-        <span class="loja">${esc(lojaDe(x).nome)}</span>
+        <span class="loja">${esc(lojaDe(x).nome)} ${seloConferir(x)}</span>
       </span>
     </a>`;
   }
@@ -199,7 +212,7 @@
   }
 
   function render(o, ofertas) {
-    const d = desconto(o);
+    const d = descontoConfiavel(o);
     const fim = encerrada(o);
     const loja = lojaDe(o);
     const fotos = o.imagens.slice(0, 8);
@@ -224,10 +237,8 @@
     if (o.parcelas) specs.push(["Parcelas", o.parcelas]);
     if (d) specs.push(["Desconto", d + "% OFF sobre o preço antigo do anúncio"]);
     if (o.cupom && o.cupom.codigo) specs.push(["Cupom", o.cupom.codigo]);
-    if (o.ultimaVerificacao) {
-      const dt = new Date(o.ultimaVerificacao);
-      if (Number.isFinite(dt.getTime())) specs.push(["Preço conferido em", dt.toLocaleDateString("pt-BR")]);
-    }
+    if (quandoConferido(o)) specs.push(["Preço conferido em", quandoConferido(o)]);
+    if (precoAConferir(o)) specs.push(["Preço antigo", "A conferir no anúncio na loja — sem desconto afirmado aqui"]);
 
     document.title = o.titulo + " — Drop de Ofertas Kynos";
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -256,7 +267,7 @@
       </section>
 
       <section class="info-produto">
-        <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="index.html?v=20261224-polimento48">Início</a> <span aria-hidden="true">›</span> <a href="index.html?cat=${encodeURIComponent(o.categoria)}&v=20261224-polimento48">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${desconto(o) >= 65 ? `<span class="selo-dado selo-conferir">preço antigo a conferir na loja</span>` : ""}</div>
+        <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="index.html?v=20261225-polimento49">Início</a> <span aria-hidden="true">›</span> <a href="index.html?cat=${encodeURIComponent(o.categoria)}&v=20261225-polimento49">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${seloConferir(o)}</div>
         <h1>${esc(o.titulo)}</h1>
         ${o.avaliacao ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")}${o.avaliacoes ? `<span>(${esc(o.avaliacoes)} avaliações na loja)</span>` : ""}</div>` : ""}
         ${o.precoAntigo && d ? `<div class="preco-antigo-produto"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
@@ -270,27 +281,29 @@
         ${o.freteGratis ? `<p class="detalhe-linha">${icon("truck")} <strong>Frete grátis</strong> <span>no anúncio</span></p>`
           : `<p class="detalhe-linha">${icon("truck")} <span>Frete: <strong>a confirmar na loja</strong> (varia pelo seu CEP)</span></p>`}
         ${!o.parcelas && o.preco !== null ? `<p class="detalhe-linha">${icon("wallet")} <span>Parcelas e formas de pagamento: <strong>confira na loja</strong></span></p>` : ""}
-        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>Preço garimpado e conferido${o.ultimaVerificacao ? " em " + new Date(o.ultimaVerificacao).toLocaleDateString("pt-BR") : ""} no anúncio oficial da ${esc(loja.nome)}${o.avaliacao ? "" : " · sem avaliação registrada aqui"}${o.vendedor ? "" : " · vendedor você confere no anúncio"}. Estoque e prazo também são da loja.</span></p>
+        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>Preço garimpado${quandoConferido(o) ? " e conferido em " + quandoConferido(o) : ""} no anúncio na ${esc(loja.nome)}${o.vendedor ? " · vendedor: " + esc(o.vendedor) : " · vendedor você confere no anúncio"}${o.avaliacao ? "" : " · sem avaliação registrada aqui"}. Preço e estoque podem mudar na loja.</span></p>
         ${o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span id="validade-texto">${esc(textoValidade(o))}</span></p>` : ""}
         ${fim && !o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span>Esta oferta saiu do ar. Veja os semelhantes abaixo.</span></p>` : ""}
         ${o.obs ? `<p class="detalhe-linha"><span>${esc(o.obs)}</span></p>` : ""}
         ${o.cupom ? `<div class="cupom-produto">${icon("ticket")}
-          <span>${esc(o.cupom.descricao || "Cupom pra usar na loja")}${o.cupom.validade ? ` · válido até ${esc(o.cupom.validade)}` : ""}</span>
+          <span>${esc(o.cupom.descricao || "Cupom pra usar na loja")}${(() => { const c = o.cupom; const min = c.minimo || c.compraMinima || c.valorMinimo; const cond = c.condicoes || c.condicao || c.regras; const val = c.validade && Number.isFinite(new Date(c.validade).getTime()) ? "válido até " + new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : ""; const faltam = [!val && "validade", !min && "compra mínima", !cond && "condições"].filter(Boolean); return [val, min ? "compra mínima: " + min : "", cond || "", faltam.length ? "a loja não informou " + faltam.join(", ") + " aqui — confira antes de fechar" : ""].filter(Boolean).map((t) => " · " + esc(t)).join(""); })()}</span>
           ${o.cupom.codigo ? `<button class="cupom-codigo grande" id="copiar-cupom" type="button">${esc(o.cupom.codigo)} ${icon("copy")}</button>` : ""}
         </div>` : ""}
 
         ${fim
           ? `<span class="btn-loja encerrada">${icon("clock")} Oferta encerrada</span>`
-          : `<a class="btn-loja" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${icon("cart")} Ver ${loja.nome === "Mercado Livre" ? "no" : "na"} ${esc(loja.nome)}</a>`}
+          : `<a class="btn-loja" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${icon("cart")} Ver ${loja.nome === "Mercado Livre" ? "no" : "na"} ${esc(loja.nome)}</a>
+        <p class="afiliado-junto">Anúncio na ${esc(loja.nome)}${o.vendedor ? " · vendedor " + esc(o.vendedor) : ""} · <strong>link de afiliado #publi</strong>, sem custo extra pra você</p>`}
         <div class="acoes-produto">
           <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
           <button class="acao-produto" id="btn-compartilhar" type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
-          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}&v=20261224-polimento48">${icon("scale")} <span>Comparar</span></a>
+          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}&v=20261225-polimento49">${icon("scale")} <span>Comparar</span></a>
         </div>
-        <p class="aviso-loja">O botão leva pro anúncio oficial da loja por um <strong>link de afiliado</strong>: se você comprar, o Drop pode ganhar uma comissão, sem custo extra pra você. Preço pode mudar na loja — confira vendedor, frete e prazo lá. #publi</p>
+        <p class="aviso-loja">O botão leva pro anúncio na loja por um <strong>link de afiliado</strong>: se você comprar, o Drop pode ganhar uma comissão, sem custo extra pra você. Preço e estoque podem mudar — confira vendedor, frete e prazo lá. #publi</p>
 
         ${outras.length ? `<div class="outras-lojas"><h2>Mesmo produto em outra loja</h2>
-          ${outras.map((x) => `<div class="outra-loja">${badgeLoja(x)}<strong>${x.preco !== null ? moeda(x.preco) : "ver na loja"}</strong><a href="${esc(x.link)}" target="_blank" rel="noopener sponsored">Ir pra loja</a></div>`).join("")}
+          ${outras.map((x) => `<div class="outra-loja">${badgeLoja(x)}<strong>${x.preco !== null ? moeda(x.preco) : "ver na loja"}</strong> ${seloConferir(x)}<a href="${esc(x.link)}" target="_blank" rel="noopener sponsored">Ir pra loja</a></div>`).join("")}
+          <p class="mini">Links de afiliado. Preço e estoque podem mudar na loja. #publi</p>
         </div>` : ""}
 
         <div class="specs-produto"><h2>Detalhes</h2>
@@ -390,7 +403,7 @@
 
     /* compartilhar a pagina do produto */
     document.querySelector("#btn-compartilhar")?.addEventListener("click", async (e) => {
-      const texto = o.titulo + (o.preco !== null ? " por " + moeda(o.preco) + (d ? ` (${d}% OFF)` : "") : "")
+      const texto = o.titulo + (o.preco !== null ? " por " + moeda(o.preco) + (d ? ` (${d}% OFF)` : precoAConferir(o) ? " (preço a conferir na loja)" : "") : "")
         + " no Drop de Ofertas Kynos #publi";
       if (navigator.share) {
         try { await navigator.share({ title: o.titulo, text: texto, url: urlProduto }); return; } catch {}
@@ -401,7 +414,7 @@
     /* barra de compra no celular */
     const barra = document.querySelector("#barra-compra");
     barra.hidden = false;
-    barra.innerHTML = `<span class="valor">${o.preco !== null ? moeda(o.preco) : ""}${d ? `<small>${d}% OFF na ${esc(loja.nome)}</small>` : `<small>${esc(loja.nome)}</small>`}</span>`
+    barra.innerHTML = `<span class="valor">${o.preco !== null ? moeda(o.preco) : ""}${d ? `<small>${d}% OFF na ${esc(loja.nome)} · link de afiliado</small>` : precoAConferir(o) ? `<small>preço a conferir na ${esc(loja.nome)} · link de afiliado</small>` : `<small>${esc(loja.nome)} · link de afiliado</small>`}</span>`
       + (fim ? `<a class="encerrada" href="#semelhantes">Ver semelhantes</a>`
              : `<a href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver ${loja.nome === "Mercado Livre" ? "no" : "na"} ${esc(loja.nome)}</a>`);
 
@@ -413,13 +426,13 @@
       document.querySelector("#grade-semelhantes").innerHTML = lista.map(cardSemelhante).join("");
     } else if (lista.length === 1) {
       const resto = ofertas.filter((x) => x.id !== o.id && x.id !== lista[0].id && !encerrada(x) && x.preco !== null && x.imagem)
-        .sort((a, b) => desconto(b) - desconto(a)).slice(0, 7);
+        .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a)).slice(0, 7);
       document.querySelector("#semelhantes").hidden = false;
       document.querySelector("#semelhantes h2").textContent = "Um semelhante e mais ofertas pra você";
       document.querySelector("#grade-semelhantes").innerHTML = [...lista, ...resto].map(cardSemelhante).join("");
     } else {
       const mais = ofertas.filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem)
-        .sort((a, b) => desconto(b) - desconto(a)).slice(0, 8);
+        .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a)).slice(0, 8);
       if (mais.length) {
         document.querySelector("#semelhantes").hidden = false;
         document.querySelector("#semelhantes h2").textContent = "Mais ofertas pra você";
@@ -440,7 +453,7 @@
         <a class="btn-sec" href="${CANAL}" target="_blank" rel="noopener">Entrar no canal</a></p>
       </div>`;
       const recentes = ofertas.filter((x) => !encerrada(x) && x.preco !== null && x.imagem)
-        .sort((a, b) => desconto(b) - desconto(a)).slice(0, 8);
+        .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a)).slice(0, 8);
       if (recentes.length) {
         document.querySelector("#semelhantes").hidden = false;
         document.querySelector("#semelhantes h2").textContent = "Mais ofertas pra você";

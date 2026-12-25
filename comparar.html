@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261224-polimento48">
-  <link rel="stylesheet" href="styles.css?v=20261224-polimento48">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento49">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento49">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento48" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="index.html"><img src="logo.jpg?v=20261225-polimento49" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -87,19 +87,19 @@
     <div id="buscar-lojas"></div>
     <div id="melhores"></div>
 
-    <p class="mini" style="margin-top:34px">Preço pode mudar na loja. #publi</p>
+    <p class="mini" style="margin-top:34px">Preço e estoque podem mudar na loja — confira antes de fechar. Links de afiliado identificados. #publi</p>
   </main>
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261224-polimento48" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento49" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261224-polimento48"></script>
-  <script src="icons.js?v=20261224-polimento48"></script>
-  <script src="supabase-config.js?v=20261224-polimento48"></script>
+  <script src="header-footer.js?v=20261225-polimento49"></script>
+  <script src="icons.js?v=20261225-polimento49"></script>
+  <script src="supabase-config.js?v=20261225-polimento49"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -117,6 +117,12 @@
     const lojaDe = (o) => { const chave = typeof o === "string" ? o : o.loja; const l = LOJAS[chave]; return l ? { ...l, classe: l.classe || chave } : { nome: chave || "Loja", classe: chave || "", sigla: (chave || "L").slice(0, 2).toUpperCase() }; };
     const badgeLoja = (o) => { const l = lojaDe(o); const logo = (window.DROP_LOGOS_LOJAS || {})[l.classe]; const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc(l.sigla)}'">` : esc(l.sigla); return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`; };
     const desconto = (o) => (!o.precoAntigo || !o.preco || o.precoAntigo <= o.preco) ? 0 : Math.round((1 - o.preco / o.precoAntigo) * 100);
+    /* polimento49: preco antigo nao confiavel nao vira %OFF/veredito */
+    const precoAConferir = (o) => !!(o.conferirPreco || o.revisao) || desconto(o) >= 65
+      || (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150);
+    const descontoConfiavel = (o) => precoAConferir(o) ? 0 : desconto(o);
+    const seloConferir = (o) => precoAConferir(o) ? `<span class="selo-dado selo-conferir">preço a conferir</span>` : "";
+
     let ofertas = [];
 
     function limparTitulo(t){return String(t||"Oferta").replace(/AjustáVel/g,"Ajustável").replace(/\bE\b(?=\s[A-ZÁÉÍÓÚ])/g,"e").replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\s{2,}/g," ").replace(/[\s\-–—|·:]+$/,"").trim()||"Oferta";}
@@ -139,6 +145,9 @@
         avaliacao: o.avaliacao ?? null, avaliacoes: o.avaliacoes ?? null,
         imagens: (o.imagens && o.imagens.length ? o.imagens : (o.imagem ? [o.imagem] : [])),
         cupom: o.cupom || null, atributos: o.atributos || {},
+        conferirPreco: !!(o.conferirPreco || o.revisao),
+        ultimaVerificacao: o.ultimaVerificacao || o.ultima_verificacao || o.verificadoEm || "",
+        vendedor: o.vendedor || o.seller || (o.atributos && (o.atributos.vendedor || o.atributos.seller)) || "",
       };
     }
     function chaveModelo(o) {
@@ -172,7 +181,7 @@
     }
     const estrelas=(o)=>o.avaliacao?`<span class="estrelas">${icon("star")} ${String(o.avaliacao).replace(".",",")}</span>${o.avaliacoes?` <span class="mini">(${Number(o.avaliacoes).toLocaleString("pt-BR")})</span>`:""}`:"";
     function opcaoHTML(o, menor, ocultarTitulo) {
-      const d = desconto(o); const hist = menorPreco30d(o); const specs=specsDe(o);
+      const d = descontoConfiavel(o); const hist = menorPreco30d(o); const specs=specsDe(o);
       const imgs=o.imagens&&o.imagens.length?o.imagens:(o.imagem?[o.imagem]:[]);
       return `<div class="loja-opcao ${menor ? "menor" : ""}">
         ${badgeLoja(o)}
@@ -180,14 +189,17 @@
         ${ocultarTitulo ? "" : `<strong>${esc(o.titulo)}</strong>`}
         ${estrelas(o)}
         ${specs.length?`<div class="specs">${specs.slice(0,6).map(x=>`<span class="spec">${esc(x.v)}</span>`).join("")}</div>`:""}
-        ${o.precoAntigo ? `<span class="antigo">${moeda(o.precoAntigo)}</span>` : ""}
+        ${o.precoAntigo && d ? `<span class="antigo">${moeda(o.precoAntigo)}</span>` : ""}
         <span class="preco">${moeda(o.preco)}${d ? ` <span class="off-ml">${d}% OFF</span>` : ""}</span>
         ${menor ? `<span class="selo-menor">menor preço</span>` : ""}
         ${o.freteGratis ? `<span class="extra">Frete grátis</span>` : ""}
-        ${o.cupom?.codigo ? `<span class="extra">Cupom ${esc(o.cupom.codigo)}</span>` : ""}
+        ${o.cupom?.codigo ? `<span class="extra">Cupom ${esc(o.cupom.codigo)}${(() => { const c = o.cupom; const min = c.minimo || c.compraMinima || c.valorMinimo; const cond = c.condicoes || c.condicao || c.regras; const val = c.validade && Number.isFinite(new Date(c.validade).getTime()) ? "válido até " + new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : ""; const faltam = [!val && "validade", !min && "mínimo", !cond && "condições"].filter(Boolean); return [val, min ? "mínimo " + min : "", cond || "", faltam.length ? faltam.join("/") + " a conferir na loja" : ""].filter(Boolean).map((t) => " · " + esc(t)).join(""); })()}</span>` : ""}
+        ${seloConferir(o)}
+        ${o.vendedor ? `<span class="extra">Vendedor: ${esc(o.vendedor)}</span>` : ""}
         ${o.parcelas ? `<span class="extra">${esc(o.parcelas)}</span>` : ""}
         ${hist !== null && o.preco !== null && hist < o.preco ? `<span class="historico-preco">Já esteve ${moeda(hist)} em 30 dias</span>` : ""}
         <a class="btn btn-oferta" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ir pra ${esc(lojaDe(o).nome)}</a>
+        <span class="afiliado-junto">Anúncio na ${esc(lojaDe(o).nome)} · link de afiliado #publi</span>
       </div>`;
     }
     function pontosHTML(lista){
@@ -197,7 +209,7 @@
       const aspectos=[
         ["Preço",o=>Math.round(minP/o.preco*100)],
         ["Avaliação",o=>o.avaliacao?Math.round(o.avaliacao/5*100):null],
-        ["Desconto",o=>desconto(o)||null],
+        ["Desconto conferido",o=>descontoConfiavel(o)||null],
         ["Frete/cupom",o=>(o.freteGratis?60:0)+(o.cupom?.codigo?40:0)||null],
       ];
       const chaves=[...new Set(itens.flatMap(o=>specsDe(o).filter(x=>x.n>0).map(x=>x.k)))];
@@ -208,18 +220,18 @@
         if(vals.length<2)return "";
         return `<div class="ponto-linha"><strong>${esc(rot)}</strong><div class="ponto-barras">${vals.map(({o,v})=>`<div class="barra"><span>${esc(nome(o))}</span><i><b style="width:${Math.min(100,v)}%"></b></i><span>${v}</span></div>`).join("")}</div></div>`;
       }).join("");
-      return linhas?`<section class="pontos"><h3>Pontuação (0 a 100)</h3><p class="mini" style="color:#d6d3d1">Preço: o mais barato vale 100 e os outros são proporcionais. Avaliação: nota dividida por 5. Desconto: o % OFF do anúncio. Frete/cupom: pontos só quando o dado existe. Sem dado, sem ponto.</p>${linhas}</section>`:"";
+      return linhas?`<section class="pontos"><h3>Pontuação (0 a 100)</h3><p class="mini" style="color:#d6d3d1">Preço: o mais barato vale 100 e os outros são proporcionais. Avaliação: nota dividida por 5. Desconto: só o % OFF de preço antigo confiável (a conferir não pontua). Frete/cupom: pontos só quando o dado existe. Sem dado, sem ponto.</p>${linhas}</section>`:"";
     }
     function versusHTML(lista){
       const itens=deduplicar(lista).sort((a,b)=>(a.preco??1e12)-(b.preco??1e12)).slice(0,4);
       if(itens.length<2)return "";
-      return `<h2>Alternativas — produtos diferentes</h2><p class="mini">Não é o mesmo produto em lojas diferentes: são opções parecidas pra você escolher. Preço conferido no Drop.</p><div class="versus">${itens.map((o)=>opcaoHTML(o,false)).join("")}</div>${pontosHTML(itens)}`;
+      return `<h2>Alternativas — produtos diferentes</h2><p class="mini">Não é o mesmo produto em lojas diferentes: são opções parecidas pra você escolher. Preço e estoque podem mudar na loja.</p><div class="versus">${itens.map((o)=>opcaoHTML(o,false)).join("")}</div>${pontosHTML(itens)}`;
     }
     function veredito(o) {
-      const hist = menorPreco30d(o), d = desconto(o);
+      const hist = menorPreco30d(o), d = descontoConfiavel(o);
       const variou = new Set((o.historicoPreco||[]).map((h)=>Number(h.preco ?? h.valor))).size > 1;
       if (variou && hist !== null && o.preco !== null && o.preco <= hist * 1.02) return `<span class="veredito bom">Preço bom — perto do menor em 30 dias</span>`;
-      if (d >= 40) return `<span class="veredito bom">${d}% OFF de verdade</span>`;
+      if (d >= 40) return `<span class="veredito bom">${d}% OFF conferido</span>`;
       if (d >= 15) return `<span class="veredito ok">Desconto ok</span>`;
       return "";
     }
@@ -229,7 +241,7 @@
       const titulo = ordenada[0].titulo;
       return `<section class="grupo-comp">
         <h3>${esc(titulo)}</h3>
-        <p class="meta">${esc(ordenada[0].categoria)} · ${lojas === 1 ? "preço conferido em 1 loja" : lojas + " lojas, menor preço primeiro"} ${veredito(ordenada[0])}</p>
+        <p class="meta">${esc(ordenada[0].categoria)} · ${lojas === 1 ? "anúncio em 1 loja" : lojas + " lojas, menor preço primeiro"} ${veredito(ordenada[0])}</p>
         ${lojas > 1 ? `<p class="a-partir">A partir de <strong>${moeda(ordenada[0].preco)}</strong> em ${lojas} lojas</p>` : ""}
         <div class="versus">${ordenada.slice(0, 4).map((o, i) => opcaoHTML(o, i === 0 && lojas > 1, true)).join("")}</div>${pontosHTML(ordenada.slice(0,4))}
         ${ordenada.length > 3 ? `<details class="caras-recolhidas"><summary>Ver mais ${ordenada.length - 3} ${ordenada.length - 3 === 1 ? "loja" : "lojas"} (mais caras)</summary><div class="lojas-lado">${ordenada.slice(3).map((o) => opcaoHTML(o, false, true)).join("")}</div></details>` : ""}
@@ -314,7 +326,7 @@
         const dados = await r.json();
         const itens = (dados.itens || []).filter((i) => i && i.titulo && i.preco > 0 && i.link).slice(0, 8);
         if (!itens.length) return null;
-        const pacote = { itens, fonte: dados.fonte || "API oficial da loja", quando: Date.now() };
+        const pacote = { itens, fonte: dados.fonte || "fonte da loja", quando: Date.now() };
         try { sessionStorage.setItem(chaveCache, JSON.stringify(pacote)); } catch {}
         return pacote;
       } catch { return null; }
@@ -332,13 +344,13 @@
         if (!alvo || !pacote) return;
         const hora = new Date(pacote.quando).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
         alvo.innerHTML = `<h2>Em outras lojas agora</h2>
-          <p class="mini">Preço da fonte: ${esc(pacote.fonte)} · consultado às ${hora}. Confira na loja antes de fechar.</p>
+          <p class="mini">Preço da fonte: ${esc(pacote.fonte)} · consultado às ${hora}. Preço a conferir na loja — preço e estoque podem mudar. Link de afiliado #publi.</p>
           <div class="grid grid-resultados">${pacote.itens.map((i) => `
             <article class="card">
               ${i.imagem ? `<a class="card-img" href="${esc(i.link)}" target="_blank" rel="noopener sponsored"><img src="${esc(i.imagem)}" alt="${esc(i.titulo)}" loading="lazy" decoding="async"></a>` : ""}
               <div class="card-corpo"><h3 class="card-titulo">${esc(i.titulo)}</h3>
               <p class="mini">${esc(i.loja || pacote.fonte)}</p>
-              <p class="preco">${moeda(i.preco)}</p>
+              <p class="preco">${moeda(i.preco)}</p><p><span class="selo-dado selo-conferir">preço a conferir</span></p>
               <a class="btn btn-oferta" href="${esc(i.link)}" target="_blank" rel="noopener sponsored">Ver na loja</a></div>
             </article>`).join("")}</div>`;
       });
@@ -363,29 +375,31 @@
 
       const nLojas = new Set(lista.map((o) => o.loja)).size;
       document.querySelector("#titulo-comp").textContent = "Comparar sem enrolação"; /* h2 abaixo ja diz preco conferido: sem duplicar */
+      const tempos = lista.map((o) => new Date(o.ultimaVerificacao).getTime()).filter(Number.isFinite);
+      const frescor = tempos.length ? " · preços conferidos até " + new Date(Math.max(...tempos)).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" }) + " às " + new Date(Math.max(...tempos)).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) : "";
       document.querySelector("#resumo").textContent = busca || cat
-        ? `${lista.length} ${lista.length === 1 ? "oferta conferida" : "ofertas conferidas"} no Drop · ${nLojas} ${nLojas === 1 ? "loja" : "lojas"}${multi.length ? ` · ${multi.length} ${multi.length === 1 ? "produto" : "produtos"} em mais de uma loja` : ""}`
-        : "Preço conferido no Drop primeiro. Não achou? Vê nas outras lojas em um clique.";
+        ? `${lista.length} ${lista.length === 1 ? "oferta" : "ofertas"} no Drop · ${nLojas} ${nLojas === 1 ? "loja" : "lojas"}${multi.length ? ` · ${multi.length} ${multi.length === 1 ? "produto" : "produtos"} em mais de uma loja` : ""}${frescor} · preço e estoque podem mudar na loja`
+        : "Preço do Drop primeiro. Não achou? Vê nas outras lojas em um clique. Preço e estoque podem mudar na loja.";
 
       if (multi.length && (busca || cat)) {
         resultado.innerHTML = `<h2>Mesmo produto, lojas diferentes</h2>` + multi.map(grupoHTML).join("");
         melhores.innerHTML = "";
       } else if (busca || cat) {
         resultado.innerHTML = lista.length
-          ? (cat && !busca ? versusHTML(lista.filter((o) => !multi.flat().includes(o))) : "") + `<h2>${multi.length ? "Menor preço primeiro" : "Preço conferido no Drop"}</h2><p class="mini">Preço conferido aqui. Pra outras lojas, use a busca logo abaixo — lá o preço não foi conferido por nós.</p>` + agrupar([...lista].sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12))).map(grupoHTML).join("")
+          ? (cat && !busca ? versusHTML(lista.filter((o) => !multi.flat().includes(o))) : "") + `<h2>${multi.length ? "Menor preço primeiro" : "Preço no Drop"}</h2><p class="mini">Preço garimpado aqui; o selo marca o que está a conferir. Pra outras lojas, use a busca logo abaixo — lá o preço não foi conferido por nós.</p>` + agrupar([...lista].sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12))).map(grupoHTML).join("")
           : `<div class="vazio vazio-comp"><strong>Não achei “${esc(busca)}” no Drop ainda.</strong><span>Vê direto nas lojas abaixo — um clique e tu compara lá.</span></div>`;
         melhores.innerHTML = "";
       } else {
         resultado.innerHTML = multi.length
           ? `<h2>Comparando agora no Drop</h2>` + multi.slice(0, 4).map(grupoHTML).join("")
           : "";
-        const destaques = [...lista].sort((a, b) => desconto(b) - desconto(a)).slice(0, 6);
+        const destaques = [...lista].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a)).slice(0, 6);
         melhores.innerHTML = destaques.length
           ? `<h2>Escolha pra comparar</h2><div class="sugestoes-comp">${destaques.map((o) => `
               <button type="button" class="sugestao-comp" data-sugestao="${esc(modeloCompleto(o))}">
                 ${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy" decoding="async">` : ""}
                 <span>${esc(o.titulo)}</span>${badgeLoja(o)}<strong class="preco">${moeda(o.preco)}</strong>
-                ${desconto(o) ? `<b class="off-ml">${desconto(o)}% OFF</b>` : ""}
+                ${descontoConfiavel(o) ? `<b class="off-ml">${descontoConfiavel(o)}% OFF</b>` : seloConferir(o)}
               </button>`).join("")}</div>` : "";
         melhores.querySelectorAll("[data-sugestao]").forEach((b) => b.onclick = () => {
           document.querySelector("#busca-comp").value = b.dataset.sugestao; render();
@@ -440,7 +454,7 @@
     if (qInicial) document.querySelector("#busca-comp").value = qInicial;
     document.querySelector("#form-busca").addEventListener("submit", (e) => e.preventDefault());
     document.querySelector("#busca-comp").addEventListener("input", () => { const v = document.querySelector("#busca-comp").value.trim();
-      history.replaceState(null, "", v ? "?q=" + encodeURIComponent(v) + "&v=20261224-polimento48" : location.pathname); render(); });
+      history.replaceState(null, "", v ? "?q=" + encodeURIComponent(v) + "&v=20261225-polimento49" : location.pathname); render(); });
     document.querySelector("#categoria").addEventListener("change", render);
     carregar();
   </script>

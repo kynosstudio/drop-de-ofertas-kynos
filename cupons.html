@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Cupons — Drop de Ofertas Kynos</title>
   <meta name="description" content="Cupons ativos do Drop de Ofertas: copia o código, ativa na loja e aproveita o desconto.">
-  <link rel="icon" href="logo.jpg?v=20261224-polimento48">
-  <link rel="stylesheet" href="styles.css?v=20261224-polimento48">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento49">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento49">
   <style>
     body{background:#17181c}
     .pagina{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
@@ -39,7 +39,7 @@
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento48" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="index.html"><img src="logo.jpg?v=20261225-polimento49" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
   </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link ativa" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="index.html#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina">
@@ -54,9 +54,9 @@
     <section id="cupons-ofertas" hidden><h2>Ofertas pra usar com cupom</h2><div class="cupons-ofertas-grade" id="cupons-ofertas-grade"></div></section>
     <p><a href="index.html">← Voltar pras ofertas</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p>
   </main>
-  <script src="header-footer.js?v=20261224-polimento48"></script>
-  <script src="icons.js?v=20261224-polimento48"></script>
-  <script src="supabase-config.js?v=20261224-polimento48"></script>
+  <script src="header-footer.js?v=20261225-polimento49"></script>
+  <script src="icons.js?v=20261225-polimento49"></script>
+  <script src="supabase-config.js?v=20261225-polimento49"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const LOJAS = { mercadolivre: ["Mercado Livre","ML"], amazon: ["Amazon","AM"], kabum: ["KaBuM","K!"], pichau: ["Pichau","PC"], terabyte: ["TerabyteShop","TB"], shopee: ["Shopee","SH"], magalu: ["Magalu","MG"], temu: ["Temu","TM"], shein: ["SHEIN","SN"] };
@@ -105,10 +105,11 @@
             <span class="codigo">${esc(String(c.desconto || c.valor || "Cupom").replace(/R\$\s*(\d)/g, "R$ $1").replace(/(\d)%\s*OFF/gi, "$1% OFF").replace(/(\d)\s*OFF/gi, "$1 OFF"))}</span>
             ${c.codigo ? `<div class="codigo-visivel">Código: <strong>${esc(c.codigo)}</strong></div>` : ""}
             ${badgeLoja(c.loja)}
-            <p>${esc(c.descricao || "")}</p>
+            ${c.descricao ? `<p>${esc(c.descricao)}</p>` : ""}
             ${(c.minimo || c.compraMinima || c.valorMinimo) ? `<p>Compra mínima: ${esc(c.minimo || c.compraMinima || c.valorMinimo)}</p>` : ""}
             ${(c.condicoes || c.condicao || c.regras || c.categoria) ? `<p>${esc(c.condicoes || c.condicao || c.regras || c.categoria)}</p>` : ""}
-            ${c.validade ? `<span class="validade">Válido até ${new Date(c.validade).toLocaleDateString("pt-BR")}</span>` : ""}
+            ${c.validade && Number.isFinite(new Date(c.validade).getTime()) ? `<span class="validade">Válido até ${new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })} às ${new Date(c.validade).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" })}</span>` : ""}
+            ${(() => { const faltam = [!c.validade && "validade", !(c.minimo || c.compraMinima || c.valorMinimo) && "compra mínima", !(c.condicoes || c.condicao || c.regras || c.categoria) && "condições"].filter(Boolean); return faltam.length ? `<p class="cupom-ctx">A loja não informou ${faltam.join(", ")} aqui — confira antes de fechar.</p>` : ""; })()}
             <p>${c.codigo ? "Copie o código e cole na loja na hora de pagar." : "Ative na loja antes de fechar a compra."}</p>
           </div>
           ${c.codigo ? `<button class="btn btn-oferta btn-copiar-cupom" data-copiar="${esc(c.codigo)}" type="button">Copiar código: ${esc(c.codigo)}</button>` : ""}
@@ -147,9 +148,12 @@
       desenharCupons();
       document.querySelectorAll("[data-loja-cup]").forEach(b=>b.onclick=()=>desenharCupons(b.dataset.lojaCup));
       const lojasAtivas = new Set(ativos.map((c) => c.loja).filter(Boolean));
+      const descConf = (o) => { const d = o.precoAntigo && o.preco && o.precoAntigo > o.preco ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
+        return (o.conferirPreco || o.revisao || d >= 65 || (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150)) ? 0 : d; };
+      const aConferir = (o) => { const d = o.precoAntigo && o.preco && o.precoAntigo > o.preco ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
+        return !!(o.conferirPreco || o.revisao) || d >= 65 || (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150); };
       const rel = ofertasRel.filter((o) => o.preco != null && o.imagem && o.status !== "expirada" && o.status !== "invalida")
-        .sort((a, b) => (lojasAtivas.has(b.loja) - lojasAtivas.has(a.loja))
-          || ((b.precoAntigo && b.preco ? 1 - b.preco / b.precoAntigo : 0) - (a.precoAntigo && a.preco ? 1 - a.preco / a.precoAntigo : 0)))
+        .sort((a, b) => (lojasAtivas.has(b.loja) - lojasAtivas.has(a.loja)) || (descConf(b) - descConf(a)))
         .slice(0, 4);
       if (rel.length) {
         document.querySelector("#cupons-ofertas").hidden = false;
@@ -159,6 +163,7 @@
             <strong>${esc(String(o.titulo || "").replace(/\s*-\s*R\$.*$/, ""))}</strong>
             ${badgeLoja(o.loja)}
             <span class="preco">${window.dropMoeda(o.preco)}</span>
+            ${descConf(o) ? `<span class="off-ml">${descConf(o)}% OFF</span>` : aConferir(o) ? `<span class="selo-dado selo-conferir">preço a conferir</span>` : ""}
           </a>`).join("");
       }
     }

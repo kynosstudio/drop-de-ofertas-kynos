@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento48";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento49";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -96,7 +96,11 @@ function precoAConferir(o) {
   if (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150) return true;
   return false;
 }
-const destaqueCredivel = (o) => desconto(o) > 0 && !precoAConferir(o);
+/* polimento49: desconto afirmado (card, ordem, filtro, texto) so do
+   preco antigo confiavel. A conferir: sem %OFF/economia, com selo. */
+const descontoConfiavel = (o) => precoAConferir(o) ? 0 : desconto(o);
+const destaqueCredivel = (o) => descontoConfiavel(o) > 0;
+const seloConferirHTML = (o) => precoAConferir(o) ? `<span class="selo-dado selo-conferir" title="Preço antigo não confirmado: confira o preço na loja">preço a conferir</span>` : "";
 function seloTamanho(o) {
   if (!["Roupas", "Esporte"].includes(o.categoria)) return "";
   const m = String(o.titulo || "").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i);
@@ -108,7 +112,7 @@ function selosDadosHTML(o) {
   return [
     tam ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(tam)}</span>` : "",
     ehExpansao(o) ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : "",
-    precoAConferir(o) ? `<span class="selo-dado selo-conferir" title="Desconto muito alto ou preço fora da faixa: confira o preço antigo na loja">preço a conferir</span>` : "",
+    seloConferirHTML(o),
   ].join("");
 }
 
@@ -123,7 +127,7 @@ function seloCupomHTML(o){const c=cupomAplicavel(o);return c?`<span class="selo-
    Busca aceita "12", "nº 12" ou "#12". */
 function numerarOfertas() {
   [...ofertas].filter((o) => ofertaAtiva(o) && o.preco !== null)
-    .sort((a, b) => desconto(b) - desconto(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12) || String(a.id).localeCompare(String(b.id)))
+    .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12) || String(a.id).localeCompare(String(b.id)))
     .forEach((o, i) => { o.numero = i + 1; });
 }
 function numeroBuscado() {
@@ -294,7 +298,7 @@ function passa(o) {
   }
   if (e.precoMin !== null && (o.preco === null || o.preco < e.precoMin)) return false;
   if (e.precoMax !== null && (o.preco === null || o.preco > e.precoMax)) return false;
-  if (e.descontoMin && desconto(o) < e.descontoMin) return false;
+  if (e.descontoMin && descontoConfiavel(o) < e.descontoMin) return false;
   if (e.freteGratis && !o.freteGratis) return false;
   if (e.comCupom && !cupomAplicavel(o)) return false;
   if (e.soFavoritos && !favoritos().includes(o.id)) return false;
@@ -307,9 +311,9 @@ function ordenarLista(lista) {
   switch (estado.ordenar) {
     case "menor-preco": return l.sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12));
     case "maior-preco": return l.sort((a, b) => (b.preco ?? -1) - (a.preco ?? -1));
-    case "maior-desconto": return l.sort((a, b) => desconto(b) - desconto(a));
+    case "maior-desconto": return l.sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     case "recentes": return l.sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
-    default: return l.sort((a, b) => (b.destaque - a.destaque) || desconto(b) - desconto(a));
+    default: return l.sort((a, b) => (b.destaque - a.destaque) || descontoConfiavel(b) - descontoConfiavel(a));
   }
 }
 function filtrando() {
@@ -367,10 +371,10 @@ function abrirComparacao(id) {
       ${lista.map((x, i) => `<div class="comparar-linha ${i === 0 ? "menor" : ""}">
         ${badgeLoja(x)}
         <span class="comparar-preco">${x.preco !== null ? moeda(x.preco) : "ver na loja"}${i === 0 && lista.length > 1 ? ' <b class="selo-menor">menor preço</b>' : ""}</span>
-        <span class="comparar-extra">${x.freteGratis ? "Frete grátis" : ""}${x.parcelas ? " · " + esc(x.parcelas) : ""}</span>
+        <span class="comparar-extra">${x.freteGratis ? "Frete grátis" : ""}${x.parcelas ? " · " + esc(x.parcelas) : ""} ${seloConferirHTML(x)}</span>
         <a class="btn btn-oferta" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">Ir pra loja</a>
       </div>`).join("")}
-      <p class="mini">Preços conferidos no cadastro e podem mudar na loja. #publi</p>
+      <p class="mini">Preço e estoque podem mudar na loja — confira antes de fechar. Link de afiliado. #publi</p>
     </div>`;
   modal.hidden = false;
   modal.querySelectorAll("[data-fechar-comparar]").forEach((b) => b.onclick = () => { modal.hidden = true; });
@@ -417,7 +421,7 @@ function termoComparar(o){
   return [...new Set([palavras[0],o.marca,modelo?modelo[0]:palavras[1]].filter(Boolean))].join(" ");
 }
 function cardHTML(o) {
-  const d = desconto(o);
+  const d = descontoConfiavel(o);
   const fav = favoritos().includes(o.id);
   /* Feed limpo: foto, titulo, preco, loja. Detalhe (cupom, parcelas,
      frete, historico, compartilhar, comparar) mora na pagina do produto. */
@@ -517,11 +521,12 @@ function ligarCards(raiz) {
   raiz.querySelectorAll("[data-comparar]").forEach((b) => b.addEventListener("click", () => abrirComparacao(b.dataset.comparar)));
   raiz.querySelectorAll("[data-compartilhar]").forEach((b) => b.addEventListener("click", async () => {
     const o = ofertas.find((x) => x.id === b.dataset.compartilhar); if (!o) return;
-    const d = desconto(o);
+    const d = descontoConfiavel(o);
     const texto = (o.numero ? "Oferta nº " + o.numero + " — " : "") + o.titulo
       + (o.precoAntigo && d ? " de " + moeda(o.precoAntigo) : "")
       + (o.preco != null ? " por " + moeda(o.preco) + (d ? " (" + d + "% OFF)" : "") : "")
       + (o.cupom?.codigo ? " com cupom " + o.cupom.codigo : "")
+      + (precoAConferir(o) ? " (preço a conferir na loja)" : "")
       + " no Drop de Ofertas Kynos #publi";
     if (navigator.share) { try { await navigator.share({ title: o.titulo, text: texto, url: o.link }); return; } catch {} }
     const escolha = prompt("Compartilhar: digite 1 WhatsApp, 2 Telegram, 3 copiar link", "1");
@@ -632,7 +637,7 @@ function secaoRelacionada(excluir){
     cats.forEach(([c,v])=>{if(o.categoria.toLowerCase()===c)n+=v*3});
     return n};
   const lista=ofertas.filter(o=>!excluir.has(o.id)&&ofertaAtiva(o))
-    .map(o=>[pontuar(o),o]).filter(([n])=>n>0).sort((a,b)=>b[0]-a[0]||desconto(b[1])-desconto(a[1])).slice(0,8).map(([,o])=>o);
+    .map(o=>[pontuar(o),o]).filter(([n])=>n>0).sort((a,b)=>b[0]-a[0]||descontoConfiavel(b[1])-descontoConfiavel(a[1])).slice(0,8).map(([,o])=>o);
   if(lista.length<2) return "";
   const rotulo=cats[0]?.[0]||termos[0]?.[0]||"teu gosto";
   return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Você pesquisou por ${esc(rotulo)}</h2><span class="secao-sub">atalho do teu histórico neste aparelho · mostrando ${lista.length} ofertas</span></div><div class="fileira">${lista.map(cardHTML).join("")}</div></section>`;
@@ -641,7 +646,7 @@ function secaoRelacionada(excluir){
 /* Blocos grandes estilo vitrine (Natal / Ofertas do dia): card inteiro
    clicavel, imagem grande, selo %OFF e preco na cara. So dado real. */
 function blocoCardHTML(o) {
-  const d = desconto(o);
+  const d = descontoConfiavel(o);
   const favB = favoritos().includes(o.id);
   return `<a class="bloco-card" href="${esc(urlProduto(o))}" aria-label="${esc(o.titulo)}">
     <span class="fav-btn bloco-fav ${favB ? "ativo" : ""}" data-fav="${esc(o.id)}" role="button" aria-label="${favB ? "Desfavoritar" : "Favoritar"}: ${esc(o.titulo)}">${icon(favB ? "heart-fill" : "heart")}</span>
@@ -652,17 +657,17 @@ function blocoCardHTML(o) {
     <span class="bloco-antigo">${o.precoAntigo && d ? `<s>${moeda(o.precoAntigo)}</s>` : ""}</span>
     <span class="bloco-preco">${moeda(o.preco)}</span>
     ${seloValidadeHTML(o, "bloco-validade")}
-    <span class="bloco-loja">${esc(lojaDe(o).nome)}${seloTamanho(o) ? " · Tam. " + esc(seloTamanho(o)) : ""}</span>
+    <span class="bloco-loja">${esc(lojaDe(o).nome)}${seloTamanho(o) ? " · Tam. " + esc(seloTamanho(o)) : ""} ${seloConferirHTML(o)}</span>
   </a>`;
 }
 const CATS_PRESENTE = new Set(["Beleza", "Roupas", "Brinquedos", "Esporte", "Casa", "Casa Tech", "Áudio", "Periféricos", "Games", "Celulares", "Monitores"]);
 function selecionarNatal(validas, excluir) {
-  const pontuar = (o) => desconto(o)
+  const pontuar = (o) => descontoConfiavel(o)
     + (CATS_PRESENTE.has(o.categoria) ? 25 : 0)
     + (/perfume|presente|kit|mochila|vestido|escova|manta|fone|headset|smart tv|monitor|air fryer|fritadeira|brinquedo|lego|pel[úu]cia|smartwatch|echo|alexa/i.test(o.titulo) ? 20 : 0)
     + (o.preco <= 150 ? 12 : o.preco <= 300 ? 8 : o.preco <= 600 ? 4 : 0);
   const ordenadas = validas.filter((o) => !excluir.has(o.id) && !precoAConferir(o))
-    .sort((a, b) => pontuar(b) - pontuar(a) || desconto(b) - desconto(a));
+    .sort((a, b) => pontuar(b) - pontuar(a) || descontoConfiavel(b) - descontoConfiavel(a));
   const escolhidas = [], porCat = {};
   for (const o of ordenadas) {
     if (escolhidas.length >= 4) break;
@@ -714,7 +719,8 @@ function renderFeed() {
   const ach = $("#achadinhos-lojas"); if (ach && ach.innerHTML) ach.hidden = filtrando(); const alta=$("#em-alta"); if(alta){renderEmAlta();alta.hidden=false;} /* polimento48: ordenar ligava modoBusca->filtrando e escondia a faixa; classe nunca re-renderizava */
   requestAnimationFrame(() => window.__reveal?.());
   const feed = $("#feed");
-  const lista = ordenarLista(ofertas.filter(passa));
+  /* fonte unica: mesma dedupe (link/id) dos chips/tiles/secoes */
+  const lista = ordenarLista(ofertasDistintas().filter(passa));
 
   const ondeEstou = estado.categorias.size ? [...estado.categorias].join(" + ")
     : estado.busca ? `Busca: “${estado.busca}”`
@@ -723,7 +729,7 @@ function renderFeed() {
   document.title = estado.busca ? `“${estado.busca}” — Drop de Ofertas Kynos` : estado.categorias.size ? `${[...estado.categorias].join(" + ")} — Drop de Ofertas Kynos` : "Drop de Ofertas Kynos — promoções todo dia";
   $("#resultado-info").innerHTML = filtrando()
     ? `Você está em: <strong>${esc(ondeEstou)}</strong> · ${lista.length} ${lista.length === 1 ? "oferta encontrada" : "ofertas encontradas"}`
-    : ofertas.length ? `${ofertas.length} ofertas no drop` : "";
+    : ofertas.length ? `${ofertasValidasDistintas().length} ofertas no drop` : "";
 
   if (!ofertas.length) {
     feed.innerHTML = `
@@ -768,7 +774,7 @@ function renderFeed() {
   });
   const validas = distintos.filter((o) => ofertaAtiva(o));
   const comFoto = validas.filter((o) => o.imagem && o.preco !== null && o.link && o.link !== "#");
-  const ofertasDoDia = comFoto.filter(destaqueCredivel).sort((a, b) => desconto(b) - desconto(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
+  const ofertasDoDia = comFoto.filter(destaqueCredivel).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
   const ofertasNatal = selecionarNatal(comFoto, new Set(ofertasDoDia.map((o) => o.id)));
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
@@ -781,7 +787,7 @@ function renderFeed() {
   html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
   const jaDestaque = new Set([...terminaLogo, ...ofertasDoDia, ...ofertasNatal].map((o) => o.id));
   const ate50 = validas.filter((o) => !jaDestaque.has(o.id) && !precoAConferir(o) && o.preco !== null && o.preco <= 50)
-    .sort((a, b) => desconto(b) - desconto(a) || a.preco - b.preco).slice(0, 12);
+    .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || a.preco - b.preco).slice(0, 12);
   if (ate50.length >= 2) {
     html += `<section class="secao" aria-label="Achados por até 50 reais">
       <div class="secao-head"><h2>${icon("wallet")} Achados por até R$ 50</h2><span class="secao-sub">${ate50.length} ofertas</span></div>
@@ -801,7 +807,7 @@ function renderFeed() {
         ${cupomContextoHTML(c)}
         ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}" aria-label="Copiar código ${esc(c.codigo)}">${icon('copy')} Copiar código: <strong>${esc(c.codigo)}</strong></button>` : ""}
         ${(c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
-        ${c.loja ? `<p class="cupom-loja-info">${validas.filter((o) => o.loja === c.loja).length} ofertas do ${esc(lojaDe(c.loja).nome)} no Drop agora${validas.some((o) => o.loja === c.loja && destaqueCredivel(o)) ? ", até " + Math.max(...validas.filter((o) => o.loja === c.loja && destaqueCredivel(o)).map(desconto)) + "% OFF conferido" : ""}. <button type="button" class="link-btn" data-loja-circ="${esc(c.loja)}">Ver ofertas da loja</button></p>` : ""}
+        ${c.loja ? `<p class="cupom-loja-info">${validas.filter((o) => o.loja === c.loja).length} ofertas do ${esc(lojaDe(c.loja).nome)} no Drop agora${validas.some((o) => o.loja === c.loja && destaqueCredivel(o)) ? ", até " + Math.max(...validas.filter((o) => o.loja === c.loja && destaqueCredivel(o)).map(descontoConfiavel)) + "% OFF conferido" : ""}. <button type="button" class="link-btn" data-loja-circ="${esc(c.loja)}">Ver ofertas da loja</button></p>` : ""}
       </div>`).join("")}</div></section>`;
   }
   /* categoria mostra TODAS as ofertas validas dela (mesmo as que ja
@@ -839,13 +845,16 @@ function renderFeed() {
 }
 /* Uma fonte so pra contagem e secao: ofertas distintas (dedupe por
    link/id) e ativas. Chip, tile e secao contam o mesmo conjunto. */
-function ofertasValidasDistintas() {
+function ofertasDistintas() {
   const vistos = new Set();
   return ofertas.filter((o) => {
     const k = o.link && o.link !== "#" ? "l:" + o.link : "i:" + o.id;
     if (vistos.has(k)) return false;
-    vistos.add(k); return ofertaAtiva(o);
+    vistos.add(k); return true;
   });
+}
+function ofertasValidasDistintas() {
+  return ofertasDistintas().filter((o) => ofertaAtiva(o));
 }
 function tilesCategorias() {
   const extras = [...new Set(ofertas.map((o) => o.categoria))].filter((c) => c && !CATEGORIAS_BASE.includes(c));
@@ -867,7 +876,7 @@ function contagem(fn, ignorar) {
   const salvo = { categorias: estado.categorias, lojas: estado.lojas };
   if (ignorar === "categoria") estado.categorias = new Set();
   if (ignorar === "loja") estado.lojas = new Set();
-  const n = ofertas.filter((o) => passa(o) && fn(o)).length;
+  const n = ofertasDistintas().filter((o) => passa(o) && fn(o)).length;
   estado.categorias = salvo.categorias; estado.lojas = salvo.lojas;
   return n;
 }
@@ -1026,7 +1035,7 @@ function renderFavoritos() {
       ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">` : `<div class="fav-sem">${icon(ICONE_CATEGORIA_HOME[o.categoria] || "bag")}</div>`}
       <div>
         <h3>${esc(o.titulo)}</h3>
-        ${badgeLoja(o)}
+        ${badgeLoja(o)} ${seloConferirHTML(o)}
         ${o.preco !== null ? `<div class="preco">${moeda(o.preco)}</div>` : ""}
         ${quedaFavorito(o) > 0 ? `<div class="queda-fav">Baixou ${moeda(quedaFavorito(o))} desde que tu salvou</div>` : ""}
         <div class="fav-acoes">
@@ -1052,9 +1061,10 @@ function abrirFavoritos(abrir) {
 
 /* ---------- WhatsApp / utilidades ---------- */
 function textoWhats(o) {
-  const d = desconto(o);
+  const d = descontoConfiavel(o);
   const linhas = ["🔥 " + o.titulo, ""];
-  if (o.precoAntigo) linhas.push("De: " + moeda(o.precoAntigo));
+  if (o.precoAntigo && d) linhas.push("De: " + moeda(o.precoAntigo));
+  if (precoAConferir(o)) linhas.push("Preço a conferir na loja.");
   if (o.preco !== null) linhas.push("Por: *" + moeda(o.preco) + "*" + (d ? " (" + d + "% OFF)" : ""));
   if (o.freteGratis) linhas.push("🚚 Frete grátis");
   if (o.cupom?.codigo) {
@@ -1229,11 +1239,16 @@ function cuponsAtivosTodos() {
 function cupomContextoHTML(c) {
   const minimo = c.minimo || c.compraMinima || c.valorMinimo;
   const condicoes = c.condicoes || c.condicao || c.regras || c.categoria;
-  const validade = c.validade && Number.isFinite(new Date(c.validade).getTime())
-    ? "Válido até " + new Date(c.validade).toLocaleDateString("pt-BR") : "";
+  const validadeOk = c.validade && Number.isFinite(new Date(c.validade).getTime());
+  const validade = validadeOk
+    ? "Válido até " + new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })
+      + " às " + new Date(c.validade).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) : "";
+  const faltam = [!validadeOk && "validade", !minimo && "compra mínima", !condicoes && "condições"].filter(Boolean);
+  const ausencia = faltam.length
+    ? "A loja não informou " + faltam.join(", ") + " aqui — confira antes de fechar." : "";
   const comoUsar = c.codigo ? "Copie o código e cole na loja na hora de pagar."
     : (c.linkAtivar || c.link) ? "Ative na loja antes de fechar a compra." : "";
-  return [minimo ? "Compra mínima: " + minimo : "", condicoes, validade, comoUsar]
+  return [minimo ? "Compra mínima: " + minimo : "", condicoes, validade, ausencia, comoUsar]
     .filter(Boolean).map((t) => `<p class="cupom-ctx">${esc(t)}</p>`).join("");
 }
 function proximaDataForte(hoje = new Date()) {
@@ -1265,8 +1280,9 @@ function renderFrescor() {
   const tz = { timeZone: "America/Sao_Paulo" };
   const hoje = new Date().toLocaleDateString("pt-BR", tz) === d.toLocaleDateString("pt-BR", tz);
   const hora = d.toLocaleTimeString("pt-BR", { ...tz, hour: "2-digit", minute: "2-digit" });
-  el.textContent = hoje ? `Atualizado hoje às ${hora}`
-    : `Atualizado em ${d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" })} às ${hora}`;
+  el.textContent = (hoje ? `Preços conferidos hoje às ${hora}`
+    : `Preços conferidos em ${d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" })} às ${hora}`)
+    + " · preço e estoque podem mudar na loja";
   el.hidden = false;
 }
 function renderDiferencial() {
@@ -1288,7 +1304,7 @@ function renderCupomBanner() {
   const lojaCupom = (LOJAS[c.loja] || {}).nome || c.loja || "";
   const valorCupom = c.desconto || c.valor || "";
   el.innerHTML = `<div class="cupom-banner-in">${icon("ticket")}
-    <span><strong>${ativos.length} ${ativos.length === 1 ? "cupom ativo" : "cupons ativos"}:</strong> ${esc([valorCupom, lojaCupom, c.descricao].filter(Boolean).join(" — ") || "desconto na loja")}</span>
+    <span><strong>${ativos.length} ${ativos.length === 1 ? "cupom ativo" : "cupons ativos"}:</strong> ${esc([valorCupom, lojaCupom, c.descricao].filter(Boolean).join(" — ") || "desconto na loja")}<small class="cupom-banner-ctx">${esc([c.validade && Number.isFinite(new Date(c.validade).getTime()) ? "válido até " + new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "", (c.minimo || c.compraMinima || c.valorMinimo) ? "compra mínima: " + (c.minimo || c.compraMinima || c.valorMinimo) : "", (c.condicoes || c.condicao || c.regras) || ""].filter(Boolean).join(" · ") || "validade, mínimo e condições a conferir na loja")}</small></span>
     ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}" aria-label="Copiar código ${esc(c.codigo)}">${icon('copy')} Copiar código: <strong>${esc(c.codigo)}</strong></button>`
       : (c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
     <a class="cupom-ver-todos" href="${urlV("cupons.html")}">Ver todos os cupons ›</a></div>`;
@@ -1332,7 +1348,7 @@ function ligarSugestoes() {
     if (!achadas.length) return fechar();
     caixa.innerHTML = achadas.map((o) => `<button type="button" class="sugestao" data-sug="${esc(o.titulo)}">
       ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">` : ""}
-      <span class="sug-txt">${esc(o.titulo)}<small>${esc(lojaDe(o).nome)} · ${esc(o.categoria)}</small></span>
+      <span class="sug-txt">${esc(o.titulo)}<small>${esc(lojaDe(o).nome)} · ${esc(o.categoria)}${precoAConferir(o) ? " · preço a conferir" : ""}</small></span>
       ${o.preco !== null ? `<strong>${moeda(o.preco)}</strong>` : ""}</button>`).join("");
     posicionar(); caixa.hidden = false;
     ligarCliques();
@@ -1358,8 +1374,8 @@ function ligarSugestoes() {
 function renderAchadinhos() {
   const el = $("#achadinhos-lojas"); if (!el) return;
   const porLoja = [...new Set(ofertas.map((o) => o.loja))].map((loja) => {
-    const daLoja = ofertas.filter((o) => o.loja === loja && ofertaAtiva(o));
-    return { loja, nome: lojaDe(daLoja[0] || { loja }).nome, maior: Math.max(0, ...daLoja.filter(destaqueCredivel).map(desconto)), n: daLoja.length };
+    const daLoja = ofertasValidasDistintas().filter((o) => o.loja === loja);
+    return { loja, nome: lojaDe(daLoja[0] || { loja }).nome, maior: Math.max(0, ...daLoja.filter(destaqueCredivel).map(descontoConfiavel)), n: daLoja.length };
   }).filter((x) => x.n > 0).sort((a, b) => b.maior - a.maior);
   if (!porLoja.length) { el.hidden = true; return; }
   el.innerHTML = `<div class="secao-head"><h2>Achadinhos por loja</h2></div>
@@ -1503,4 +1519,4 @@ async function init() {
   renderCupomBanner();
   if (location.hash === "#favoritos") abrirFavoritos(true);
 }
-init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261224-polimento48">Recarregar a vitrine</a></p></div>`; });
+init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261225-polimento49">Recarregar a vitrine</a></p></div>`; });

@@ -29,13 +29,18 @@ const TIPOS={
  novo:{nome:"Novo espaço",kw:[],block:[]}
 };
 /* posições iniciais pensadas por cômodo: sem sobreposição */
+/* polimento49: grade com folga real — linhas 25/56/85 e colunas 25/75
+   (slot ocupa no maximo 46% da largura do comodo; ver CSS). */
 const ROOM_TEMPLATES={
- sala:{nome:"Sala de Estar",slots:[["sofa",24,38],["mesa",72,28],["tv",72,66],["poltrona",24,76]]},
- quarto:{nome:"Quarto Casal",slots:[["cama",28,40],["guardaRoupa",74,30],["ventilador",74,70],["roupaCama",28,78]]},
- cozinha:{nome:"Cozinha",slots:[["geladeira",26,26],["airfryer",74,26],["jogoJantar",26,60],["panelas",74,60],["cafeteira",50,86]]},
- banheiro:{nome:"Banheiro",slots:[["balanca",50,22],["escova",50,52],["chuveiro",50,82]]},
- varanda:{nome:"Varanda / Lavanderia",slots:[["churrasqueira",28,50],["lavadora",72,50]]}
+ sala:{nome:"Sala de Estar",slots:[["sofa",25,32],["mesa",75,32],["tv",75,72],["poltrona",25,72]]},
+ quarto:{nome:"Quarto Casal",slots:[["cama",25,32],["guardaRoupa",75,32],["ventilador",75,72],["roupaCama",25,72]]},
+ cozinha:{nome:"Cozinha",slots:[["geladeira",25,25],["airfryer",75,25],["jogoJantar",25,56],["panelas",75,56],["cafeteira",50,85]]},
+ banheiro:{nome:"Banheiro",slots:[["balanca",50,25],["escova",50,56],["chuveiro",50,85]]},
+ varanda:{nome:"Varanda / Lavanderia",slots:[["churrasqueira",25,54],["lavadora",75,54]]}
 };
+const OLD_SLOT_POS={sofa:[24,38],mesa:[72,28],tv:[72,66],poltrona:[24,76],cama:[28,40],guardaRoupa:[74,30],
+ ventilador:[74,70],roupaCama:[28,78],geladeira:[26,26],airfryer:[74,26],jogoJantar:[26,60],panelas:[74,60],
+ cafeteira:[50,86],balanca:[50,22],escova:[50,52],chuveiro:[50,82],churrasqueira:[28,50],lavadora:[72,50]};
 let seq=100;
 const uid=p=>p+(seq++);
 function makeRoom(tipo,x,y,w,h){
@@ -47,14 +52,44 @@ function defaultState(){
  seq=100;
  return {rooms:[
   makeRoom("sala",0,0,52,52),makeRoom("quarto",52,0,48,52),
-  makeRoom("varanda",0,52,52,48),makeRoom("cozinha",52,52,30,48),makeRoom("banheiro",82,52,18,48)
- ],selRoom:null,selSlot:null,tool:"select",zoom:1,panX:0,panY:0,grid:true,tab:"todos",sort:"off",query:"",planH:6.75};
+  makeRoom("varanda",0,52,34,48),makeRoom("cozinha",34,52,38,48),makeRoom("banheiro",72,52,28,48)
+ ],selRoom:null,selSlot:null,tool:"select",zoom:1,panX:0,panY:0,grid:true,tab:"todos",sort:"off",query:"",planH:7.35};
 }
-let ofertas=[],byId={},undoStack=[],hadSaved=false;
+let ofertas=[],byId={},undoStack=[],hadSaved=false,fromLink=false;
 let S=defaultState();
+/* polimento49: montagem no endereco (?m=...) — quem abre ve os mesmos
+   itens/total. Validado campo a campo; link ruim cai no salvo/padrao. */
+function decodeStateLink(){
+ try{
+  const raw=new URLSearchParams(location.search).get("m");if(!raw)return null;
+  const json=decodeURIComponent(escape(atob(raw.replace(/-/g,"+").replace(/_/g,"/"))));
+  const d=JSON.parse(json);if(!d||!Array.isArray(d.rooms)||!d.rooms.length||d.rooms.length>10)return null;
+  const rooms=d.rooms.map(r=>{
+   if(!ROOM_TEMPLATES[r.tipo])return null;
+   return{id:uid("r"),tipo:r.tipo,nome:String(r.nome||ROOM_TEMPLATES[r.tipo].nome).slice(0,60),
+    x:clamp(+r.x||0,0,90),y:clamp(+r.y||0,0,90),w:clamp(+r.w||30,14,100),h:clamp(+r.h||30,14,100),
+    visible:r.visible!==false,locked:!!r.locked,accent:typeof r.accent==="string"?r.accent.slice(0,40):"",
+    slots:(Array.isArray(r.slots)?r.slots:[]).slice(0,12).map(s=>({
+     id:uid("s"),tipo:TIPOS[s.tipo]?s.tipo:"novo",nome:String(s.nome||"").slice(0,60),
+     ofertaId:typeof s.ofertaId==="string"?s.ofertaId:null,
+     x:clamp(+s.x||50,10,90),y:clamp(+s.y||50,14,90)}))};
+  }).filter(Boolean);
+  if(!rooms.length)return null;
+  return{rooms,planH:clamp(+d.planH||7.35,6,14)};
+ }catch(e){return null}
+}
+function encodeStateLink(){
+ const d={v:1,planH:S.planH,rooms:S.rooms.map(r=>({tipo:r.tipo,nome:r.nome,x:r.x,y:r.y,w:r.w,h:r.h,
+  visible:r.visible,locked:r.locked,accent:r.accent,
+  slots:r.slots.map(s=>({tipo:s.tipo,nome:s.nome,ofertaId:s.ofertaId,x:s.x,y:s.y}))}))};
+ return btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+const shareUrl=()=>location.origin+location.pathname+"?m="+encodeStateLink();
 /* Migração v1 -> v2: mantém escolhas, corrige posições sobrepostas */
 try{
- const saved=JSON.parse(localStorage.getItem("monte-unity-v2")||"null");
+ const doLink=decodeStateLink();
+ if(doLink){fromLink=true;S=Object.assign(defaultState(),doLink);}
+ const saved=fromLink?null:JSON.parse(localStorage.getItem("monte-unity-v2")||"null");
  if(saved&&Array.isArray(saved.rooms)&&saved.rooms.length){
   hadSaved=true;S=Object.assign(defaultState(),saved);
  }else{
@@ -66,12 +101,67 @@ try{
   }
  }
  const ids=new Set();
+ if(S.planH<7.35)S.planH=7.35;
+ /* planta padrao antiga (cozinha 30% / banheiro 18%): alarga a fileira */
+ const geoAntiga=S.rooms.length===5&&S.rooms.every(r=>
+  (r.tipo==="varanda"&&r.x===0&&r.w===52)||(r.tipo==="cozinha"&&r.x===52&&r.w===30)||
+  (r.tipo==="banheiro"&&r.x===82&&r.w===18)||r.tipo==="sala"||r.tipo==="quarto");
+ if(geoAntiga)S.rooms.forEach(r=>{
+  if(r.tipo==="varanda"){r.x=0;r.w=34}if(r.tipo==="cozinha"){r.x=34;r.w=38}
+  if(r.tipo==="banheiro"){r.x=72;r.w=28}});
  S.rooms.forEach(r=>{if(ids.has(r.id))r.id=uid("r");ids.add(r.id);
   r.slots.forEach(s=>{if(ids.has(s.id))s.id=uid("s");ids.add(s.id);
-   s.x=clamp(+s.x||50,10,90);s.y=clamp(+s.y||50,14,88);});});
+   const old=OLD_SLOT_POS[s.tipo];
+   if(old&&Math.abs(s.x-old[0])<1&&Math.abs(s.y-old[1])<1){
+    const novo=(ROOM_TEMPLATES[r.tipo]?.slots||[]).find(([t])=>t===s.tipo);
+    if(novo){s.x=novo[1];s.y=novo[2]}}
+   s.x=clamp(+s.x||50,10,90);s.y=clamp(+s.y||50,14,90);});
+  deoverlapRoom(r);});
 }catch(e){}
 
-function desconto(o){return o.precoAntigo&&o.precoAntigo>o.preco?Math.round((1-o.preco/o.precoAntigo)*100):0}
+function descontoBruto(o){return o.precoAntigo&&o.precoAntigo>o.preco?Math.round((1-o.preco/o.precoAntigo)*100):0}
+function precoAConferir(o){return !!(o.conferirPreco||o.revisao)||descontoBruto(o)>=65
+ ||(/organizador de cabos/i.test(o.titulo||"")&&o.preco>150)}
+/* desconto afirmado so do preco antigo confiavel (regra da home) */
+function desconto(o){return precoAConferir(o)?0:descontoBruto(o)}
+/* polimento49: nenhum card sobrepoe outro — empurra ate separar,
+   dentro do comodo. Pegada: 48% largura (84% banheiro) x 30% altura. */
+function deoverlapRoom(room){
+ const wPct=room.tipo==="banheiro"?84:48,hPct=30;
+ const sobrepoe=(a,b)=>Math.abs(a.x-b.x)<wPct&&Math.abs(a.y-b.y)<hPct;
+ room.slots.forEach((s,i)=>{ /* mesmo ponto: espalha antes de separar */
+  if(room.slots.slice(0,i).some(o=>o.x===s.x&&o.y===s.y)){s.x=clamp(s.x+(i%2?24:-24),24,76);s.y=clamp(s.y+i*7,20,86)}});
+ for(let it=0;it<80;it++){
+  let mexeu=false;
+  for(let i=0;i<room.slots.length;i++)for(let j=i+1;j<room.slots.length;j++){
+   const a=room.slots[i],b=room.slots[j];
+   if(!sobrepoe(a,b))continue;
+   mexeu=true;
+   const dx=b.x-a.x,dy=b.y-a.y;
+   if(hPct-Math.abs(dy)<=wPct-Math.abs(dx)){
+    const push=(hPct-Math.abs(dy))/2+0.5,dir=dy>=0?1:-1;
+    a.y=clamp(a.y-push*dir,20,86);b.y=clamp(b.y+push*dir,20,86);
+    if(sobrepoe(a,b)){b.y=clamp(a.y+hPct*dir,20,86);if(sobrepoe(a,b))a.y=clamp(b.y-hPct*dir,20,86)}
+   }else{
+    const push=(wPct-Math.abs(dx))/2+0.5,dir=dx>=0?1:-1;
+    a.x=clamp(a.x-push*dir,24,76);b.x=clamp(b.x+push*dir,24,76);
+    if(sobrepoe(a,b)){b.x=clamp(a.x+wPct*dir,24,76);if(sobrepoe(a,b))a.x=clamp(b.x-wPct*dir,24,76)}
+   }
+  }
+  if(!mexeu)break;
+ }
+ /* ultimo recurso: grade conhecida, um por celula */
+ const ainda=room.slots.some((a,i)=>room.slots.slice(i+1).some(b=>sobrepoe(a,b)));
+ if(ainda){
+  const celulas=room.tipo==="banheiro"?[[50,25],[50,56],[50,85],[50,40],[50,70]]
+   :[[25,25],[75,25],[25,56],[75,56],[50,85],[25,85],[75,85]];
+  const usadas=[];
+  room.slots.forEach(s=>{
+   const livre=celulas.find(([x,y])=>!usadas.some(([ux,uy])=>Math.abs(ux-x)<wPct&&Math.abs(uy-y)<hPct));
+   if(livre){s.x=livre[0];s.y=livre[1];usadas.push(livre)}
+  });
+ }
+}
 function ativa(o){return o&&o.preco>0&&o.status!=="expirada"&&!(o.validade&&new Date(o.validade)<new Date())}
 function matchSlot(tipo){
  const t=TIPOS[tipo];if(!t||!t.kw.length)return[];
@@ -232,14 +322,14 @@ function fixture(tipo){
 }
 function renderPlan(){
  $("#plan").innerHTML=S.rooms.map(r=>`
-  <div class="room ${r.id===S.selRoom?"sel":""} ${r.visible?"":"hiddenRoom"}" data-room="${r.id}"
+  <div class="room ${r.id===S.selRoom?"sel":""} ${r.visible?"":"hiddenRoom"}" data-room="${r.id}" data-tipo="${r.tipo}"
    style="left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%;${r.accent?`background:${r.accent}`:""}">
-   <span class="roomName">${esc(r.nome.toUpperCase())}</span>${fixture(r.tipo)}
+   <span class="roomName">${esc(r.nome.toUpperCase())}</span>
    <span class="door" style="left:6px;bottom:0"></span>
    ${r.slots.map(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;
-    return `<button class="slot ${o?"filled":""} ${s.id===S.selSlot?"sel":""}" data-slot="${s.id}" data-roomid="${r.id}"
-      style="left:${s.x}%;top:${s.y}%" title="${esc(slotNome(s))}">
-     ${o?`<img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy" draggable="false"><div class="nm">${esc(slotNome(s))}</div><div class="pr">${BRL(o.preco)}</div>`
+    return `<button class="slot ${o?"filled":""} ${o&&precoAConferir(o)?"conferir":""} ${s.id===S.selSlot?"sel":""}" data-slot="${s.id}" data-roomid="${r.id}"
+      style="left:${s.x}%;top:${s.y}%" title="${esc(slotNome(s))}${o&&precoAConferir(o)?" — preço a conferir na loja":""}">
+     ${o?`<img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy" draggable="false"><div class="nm">${esc(slotNome(s))}</div><div class="pr">${BRL(o.preco)}</div>${precoAConferir(o)?`<div class="conf">preço a conferir</div>`:""}`
         :`<div class="plus">+</div><div class="nm">${esc(slotNome(s))}</div><div class="hint">Clique para escolher</div>`}
     </button>`}).join("")}
   </div>`).join("");
@@ -318,7 +408,7 @@ function slotPointer(e,el){
   el.removeEventListener("pointerup",up);
   el.removeEventListener("pointercancel",up);
   el.classList.remove("dragging");
-  if(moved)save(true);
+  if(moved){deoverlapRoom(room);renderPlan();save(true)}
   else if(isMobile()){setStep(3);openDrawer("right")}
  };
  el.addEventListener("pointermove",move);
@@ -462,10 +552,11 @@ function chooseRoomType(cb){
   $("#modal").style.display="none";cb(b.dataset.roomtype);});
 }
 function findFreeSlotPos(room){
- for(let y=20;y<=86;y+=11)for(let x=16;x<=86;x+=12){
-  if(!room.slots.some(s=>Math.abs(s.x-x)<20&&Math.abs(s.y-y)<24))return{x,y};
+ const wPct=room.tipo==="banheiro"?84:48;
+ for(const y of[25,56,85,40,70])for(const x of[25,75,50]){
+  if(!room.slots.some(s=>Math.abs(s.x-x)<wPct&&Math.abs(s.y-y)<30))return{x,y};
  }
- return{x:50,y:50};
+ return{x:50,y:85};
 }
 function addSlot(){
  const r=selRoomObj();if(!r)return;
@@ -482,12 +573,19 @@ function addSlot(){
 
 /* ---------- Hierarquia e orçamento ---------- */
 function totals(){
- let total=0,eco=0,itens=0;const porComodo={};
+ let total=0,eco=0,itens=0,conferir=0;const porComodo={};
  const contadas=new Set();
  S.rooms.forEach(r=>{porComodo[r.id]=0;r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;
   if(o&&!contadas.has(o.id)){contadas.add(o.id);total+=o.preco;porComodo[r.id]+=o.preco;itens++;
-   if(o.precoAntigo>o.preco)eco+=o.precoAntigo-o.preco;}})});
- return{total,eco,itens,porComodo};
+   if(precoAConferir(o))conferir++;
+   else if(o.precoAntigo>o.preco)eco+=o.precoAntigo-o.preco;}})});
+ return{total,eco,itens,conferir,porComodo};
+}
+function ecoTexto(t){
+ if(!t.itens)return"Escolha itens na planta";
+ const base=t.eco>0?`Economia conferida: ${BRL(t.eco)}`:"Sem economia afirmada";
+ return base+` · ${plural(t.itens,"item","itens")}`
+  +(t.conferir?` · ${plural(t.conferir,"item","itens")} com preço a conferir — total pode mudar na loja`:"");
 }
 const plural=(n,s,p)=>n+" "+(n===1?s:p);
 function renderTree(){
@@ -501,9 +599,9 @@ function renderTree(){
     <span data-lock="${r.id}" title="Travar ou destravar" style="opacity:${r.locked?1:.35}">${svg("lock","ic")}</span>
    </button>
    ${r.slots.map(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;
-    return `<button class="slotNode ${s.id===S.selSlot?"sel":""}" data-tree-slot="${s.id}" data-tree-roomid="${r.id}">
-     <span class="${o?"chk":"muted"}">${o?"✓":"+"}</span><span>${esc(slotNome(s))}${o?"":" (vazio)"}</span>
-     ${o?`<span class="pr">${BRL(o.preco)}</span>`:""}</button>`}).join("")}
+    return `<div class="slotNodeWrap"><button class="slotNode ${s.id===S.selSlot?"sel":""}" data-tree-slot="${s.id}" data-tree-roomid="${r.id}">
+     <span class="${o?"chk":"muted"}">${o?"✓":"+"}</span><span>${esc(slotNome(s))}${o?"":" (vazio)"}${o&&precoAConferir(o)?` <span class="confTree">a conferir</span>`:""}</span>
+     ${o?`<span class="pr">${BRL(o.preco)}</span>`:""}</button>${o?`<button class="removeItem" data-remove-item="${s.id}" data-remove-room="${r.id}" aria-label="Remover ${esc(slotNome(s))} da planta" title="Remover item">×</button>`:""}</div>`}).join("")}
   </div>`).join("");
  document.querySelectorAll("[data-tree-room]").forEach(b=>b.onclick=e=>{
   const eye=e.target.closest("[data-eye]"),lock=e.target.closest("[data-lock]");
@@ -512,14 +610,24 @@ function renderTree(){
   if(lock){r.locked=!r.locked;renderTree();save(true);
    toast(r.locked?r.nome+" travado.":r.nome+" destravado.");return}
   selectRoom(r.id);});
- document.querySelectorAll("[data-tree-slot]").forEach(b=>b.onclick=()=>{selectSlot(b.dataset.treeRoomid,b.dataset.treeSlot);if(isMobile()){setStep(3);openDrawer("right")}});
+  document.querySelectorAll("[data-tree-slot]").forEach(b=>b.onclick=()=>{selectSlot(b.dataset.treeRoomid,b.dataset.treeSlot);if(isMobile()){setStep(3);openDrawer("right")}});
+ document.querySelectorAll("[data-remove-item]").forEach(b=>b.onclick=()=>removeItem(b.dataset.removeRoom,b.dataset.removeItem));
  $("#total").textContent=BRL(t.total);
- const tc=$("#totalChip");if(tc)tc.textContent=BRL(t.total);
+  const tc=$("#totalChip");if(tc)tc.textContent="Total "+BRL(t.total)+(t.conferir?" · a conferir":"");
  const bt=$("#barTotal");if(bt)bt.textContent=BRL(t.total);
- $("#eco").textContent=t.itens?`Economia: ${BRL(t.eco)} · ${plural(t.itens,"item","itens")}`:"Escolha itens na planta";
+  $("#eco").textContent=ecoTexto(t);
  const max=Math.max(1,...Object.values(t.porComodo));
  $("#bars").innerHTML=S.rooms.map(r=>`<div class="barRow">${esc(r.nome)} <span class="muted">${BRL(t.porComodo[r.id]||0)}</span>
   <div class="bar"><i style="width:${(t.porComodo[r.id]||0)/max*100}%"></i></div></div>`).join("");
+}
+
+function removeItem(roomId,slotId){
+ const room=S.rooms.find(r=>r.id===roomId);if(!room)return;
+ const slot=room.slots.find(s=>s.id===slotId);if(!slot||!slot.ofertaId)return;
+ pushUndo();const nome=slotNome(slot);slot.ofertaId=null;
+ S.selRoom=roomId;S.selSlot=slotId;
+ render();save(true);
+ toast(nome+" removido. Total atualizado: "+BRL(totals().total)+".",true);
 }
 
 /* ---------- Catálogo contextual ---------- */
@@ -566,13 +674,16 @@ function renderCatalog(){
  $("#sortPrice").classList.toggle("on",S.sort==="price");
  $("#sortOff").classList.toggle("on",S.sort==="off");
  const slot=selSlotObj(),{items,contexto}=catalogItems();
- $("#ctx").innerHTML=contexto+`<br><span class="muted">${plural(items.length,"oferta encontrada","ofertas encontradas")}</span>`;
+  const slotAtual=selSlotObj();const ofertaAtual=slotAtual&&slotAtual.ofertaId?byId[slotAtual.ofertaId]:null;
+  $("#ctx").innerHTML=contexto+`<br><span class="muted">${plural(items.length,"oferta encontrada","ofertas encontradas")}</span>`
+   +(ofertaAtual?`<br><span class="muted">Na planta: <b>${esc(slotNome(slotAtual))}</b> por ${BRL(ofertaAtual.preco)}${precoAConferir(ofertaAtual)?" (preço a conferir)":""}</span> <button type="button" class="mini removeBtn" id="removeAtual">Remover item</button>`:"");
+  const rb=$("#removeAtual");if(rb)rb.onclick=()=>removeItem(S.selRoom,slotAtual.id);
  $("#catalog").innerHTML=items.length?items.map(o=>`
-  <article class="card"><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento48" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
-   <div class="cardBody"><b><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento48">${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
-    ${o.precoAntigo>o.preco?`<span class="old">${BRL(o.precoAntigo)}</span><br>`:""}
-    <span class="price">${BRL(o.preco)}</span> ${desconto(o)?`<span class="off">${desconto(o)}% OFF</span>`:""}
-    <div class="store">${esc(LOJAS[o.loja]||o.loja||"")}</div>
+  <article class="card"><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261225-polimento49" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
+   <div class="cardBody"><b><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261225-polimento49">${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
+    ${o.precoAntigo>o.preco&&desconto(o)?`<span class="old">${BRL(o.precoAntigo)}</span><br>`:""}
+    <span class="price">${BRL(o.preco)}</span> ${desconto(o)?`<span class="off">${desconto(o)}% OFF</span>`:""} ${precoAConferir(o)?`<span class="off conferirSelo">preço a conferir</span>`:""}
+    <div class="store">Anúncio na ${esc(LOJAS[o.loja]||o.loja||"loja")}${o.vendedor?" · vendedor "+esc(o.vendedor):""} · link de afiliado #publi${o.ultimaVerificacao&&Number.isFinite(new Date(o.ultimaVerificacao).getTime())?`<br>Preço conferido em ${new Date(o.ultimaVerificacao).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"})} às ${new Date(o.ultimaVerificacao).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})} · pode mudar na loja`:""}</div>
     <button class="addBtn" data-add="${o.id}">${slot&&slot.ofertaId?"Trocar na Planta":"Adicionar à Planta"}</button>
     <div style="clear:both"></div>
    </div></article>`).join("")
@@ -609,14 +720,17 @@ $("#addRoomBtn").onclick=()=>chooseRoomType(t=>placeRoomFree(t));
 $("#addSlotBtnM").onclick=()=>{closeDrawers();addSlot()};
 $("#shareBtnM").onclick=()=>$("#shareBtn").click();
 $("#exportBtnM").onclick=()=>$("#exportBtn").click();
-$("#saveBtn").onclick=()=>save(false);
+$("#saveBtn").onclick=()=>{save(true);
+ try{history.replaceState(null,"",shareUrl())}catch(e){}
+ toast("Montagem salva neste aparelho. O link na barra de endereço carrega esta montagem — é só copiar.");};
 function budgetText(){
  const t=totals();let lines=["Monte a sua casa — Drop de Ofertas Kynos",""];
  S.rooms.forEach(r=>{const items=r.slots.map(s=>s.ofertaId?byId[s.ofertaId]:null).filter(Boolean);
   if(!items.length)return;lines.push(r.nome+":");
-  items.forEach(o=>lines.push(`- ${o.titulo.replace(/\s*-\s*R\$.*$/,"")} — ${BRL(o.preco)} — ${o.link}`));});
- lines.push("",`Total: ${BRL(t.total)} · Economia: ${BRL(t.eco)}`,
-  "Site: https://ofertas.kynoslabs.com.br/monte.html","#publi");
+  items.forEach(o=>lines.push(`- ${o.titulo.replace(/\s*-\s*R\$.*$/,"")} — ${BRL(o.preco)}${precoAConferir(o)?" (preço a conferir na loja)":""} — ${o.link}`));});
+ lines.push("",`Total: ${BRL(t.total)} · ${ecoTexto(t)}`,
+  "Preço e estoque podem mudar na loja. Links de afiliado.",
+  "Minha montagem: "+shareUrl(),"#publi");
  return lines.join("\n");
 }
 async function copyText(txt,msg){
@@ -624,21 +738,26 @@ async function copyText(txt,msg){
  catch(e){prompt("Copie seu orçamento:",txt)}
 }
 $("#shareBtn").onclick=async()=>{
- const txt=budgetText();
- if(navigator.share){try{await navigator.share({title:"Monte a sua casa",text:txt});return}catch(e){}}
- copyText(txt,"Orçamento copiado para compartilhar.");
+ const url=shareUrl(),txt=budgetText();
+ try{history.replaceState(null,"",url)}catch(e){}
+ if(navigator.share){try{await navigator.share({title:"Monte a sua casa",text:txt,url});
+   toast("Compartilhado com o link da montagem.");return}catch(e){if(e&&e.name==="AbortError")return}}
+ copyText(url+"\n\n"+txt,"Link da montagem copiado — quem abrir vê os mesmos itens e o total.");
 };
-$("#exportBtn").onclick=()=>copyText(budgetText(),"Orçamento exportado (copiado).");
-$("#finishBtn").onclick=()=>{
+$("#exportBtn").onclick=()=>copyText(budgetText(),"Orçamento copiado, com o link da montagem.");
+function openFinish(){
  const t=totals();const items=[];
- S.rooms.forEach(r=>r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;if(o)items.push([r,o])}));
+ S.rooms.forEach(r=>r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;if(o)items.push([r,s,o])}));
  $("#modalTitle").textContent="Seu orçamento";
  $("#modalBody").innerHTML=items.length?
-  items.map(([r,o])=>`<a href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><b>${esc(r.nome)}</b> · ${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}<br><span style="color:#fb923c;font-weight:800">${BRL(o.preco)}</span> <span class="muted">${esc(LOJAS[o.loja]||"")}</span></a>`).join("")+
-  `<p><b>Total: ${BRL(t.total)}</b> · Economia: ${BRL(t.eco)}</p><p class="muted">Links de afiliado. #publi</p>`
+  items.map(([r,s,o])=>`<div class="finishItem"><a href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><b>${esc(r.nome)}</b> · ${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}<br><span style="color:#fb923c;font-weight:800">${BRL(o.preco)}</span> <span class="muted">anúncio na ${esc(LOJAS[o.loja]||"loja")} · link de afiliado #publi</span>${precoAConferir(o)?` <span class="off conferirSelo">preço a conferir</span>`:""}</a><button type="button" class="mini removeBtn" data-finish-remove="${s.id}" data-finish-room="${r.id}">Remover</button></div>`).join("")+
+  `<p><b>Total: ${BRL(t.total)}</b> · ${esc(ecoTexto(t))}</p><p class="muted">Preço e estoque podem mudar na loja. Links de afiliado. #publi</p>`
   :`<p class="muted">Nenhum item na planta ainda. Clique num espaço e adicione uma oferta.</p>`;
  $("#modal").style.display="flex";
-};
+ document.querySelectorAll("[data-finish-remove]").forEach(b=>b.onclick=()=>{
+  removeItem(b.dataset.finishRoom,b.dataset.finishRemove);openFinish();});
+}
+$("#finishBtn").onclick=openFinish;
 $("#modalClose").onclick=()=>$("#modal").style.display="none";
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.style.display="none"});
 
@@ -653,8 +772,10 @@ fetch("ofertas.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
    if(!S.selRoom)S.selRoom=S.rooms[0]?.id;
    if(!S.selSlot)S.selSlot=selRoomObj()?.slots[0]?.id||null;
  }
- if(hadSaved)prefill();
+ if(hadSaved&&!fromLink)prefill();
  render();if(hadSaved)save(true);
+ if(fromLink){const gb=$("#guideBar");if(gb)gb.style.display="none";
+  toast("Montagem carregada do link: "+plural(totals().itens,"item","itens")+", total "+BRL(totals().total)+".");}
 }).catch(()=>{render();toast("Não consegui carregar as ofertas agora.")});
 const guideBar=$("#guideBar");
 try{if(localStorage.getItem("monte-guia-fechado"))guideBar.style.display="none"}catch(e){}

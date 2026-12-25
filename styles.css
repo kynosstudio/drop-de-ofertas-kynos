@@ -2943,3 +2943,21 @@ html[data-tema="claro"] .preco-antigo,html[data-tema="claro"] .bloco-antigo{colo
 html[data-tema="escuro"] .guia-chips button:disabled{color:#c9c2b4!important;background:#26282f!important;border-color:#4a4e5a!important}
 /* modal baixar app: icone de menu desenhado, sem glifo */
 .menu-icone{display:inline-flex;vertical-align:-3px;color:#f97316;background:rgba(249,115,22,.14);border-radius:6px;padding:2px}
+
+/* ===== polimento49: confianca do preco em toda trilha ===== */
+.afiliado-junto{display:block;font-size:.8rem;color:var(--texto2,#c9c2b4);margin-top:6px;line-height:1.4}
+.afiliado-junto strong{color:inherit}
+html[data-tema="claro"] .afiliado-junto{color:#57534e}
+.cupom-banner-ctx{display:block;font-size:.82rem;font-weight:600;opacity:.92;margin-top:2px}
+.cupons-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;align-items:start}
+.cupons-grade .cupom-linha{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.cupons-grade:has(> :only-child){grid-template-columns:minmax(0,560px)}
+.cupons:has(> :only-child){grid-template-columns:minmax(0,640px)}
+.bloco-loja .selo-conferir{margin-left:6px;vertical-align:middle}
+.card-semelhante .loja .selo-conferir{margin-left:6px;vertical-align:middle}
+.guia-cat .selo-conferir{margin-left:6px;vertical-align:middle}
+.guia-big .afiliado-junto{text-align:center}
+.loja-opcao .afiliado-junto{font-size:.78rem}
+.outra-loja .selo-conferir{margin:0 6px;vertical-align:middle}
+.fav-item .selo-conferir{margin-left:6px;vertical-align:middle}
+.comparar-extra .selo-conferir{margin-left:6px;vertical-align:middle}
