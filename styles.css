@@ -3981,3 +3981,56 @@ html[data-tema] .loja-aguardando.loja-ponto{background:#ff6a00;color:#1c0a00}
 html[data-tema] .loja-aguardando.loja-extra{background:#e30613;color:#fff}
 html[data-tema] .loja-aguardando.loja-mercadolivre .loja-vitrine-logo{background:#ffe600}
 @media(max-width:700px){.loja-aguardando .loja-vitrine-logo{width:46px;height:32px}.loja-aguardando-txt strong{font-size:.82rem}.loja-aguardando-txt small{font-size:.7rem}}
+
+/* polimento79 etapa1 Comparar: uma busca so, sem textao tecnico,
+   card unico largo, logos legiveis, primeiro produto na 1a tela */
+body.pagina-comparar .topbar .search{display:none!important}
+.pagina-comp{padding-top:10px!important}
+.pagina-comp h1{font-size:clamp(1.35rem,4vw,2rem);margin:2px 0 8px}
+.pagina-comp .busca-comp{margin:6px 0 4px}
+.pagina-comp .atalhos-comp{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:8px 0 2px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pagina-comp .atalhos-comp::-webkit-scrollbar{display:none}
+.pagina-comp .atalho-comp{flex:none;white-space:nowrap}
+.pagina-comp #resumo{margin:4px 0 0;font-size:.85rem}
+.pagina-comp #resumo:empty{display:none}
+.pagina-comp .cmp-ordenar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:8px 0 4px;scrollbar-width:none}
+.pagina-comp .cmp-ordenar::-webkit-scrollbar{display:none}
+.pagina-comp .cmp-ord{flex:none;white-space:nowrap}
+.pagina-comp .cmp-ordenar select{flex:none;max-width:46vw;background:#fff!important;color:#1c1917!important;border:2px solid #e7e0d2!important;border-radius:999px!important;padding:7px 12px;min-height:38px;font-size:.92rem;font-weight:700}
+.pagina-comp h2{margin:16px 0 8px;font-size:1.25rem}
+@media(min-width:701px){
+  .pagina-comp .comp-grade[data-qtd="1"]{grid-template-columns:minmax(0,1fr)!important;justify-content:stretch}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-foto-wrap{flex:0 0 42%}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-foto{min-height:300px}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-preco-linha .preco{font-size:2.2rem}
+}
+@media(max-width:700px){
+  .pagina-comp .comp-grade[data-qtd="1"]{grid-template-columns:1fr}
+  .pagina-comp .comp-card{width:100%}
+  .pagina-comp .comp-foto-wrap{flex:0 0 40%;max-width:none}
+  .pagina-comp .comp-preco-linha .preco{font-size:1.6rem}
+}
+/* lojas oficiais: mesmo padrao visual, logo inteira legivel, sem dominar */
+.lojas-aguardando{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.loja-aguardando{text-decoration:none;padding:10px 12px 10px 10px;border-radius:14px;min-height:64px;box-sizing:border-box}
+.loja-aguardando .loja-vitrine-logo{width:84px;height:44px;padding:4px}
+.loja-aguardando.loja-casasbahia .loja-vitrine-logo{width:110px}
+.loja-aguardando.loja-pichau .loja-vitrine-logo,.loja-aguardando.loja-terabyte .loja-vitrine-logo{width:64px;height:48px}
+.loja-aguardando-txt strong{font-size:.98rem;white-space:normal}
+.loja-aguardando-txt small{font-size:.85rem;font-weight:900;text-decoration:underline}
+.loja-vitrine{padding:7px 10px}
+.loja-vitrine .loja-vitrine-logo{width:84px;height:42px}
+.loja-vitrine.loja-casasbahia .loja-vitrine-logo{width:110px}
+.loja-vitrine-logo img{width:auto!important;height:auto!important;max-width:100%;max-height:100%;object-fit:contain!important}
+@media(max-width:700px){
+  .lojas-aguardando{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .loja-aguardando{padding:8px;min-height:58px}
+  .loja-aguardando .loja-vitrine-logo{width:62px;height:38px}
+  .loja-aguardando.loja-casasbahia .loja-vitrine-logo{width:82px}
+  .loja-vitrine .loja-vitrine-logo{width:68px;height:38px}
+}
+.pagina-comp .busca-comp-search{flex:1 1 100%;width:100%}
+.pagina-comp .loja-vitrine{width:fit-content;max-width:100%}
+.pagina-comp .loja-vitrine .loja-vitrine-logo{width:72px;height:40px}
+.pagina-comp .busca-comp{width:100%}
+@media(min-width:701px){.pagina-comp .busca-comp-search{flex:1 1 auto}}

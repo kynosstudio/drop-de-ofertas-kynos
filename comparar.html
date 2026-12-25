@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento78">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento78">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento79">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento79">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -62,10 +62,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4039651654349639" crossorigin="anonymous"></script>
 </head>
-<body class="tema-natal home-ml">
+<body class="tema-natal home-ml pagina-comparar">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento78" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento79" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -80,12 +80,11 @@
     <form class="busca-comp" id="form-busca" role="search">
       <div class="search busca-comp-search"><input id="busca-comp" type="search" placeholder="Buscar produto pra comparar..." autocomplete="off" aria-label="Buscar produto pra comparar">
       <button type="submit" aria-label="Comparar" title="Comparar"><span data-icon="search"></span></button></div>
-      <select id="categoria" aria-label="Categoria"><option value="">Todas</option></select>
       <p class="erro-comp" id="erro-comp" role="alert" hidden></p>
     </form>
     <div class="atalhos-comp" id="atalhos"></div>
     <p class="mini" id="resumo">Carregando ofertas…</p>
-    <div class="cmp-ordenar" role="group" aria-label="Ordenar ofertas"><button type="button" class="cmp-ord ativo" data-ord="preco">Menor preço</button><button type="button" class="cmp-ord" data-ord="desconto">Maior desconto</button></div><div id="resultado"></div>
+    <div class="cmp-ordenar" role="group" aria-label="Ordenar ofertas"><button type="button" class="cmp-ord ativo" data-ord="preco">Menor preço</button><button type="button" class="cmp-ord" data-ord="desconto">Maior desconto</button><select id="categoria" aria-label="Categoria"><option value="">Todas</option></select></div><div id="resultado"></div>
     <div id="buscar-lojas"></div>
     <div id="melhores"></div>
 
@@ -94,14 +93,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261225-polimento78" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento79" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261225-polimento78"></script>
-  <script src="icons.js?v=20261225-polimento78"></script>
-  <script src="supabase-config.js?v=20261225-polimento78"></script>
+  <script src="header-footer.js?v=20261225-polimento79"></script>
+  <script src="icons.js?v=20261225-polimento79"></script>
+  <script src="supabase-config.js?v=20261225-polimento79"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -124,25 +123,19 @@
     const badgeLoja = (o) => { const l = lojaDe(o); return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${logoLojaHTML(l)}</i>${esc(l.nome)}</span>`; };
     /* mini-vitrine da loja dentro do card do produto: identidade da loja
        (logo em destaque + cores dela), produto/preco reais do card */
-    const vitrineLoja = (o) => { const l = lojaDe(o); return `<div class="loja-vitrine loja-${esc(l.classe)}"><span class="loja-vitrine-logo">${logoLojaHTML(l)}</span><span class="loja-vitrine-txt"><strong>${esc(l.nome)}</strong><small>oferta na loja</small></span></div>`; };
+    const vitrineLoja = (o) => { const l = lojaDe(o); return `<div class="loja-vitrine loja-${esc(l.classe)}"><span class="loja-vitrine-logo">${logoLojaHTML(l)}</span><span class="loja-vitrine-txt"><strong>${esc(l.nome)}</strong></span></div>`; };
     /* card proprio da loja sem produto/preco lidos: vitrine + buscar la,
        rotulado sem preco conferido, nunca comparacao fingida */
-    /* polimento78: loja visivel em mini-vitrine honesta, estado curto
+    /* polimento79: loja visivel em mini-vitrine honesta, estado curto
        do que trava o preco ao vivo; produto real entra quando a fonte liberar */
-    const ESTADO_LOJA = {
-      mercadolivre: "preço no Drop · app em revisão", amazon: "preço no Drop",
-      kabum: "aguardando Awin", magalu: "aguardando Awin",
-      pichau: "sem API de preço", terabyte: "sem API de preço",
-      temu: "aguardando aprovação", shein: "aguardando chave Lomadee",
-      casasbahia: "aguardando chave Lomadee", ponto: "aguardando chave Lomadee", extra: "aguardando chave Lomadee",
-    };
-    /* polimento78: loja sem API liberada NAO ganha card de produto e NAO
+    /* polimento79: loja sem API liberada NAO ganha card de produto e NAO
        recebe foto/titulo copiados do Drop. Fica so um aviso pequeno e
        honesto (logo inteira + nome + o que falta), fora da grade de
        comparacao. Card de loja oficial so com produto real da API,
        renderizado em #outras-lojas-api no padrao aprovado. */
-    const avisoLoja = (chave) => { const l = lojaDe(chave); const estado = ESTADO_LOJA[chave] || "aguardando liberação";
-      return `<span class="loja-aguardando loja-${esc(l.classe)}"><span class="loja-vitrine-logo">${logoLojaHTML(l)}</span><span class="loja-aguardando-txt"><strong>${esc(l.nome)}</strong><small>${esc(estado)}</small></span></span>`; };
+    const avisoLoja = (chave, termo) => { const l = lojaDe(chave); const busca = BUSCA_LOJAS.find(([c])=>c===chave); const href = busca && termo ? busca[1](termo) : "#";
+      return `<a class="loja-aguardando loja-${esc(l.classe)}" href="${esc(href)}" target="_blank" rel="noopener sponsored"><span class="loja-vitrine-logo">${logoLojaHTML(l)}</span><span class="loja-aguardando-txt"><strong>${esc(l.nome)}</strong><small>Ver ofertas</small></span></a>`; };
+    const ARTIGO_LOJA = { mercadolivre:"no", amazon:"na", kabum:"no", pichau:"na", terabyte:"na", magalu:"na", temu:"na", shein:"na", casasbahia:"na", ponto:"no", extra:"no", shopee:"na" };
     const desconto = (o) => (!o.precoAntigo || !o.preco || o.precoAntigo <= o.preco) ? 0 : Math.round((1 - o.preco / o.precoAntigo) * 100);
     /* polimento49: preco antigo nao confiavel nao vira %OFF/veredito */
     const precoAConferir = (o) => !!(o.conferirPreco || o.revisao) || desconto(o) >= 65
@@ -220,7 +213,7 @@
         <strong class="comp-titulo" title="${esc(o.titulo)}">${esc(o.titulo)}</strong>
         <span class="comp-preco-linha">${o.precoAntigo && d ? `<span class="antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}<span class="preco">${moeda(o.preco)}</span>${d ? `<span class="off-ml">${d}% OFF</span>` : ""}${menor ? `<span class="selo-menor">menor preço</span>` : ""}</span>
         ${seloConferir(o)}${o.parcelas ? `<span class="extra">${esc(o.parcelas)}</span>` : ""}${o.freteGratis ? `<span class="extra">Frete grátis</span>` : ""}${o.cupom?.codigo ? `<span class="extra">Cupom ${esc(o.cupom.codigo)}</span>` : ""}
-        <a class="btn btn-oferta comp-btn" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver na ${esc(lojaDe(o).nome)}</a></div>
+        <a class="btn btn-oferta comp-btn" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver ${ARTIGO_LOJA[o.loja]||"na"} ${esc(lojaDe(o).nome)}</a></div>
       </article>`;
     }
     function gradeCards(lista, destacarMenor) {
@@ -380,9 +373,9 @@
       if (!termo && ancora) termo = modeloCompleto(ancora);
       if (!termo) { el.innerHTML = ""; return; }
       const outras = BUSCA_LOJAS.filter(([chave]) => !conferidas.has(lojaDe(chave).nome));
-      /* polimento78: oficiais sem API = aviso pequeno honesto, sem
+      /* polimento79: oficiais sem API = aviso pequeno honesto, sem
          produto copiado; produto real da API entra acima em card. */
-      el.innerHTML = `<div id="outras-lojas-api"></div><h2>Nas lojas oficiais</h2><p class="mini">${antesBusca ? "Produto e preço de loja oficial entram aqui quando a API da loja libera a leitura. Por enquanto, comparação com preço real é a dos cards do Drop acima." : "Mesmo produto com preço real só entra aqui quando a API da loja libera a leitura — nada copiado do card do Drop."}</p><p class="mini lojas-aguardando-titulo">Aguardando liberação de preço:</p><div class="lojas-aguardando">${outras.map(([chave])=>avisoLoja(chave)).join("")}</div>`;
+      el.innerHTML = `<div id="outras-lojas-api"></div><h2>Nas lojas oficiais</h2><div class="lojas-aguardando">${outras.map(([chave])=>avisoLoja(chave, termo)).join("")}</div>`;
       outrasLojasAPI(termo).then((pacote) => {
         const alvo = document.querySelector("#outras-lojas-api");
         if (!alvo || !pacote) return;
@@ -436,15 +429,11 @@
       const nLojas = new Set(lista.map((o) => o.loja)).size;
       document.querySelector("#titulo-comp").textContent = busca ? `Comparar “${document.querySelector("#busca-comp").value.trim()}”` : cat ? `Comparar em ${cat}` : "Comparar sem enrolação";
       document.title = busca ? `Comparar “${document.querySelector("#busca-comp").value.trim()}” — Drop de Ofertas Kynos` : "Comparar preços — Drop de Ofertas Kynos";
-      const tempos = lista.map((o) => new Date(o.ultimaVerificacao).getTime()).filter(Number.isFinite);
-      const frescor = tempos.length ? " · preços conferidos até " + new Date(Math.max(...tempos)).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" }) + " às " + new Date(Math.max(...tempos)).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) : "";
-      document.querySelector("#resumo").textContent = busca || cat
-        ? `${lista.length} ${lista.length === 1 ? "oferta" : "ofertas"} no Drop · ${nLojas} ${nLojas === 1 ? "loja" : "lojas"}${multi.length ? ` · ${multi.length} ${multi.length === 1 ? "produto" : "produtos"} em mais de uma loja` : ""}${frescor} · preço e estoque podem mudar na loja`
-        : "Busque um produto e compare o preço.";
+      document.querySelector("#resumo").textContent = busca || cat ? `${lista.length} ${lista.length === 1 ? "oferta" : "ofertas"} no Drop` : "";
 
 if (busca || cat) {
         if (lista.length) {
-          /* polimento78 Buscape: mesmo produto em lojas diferentes junto,
+          /* polimento79 Buscape: mesmo produto em lojas diferentes junto,
              menor primeiro e destacado; resto em grade de ofertas */
           const emMulti = new Set(multi.flat().map((o) => o.id));
           const resto = lista.filter((o) => !emMulti.has(o.id));
@@ -466,7 +455,7 @@ if (busca || cat) {
       const ancora = lista.length ? ((busca || cat)
         ? [...lista].sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12))[0]
         : [...lista].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a))[0]) : null;
-      /* polimento78: oficiais visiveis ANTES da busca tambem, com o
+      /* polimento79: oficiais visiveis ANTES da busca tambem, com o
          produto destaque dentro dos cards; depois da busca, o produto
          buscado. Conferidas so filtram depois da busca. */
       if (busca || cat) buscarNasLojas(ancora ? modeloCompleto(ancora) : busca, new Set(lista.map((o) => lojaDe(o).nome)), ancora);
