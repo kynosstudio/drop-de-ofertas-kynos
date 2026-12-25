@@ -136,7 +136,7 @@ window.addEventListener("resize",()=>{if(!isMobile())closeDrawers()});
 
 /* ---------- Fluxo simples no celular: cômodo, espaço, produto, total ---------- */
 let activeStep=1;
-const STEP_HINTS={1:"Escolha um cômodo para começar.",2:"Toque num espaço na planta.",3:"Escolha o produto para este espaço.",4:"Confira o total. Toque em Finalizar quando estiver pronto."};
+const STEP_HINTS={1:"Escolha um cômodo para começar.",2:"Clique num espaço na planta.",3:"Escolha o produto para este espaço.",4:"Confira o total e finalize quando estiver pronto."};
 function renderSteps(){
  const el=$("#steps");if(!el)return;
  const labels=["Cômodo","Espaço","Produto","Total"];
@@ -517,7 +517,7 @@ function renderTree(){
 }
 
 /* ---------- Catálogo contextual ---------- */
-const TABS=[["todos","Todos"],["sofas","Sofás"],["tvs","TVs"],["eletros","Eletros"],["quarto","Quarto"],["cozinha","Cozinha"]];
+const TABS=[["todos","Para o cômodo"],["sofas","Sofás"],["tvs","TVs"],["eletros","Eletros"],["quarto","Quarto"],["cozinha","Cozinha"]];
 const TAB_KW={sofas:["sofa","poltrona"],tvs:["smart tv","tv "],
  eletros:["geladeira","air fryer","fritadeira","cafeteira","ventilador","ar condicionado","lavadora","maquina de lavar"],
  quarto:["cama","guarda-roupa","manta","colchao","ventilador"],
@@ -543,8 +543,11 @@ function catalogItems(){
   if(!items.length)items=[...ofertas];
   contexto=`Produtos para <b>${esc(slotNome(slot))}</b> em ${esc(room.nome)}`;
  }else{
-  items=[...ofertas];
-  contexto=`Produtos para <b>${esc(room?room.nome:"a casa")}</b>`;
+  /* sem espaco selecionado: so itens dos espacos deste comodo, nunca a loja toda */
+  const tiposComodo=[...new Set((room?room.slots:[]).map(s=>s.tipo))];
+  const vistos=new Set();items=[];
+  for(const t of tiposComodo)for(const o of matchSlot(t))if(!vistos.has(o.id)){vistos.add(o.id);items.push(o)}
+  contexto=`Produtos para <b>${esc(room?room.nome:"a casa")}</b> — clique num espaço pra filtrar mais`;
  }
  items=items.filter(ativa);
  items.sort((a,b)=>S.sort==="price"?a.preco-b.preco:desconto(b)-desconto(a));
@@ -635,6 +638,7 @@ fetch("ofertas.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
  ofertas=(d.ofertas||d||[]).filter(ativa);
  byId={};ofertas.forEach(o=>byId[o.id]=o);
  if(!S.selRoom)S.selRoom=S.rooms[0]?.id;
+ if(!S.selSlot)S.selSlot=selRoomObj()?.slots[0]?.id||null;
  if(hadSaved)prefill();
  render();if(hadSaved)save(true);
 }).catch(()=>{render();toast("Não consegui carregar as ofertas agora.")});

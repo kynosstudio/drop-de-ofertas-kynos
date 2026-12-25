@@ -2519,3 +2519,43 @@ body.home-ml.tema-natal .hero-dots button.ativo::after{width:36px;border-radius:
   .faixa-rapida .circulo{width:40px;height:40px}
   .faixa-rapida .frescor{font-size:.72rem}
 }
+
+/* ===== polimento37: paginas internas ===== */
+/* preco padrao do site inteiro: mesmo formato/cor da home */
+.preco,.home-ml .preco-ml,.guia-preco,.loja-opcao .preco,.card-semelhante .preco,
+.preco-produto,.sugestao-comp .preco,.cupom-oferta .preco{color:#fff;font-weight:900}
+html[data-tema="claro"] .preco,html[data-tema="claro"] .guia-preco,
+html[data-tema="claro"] .loja-opcao .preco,html[data-tema="claro"] .card-semelhante .preco,
+html[data-tema="claro"] .preco-produto,html[data-tema="claro"] .cupom-oferta .preco{color:#1c1917}
+/* autocomplete: titulo suficiente em 2 linhas, preco/loja diferenciam */
+.sug-txt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+.sugestao{align-items:flex-start}
+.sugestao img{width:52px;height:52px}
+.sugestao strong{padding-top:2px}
+/* resultados sem buracao: grade preenche a largura */
+.grid-resultados{grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr))}
+/* gavetas: fechar na paleta, vazio util */
+.drawer-head .link-btn{color:var(--dourado,#ffb81c);border:1px solid var(--borda,#33363f);
+  border-radius:99px;padding:8px 14px;min-height:40px;background:transparent}
+.drawer-head .link-btn:hover{border-color:var(--laranja,#f97316)}
+.vazio-acoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.novidades-ultimas-titulo{margin:18px 0 8px;font-size:.95rem;color:var(--dourado,#ffb81c)}
+/* rodape rebalanceado com a coluna extra de categorias */
+.rodape-in{grid-template-columns:1.7fr 1fr 1fr 1fr 1fr}
+@media(max-width:980px){.rodape-in{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rodape-in{grid-template-columns:1fr}}
+/* cupons: pagina cheia e util, Natal discreto */
+.cupons-como{margin:26px 0;background:var(--superficie,#1d1f26);border:1px solid var(--borda,#33363f);
+  border-radius:16px;padding:20px 22px;position:relative;overflow:hidden}
+.cupons-como::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background-image:radial-gradient(circle,#ffb81c 2px,transparent 2.8px),radial-gradient(circle,#ff4d6d 2px,transparent 2.8px),radial-gradient(circle,#3ddc84 2px,transparent 2.8px);
+  background-size:56px 4px,56px 4px,56px 4px;background-position:0 0,19px 0,38px 0;opacity:.8}
+.cupons-como h2,.cupons-ofertas h2{color:var(--dourado,#ffb81c)}
+.cupons-ofertas-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.cupom-oferta{display:flex;flex-direction:column;gap:7px;background:var(--superficie,#1d1f26);
+  border:1px solid var(--borda,#33363f);border-radius:16px;padding:14px;text-decoration:none;color:var(--texto,#f5f1e8)}
+.cupom-oferta:hover{border-color:var(--laranja,#f97316)}
+.cupom-oferta img{width:100%;height:150px;object-fit:contain;background:#f7f4ec;border-radius:12px}
+.cupom-oferta strong{font-size:.92rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cupom-oferta .preco{font-size:1.35rem;margin-top:auto}
+.codigo-visivel{font-weight:800}

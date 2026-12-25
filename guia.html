@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Por orçamento: tem até R$ 200? Ache aqui — Drop de Ofertas Kynos</title>
   <meta name="description" content="Tem até R$ 200, R$ 500 ou R$ 1.000 pra gastar? Escolhe a faixa e vê as ofertas reais do Drop num clique.">
-  <link rel="icon" href="logo.jpg?v=20261224-polimento36">
-  <link rel="stylesheet" href="styles.css?v=20261224-polimento36">
+  <link rel="icon" href="logo.jpg?v=20261224-polimento37">
+  <link rel="stylesheet" href="styles.css?v=20261224-polimento37">
   <style>
     body{background:#17181c}
     .pagina{max-width:900px;margin:0 auto;padding:28px 16px 60px;line-height:1.65}
@@ -35,20 +35,20 @@
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento36" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento37" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
   </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link ativa" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="index.html#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina guia-visual">
     <p class="guia-tag">POR ORÇAMENTO</p>
-    <h1>Tem até R$ 200?<br>Ache aqui num clique.</h1>
-    <p class="guia-sub">Escolhe o valor. Só o que cabe. #publi</p>
+    <h1 id="guia-titulo">Tem até R$ 200?<br>Ache aqui num clique.</h1>
+    <p class="guia-sub" id="guia-sub">Escolhe o valor. Só o que cabe. #publi</p>
     <div class="guia-chips" id="guia-chips"></div>
     <div id="guia-ofertas"><div class="skeleton-grade" aria-hidden="true"><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div></div><p class="carregando-txt">Garimpando as ofertas…</p></div>
     <section class="anuncio" id="anuncio-topo" hidden></section>
   </main>
-  <script src="header-footer.js?v=20261224-polimento36"></script>
-  <script src="icons.js?v=20261224-polimento36"></script>
-  <script src="supabase-config.js?v=20261224-polimento36"></script>
+  <script src="header-footer.js?v=20261224-polimento37"></script>
+  <script src="icons.js?v=20261224-polimento37"></script>
+  <script src="supabase-config.js?v=20261224-polimento37"></script>
   <script>
     function limparTitulo(t){return String(t||"Oferta").replace(/AjustáVel/g,"Ajustável").replace(/\bE\b(?=\s[A-ZÁÉÍÓÚ])/g,"e").replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\s{2,}/g," ").replace(/[\s\-–—|·:]+$/,"").trim()||"Oferta";}
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -66,7 +66,8 @@
         ${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy">` : ""}
         ${d ? `<span class="guia-off">${d}% OFF</span>` : ""}
         <strong>${esc(limparTitulo(o.titulo))}</strong>
-        <span class="guia-preco">${moeda(o.preco)}</span>
+        ${d ? `<span class="preco-antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}
+        <span class="guia-preco preco">${moeda(o.preco)}</span>
         <span class="guia-cat">${esc(o.categoria === "Outros" ? "" : o.categoria || "")} ${badgeLoja(o.loja)}</span>
         <span class="btn btn-oferta guia-btn">Ver oferta</span></a>`;
     }
@@ -74,11 +75,23 @@
       const validas = ofertas.filter((o) => o.preco != null && o.status !== "invalida" && o.status !== "expirada");
       document.querySelector("#guia-chips").innerHTML = FAIXAS.map(([nome, min, max], i) => {
         const n = validas.filter((o) => o.preco >= min && o.preco < max).length;
-        return `<button type="button" data-faixa="${i}" class="${faixaAtiva === i ? "ativo" : ""}" ${n ? "" : "disabled"}>${nome}<b>${n}</b></button>`;
+        return `<button type="button" data-faixa="${i}" class="${faixaAtiva === i ? "ativo" : ""}" aria-pressed="${faixaAtiva === i}" ${n ? "" : "disabled"}>${nome}<b>${n}</b></button>`;
       }).join("");
       document.querySelectorAll("[data-faixa]").forEach((b) => b.onclick = () => {
         faixaAtiva = faixaAtiva === Number(b.dataset.faixa) ? null : Number(b.dataset.faixa); render();
       });
+      const tituloGuia = document.querySelector("#guia-titulo");
+      const subGuia = document.querySelector("#guia-sub");
+      if (faixaAtiva !== null) {
+        const nomeFaixa = FAIXAS[faixaAtiva][0];
+        tituloGuia.innerHTML = (nomeFaixa.startsWith("Acima") ? `Ofertas ${nomeFaixa.charAt(0).toLowerCase() + nomeFaixa.slice(1)}` : `Ofertas na faixa ${nomeFaixa}`) + "<br>que cabem no bolso.";
+        subGuia.textContent = `Mostrando só a faixa ${nomeFaixa}. Toque de novo no chip pra ver todas. #publi`;
+        document.title = `Ofertas ${nomeFaixa} — Drop de Ofertas Kynos`;
+      } else {
+        tituloGuia.innerHTML = "Tem até R$ 200?<br>Ache aqui num clique.";
+        subGuia.textContent = "Escolhe o valor. Só o que cabe. #publi";
+        document.title = "Por orçamento: tem até R$ 200? Ache aqui — Drop de Ofertas Kynos";
+      }
       let html = "";
       FAIXAS.forEach(([nome, min, max], i) => {
         if (faixaAtiva !== null && faixaAtiva !== i) return;

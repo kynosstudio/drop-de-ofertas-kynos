@@ -4,10 +4,10 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
 <title>Privacidade — Drop de Ofertas Kynos</title>
 <meta name="description" content="Política de privacidade do Drop de Ofertas: sem cadastro de visitante, favoritos no seu navegador e como anúncios futuros podem usar cookies.">
-<link rel="icon" href="logo.jpg?v=20261224-polimento36"><link rel="stylesheet" href="styles.css?v=20261224-polimento36"><style>
-.pagina{max-width:820px;margin:28px auto 60px;padding:0 16px;line-height:1.65}
-.pagina h1{font-size:1.9rem;margin:0 0 6px}.pagina h2{font-size:1.15rem;margin:26px 0 6px}
-.pagina p,.pagina li{color:#374151}.anuncio-reservado{margin:26px 0;border:1px dashed #d1d5db;border-radius:12px;min-height:110px;display:grid;place-items:center;color:#9ca3af;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;background:#fff}
+<link rel="icon" href="logo.jpg?v=20261224-polimento37"><link rel="stylesheet" href="styles.css?v=20261224-polimento37"><style>
+.pagina{max-width:980px;margin:28px auto 60px;padding:0 16px;line-height:1.65}.pagina .cartao{background:var(--superficie,#1d1f26);border:1px solid var(--borda,#33363f);border-radius:16px;padding:22px 24px;position:relative;overflow:hidden}.pagina .cartao::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background-image:radial-gradient(circle,#ffb81c 2px,transparent 2.8px),radial-gradient(circle,#ff4d6d 2px,transparent 2.8px),radial-gradient(circle,#3ddc84 2px,transparent 2.8px);background-size:56px 4px,56px 4px,56px 4px;background-position:0 0,19px 0,38px 0;opacity:.8}.pagina .grade-texto{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px}@media(max-width:760px){.pagina .grade-texto{grid-template-columns:1fr}.pagina .cartao{padding:18px}}
+.pagina h1{font-size:1.9rem;margin:0 0 6px}.pagina h2{font-size:1.15rem;margin:26px 0 6px;color:var(--dourado,#ffb81c)}
+.pagina p,.pagina li{color:var(--texto2,#c9c2b4)}.anuncio-reservado{margin:26px 0;border:1px dashed #d1d5db;border-radius:12px;min-height:110px;display:grid;place-items:center;color:#9ca3af;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;background:#fff}
 </style>  <link rel="canonical" href="https://ofertas.kynoslabs.com.br/privacidade.html">
   <meta property="og:title" content="Drop de Ofertas Kynos">
   <meta property="og:description" content="Promoções garimpadas todo dia, comparador de preços, cupons e por orçamento.">
@@ -24,24 +24,34 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4039651654349639" crossorigin="anonymous"></script>
 </head>
 <body class="tema-natal home-ml"><header class="topbar"><div class="wrap topbar-in">
-<a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento36" alt="Drop de Ofertas" width="52" height="52">
+<a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento37" alt="Drop de Ofertas" width="52" height="52">
 <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
 <nav class="top-actions"><a class="top-btn" href="index.html">Ofertas</a>
 <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener">Canal no WhatsApp</a></nav>
 </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="index.html#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
-<main class="pagina"><h1>Política de privacidade</h1>
+<main class="pagina"><div class="cartao"><h1>Política de privacidade</h1>
+<p>Resumo direto do que o site guarda, do que ele envia e do que ele não faz.</p>
+<div class="grade-texto"><div>
 <h2>Sem cadastro</h2>
-<p>Pra ver as ofertas, sem conta e sem dados pessoais.</p>
-<h2>Favoritos</h2>
-<p>Ficam só no seu navegador. Nada é enviado pra gente.</p>
+<p>Pra ver as ofertas, sem conta, sem nome, sem e-mail e sem dados pessoais.</p>
+<h2>O que fica no seu navegador</h2>
+<p>Favoritos e o preço de quando você salvou, tema claro/escuro, interesses de busca usados na seção de relacionados, novidades já vistas e o projeto do Monte sua casa ficam no armazenamento local (<em>localStorage</em>) do seu aparelho. Limpar os dados do site no navegador apaga tudo isso.</p>
+<h2>Alertas e notificações</h2>
+<p>O sino de novidades compara as ofertas atuais com as que este navegador já viu. Notificação no aparelho só com a sua permissão no navegador, e só quando você abre o Drop — <strong>não há push com o site fechado</strong>. O som de novidade vem desligado e você liga se quiser.</p>
+<h2>App e cache</h2>
+<p>Se instalar o app (PWA), um service worker guarda os arquivos básicos do site em cache no aparelho pra abrir mais rápido e mostrar a notificação. Sem rastreamento por isso.</p>
+</div><div>
+<h2>Registro anônimo de uso</h2>
+<p>Buscas, categorias vistas e cliques em produto geram um registro leve e anônimo (tipo do evento, termo buscado, categoria e nome do produto) pra gente saber o que garimpar mais. Sem nome, sem e-mail, sem identificador de pessoa.</p>
 <h2>Links pras lojas</h2>
-<p>Ao clicar, valem as regras da loja, inclusive o registro pra comissão de afiliado.</p>
+<p>Ao clicar, valem as regras da loja, inclusive o registro pra comissão de afiliado identificada com #publi.</p>
 <h2>Anúncios e cookies</h2>
-<p>Anúncios são identificados como publicidade. Redes como o Google AdSense podem usar cookies; você gerencia isso no navegador.</p>
+<p>Anúncios são identificados como publicidade. Redes como o Google AdSense podem usar cookies; você gerencia isso nas configurações do navegador.</p>
 <h2>Contato</h2>
 <p><a href="mailto:kynos.studio@gmail.com">kynos.studio@gmail.com</a> · <a href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener">Canal no WhatsApp</a></p>
+</div></div>
 <p><small>Atualizado em 24 de dezembro de 2026.</small></p>
-</main><footer><div class="wrap foot">
-<div class="brand"><img src="logo.jpg?v=20261224-polimento36" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+</div></main><footer><div class="wrap foot">
+<div class="brand"><img src="logo.jpg?v=20261224-polimento37" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
 <span><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a> · <a href="index.html">Ofertas</a></span>
-</div></footer><script src="header-footer.js?v=20261224-polimento36"></script><script src="icons.js?v=20261224-polimento36"></script></body></html>
+</div></footer><script src="header-footer.js?v=20261224-polimento37"></script><script src="icons.js?v=20261224-polimento37"></script></body></html>

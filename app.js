@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento36";
+const VERSAO = window.DROP_VERSAO || "20261224-polimento37";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -653,7 +653,7 @@ function renderFeed() {
   if (filtrando()) {
     const soParecidos = estado.busca && lista.length && lista.every((o) => relevanciaBusca(o) === 1);
     feed.innerHTML = lista.length
-      ? `${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid">${[...lista].sort((a,b)=>relevanciaBusca(b)-relevanciaBusca(a)).map(cardHTML).join("")}</div>`
+      ? `${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>relevanciaBusca(b)-relevanciaBusca(a)).map(cardHTML).join("")}</div>`
       : `<div class="vazio"><strong>Não achei “${esc(estado.busca || "isso")}” no Drop ainda</strong>Limpa os filtros ou compara nas lojas.<br><br>
         ${estado.busca ? `<a class="btn btn-laranja" href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas</a> <button class="btn btn-whats" id="pedir-canal" type="button">Pedir no canal</button> ` : ""}
         <button class="btn btn-sec" id="vazio-limpar" type="button">Limpar filtros</button></div>`;
@@ -940,7 +940,11 @@ function renderFavoritos() {
         </div>
       </div>
     </div>`).join("")
-    : `<div class="vazio" style="box-shadow:none"><strong>Nenhum favorito ainda</strong>Toca no coração de uma oferta pra salvar ela aqui.</div>`;
+    : `<div class="vazio" style="box-shadow:none"><strong>Nenhum favorito ainda</strong>
+        Use o coração de uma oferta pra salvar ela aqui e acompanhar se o preço baixa.
+        <span class="vazio-acoes"><button type="button" class="btn btn-oferta" id="fav-ver-dia">Ver ofertas do dia</button>
+        <a class="btn-sec" href="cupons.html">Ver cupons</a></span></div>`;
+  $("#fav-ver-dia")?.addEventListener("click", () => { abrirFavoritos(false); limparFiltros(); document.querySelector("#feed")?.scrollIntoView({ behavior: "smooth" }); });
   $("#lista-favoritos").querySelectorAll("[data-desfav]").forEach((b) =>
     b.addEventListener("click", () => alternarFavorito(b.dataset.desfav)));
 }
@@ -1114,9 +1118,14 @@ function cuponsAtivosTodos() {
   const valido = (c) => c && (c.codigo || c.link || c.linkAtivar) && c.status !== "expirado" && c.ativo !== false
     && (!c.validade || new Date(c.validade) >= new Date());
   const chave = (c) => (c.codigo || c.link || c.linkAtivar) + "|" + (c.loja || "");
-  for (const c of cupons) if (valido(c)) mapa.set(chave(c), c);
-  for (const o of ofertas) if (valido(o.cupom)) mapa.set(chave({ ...o.cupom, loja: o.loja }), { ...o.cupom, loja: o.loja });
-  return [...mapa.values()];
+  /* Fonte unica com cupons.html: __cupons__ primeiro (ja vem na frente de
+     `cupons`), depois ofertas.json, depois cupom colado em oferta.
+     Dedupe: o primeiro vence. Ordenacao identica nas duas paginas. */
+  for (const c of cupons) if (valido(c) && !mapa.has(chave(c))) mapa.set(chave(c), c);
+  for (const o of ofertas) if (valido(o.cupom) && !mapa.has(chave({ ...o.cupom, loja: o.loja }))) mapa.set(chave({ ...o.cupom, loja: o.loja }), { ...o.cupom, loja: o.loja });
+  const valor = (c) => parseFloat(String(c.desconto || c.valor || "").replace(/[^0-9,]/g, "").replace(",", ".")) || 0;
+  return [...mapa.values()].sort((a, b) => valor(b) - valor(a)
+    || String(a.validade || "9999").localeCompare(String(b.validade || "9999")));
 }
 function cupomContextoHTML(c) {
   const minimo = c.minimo || c.compraMinima || c.valorMinimo;
@@ -1207,9 +1216,10 @@ function ligarSugestoes() {
   const fechar = () => { caixa.hidden = true; };
   const posicionar = () => {
     const r = form.getBoundingClientRect();
-    caixa.style.left = Math.max(8, r.left) + "px";
+    const largura = Math.min(Math.max(r.width, 560), innerWidth - 16);
+    caixa.style.width = largura + "px";
+    caixa.style.left = Math.min(Math.max(8, r.left), Math.max(8, innerWidth - largura - 8)) + "px";
     caixa.style.top = (r.bottom + 8) + "px";
-    caixa.style.width = Math.min(r.width, innerWidth - 16) + "px";
   };
   const mostrar = () => {
     const q = semAcento(input.value.trim());

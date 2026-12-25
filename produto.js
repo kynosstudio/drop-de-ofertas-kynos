@@ -146,19 +146,24 @@
   }
 
   function semelhantes(o, ofertas) {
-    const palavras = new Set(semAcento(o.titulo).split(/[^a-z0-9]+/).filter((p) => p.length > 3));
+    /* Semelhante de verdade: mesma categoria E palavra do tipo de produto
+       em comum (ou varias palavras fortes). Desconto/loja nao criam
+       semelhanca. Sem isso, a secao muda de nome (ver render). */
+    const genericas = new Set(["kit","com","para","sem","mais","novo","nova","original","preto","branco","cinza","azul","verde","rosa","grande","pequeno","masculino","feminino","unissex","casa","oferta"]);
+    const palavras = new Set(semAcento(o.titulo).split(/[^a-z0-9]+/).filter((p) => p.length > 3 && !genericas.has(p)));
+    const tipoProduto = semAcento(o.titulo).split(/[^a-z0-9]+/).find((p) => p.length > 3 && !genericas.has(p)) || "";
     return ofertas
       .filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem)
       .map((x) => {
-        let pontos = 0;
-        if (x.categoria === o.categoria && o.categoria !== "Outros") pontos += 60; else if (x.categoria === o.categoria) pontos += 10;
-        if (x.loja === o.loja) pontos += 12;
-        if (o.marca && x.marca && semAcento(x.marca) === semAcento(o.marca)) pontos += 18;
-        for (const p of semAcento(x.titulo).split(/[^a-z0-9]+/)) if (palavras.has(p)) pontos += 4;
-        pontos += Math.min(20, desconto(x) / 3);
-        return [pontos, x];
+        const palavrasX = new Set(semAcento(x.titulo).split(/[^a-z0-9]+/));
+        const comuns = [...palavras].filter((p) => palavrasX.has(p)).length;
+        let pontos = comuns * 15;
+        if (tipoProduto && palavrasX.has(tipoProduto)) pontos += 40;
+        if (x.categoria === o.categoria && o.categoria !== "Outros") pontos += 30;
+        if (o.marca && x.marca && semAcento(x.marca) === semAcento(o.marca)) pontos += 10;
+        return [pontos, x, comuns];
       })
-      .filter(([p, x]) => p > 20 && (o.categoria === "Outros" || x.categoria === o.categoria || p >= 55))
+      .filter(([p, x, comuns]) => p >= 70 && comuns >= 1 && (o.categoria === "Outros" ? comuns >= 3 : x.categoria === o.categoria))
       .sort((a, b) => b[0] - a[0] || desconto(b[1]) - desconto(a[1]))
       .slice(0, 8)
       .map(([, x]) => x);
@@ -351,7 +356,16 @@
     const lista = semelhantes(o, ofertas);
     if (lista.length) {
       document.querySelector("#semelhantes").hidden = false;
+      document.querySelector("#semelhantes h2").textContent = "Produtos semelhantes";
       document.querySelector("#grade-semelhantes").innerHTML = lista.map(cardSemelhante).join("");
+    } else {
+      const mais = ofertas.filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem)
+        .sort((a, b) => desconto(b) - desconto(a)).slice(0, 8);
+      if (mais.length) {
+        document.querySelector("#semelhantes").hidden = false;
+        document.querySelector("#semelhantes h2").textContent = "Mais ofertas pra você";
+        document.querySelector("#grade-semelhantes").innerHTML = mais.map(cardSemelhante).join("");
+      }
     }
   }
 
@@ -370,7 +384,7 @@
         .sort((a, b) => desconto(b) - desconto(a)).slice(0, 8);
       if (recentes.length) {
         document.querySelector("#semelhantes").hidden = false;
-        document.querySelector("#semelhantes h2").textContent = "Ofertas do dia";
+        document.querySelector("#semelhantes h2").textContent = "Mais ofertas pra você";
         document.querySelector("#grade-semelhantes").innerHTML = recentes.map(cardSemelhante).join("");
       }
       return;
