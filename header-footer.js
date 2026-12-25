@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261225-polimento75";
+  const VERSAO = "20261225-polimento76";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -19,7 +19,7 @@
      embutidos; Casas Bahia/Pontofrio/Extra via Wikimedia Commons
      (PD-textlogo, marca dos donos): File:Casas_Bahia_icon.svg,
      File:Logotipo_do_Pontofrio_(2025).svg, File:Extra_2023_st.svg */
-  /* polimento75: logos completas reais (Wikimedia Commons PD-textlogo, marca dos donos): Amazon/KaBuM/Temu/Magalu/SHEIN/Casas Bahia; Pontofrio/Extra/Terabyte/ML mantidos */
+  /* polimento76: logos completas reais (Wikimedia Commons PD-textlogo, marca dos donos): Amazon/KaBuM/Temu/Magalu/SHEIN/Casas Bahia; Pontofrio/Extra/Terabyte/ML mantidos */
   window.DROP_LOGOS_LOJAS = {"mercadolivre": "data:image/png;base64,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", "amazon": "https://commons.wikimedia.org/wiki/Special:FilePath/Amazon_logo.svg?width=320", "kabum": "https://commons.wikimedia.org/wiki/Special:FilePath/Logotipo_da_KaBuM!.svg?width=320", "pichau": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAY1BMVEX////pHSXnAAD/9fbpISn/+PjoDRjveXzwfH/pGiLoAAXoAA386On85eXyio3wfoH2s7T3u7z0oqT61NX4wsP1qKr0nqH97+/zkZTuX2PrNz3tWV71rrDuY2f5zM3wb3PqLzbcqME2AAABU0lEQVRYhe3W27aCIBAGYJhdUwMet5baQXv/p4xM3bYzGeGmC/9L1+KD4SRCrFnzlSmiOI73Jrs2cZlkywDU+BoNUKX89j8g34Mgf70AKUmdmJV8AAwBFz9ASmCVMQNISDwB0uESQEEbjaPVOC8AMA8eyS7XEQE1G6DNtv8UNMOosHIBhDgMgi6cABHpfmKsm3oaEERdDZEjEHUTiTtHIFcdcHUEMvAEhhE0jkDZz8HeEZDdKujSDRj2gX0vz+9EQlt721mI2YDENAhNssN5dBqV/UL4uw/0+32grRvZciOdtl4AMQqYAwhYf4YHQDjRXt84/bcA3Y7qH0EIEaP+fgQYBmfAUWuFDa/7oYRA1BWAMjHrSE1ivQlfASOYDos6TdO8zhY0HgCzYvYfwCxg1uzoB5gqmLP+EdisgD8gHQEBz+clMB4j0wmfb1zu4Vuz5ktyBwxYD8cAZogBAAAAAElFTkSuQmCC", "terabyte": "data:image/png;base64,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", "shopee": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAB/lBMVEXuTS0AAADvTi3uTS7vTi7uTS3uTS31VDLwUDDxTi//VVH/gIDvUC7/gED2TzX/ZjP///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZfWblAAAAgHRSTlP8AG2NUa3SES80BwJMBB0FAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPIAbgkAAADhSURBVHjajdJZgsIgDADQNDugo/c/7diMZekUlJ+yPEKgga1vmRE5D1PQDxCi4QwQgCAKAF0DBkj7NwHwFTD9W9+F2gVAkKMrXRoNSAvMzXZAocY10B4oTJsGgEX7Dnw8ogPk5e6oU+CFiTg/ZQR1SO8u1R0ygpTOOZyBnQEFoDbENXj9DKclAPGtcHdtDDDEVbSCKxCz2M7cAZ9z53z0bgFu/y83ghrheBB81LcPkOrDexAqdUsK4DW0bdnduqR+hgj7IcjO0sYWwOYFcw+QVxUXZU+zdXoDo8uyVHydsP0C18oElsMjfU0AAAAASUVORK5CYII=", "magalu": "https://commons.wikimedia.org/wiki/Special:FilePath/Magalu_-_novo_logo.png?width=320", "temu": "https://commons.wikimedia.org/wiki/Special:FilePath/Temu_logo.svg?width=320", "shein": "https://commons.wikimedia.org/wiki/Special:FilePath/Shein_Logo_2017.svg?width=320",
     "casasbahia": "https://commons.wikimedia.org/wiki/Special:FilePath/Casas_Bahia_logo_2020.svg?width=320",
     "ponto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Logotipo_do_Pontofrio_%282025%29.svg/500px-Logotipo_do_Pontofrio_%282025%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260712155023",
@@ -39,7 +39,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261225-polimento75" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261225-polimento76" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -88,7 +88,7 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261225-polimento75" alt="Drop de Ofertas" width="52" height="52"></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261225-polimento76" alt="Drop de Ofertas" width="52" height="52"></span>
       </a>
       <form class="search busca-natal" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
@@ -245,7 +245,7 @@
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261225-polimento75" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261225-polimento76" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
         <p>Preço baixo sem enrolação: garimpo diário, comparador e cupons.</p>
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
@@ -259,7 +259,7 @@
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>Preço pode mudar na loja — confira antes de fechar. Links de afiliado identificados. #publi</span><span class="rodape-versao">versão 20261225-polimento75</span><a href="${urlV("tracker.html")}">Área da equipe</a></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja — confira antes de fechar. Links de afiliado identificados. #publi</span><span class="rodape-versao">versão 20261225-polimento76</span><a href="${urlV("tracker.html")}">Área da equipe</a></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -633,7 +633,7 @@ if ("serviceWorker" in navigator) {
     recarregou = true; location.reload();
   });
   addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261225-polimento75"), { updateViaCache: "none" })
+    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261225-polimento76"), { updateViaCache: "none" })
       .then((reg) => reg.update()).catch(() => {});
   });
 }
@@ -647,7 +647,7 @@ if ("serviceWorker" in navigator) {
   document.body.appendChild(b);
   const on=()=>{const y=scrollY;b.classList.toggle("mostra",y>900);document.body.classList.toggle("rolou",y>240)};
   addEventListener("scroll",on,{passive:true});on();
-  /* polimento75: nao sobrepor Area da equipe no rodape */
+  /* polimento76: nao sobrepor Area da equipe no rodape */
   const rodape=document.querySelector("footer");
   if(rodape&&"IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>b.classList.toggle("recolhe",e.isIntersecting)),{rootMargin:"0px 0px -40px 0px"}).observe(rodape);
 })();
