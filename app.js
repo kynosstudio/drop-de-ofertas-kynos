@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento85";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento86c";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -866,7 +866,7 @@ function renderFeed() {
     estado.busca ? `Busca: “${estado.busca}”` : "",
     estado.soFavoritos ? "Meus favoritos" : "",
   ].filter(Boolean);
-  /* polimento85: titulo sempre diz a ordenacao ativa */
+  /* polimento86c: titulo sempre diz a ordenacao ativa */
   const rotuloOrdem = estado.ordenar === "menor-preco" ? "Menor preço primeiro"
     : estado.ordenar === "maior-desconto" ? "Maior desconto primeiro"
     : estado.ordenar === "maior-preco" ? "Maior preço primeiro"
@@ -1478,7 +1478,7 @@ function ligarCarrossel() {
     [...trilho.children].forEach((sl, j) => sl.classList.toggle("slide-ativo", atual === j));
   };
   const ir = (i) => { atual = (i + total) % total; pintar(); reiniciar(); };
-  const reiniciar = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !arrastando) ir(atual + 1); }, 6000); };
+  const reiniciar = () => { clearInterval(timer); timer = setInterval(() => { const h=trilho.closest(".hero-carrossel"); if (!document.hidden && !arrastando && !h?.matches(":hover,:focus-within")) ir(atual + 1); }, 6000); };
   dots.forEach((d) => d.addEventListener("click", () => ir(Number(d.dataset.dot))));
   document.querySelectorAll("[data-hero-nav]").forEach((b) => b.addEventListener("click", () => ir(atual + Number(b.dataset.heroNav))));
   trilho.addEventListener("pointerdown", (e) => {
@@ -1504,8 +1504,9 @@ function ligarCarrossel() {
   let pausaAte = 0;
   const pausar = (ms = 9000) => { clearInterval(timer); pausaAte = Date.now() + ms;
     setTimeout(() => { if (Date.now() >= pausaAte && !heroEl?.matches(":hover,:focus-within")) reiniciar(); }, ms + 50); };
-  heroEl?.addEventListener("mouseenter", () => clearInterval(timer));
-  heroEl?.addEventListener("mouseleave", reiniciar);
+  heroEl?.addEventListener("mouseenter", () => { clearInterval(timer); pintar(); });
+  heroEl?.addEventListener("mouseleave", () => { pintar(); reiniciar(); });
+  window.addEventListener("resize", pintar);
   heroEl?.addEventListener("focusin", () => clearInterval(timer));
   heroEl?.addEventListener("focusout", () => pausar(4000));
   heroEl?.addEventListener("pointerdown", () => pausar(9000), { passive: true });

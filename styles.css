@@ -4376,7 +4376,7 @@ html[data-tema="claro"] .drawer,html[data-tema="claro"] .instalar-ajuda{backgrou
   body.header-compacto .mainnav,body.rolou .mainnav{flex:0 1 32%}
 }
 
-/* ===== polimento85 etapa3: hero outdoor =====
+/* ===== polimento86 etapa3: hero outdoor =====
    Outdoor = painel escuro sólido nos DOIS temas (contraste garantido,
    nada de branco no creme), um foco por slide, Natal só detalhe. */
 .hero-carrossel{position:relative;overflow:hidden;background:#171310}
@@ -4456,7 +4456,7 @@ html[data-tema="claro"] .guirlanda-real{opacity:.6!important;mix-blend-mode:mult
   .confianca-strip{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-slides{transition:none!important}}
-/* polimento85 reforço: outdoor vence tema claro, dots centrados, logo mobile */
+/* polimento86 reforço: outdoor vence tema claro, dots centrados, logo mobile */
 html[data-tema] .hero-slide.hero-natal{background:linear-gradient(112deg,#1a1208 0%,#3a1c05 58%,#7c2d12 100%)!important}
 html[data-tema] .hero-slide.hero-servicos{background:linear-gradient(112deg,#10151c 0%,#1c2733 58%,#7c2d12 130%)!important}
 html[data-tema] .hero-slide.hero-divulgue{background:linear-gradient(112deg,#171126 0%,#2b1b4d 58%,#7c2d12 135%)!important}
@@ -4479,3 +4479,34 @@ html[data-tema="claro"] .guirlanda-real{display:block!important}
   .hero-servicos .btn-hero-sec,.hero-natal .btn-hero-sec{display:none!important}
   .hero-sub{font-size:.82rem!important}
 }
+
+/* ===== polimento86 correcao etapa3 ===== */
+/* 1 carrossel nunca vazio: conteudo sempre visivel, sem opacity 0 */
+.hero-slide .hero-txt,.hero-slide .hero-tag,.hero-slide .hero-txt h1,.hero-slide .hero-titulo,.hero-slide .hero-sub,.hero-slide .hero-acoes,.hero-slide .hero-logo,.hero-slide .hero-visual{opacity:1!important;transform:none!important;transition:none!important}
+.hero-seta,.hero-dots{opacity:1!important;visibility:visible!important;z-index:8!important}
+.hero-carrossel{min-height:300px}
+@media(max-width:760px){.hero-carrossel{min-height:240px}}
+/* 2/3 guirlanda: some no claro (sem mancha), atras do header, some ao rolar */
+html[data-tema="claro"] .guirlanda-real{display:none!important}
+.guirlanda-real{position:absolute!important;z-index:1!important;pointer-events:none!important}
+body.rolou .guirlanda-real,body.header-compacto .guirlanda-real{display:none!important}
+.topbar{position:sticky;z-index:90!important}
+/* 4 contraste gaveta notificacoes */
+.novidades-ultimas-titulo{color:#ffb81c!important}
+html[data-tema="claro"] .novidades-ultimas-titulo{color:#9a3412!important}
+html[data-tema="claro"] .drawer h2,html[data-tema="claro"] .drawer h3{color:#292524!important}
+html[data-tema="claro"] .drawer .novidades-ultimas-titulo{color:#9a3412!important}
+/* guirlanda nao coube sem cobrir logo/icones: removida desta posicao */
+body .guirlanda-real{display:none!important}
+.hero-dots{background:rgba(10,8,6,.65)!important;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px!important;display:flex!important;gap:8px}
+.hero-dots button{width:12px!important;height:12px!important;border-radius:50%!important;background:rgba(255,255,255,.55)!important;border:0!important;padding:0!important}
+.hero-dots button.ativo{width:32px!important;border-radius:999px!important;background:#f25c05!important}
+.hero-dots button::after{display:none!important}
+body.home-ml.tema-natal .guirlanda-real,body.tema-natal .guirlanda-real{display:none!important}
+body .hero-dots{flex-direction:row!important;align-items:center!important;height:auto!important;width:max-content!important}
+body .hero-dots button{flex:0 0 auto!important}
+body.home-ml .dots.hero-dots button{width:12px!important;height:12px!important;background:rgba(255,255,255,.55)!important}
+body.home-ml .dots.hero-dots button.ativo{width:32px!important;background:#f25c05!important}
+body.home-ml .hero-dots{bottom:14px!important;top:auto!important}
+@media(max-width:760px){body.home-ml .dots.hero-dots button{width:10px!important;height:10px!important}body.home-ml .dots.hero-dots button.ativo{width:26px!important}body.home-ml .hero-dots{bottom:8px!important;padding:5px 10px!important}}
+body.home-ml .dots.hero-dots button{min-width:0!important;min-height:0!important}
