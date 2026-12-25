@@ -50,13 +50,13 @@ function defaultState(){
   makeRoom("varanda",0,52,52,48),makeRoom("cozinha",52,52,30,48),makeRoom("banheiro",82,52,18,48)
  ],selRoom:null,selSlot:null,tool:"select",zoom:1,panX:0,panY:0,grid:true,tab:"todos",sort:"off",query:"",planH:6.75};
 }
-let ofertas=[],byId={},undoStack=[];
+let ofertas=[],byId={},undoStack=[],hadSaved=false;
 let S=defaultState();
 /* Migração v1 -> v2: mantém escolhas, corrige posições sobrepostas */
 try{
  const saved=JSON.parse(localStorage.getItem("monte-unity-v2")||"null");
  if(saved&&Array.isArray(saved.rooms)&&saved.rooms.length){
-  S=Object.assign(defaultState(),saved);
+  hadSaved=true;S=Object.assign(defaultState(),saved);
  }else{
   const old=JSON.parse(localStorage.getItem("monte-unity-v1")||"null");
   if(old&&Array.isArray(old.rooms)){
@@ -635,6 +635,12 @@ fetch("ofertas.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
  ofertas=(d.ofertas||d||[]).filter(ativa);
  byId={};ofertas.forEach(o=>byId[o.id]=o);
  if(!S.selRoom)S.selRoom=S.rooms[0]?.id;
- prefill();render();save(true);
+ if(hadSaved)prefill();
+ render();if(hadSaved)save(true);
 }).catch(()=>{render();toast("Não consegui carregar as ofertas agora.")});
+const guideBar=$("#guideBar");
+try{if(localStorage.getItem("monte-guia-fechado"))guideBar.style.display="none"}catch(e){}
+$("#guideClose").onclick=()=>{guideBar.style.display="none";try{localStorage.setItem("monte-guia-fechado","1")}catch(e){}};
+$("#guideEmpty").onclick=()=>{pushUndo();S.rooms.forEach(r=>r.slots.forEach(s=>s.ofertaId=null));render();save(true);guideBar.style.display="none";toast("Planta vazia. Toque num espaço pra começar.")};
+$("#guideSuggest").onclick=()=>{prefill();render();save(true);guideBar.style.display="none";toast("Sugestão pronta aplicada. Troque o que quiser.")};
 render();

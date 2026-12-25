@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Cupons — Drop de Ofertas Kynos</title>
   <meta name="description" content="Cupons ativos do Drop de Ofertas: copia o código, ativa na loja e aproveita o desconto.">
-  <link rel="icon" href="logo.jpg?v=20261224-kynos">
-  <link rel="stylesheet" href="styles.css?v=20261224-ideias1">
+  <link rel="icon" href="logo.jpg?v=20261224-leitura1">
+  <link rel="stylesheet" href="styles.css?v=20261224-leitura1">
   <style>
     body{background:#17181c}
     .pagina{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
@@ -39,20 +39,20 @@
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="index.html?v=20261224-polimento33"><img src="logo.jpg?v=20261224-kynos" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-leitura1" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
-  </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html?v=20261224-polimento33"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link ativa" href="cupons.html?v=20261224-polimento33"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link" href="guia.html?v=20261224-polimento33"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="index.html?v=20261224-polimento33#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
+  </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link ativa" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="index.html#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina">
     <h1>Cupons pra pagar menos</h1>
-    <p class="cupons-sub">Um clique copia. Cola na loja e pronto. #publi</p>
+    <p class="cupons-sub" id="cupons-sub">Código na tela: copia e cola na loja. #publi</p>
     <section class="anuncio" id="anuncio-topo" hidden></section>
     <div id="filtros-cupons" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"></div>
     <div id="lista-cupons"><p>Carregando cupons…</p></div>
-    <p><a href="index.html?v=20261224-polimento33">← Voltar pras ofertas</a> · <a href="guia.html?v=20261224-polimento33">Por orçamento</a> · <a href="sobre.html?v=20261224-polimento33">Sobre</a> · <a href="privacidade.html?v=20261224-polimento33">Privacidade</a></p>
+    <p><a href="index.html">← Voltar pras ofertas</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p>
   </main>
-  <script src="header-footer.js?v=20261224-sememoji1"></script>
-  <script src="icons.js?v=20261224-ideias1"></script>
-  <script src="supabase-config.js?v=20261224-polimento33"></script>
+  <script src="header-footer.js?v=20261224-leitura1"></script>
+  <script src="icons.js?v=20261224-leitura1"></script>
+  <script src="supabase-config.js?v=20261224-leitura1"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const LOJAS = { mercadolivre: ["Mercado Livre","ML"], amazon: ["Amazon","AM"], kabum: ["KaBuM","K!"], pichau: ["Pichau","PC"], terabyte: ["TerabyteShop","TB"], shopee: ["Shopee","SH"], magalu: ["Magalu","MG"], temu: ["Temu","TM"], shein: ["SHEIN","SN"] };
@@ -75,7 +75,16 @@
           }
         }
       } catch {}
-      const ativos = cupons.filter((c) => (c.codigo || c.link || c.linkAtivar) && c.status !== "expirado" && (!c.validade || new Date(c.validade) >= new Date()));
+      const mapaCup = new Map();
+      for (const c of cupons) {
+        if (!((c.codigo || c.link || c.linkAtivar) && c.status !== "expirado" && c.ativo !== false && (!c.validade || new Date(c.validade) >= new Date()))) continue;
+        mapaCup.set((c.codigo || c.link || c.linkAtivar) + "|" + (c.loja || ""), c);
+      }
+      const ativos = [...mapaCup.values()];
+      const badgeCup = document.querySelector("#nav-cupons-count");
+      if (badgeCup) { badgeCup.textContent = ativos.length; badgeCup.hidden = !ativos.length; }
+      const subCup = document.querySelector("#cupons-sub");
+      if (subCup) subCup.textContent = ativos.length + (ativos.length === 1 ? " cupom ativo. " : " cupons ativos. ") + "Código na tela: copia e cola na loja. #publi";
       const lojasCup = [...new Set(ativos.map(c=>c.loja).filter(Boolean))];
       document.querySelector("#filtros-cupons").innerHTML = lojasCup.length>1 ? ["",...lojasCup].map(l=>`<button type="button" class="atalho-comp" data-loja-cup="${esc(l)}">${l?esc((LOJAS[l]||[l])[0]):"Todas"}</button>`).join("") : "";
       const desenharCupons = (lojaFiltro="") => {
@@ -85,21 +94,23 @@
       document.querySelector("#lista-cupons").innerHTML = lista.length ? `<div class="cupons-grade">` + lista.map((c) => `
         <div class="cupom-linha">
           <div style="flex:1;min-width:220px">
-            <span class="codigo">${esc(c.desconto || c.codigo || "Cupom")}</span>
-            ${c.codigo && c.desconto ? `<div><strong>${esc(c.codigo)}</strong></div>` : ""}
+            <span class="codigo">${esc(c.desconto || c.valor || "Cupom")}</span>
+            ${c.codigo ? `<div class="codigo-visivel">Código: <strong>${esc(c.codigo)}</strong></div>` : ""}
             ${badgeLoja(c.loja)}
-            <p>${esc([c.desconto, c.descricao].filter(Boolean).join(" — "))}</p>
+            <p>${esc(c.descricao || "")}</p>
+            ${(c.minimo || c.compraMinima || c.valorMinimo) ? `<p>Compra mínima: ${esc(c.minimo || c.compraMinima || c.valorMinimo)}</p>` : ""}
+            ${(c.condicoes || c.condicao || c.regras || c.categoria) ? `<p>${esc(c.condicoes || c.condicao || c.regras || c.categoria)}</p>` : ""}
             ${c.validade ? `<span class="validade">Válido até ${new Date(c.validade).toLocaleDateString("pt-BR")}</span>` : ""}
           </div>
-          ${c.codigo ? `<button class="btn btn-oferta btn-copiar-cupom" data-copiar="${esc(c.codigo)}" type="button">Revelar código</button>` : ""}
+          ${c.codigo ? `<button class="btn btn-oferta btn-copiar-cupom" data-copiar="${esc(c.codigo)}" type="button">Copiar código</button>` : ""}
           ${(c.linkAtivar || c.link) ? `<a class="btn-sec" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja</a>` : ""}
         </div>`).join("") + `</div>`
         : `<div class="vazio vazio-cupons"><span class="vazio-icone">${icon("ticket")}</span><strong>Sem cupom ativo agora</strong>
             <span>Mas tem oferta boa rolando — e cupom novo cai primeiro no canal.</span>
-            <span class="vazio-acoes"><a class="btn btn-oferta" href="index.html?v=20261224-polimento33">Ver ofertas do dia</a>
+            <span class="vazio-acoes"><a class="btn btn-oferta" href="index.html">Ver ofertas do dia</a>
             <a class="btn-sec" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener">Entrar no canal</a></span></div>`;
       document.querySelectorAll("[data-copiar]").forEach((b) => b.onclick = async () => {
-        b.textContent = b.dataset.copiar; try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = b.dataset.copiar + " · copiado"; } catch {}
+        try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = "Código copiado"; } catch { b.textContent = b.dataset.copiar; }
       });
       };
       desenharCupons();

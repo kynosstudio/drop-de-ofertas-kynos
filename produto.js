@@ -56,6 +56,7 @@
       link: o.link || "#",
       obs: o.obs || "",
       marca: o.marca || (o.atributos && o.atributos.marca) || "",
+      vendedor: o.vendedor || o.seller || (o.atributos && (o.atributos.vendedor || o.atributos.seller)) || "",
       atributos: o.atributos || {},
       tags: o.tags || [],
       freteGratis: !!(o.freteGratis ?? o.frete_gratis),
@@ -248,6 +249,7 @@
           ${d ? `<span class="off-produto">${d}% OFF</span>` : ""}
         </div>
         ${d && o.precoAntigo ? `<div class="economia">Você economiza ${moeda(o.precoAntigo - o.preco)}</div>` : ""}
+        ${o.vendedor ? `<p class="detalhe-linha"><span>Vendedor: <strong>${esc(o.vendedor)}</strong></span></p>` : ""}
         ${o.parcelas ? `<p class="detalhe-linha">${icon("wallet")} <span>${esc(o.parcelas)}</span></p>` : ""}
         ${o.freteGratis ? `<p class="detalhe-linha">${icon("truck")} <strong>Frete grátis</strong></p>` : ""}
         ${o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span id="validade-texto">${esc(textoValidade(o))}</span></p>` : ""}
@@ -266,7 +268,7 @@
           <button class="acao-produto" id="btn-compartilhar" type="button">${icon("copy")} <span>Compartilhar</span></button>
           <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(o.titulo.split(/\s+/).slice(0, 4).join(" "))}">${icon("scale")} <span>Comparar</span></a>
         </div>
-        <p class="aviso-loja">Preço conferido no garimpo e pode mudar na loja. A compra é feita na loja oficial. #publi</p>
+        <p class="aviso-loja">Preço conferido no garimpo e pode mudar na loja. A compra é feita no anúncio da loja. Confira vendedor, frete e prazo lá. #publi</p>
 
         ${outras.length ? `<div class="outras-lojas"><h2>Mesmo produto em outra loja</h2>
           ${outras.map((x) => `<div class="outra-loja">${badgeLoja(x)}<strong>${x.preco !== null ? moeda(x.preco) : "ver na loja"}</strong><a href="${esc(x.link)}" target="_blank" rel="noopener sponsored">Ir pra loja</a></div>`).join("")}

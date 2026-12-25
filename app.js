@@ -11,9 +11,9 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento31";
-const urlV = window.dropUrl || ((href) => href + (href.includes("?") ? "&" : "?") + "v=" + VERSAO);
-/* Feed limpo: card abre a pagina do produto; loja oficial so la dentro */
+const VERSAO = window.DROP_VERSAO || "20261224-leitura1";
+const urlV = window.dropUrl || ((href) => href);
+/* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
 
 const LOJAS_PADRAO = {
@@ -699,7 +699,7 @@ function renderFeed() {
   html += secaoRelacionada(new Set([...jaDestaque, ...ate50].map((o) => o.id)));
   html += `<section class="secao"><div class="secao-head"><h2>Categorias</h2></div>
     <div class="cat-tiles">${tilesCategorias()}</div></section>`;
-  const cuponsAtivos = cupons.filter((c) => c.status !== "expirado");
+  const cuponsAtivos = cuponsAtivosTodos();
   if (cuponsAtivos.length) {
     html += `<section class="secao"><div class="secao-head"><h2>${icon("ticket")} Cupons ativos</h2></div>
       <div class="cupons">${cuponsAtivos.map((c) => `<div class="cupom-box">
@@ -708,13 +708,12 @@ function renderFeed() {
         ${(c.linkAtivar || c.link) ? `<a href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar cupom ›</a>` : ""}
       </div>`).join("")}</div></section>`;
   }
-  /* toda oferta valida aparece na sua categoria, mesmo se ja esta
-     num bloco de destaque la em cima */
+  /* categoria nao repete o que ja esta nos destaques acima */
   const catsPresentes = [...new Set(validas.map((o) => o.categoria))];
   const cats = [...CATEGORIAS_BASE.filter((c) => catsPresentes.includes(c)),
     ...catsPresentes.filter((c) => !CATEGORIAS_BASE.includes(c)).sort((a, b) => a.localeCompare(b, "pt-BR"))];
   for (const cat of cats) {
-    const daCat = ordenarLista(validas.filter((o) => o.categoria === cat));
+    const daCat = ordenarLista(validas.filter((o) => o.categoria === cat && !jaDestaque.has(o.id) && !ate50.some((x) => x.id === o.id)));
     if (!daCat.length) continue;
     html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)}</h2>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
@@ -741,9 +740,8 @@ function renderFeed() {
 function tilesCategorias() {
   const extras = [...new Set(ofertas.map((o) => o.categoria))].filter((c) => c && !CATEGORIAS_BASE.includes(c));
   const com = [...CATEGORIAS_BASE, ...extras].map((c) => [c, ofertas.filter((o) => o.categoria === c && ofertaAtiva(o)).length]);
-  const cheias = com.filter(([, n]) => n > 0), vazias = com.filter(([, n]) => !n);
-  return [...cheias, ...vazias].map(([c, n]) =>
-    `<button class="cat-tile${n ? "" : " vazia"}" data-cat-tile="${esc(c)}" type="button" ${n ? "" : 'aria-label="' + esc(c) + ' (em breve)"'}><span>${icon(ICONE_CATEGORIA[c] || "bag")}</span>${esc(c)}<small>${n ? n + (n === 1 ? " oferta" : " ofertas") : "em breve"}</small></button>`).join("");
+  return com.filter(([, n]) => n > 0).map(([c, n]) =>
+    `<button class="cat-tile" data-cat-tile="${esc(c)}" type="button"><span>${icon(ICONE_CATEGORIA[c] || "bag")}</span>${esc(c)}<small>${n + (n === 1 ? " oferta" : " ofertas")}</small></button>`).join("");
 }
 function ligarTiles(raiz) {
   raiz.querySelectorAll("[data-cat-tile]").forEach((b) => b.addEventListener("click", () => {
@@ -859,7 +857,6 @@ function renderChips() {
     b.addEventListener("click", () => { chips[Number(b.dataset.chip)].limpar(); render(); }));
 
   const params = new URLSearchParams();
-  params.set("v", VERSAO);
   if (estado.busca) params.set("q", estado.busca);
   if (estado.categorias.size) params.set("cat", [...estado.categorias].join(","));
   if (estado.lojas.size) params.set("loja", [...estado.lojas].join(","));

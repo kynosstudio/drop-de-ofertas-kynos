@@ -2178,3 +2178,19 @@ html[data-tema="claro"] .preco-antigo,html[data-tema="claro"] .bloco-antigo,html
 html[data-tema="claro"] .catnav button,html[data-tema="claro"] .mainnav-link{background:#fff;color:#33302a;border-color:#ddd6c9}
 html[data-tema="claro"] .loja-badge{background:#f1ede3;color:#4a463d;border-color:#ddd6c9}
 html[data-tema="claro"] .cupom-banner-in{background:#fff7ed;color:#7c2d12;border:1px solid #fdba74}
+
+/* Leitura 24/12: contraste nos dois temas, sem placeholder visivel */
+.anuncio-reservado{display:none!important}
+html[data-tema="claro"] .pagina h1,html[data-tema="claro"] .pagina h2,html[data-tema="claro"] .cupons-sub{color:#1c1917}
+html[data-tema="escuro"] .pagina h1,html[data-tema="escuro"] .pagina h2,html[data-tema="escuro"] .cupons-sub{color:#f5f1e8}
+html[data-tema="claro"] .circulo-loja{color:#292524}
+html[data-tema="escuro"] .circulo-loja{color:#f5f1e8}
+.circulo-loja>span:last-child{font-weight:700}
+html[data-tema="claro"] .busca-comp input,html[data-tema="claro"] .busca-comp select{background:#fff;color:#1c1917;border-color:#d6d3d1}
+html[data-tema="escuro"] .busca-comp input,html[data-tema="escuro"] .busca-comp select{background:#1f2126;color:#f5f1e8;border-color:#3a3d46}
+.busca-comp input::placeholder{color:#78716c;opacity:1}
+html[data-tema="escuro"] .busca-comp input::placeholder{color:#a8a29e}
+.codigo-visivel{background:#fff7ed;border:1px dashed #ea580c;color:#9a3412;border-radius:6px;padding:7px 9px;font-size:.95rem}
+html[data-tema="escuro"] .codigo-visivel{background:#2a1c0d;color:#fdba74}
+html[data-tema="claro"] .cupom-linha{color:#1c1917}
+html[data-tema="claro"] .cupom-linha p{color:#44403c}
