@@ -3691,7 +3691,7 @@ html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
 #resultado,#buscar-lojas,#melhores{scroll-margin-top:170px}
 @media(max-width:640px){.comp-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.comp-foto{height:140px}.comp-preco-linha .preco{font-size:1.25rem}.comp-card{padding:9px}}
 
-/* polimento73: Comparar refeito mobile primeiro, padrao Buscape/KaBuM.
+/* polimento74: Comparar refeito mobile primeiro, padrao Buscape/KaBuM.
    Card largura util inteira no celular, foto grande, preco grande,
    botao numa linha so, nada de metade vazia nem textao interno. */
 .pagina{max-width:1180px;padding:18px 14px 48px}
@@ -3719,7 +3719,7 @@ html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
   .busca-comp input{min-width:0}
 }
 
-/* polimento73 whatsapp glifo certo, título comparar, botão uma linha, selo menor preço */
+/* polimento74 whatsapp glifo certo, título comparar, botão uma linha, selo menor preço */
 html{scroll-padding-top:190px}
 .pagina h1,#resultado h2{scroll-margin-top:190px}
 @media(max-width:760px){html{scroll-padding-top:170px}.pagina h1,#resultado h2{scroll-margin-top:170px}}
@@ -3731,7 +3731,7 @@ html{scroll-padding-top:190px}
 
 .comp-btn{white-space:nowrap}
 
-/* polimento73: correcao Comparar (re-revisao Andy/Cristian)
+/* polimento74: correcao Comparar (re-revisao Andy/Cristian)
    titulo inteiro sob header, secao acompanha ordenacao, titulo do
    card legivel sem cortar palavra, um voltar so, desktop largo
    aproveitado sem esticar card esparso. */
@@ -3760,7 +3760,7 @@ html{scroll-padding-top:220px}
   .comp-titulo{min-height:0}
 }
 
-/* polimento73 etapa1: logos reais das lojas + mini-vitrine por loja.
+/* polimento74 etapa1: logos reais das lojas + mini-vitrine por loja.
    Selo neutro (fora pilula amarela), logo grande contain sem corte nem
    distorcao, nome legivel nos dois temas, acento na cor da loja. */
 .loja-badge{display:inline-flex!important;align-items:center;gap:8px;width:max-content;max-width:100%;min-height:34px;padding:3px 12px 3px 4px!important;border-radius:10px!important;background:#fff!important;color:#292524!important;border:1px solid #e7e0d2!important;border-left:4px solid #d6d3d1!important;box-shadow:0 1px 4px rgba(0,0,0,.08)!important;font-size:.8rem!important;font-weight:850;letter-spacing:0;line-height:1.2}
@@ -3814,7 +3814,7 @@ html[data-tema="escuro"] .loja-card-acao{color:#ffb81c}
   .loja-vitrine-logo{width:52px;height:38px}
   .loja-vitrine-txt strong{font-size:.92rem}
 }
-/* polimento73 largura Comparar: causa da coluna metade era o <style>
+/* polimento74 largura Comparar: causa da coluna metade era o <style>
    inline da pagina (.pagina max-width:1100px depois do link do CSS)
    vencendo o .pagina-comp externo. Especificidade maior + largura
    larga de verdade, grade preenchendo sem faixa morta. */
@@ -3834,7 +3834,7 @@ main.pagina.pagina-comp{width:min(1600px,calc(100vw - 48px));max-width:min(1600p
   .pagina-comp .lojas-cards-busca{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* polimento73 etapa1 Buscape: input do Comparar igual ao do header,
+/* polimento74 etapa1 Buscape: input do Comparar igual ao do header,
    logos inteiras sem corte circular */
 .pagina-comp .busca-comp{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
 .pagina-comp .busca-comp-search{flex:1;min-width:min(520px,100%)}
@@ -3848,7 +3848,7 @@ main.pagina.pagina-comp{width:min(1600px,calc(100vw - 48px));max-width:min(1600p
 .loja-badge.loja-mercadolivre .loja-logo img{object-fit:contain!important;border-radius:0!important}
 @media(max-width:760px){.loja-vitrine-logo{width:68px;height:44px}.pagina-comp .busca-comp select{padding:12px 16px}}
 
-/* polimento73: mini-vitrine cor de identidade cheia da loja, nao bordinha */
+/* polimento74: mini-vitrine cor de identidade cheia da loja, nao bordinha */
 .loja-vitrine{border:0;color:#fff}
 .loja-vitrine .loja-vitrine-logo{background:#fff}
 .loja-vitrine.loja-mercadolivre{background:#ffe600;color:#2d3277}
@@ -3866,3 +3866,19 @@ main.pagina.pagina-comp{width:min(1600px,calc(100vw - 48px));max-width:min(1600p
 .loja-card-busca{border-left-width:0}
 .btn-topo{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 .btn-topo.recolhe{opacity:0!important;pointer-events:none!important}
+
+/* polimento74: card da loja mini-vitrine identidade cheia, estado curto */
+.loja-card-busca{color:#fff!important;border:0}
+.loja-card-busca .loja-vitrine-logo{background:#fff}
+.loja-card-busca .loja-card-acao{color:inherit;opacity:.92}
+.loja-card-busca.loja-mercadolivre{background:#ffe600;color:#2d3277!important}
+.loja-card-busca.loja-amazon{background:#131921}
+.loja-card-busca.loja-kabum{background:#003399}
+.loja-card-busca.loja-pichau{background:#111}
+.loja-card-busca.loja-terabyte{background:#1a1a1a}
+.loja-card-busca.loja-magalu{background:#0086ff}
+.loja-card-busca.loja-temu{background:#fb7701}
+.loja-card-busca.loja-shein{background:#000}
+.loja-card-busca.loja-casasbahia{background:#0032c5}
+.loja-card-busca.loja-ponto{background:#ff6a00}
+.loja-card-busca.loja-extra{background:#e30613}
