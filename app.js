@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento82";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento83";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -866,8 +866,13 @@ function renderFeed() {
     estado.busca ? `Busca: “${estado.busca}”` : "",
     estado.soFavoritos ? "Meus favoritos" : "",
   ].filter(Boolean);
-  const ondeEstou = partesOnde.length ? partesOnde.join(" · ")
-    : estado.categorias.size ? "" : estado.modoBusca ? "Todas as ofertas" : "Ofertas filtradas";
+  /* polimento83: titulo sempre diz a ordenacao ativa */
+  const rotuloOrdem = estado.ordenar === "menor-preco" ? "Menor preço primeiro"
+    : estado.ordenar === "maior-desconto" ? "Maior desconto primeiro"
+    : estado.ordenar === "maior-preco" ? "Maior preço primeiro"
+    : estado.ordenar === "recentes" ? "Mais recentes primeiro" : "";
+  const ondeEstou = partesOnde.length ? partesOnde.join(" · ") + (rotuloOrdem ? " · " + rotuloOrdem : "")
+    : estado.categorias.size ? rotuloOrdem : estado.modoBusca ? (rotuloOrdem || "Todas as ofertas") : "Ofertas filtradas";
   /* titulo acompanha o filtro: loja filtrada entra no nome da aba */
   document.title = estado.busca ? `“${estado.busca}”${nomesLojas.length ? " na " + nomesLojas.join(" + ") : ""} — Drop de Ofertas Kynos`
     : estado.categorias.size && nomesLojas.length ? `${[...estado.categorias].join(" + ")} na ${nomesLojas.join(" + ")} — Drop de Ofertas Kynos`
@@ -916,7 +921,7 @@ function renderFeed() {
     const tituloCat = estado.categorias.size === 1 && !estado.busca
       ? `<div class="categoria-cabeca"><h2>${esc([...estado.categorias][0])}</h2><span>${lista.length} ${lista.length === 1 ? "oferta" : "ofertas"}</span></div>` : "";
     feed.innerHTML = lista.length
-      ? tituloCat + `${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>(relevanciaBusca(b)-relevanciaBusca(a))||(pontuacaoBusca(b)-pontuacaoBusca(a))).map(cardHTML).join("")}</div>`
+      ? tituloCat + `${rotuloOrdem ? `<div class="secao-head titulo-ordenacao"><h2>${rotuloOrdem}</h2></div>` : ""}${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>(relevanciaBusca(b)-relevanciaBusca(a))||(pontuacaoBusca(b)-pontuacaoBusca(a))).map(cardHTML).join("")}</div>`
       : `<div class="vazio" role="status"><strong>Não achei ${estado.busca ? `“${esc(estado.busca)}”` : "oferta"} com esses filtros</strong>
         ${culpado ? `<span class="vazio-culpado">Quem zerou foi ${esc(culpado.rotulo)} — sem esse filtro aparecem ${culpado.n} ${culpado.n === 1 ? "oferta" : "ofertas"}.</span>`
           : ativos.length ? `<span class="vazio-culpado">A combinação de ${esc(ativos.join(" + "))} zerou a lista.</span>` : ""}
@@ -1291,18 +1296,18 @@ function limparFiltros(opcoes = {}) {
 function coracoesAoFavoritar(origem) {
   if (!origem || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const r = origem.getBoundingClientRect();
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 10; i++) {
     const c = document.createElement("span");
     c.className = "coracao-voa"; c.setAttribute("aria-hidden", "true");
     c.innerHTML = icon("heart-fill");
     c.style.left = (r.left + r.width / 2) + "px";
     c.style.top = (r.top + r.height / 2) + "px";
-    c.style.setProperty("--dx", (Math.random() * 90 - 45) + "px");
-    c.style.setProperty("--dy", (-46 - Math.random() * 54) + "px");
+    c.style.setProperty("--dx", (Math.random() * 130 - 65) + "px");
+    c.style.setProperty("--dy", (-70 - Math.random() * 70) + "px");
     c.style.setProperty("--giro", (Math.random() * 50 - 25) + "deg");
-    c.style.animationDelay = (i * 45) + "ms";
+    c.style.animationDelay = (i * 55) + "ms"; c.style.width = c.style.height = (20 + Math.random() * 14) + "px";
     document.body.appendChild(c);
-    setTimeout(() => c.remove(), 1150);
+    setTimeout(() => c.remove(), 1600);
   }
 }
 function alternarFavorito(id, origem) {

@@ -4210,3 +4210,62 @@ body,.topbar,.mainnav,footer,.card,.comp-card,.drawer,.sidebar,.loja-vitrine,.lo
   .drawer{animation:none!important}
   body,.topbar,.mainnav,footer,.card,.comp-card,.drawer,.sidebar{transition:none!important}
 }
+
+/* ===== polimento83: correcao final etapa1+2 (analise desktop 82) ===== */
+/* 1) Gavetas espelho DE VERDADE: painel translucido com blur no
+   proprio painel (alfa baixo o bastante pra ver o fundo borrado
+   atraves), texto legivel por cima, sem faixa opaca no topo. */
+.drawer-bg,.instalar-fundo{background:rgba(8,8,12,.30)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.drawer,.instalar-ajuda{backdrop-filter:blur(26px) saturate(1.65)!important;-webkit-backdrop-filter:blur(26px) saturate(1.65)!important;
+  box-shadow:-18px 0 50px rgba(0,0,0,.35),inset 1px 0 0 rgba(255,255,255,.18)!important}
+html[data-tema="escuro"] .drawer,html[data-tema="escuro"] .instalar-ajuda{background:rgba(22,24,30,.52)!important;color:#f5f1e8!important;border-left:1px solid rgba(255,255,255,.18)}
+html[data-tema="claro"] .drawer,html[data-tema="claro"] .instalar-ajuda{background:rgba(255,252,245,.56)!important;color:#292524!important;border-left:1px solid rgba(255,255,255,.55)}
+/* faixa branca retangular no topo (claro): cabecalho da gaveta
+   transparente, sem fundo proprio destoando do painel */
+.drawer-head,.redes-painel .drawer-head,.novidades-painel .drawer-head{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-tema="escuro"] .drawer-head{border-bottom:1px solid rgba(255,255,255,.16)!important}
+html[data-tema="claro"] .drawer-head{border-bottom:1px solid rgba(41,37,36,.14)!important}
+/* itens dentro da gaveta translucidos: o espelho aparece atraves */
+html[data-tema="escuro"] .drawer .rede-item,html[data-tema="escuro"] .drawer .fav-item,
+html[data-tema="escuro"] .drawer .novidade-item,html[data-tema="escuro"] .drawer .vazio{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.16)!important}
+html[data-tema="claro"] .drawer .rede-item,html[data-tema="claro"] .drawer .fav-item,
+html[data-tema="claro"] .drawer .novidade-item,html[data-tema="claro"] .drawer .vazio{background:rgba(255,255,255,.42)!important;border-color:rgba(41,37,36,.12)!important}
+html[data-tema="escuro"] .drawer .btn-sec{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.22)!important;color:#ffb81c!important}
+html[data-tema="claro"] .drawer .btn-sec{background:rgba(255,255,255,.5)!important;border:1px solid rgba(154,52,18,.3)!important;color:#9a3412!important}
+@media(max-width:900px){
+  .home-ml .sidebar{backdrop-filter:blur(26px) saturate(1.65)!important;-webkit-backdrop-filter:blur(26px) saturate(1.65)!important}
+  html[data-tema="escuro"] .home-ml .sidebar{background:rgba(22,24,30,.55)!important}
+  html[data-tema="claro"] .home-ml .sidebar{background:rgba(255,252,245,.6)!important}
+  .sidebar .side-head{background:transparent!important}
+}
+/* entrada deslizando com fade perceptivel e rapida */
+.drawer{animation:gavetaEntra83 .42s cubic-bezier(.22,.9,.28,1) both!important}
+@keyframes gavetaEntra83{from{transform:translateX(88px);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+
+/* 2) Header rolado enxuto MAS completo: navegacao principal nunca
+   some (regra antiga body.rolou escondia a mainnav inteira);
+   categorias somem, nav fica numa linha so, sem faixa alta. */
+body.rolou .mainnav,body.header-compacto .mainnav{display:block!important}
+body.rolou .catnav,body.header-compacto .catnav{display:none!important}
+body.rolou .mainnav-in,body.header-compacto .mainnav-in{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;padding-top:1px!important;padding-bottom:1px!important}
+body.rolou .mainnav-in::-webkit-scrollbar,body.header-compacto .mainnav-in::-webkit-scrollbar{display:none}
+body.rolou .mainnav-link,body.header-compacto .mainnav-link{flex:none!important;white-space:nowrap;padding:3px 10px!important;font-size:.86rem!important;min-height:30px}
+body.rolou .topbar-in,body.header-compacto .topbar-in{padding-top:3px!important;padding-bottom:3px!important}
+body.rolou .brand-logo-wrap img,body.rolou .brand img,body.header-compacto .brand-logo-wrap img,body.header-compacto .brand img{width:34px!important;height:34px!important}
+
+/* 4) Animacoes confirmadas: coracaozinhos grandes e visiveis,
+   tema com transicao suave perceptivel (rapida, sem atrasar) */
+.coracao-voa{width:26px;height:26px;margin:-13px 0 0 -13px;z-index:500;color:#e11d48;
+  filter:drop-shadow(0 2px 6px rgba(225,29,72,.55));animation:coracaoVoa83 1.3s cubic-bezier(.22,.9,.28,1) both}
+@keyframes coracaoVoa83{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:0}
+  14%{opacity:1;transform:translate(calc(var(--dx,0)*.25),calc(var(--dy,-90px)*.25)) scale(1.1) rotate(calc(var(--giro,0)*.4))}
+  70%{opacity:1}100%{transform:translate(var(--dx,0),var(--dy,-90px)) scale(1.25) rotate(var(--giro,0));opacity:0}}
+html{transition:background-color .5s ease}
+body,.topbar,.mainnav,footer,.card,.comp-card,.drawer,.sidebar,.loja-vitrine,.loja-aguardando,.rede-item,.catnav{
+  transition:background-color .5s ease,color .5s ease,border-color .5s ease}
+.titulo-ordenacao{margin:6px 0 10px}
+.titulo-ordenacao h2{margin:0}
+@media(prefers-reduced-motion:reduce){
+  .drawer,.coracao-voa{animation:none!important}
+  html,body,.topbar,.mainnav,footer,.card,.comp-card,.drawer,.sidebar{transition:none!important}
+}
