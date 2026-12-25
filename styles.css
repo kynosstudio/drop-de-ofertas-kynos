@@ -3982,9 +3982,9 @@ html[data-tema] .loja-aguardando.loja-extra{background:#e30613;color:#fff}
 html[data-tema] .loja-aguardando.loja-mercadolivre .loja-vitrine-logo{background:#ffe600}
 @media(max-width:700px){.loja-aguardando .loja-vitrine-logo{width:46px;height:32px}.loja-aguardando-txt strong{font-size:.82rem}.loja-aguardando-txt small{font-size:.7rem}}
 
-/* polimento79 etapa1 Comparar: uma busca so, sem textao tecnico,
+/* polimento80 etapa1 Comparar: uma busca so, sem textao tecnico,
    card unico largo, logos legiveis, primeiro produto na 1a tela */
-body.pagina-comparar .topbar .search{display:none!important}
+/* polimento80: busca unica no header tambem no Comparar, sem input na pagina */
 .pagina-comp{padding-top:10px!important}
 .pagina-comp h1{font-size:clamp(1.35rem,4vw,2rem);margin:2px 0 8px}
 .pagina-comp .busca-comp{margin:6px 0 4px}
