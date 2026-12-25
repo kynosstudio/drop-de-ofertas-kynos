@@ -776,7 +776,7 @@ $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.style
 function render(){renderTools();renderPlan();renderTree();renderCatalog();renderSteps();renderRoomChips()}
 
 fetch("ofertas.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
- ofertas=(d.ofertas||d||[]).filter(ativa);
+ ofertas=(d.ofertas||d||[]).filter(ativa).filter(o=>String(o.loja||"").toLowerCase()!=="shopee");
  byId={};ofertas.forEach(o=>byId[o.id]=o);
  if(!S.selRoom||!S.selSlot){ /* abre num espaco que TEM oferta (nunca Sofa 0) */
    outer: for(const r of S.rooms) for(const sl of r.slots)

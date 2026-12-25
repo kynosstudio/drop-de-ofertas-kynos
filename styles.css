@@ -3547,3 +3547,6 @@ html[data-tema="claro"] .hero-slide{background:linear-gradient(115deg,#fff7ed 55
 .hero-visual-icones .icon{width:76px;height:76px;color:var(--laranja,#f97316)}
 .hero-acoes{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.hero-in{grid-template-columns:1fr auto;min-height:190px;gap:12px}.hero-visual .hero-logo{width:92px!important;height:92px!important}.hero-visual-icones .icon{width:44px;height:44px}.hero-txt h1,.hero-titulo{font-size:1.55rem!important}}
+
+/* polimento61 Shopee inativa cinza nao clicavel */
+.loja-inativa{opacity:.45;filter:grayscale(1);cursor:not-allowed;pointer-events:none}

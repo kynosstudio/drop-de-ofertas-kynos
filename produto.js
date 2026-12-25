@@ -162,7 +162,7 @@
         }
       }
     } catch { /* segue com o ofertas.json */ }
-    return ofertas;
+    return ofertas.filter((o) => o.loja !== "shopee"); /* Shopee desativada, reversivel */
   }
 
   function nomeAtributo(k) {

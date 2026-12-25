@@ -150,7 +150,7 @@ window.DROP_MENSAGENS_PADRAO = [
   { id: "site", titulo: "Divulgar o site", imagem: ["DROP DE OFERTAS KYNOS", "Promoções reais todo dia", "Preço conferido, sem pegadinha"],
     texto: "*Você já conhece o site do Drop de Ofertas Kynos?*\n\nTodas as ofertas do canal num lugar só: busca (aceita o número da oferta), Monte sua casa, comparador e cupons testados.\n\nEntra aí: https://ofertas.kynoslabs.com.br/\n\n#publi" },
   { id: "comparar", titulo: "Ferramenta comparar preços", imagem: ["COMPARAR PREÇOS", "Qual loja tá mais barata?", "Drop de Ofertas Kynos"],
-    texto: "*Antes de comprar, compara!*\n\nNo site do Drop você busca o produto e vê o preço conferido em cada loja — Mercado Livre, Shopee, Amazon e mais.\n\nComparar agora: https://ofertas.kynoslabs.com.br/comparar.html\n\n#publi" },
+    texto: "*Antes de comprar, compara!*\n\nNo site do Drop você busca o produto e vê o preço conferido em cada loja — Mercado Livre, Amazon e mais.\n\nComparar agora: https://ofertas.kynoslabs.com.br/comparar.html\n\n#publi" },
   { id: "orcamento", titulo: "Por orçamento", imagem: ["POR ORÇAMENTO", "Tem até quanto pra gastar?", "Drop de Ofertas Kynos"],
     texto: "*Tem um valor em mente?*\n\nNo Drop você escolhe a faixa — até R$ 50, R$ 100, R$ 300... — e vê só o que cabe no bolso, com preço conferido.\n\nVer por orçamento: https://ofertas.kynoslabs.com.br/guia.html\n\n#publi" },
   { id: "monte", titulo: "Monte sua casa", imagem: ["MONTE SUA CASA", "Cômodo por cômodo, pagando menos", "Drop de Ofertas Kynos"],
