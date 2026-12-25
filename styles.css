@@ -3505,3 +3505,23 @@ html[data-tema="escuro"] .faixa-rapida .circulo-off{color:#4ade80}
   .home-ml .card-img{height:142px!important}
   .cupom-banner-in a.cupom-ver-todos{margin-left:0!important}
 }
+
+/* polimento58: header profissional do Cristian — logo redonda sem texto, icones, redes em barra lateral */
+.wrap,.home-ml .wrap{max-width:1280px}
+.brand{margin-left:0!important}
+.brand-logo-wrap img{border-radius:50%!important;width:44px!important;height:44px!important;object-fit:cover}
+.topbar .brand-txt{display:none}
+.top-actions{gap:6px}
+.top-btn{min-height:40px}
+.btn-redes{display:inline-flex;align-items:center;gap:5px;padding:0 10px}
+.btn-redes .icon{width:17px;height:17px}
+.btn-baixar-app{width:42px;min-width:42px;padding:0!important;justify-content:center}
+.btn-baixar-app svg{width:19px;height:19px}
+html[data-tema="claro"] .guirlanda{display:none!important}
+.redes-lista{display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+.rede-item{display:flex;align-items:center;gap:14px;padding:13px 14px;border:1px solid var(--borda,#333);border-radius:14px;color:inherit;text-decoration:none}
+.rede-item:hover{border-color:var(--laranja,#f97316)}
+.rede-item .icon{width:24px;height:24px;flex:none}
+.rede-item strong{display:block;font-size:16px}
+.rede-item small{display:block;opacity:.75;font-size:13px}
+@media(max-width:760px){.brand-logo-wrap img{width:40px!important;height:40px!important}.btn-redes{gap:3px;padding:0 7px}.btn-redes .icon{width:15px;height:15px}}
