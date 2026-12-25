@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento42";
+const VERSAO = window.DROP_VERSAO || "20261224-polimento43";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -35,7 +35,7 @@ let CATEGORIAS_BASE = [...(window.DROP_CATEGORIAS_BASE || ["Monitores", "Perifé
 function inferirCategoria(titulo, atual) {
   return window.dropClassificarCategoria ? window.dropClassificarCategoria(titulo, atual) : (atual || "Outros");
 }
-/* P0 polimento42: nao redeclarar ICONE_CATEGORIA (ja existe em icons.js;
+/* P0 polimento43: nao redeclarar ICONE_CATEGORIA (ja existe em icons.js;
    a redeclaracao era SyntaxError e matava a home inteira) */
 const ICONE_CATEGORIA_HOME = { "Monitores": "monitor", "Periféricos": "keyboard", "Áudio": "headphones", "PC Gamer": "bolt", "Informática": "monitor", "Celulares": "phone", "Games": "gamepad", "Casa Tech": "sparkles", "Casa": "sofa", "Ferramentas": "tag", "Roupas": "shirt", "Beleza": "sparkles", "Esporte": "dumbbell", "Mobilidade": "bike", "Brinquedos": "blocks", "Outros": "bag" };
 
@@ -808,11 +808,13 @@ function renderFeed() {
   const catsPresentes = [...new Set(validas.map((o) => o.categoria))];
   const cats = [...CATEGORIAS_BASE.filter((c) => catsPresentes.includes(c)),
     ...catsPresentes.filter((c) => !CATEGORIAS_BASE.includes(c)).sort((a, b) => a.localeCompare(b, "pt-BR"))];
+  const jaMostradas = new Set([...jaDestaque, ...ate50.map((o) => o.id)]);
   for (const cat of cats) {
-    const daCat = ordenarLista(validas.filter((o) => o.categoria === cat));
+    const totalCat = validas.filter((o) => o.categoria === cat).length;
+    const daCat = ordenarLista(validas.filter((o) => o.categoria === cat && !jaMostradas.has(o.id)));
     if (!daCat.length) continue;
-    html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)} <span class="secao-qtd">${daCat.length}</span></h2>
-      <span class="secao-sub">mostrando ${daCat.length} de ${daCat.length}${daCat.length > 4 ? " · arrasta pra ver mais" : ""}</span>
+    html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)} <span class="secao-qtd">${totalCat}</span></h2>
+      <span class="secao-sub">mostrando ${daCat.length} de ${totalCat}${daCat.length > 4 ? " · arrasta pra ver mais" : ""}</span>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
       <div class="fileira${daCat.length <= 2 ? " poucos poucos-" + daCat.length : ""}">${daCat.map(cardHTML).join("")}</div></section>`;
   }
@@ -997,7 +999,7 @@ function limparFiltros(manterBusca) {
   estado.freteGratis = estado.comCupom = estado.soFavoritos = estado.soPendentes = false;
   estado.ordenar = "relevancia"; const selOrd = $("#ordenar"); if (selOrd) selOrd.value = "relevancia";
   estado.periodoHoras = null; estado.mostrarInvalidas = false; estado.modoBusca = false;
-  render();
+  render(); window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 /* ---------- favoritos ---------- */
@@ -1382,7 +1384,7 @@ function renderEmAlta() {
     if (tipo === "cupom") estado.comCupom = !estado.comCupom;
     estado.modoBusca = filtrando() || estado.ordenar !== "relevancia";
     const sel = $("#ordenar"); if (sel) sel.value = estado.ordenar;
-    render(); /* sem irProsResultados: clique nao joga a rolagem pra longe */
+    render(); if (!filtrando() && estado.ordenar === "relevancia") window.scrollTo({ top: 0, behavior: "auto" });
   }));
   el.hidden = false;
 }
@@ -1496,4 +1498,4 @@ async function init() {
   renderCupomBanner();
   if (location.hash === "#favoritos") abrirFavoritos(true);
 }
-init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261224-polimento42">Recarregar a vitrine</a></p></div>`; });
+init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261224-polimento43">Recarregar a vitrine</a></p></div>`; });
