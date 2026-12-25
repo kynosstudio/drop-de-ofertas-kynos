@@ -199,7 +199,7 @@
     const mesmaCat = base.filter((x) => x.categoria === o.categoria)
       .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
-    return dedupe([...pontuados, ...mesmaCat, ...resto]).slice(0, 8);
+    return dedupe([...pontuados, ...mesmaCat]).slice(0, 8); /* polimento88: sem resto de outra categoria */
   }
 
   function cardSemelhante(x) {
@@ -245,15 +245,13 @@
       if (v === "" || v == null || (k === "marca" && o.marca)) continue;
       specs.push([nomeAtributo(k), k === "polegadas" ? v + '"' : String(v)]);
     }
-    specs.push(["Categoria", o.categoria], ["Loja", loja.nome]);
+    /* polimento88: categoria/loja ja estao no topo */
     if (o.vendedor) specs.push(["Vendedor", o.vendedor]);
     if (o.avaliacao && Number(o.avaliacoes)) specs.push(["Avaliação na loja", String(o.avaliacao).replace(".", ",") + " (" + Number(o.avaliacoes).toLocaleString("pt-BR") + " avaliações)"]);
     if (o.freteGratis) specs.push(["Frete", "Frete grátis no anúncio"]);
     if (o.parcelas) specs.push(["Parcelas", o.parcelas]);
-    if (d) specs.push(["Desconto", d + "% OFF sobre o preço antigo do anúncio"]);
-    if (o.cupom && o.cupom.codigo) specs.push(["Cupom", o.cupom.codigo]);
-    if (quandoConferido(o)) specs.push(["Preço conferido em", quandoConferido(o)]);
-    if (precoAConferir(o)) specs.push(["Preço antigo", "A conferir no anúncio na loja — sem desconto afirmado aqui"]);
+        if (o.cupom && o.cupom.codigo) specs.push(["Cupom", o.cupom.codigo]);
+        if (precoAConferir(o)) specs.push(["Preço antigo", "A conferir no anúncio na loja — sem desconto afirmado aqui"]);
 
     document.title = o.titulo + " — Drop de Ofertas Kynos";
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -305,7 +303,7 @@
         ${o.freteGratis ? `<p class="detalhe-linha">${icon("truck")} <strong>Frete grátis</strong> <span>no anúncio</span></p>`
           : `<p class="detalhe-linha">${icon("truck")} <span>Frete: <strong>a confirmar na loja</strong> (varia pelo seu CEP)</span></p>`}
         ${!o.parcelas && o.preco !== null ? `<p class="detalhe-linha">${icon("wallet")} <span>Parcelas e formas de pagamento: <strong>confira na loja</strong></span></p>` : ""}
-        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>Preço garimpado${quandoConferido(o) ? " e conferido em " + quandoConferido(o) : ""} no anúncio ${art(loja.nome, "no")} ${esc(loja.nome)}${o.vendedor ? " · vendedor: " + esc(o.vendedor) : " · vendedor você confere no anúncio"}${o.avaliacao ? "" : " · sem avaliação registrada aqui"}. Preço e estoque podem mudar na loja.</span></p>
+        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>${quandoConferido(o) ? "Conferido em " + quandoConferido(o) + " · " : ""}preço e estoque podem mudar na loja.</span></p>
         ${o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span id="validade-texto">${esc(textoValidade(o))}</span></p>` : ""}
         ${fim && !o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span>Esta oferta saiu do ar. Veja os semelhantes abaixo.</span></p>` : ""}
         ${o.obs && !/^\s*(pix|no pix|à vista|a vista)\s*$/i.test(o.obs) ? `<p class="detalhe-linha"><span>${esc(o.obs)}</span></p>` : ""}
@@ -317,22 +315,21 @@
         ${fim
           ? `<span class="btn-loja encerrada">${icon("clock")} Oferta encerrada</span>`
           : `<a class="btn-loja" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${icon("cart")} Ver ${art(loja.nome, "no")} ${esc(loja.nome)}</a>
-        <p class="afiliado-junto">Anúncio ${art(loja.nome, "no")} ${esc(loja.nome)} — página ${art(loja.nome, "do")} ${esc(loja.nome)}${o.vendedor ? " · vendedor " + esc(o.vendedor) : ""} · <strong>link de afiliado #publi</strong>, sem custo extra pra você</p>`}
+`} 
         <div class="acoes-produto">
           <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" data-acao-fav type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
           <button class="acao-produto" id="btn-compartilhar" data-acao-share type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
           <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}">${icon("scale")} <span>Comparar</span></a>
         </div>
-        <p class="aviso-loja">O botão leva pro anúncio na loja por um <strong>link de afiliado</strong>: se você comprar, o Drop pode ganhar uma comissão, sem custo extra pra você. Preço e estoque podem mudar — confira vendedor, frete e prazo lá. #publi</p>
+        <p class="aviso-loja"><strong>Link de afiliado #publi</strong>, sem custo extra pra você. Preço e estoque podem mudar na loja.</p>
 
         ${outras.length ? `<div class="outras-lojas"><h2>Mesmo produto em outra loja</h2>
           ${outras.map((x) => `<div class="outra-loja">${badgeLoja(x)}<strong>${x.preco !== null ? moeda(x.preco) : "ver na loja"}</strong> ${seloConferir(x)}<a href="${esc(x.link)}" target="_blank" rel="noopener sponsored">Ir pra loja</a></div>`).join("")}
-          <p class="mini">Links de afiliado. Preço e estoque podem mudar na loja. #publi</p>
         </div>` : ""}
 
-        <div class="specs-produto"><h2>Detalhes</h2>
+        ${specs.length ? `<div class="specs-produto"><h2>Detalhes</h2>
           <dl>${specs.map(([k, v]) => `<div class="spec-linha"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-        </div>
+        </div>` : ""}
       </section>
     </div>`;
 

@@ -6,8 +6,8 @@
   <script>try{var _t=localStorage.getItem("drop:tema")||(document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/)||[])[1];document.documentElement.dataset.tema=_t==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento87">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento87">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento88">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento88">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml pagina-comparar">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento87" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento88" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -90,14 +90,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261225-polimento87" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento88" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261225-polimento87"></script>
-  <script src="icons.js?v=20261225-polimento87"></script>
-  <script src="supabase-config.js?v=20261225-polimento87"></script>
+  <script src="header-footer.js?v=20261225-polimento88"></script>
+  <script src="icons.js?v=20261225-polimento88"></script>
+  <script src="supabase-config.js?v=20261225-polimento88"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -215,7 +215,7 @@
       </article>`;
     }
     function gradeCards(lista, destacarMenor) {
-      const itens = deduplicar(lista).sort((a,b)=>window.__cmpOrd==="desconto"?(descontoConfiavel(b)-descontoConfiavel(a))||((a.preco??1e12)-(b.preco??1e12)):(a.preco??1e12)-(b.preco??1e12));
+      const itens = deduplicar(lista).sort((a,b)=>window.__cmpOrd==="desconto"?(descontoConfiavel(b)-descontoConfiavel(a))||((precoAConferir(a)-precoAConferir(b))||((a.preco??1e12)-(b.preco??1e12))):(precoAConferir(a)-precoAConferir(b))||((a.preco??1e12)-(b.preco??1e12)));
       const min = itens.length ? Math.min(...itens.map(o=>o.preco??1e12)) : null;
       return `<div class="comp-grade" data-qtd="${itens.length}">${itens.map(o=>opcaoHTML(o, !!(destacarMenor && o.preco===min && itens.length>1))).join("")}</div>`;
     }
@@ -253,7 +253,7 @@
       return linhas?`<section class="pontos"><h3>Pontuação (0 a 100)</h3><p class="mini" style="color:#d6d3d1">Preço: o mais barato vale 100 e os outros são proporcionais. Avaliação: nota dividida por 5. Desconto: só o % OFF de preço antigo confiável (a conferir não pontua). Frete/cupom: pontos só quando o dado existe. Sem dado, sem ponto.</p>${linhas}</section>`:"";
     }
     function versusHTML(lista){
-      const itens=deduplicar(lista).sort((a,b)=>(a.preco??1e12)-(b.preco??1e12)).slice(0,4);
+      const itens=deduplicar(lista).sort((a,b)=>(precoAConferir(a)-precoAConferir(b))||((a.preco??1e12)-(b.preco??1e12))).slice(0,4);
       if(itens.length<2)return "";
       return `<h2>Alternativas — produtos diferentes</h2><p class="mini">Não é o mesmo produto em lojas diferentes: são opções parecidas pra você escolher. Preço e estoque podem mudar na loja.</p><div class="versus">${itens.map((o)=>opcaoHTML(o,false)).join("")}</div>${pontosHTML(itens)}`;
     }
@@ -266,13 +266,13 @@
       return "";
     }
     function grupoHTML(lista) {
-      const ordenada = deduplicar(lista).sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12));
+      const ordenada = deduplicar(lista).sort((a, b) => (precoAConferir(a)-precoAConferir(b)) || (a.preco ?? 1e12) - (b.preco ?? 1e12));
       const lojas = new Set(ordenada.map((o) => o.loja)).size;
       const titulo = ordenada[0].titulo;
       return `<section class="grupo-comp">
         <h3>${esc(titulo)}</h3>
         <p class="meta">${esc(ordenada[0].categoria)} · ${lojas === 1 ? "anúncio em 1 loja" : lojas + " lojas, menor preço primeiro"} ${veredito(ordenada[0])}</p>
-        ${lojas > 1 ? `<p class="a-partir">A partir de <strong>${moeda(ordenada[0].preco)}</strong> em ${lojas} lojas</p>` : ""}
+        ${lojas > 1 && !precoAConferir(ordenada[0]) ? `<p class="a-partir">A partir de <strong>${moeda(ordenada[0].preco)}</strong> em ${lojas} lojas</p>` : ""}
         <div class="comp-grade" data-qtd="${Math.min(ordenada.length,4)}">${ordenada.slice(0, 4).map((o, i) => opcaoHTML(o, i === 0 && lojas > 1, true)).join("")}</div>
         ${ordenada.length > 4 ? `<details class="caras-recolhidas"><summary>Ver mais ${ordenada.length - 4} ${ordenada.length - 4 === 1 ? "loja" : "lojas"} (mais caras)</summary><div class="comp-grade">${ordenada.slice(4).map((o) => opcaoHTML(o, false, true)).join("")}</div></details>` : ""}
       </section>`;
@@ -378,7 +378,7 @@
         const alvo = document.querySelector("#outras-lojas-api");
         if (!alvo || !pacote) return;
         const hora = new Date(pacote.quando).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        const itens = [...pacote.itens].sort((a,b)=>a.preco-b.preco).map(i=>normalizar({
+        const itens = [...pacote.itens].sort((a,b)=>(precoAConferir(a)-precoAConferir(b))||a.preco-b.preco).map(i=>normalizar({
           titulo:i.titulo, loja:(i.loja||"").toLowerCase().replace(/[^a-z]/g,"")||"loja", preco:i.preco,
           precoAntigo:i.precoAntigo||i.preco_antigo||null, imagem:i.imagem||"", link:i.link, conferirPreco:true, parcelas:i.parcelas||"", freteGratis:!!(i.freteGratis??i.frete_gratis),
         }));
@@ -447,7 +447,7 @@ if (busca || cat) {
         }
         melhores.innerHTML = "";
       } else {
-        const destaques = [...lista].sort((a,b)=>window.__cmpOrd==="desconto"?(descontoConfiavel(b)-descontoConfiavel(a))||((a.preco??1e12)-(b.preco??1e12)):((a.preco??1e12)-(b.preco??1e12))).slice(0,8);
+        const destaques = [...lista].sort((a,b)=>window.__cmpOrd==="desconto"?(descontoConfiavel(b)-descontoConfiavel(a))||((precoAConferir(a)-precoAConferir(b))||((a.preco??1e12)-(b.preco??1e12))):((precoAConferir(a)-precoAConferir(b))||((a.preco??1e12)-(b.preco??1e12)))).slice(0,8);
         resultado.innerHTML = destaques.length ? `<h2>${window.__cmpOrd === "desconto" ? "Maior desconto primeiro" : "Menor preço primeiro"}</h2>` + gradeCards(destaques, false) : "";
         melhores.innerHTML = "";
       }
@@ -455,7 +455,7 @@ if (busca || cat) {
       /* Outras lojas: sempre o modelo completo do produto conferido;
          termo digitado só quando não há produto no Drop pra ancorar. */
       const ancora = lista.length ? ((busca || cat)
-        ? [...lista].sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12))[0]
+        ? [...lista].sort((a, b) => (precoAConferir(a)-precoAConferir(b)) || (a.preco ?? 1e12) - (b.preco ?? 1e12))[0]
         : [...lista].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a))[0]) : null;
       /* polimento80: oficiais visiveis ANTES da busca tambem, com o
          produto destaque dentro dos cards; depois da busca, o produto

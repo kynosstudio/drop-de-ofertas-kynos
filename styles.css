@@ -4631,3 +4631,59 @@ html[data-tema="claro"] .btn-baixar-app{color:#292524!important;border-color:rgb
   html[data-tema] body.header-compacto .search button,html[data-tema] body.rolou .search button{
     background:#f25c05!important;color:#fff!important}
 }
+
+/* ===== polimento88 acabamento ===== */
+/* 1 grade sem buraco/apertado */
+.grid-resultados{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important;justify-content:stretch}
+.fileira.poucos,.fileira.poucos-1,.fileira.poucos-2{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important}
+.fileira.poucos .card,.fileira.poucos-1 .card{max-width:none!important}
+@media(max-width:860px){
+ .grid,.grid-resultados{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .grid .card-img{height:132px!important}
+ .grid .card-body{padding:10px 11px 12px!important;gap:4px}
+ .grid .card-titulo,.card h3{font-size:.86rem!important;line-height:1.35}
+ .grid .preco,.grid .preco-ml{font-size:1.18rem!important}
+ .loja-badge{font-size:.7rem!important;white-space:normal!important}
+ .loja-badge .loja-nome,.loja-nome{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ .selo-cupom,.cupom-selo,.selo-dado{font-size:.68rem!important;padding:2px 7px!important}
+ .card-body .slot-antigo,.slot-antigo{min-height:0!important}
+}
+/* 4 produto: respiro fim, flutuante fora do comprar */
+body:has(#barra-compra:not([hidden])){padding-bottom:96px}
+body:has(#barra-compra:not([hidden])) .btn-topo{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+.semelhantes{padding-bottom:28px}
+.grade-semelhantes{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))!important}
+.confianca-produto{font-size:.85rem;opacity:.85}
+/* 6 filtros */
+.sidebar .side-head{position:sticky;top:0;z-index:5;padding:12px 2px;background:inherit}
+html[data-tema="claro"] .sidebar .side-head{background:#fffdf8!important}
+html[data-tema="escuro"] .sidebar .side-head{background:#1f2126!important}
+.sidebar{padding-bottom:90px}
+.aplicar-filtros{display:block;position:sticky;bottom:10px;width:100%;margin-top:16px;padding:14px;font-size:1rem;z-index:5;min-height:48px}
+.preco-inputs{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.preco-campo{flex:1 1 100px;min-width:100px}
+.preco-campo input{width:100%;min-height:46px;font-size:1rem;box-sizing:border-box}
+.sidebar .filtro-grupo label{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 0;line-height:1.3}
+.sidebar input[type="checkbox"],.sidebar input[type="radio"]{width:20px;height:20px;flex:none}
+/* 7 cortes/navegacao */
+.catnav .wrap,.mainnav-in{scrollbar-width:thin}
+.catnav .wrap{mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.mainnav-in{overflow-x:auto;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);padding-right:36px!important}
+.drawer-head h2,.drawer h2{padding-left:4px}
+.voltar,.btn-voltar{color:inherit!important;opacity:1!important;font-weight:800}
+html[data-tema="claro"] .voltar,html[data-tema="claro"] .btn-voltar{color:#9a3412!important}
+html{scroll-padding-top:150px}
+.guia-grade{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important}
+@media(max-width:760px){.guia-grade{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.achadinhos-lojas .loja-logo,.circulos-lojas .loja-logo{background:#fff!important;padding:3px;border-radius:8px}
+html[data-tema="claro"] .search button,html[data-tema="claro"] .busca-lupa{color:#9a3412!important;opacity:1!important}
+@media(max-width:760px){.hero-seta{width:34px;height:34px}.hero-prev{left:2px}.hero-next{right:2px}.hero-in{padding-left:42px!important;padding-right:42px!important}}
+/* polimento88 ajustes pos-print */
+.preco-inputs{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px}
+.preco-campo{min-width:0!important}
+.preco-campo input{min-width:0;padding:8px}
+.grid-resultados .card-img{max-height:240px}
+@media(max-width:860px){
+ .grid-resultados:has(>.card:only-child){grid-template-columns:minmax(0,1fr)!important}
+ .fileira .card{flex:0 0 min(46vw,190px)!important;min-width:min(46vw,190px)!important;max-width:min(46vw,190px)!important}
+}

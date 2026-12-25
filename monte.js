@@ -696,11 +696,15 @@ function renderCatalog(){
        return comOferta.length?`Neste cômodo tem oferta pra: ${comOferta.map(s=>`<button type="button" class="mini" data-ir-slot="${s.id}">${esc(slotNome(s))} (${matchSlot(s.tipo).filter(ativa).length})</button>`).join(" ")}<br><br>`:""})()}
      Ou busque um similar na caixa acima, veja as abas fora do cômodo, ou as ofertas do site.<br><br>
      <a href="index.html" style="color:#fb923c;font-weight:700">Ver ofertas do site →</a></div>`;
- document.querySelectorAll("[data-ir-slot]").forEach(b=>b.onclick=()=>{S.query="";const cs=$("#catSearch");if(cs)cs.value="";const ts=$("#topSearch");if(ts)ts.value="";selectSlot(S.selRoom,b.dataset.irSlot);renderCatalog()});
+ document.querySelectorAll("[data-ir-slot]").forEach(b=>b.onclick=()=>{S.query="";const cs=$("#catSearch");if(cs)cs.value="";selectSlot(S.selRoom,b.dataset.irSlot);renderCatalog()});
  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToPlant(b.dataset.add));
 }
 function addToPlant(ofertaId){
  let slot=selSlotObj();const room=selRoomObj();
+ /* polimento88: repetido avisa, nao move calado */
+ let jaOnde=null;S.rooms.forEach(r=>r.slots.forEach(sl=>{if(sl.ofertaId===ofertaId)jaOnde={r,sl}}));
+ if(jaOnde&&slot&&jaOnde.sl===slot){toast("Esse item já está neste espaço da planta.");return}
+ if(jaOnde&&!confirm("Esse item já está em "+slotNome(jaOnde.sl)+" ("+jaOnde.r.nome+"). Mover pra cá?")){toast("Mantido onde estava: "+slotNome(jaOnde.sl)+".");return}
  pushUndo();
  if(!slot){
   const pos=findFreeSlotPos(room);
@@ -716,8 +720,7 @@ function addToPlant(ofertaId){
 $("#catSearch").addEventListener("input",e=>{S.query=e.target.value;renderCatalog()});
 $("#sortPrice").onclick=()=>{S.sort="price";renderCatalog()};
 $("#sortOff").onclick=()=>{S.sort="off";renderCatalog()};
-$("#topSearchBtn").onclick=()=>{S.query=$("#topSearch").value;$("#catSearch").value=S.query;renderCatalog()};
-$("#topSearch").addEventListener("keydown",e=>{if(e.key==="Enter")$("#topSearchBtn").click()});
+/* polimento88: uma busca so, a do catalogo */
 
 /* ---------- Ações ---------- */
 $("#addRoomBtn").onclick=()=>chooseRoomType(t=>placeRoomFree(t));
@@ -756,7 +759,7 @@ $("#shareBtn").onclick=async(e)=>{
    confirmar("Compartilhado ✓");toast("Compartilhado com o link da montagem.");return}catch(e){if(e&&e.name==="AbortError")return}}
  confirmar("Link copiado ✓");copyText(url+"\n\n"+txt,"Link da montagem copiado — quem abrir vê os mesmos itens e o total.");
 };
-$("#exportBtn").onclick=()=>copyText(budgetText(),"Orçamento copiado, com o link da montagem.");
+$("#exportBtn").onclick=async(e)=>{await copyText(budgetText(),"Orçamento copiado, com o link da montagem.");const b=e.currentTarget,antes=b.textContent;b.textContent="Copiado ✓";b.classList.add("confirmado");const bm=$("#exportBtnM");if(bm){bm.textContent="Copiado ✓";bm.classList.add("confirmado")}setTimeout(()=>{b.textContent=antes;b.classList.remove("confirmado");if(bm){bm.textContent="Exportar";bm.classList.remove("confirmado")}},3500)};
 function openFinish(){
  const t=totals();const items=[];
  S.rooms.forEach(r=>r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;if(o)items.push([r,s,o])}));

@@ -150,7 +150,7 @@
       const info = document.querySelector("#guia-info");
       let html = "";
       if (ateValor !== null) {
-        const daFaixa = validasUnicas.filter((o) => o.preco <= ateValor).sort((a, b) => a.preco - b.preco);
+        const daFaixa = validasUnicas.filter((o) => o.preco <= ateValor).sort((a, b) => (precoAConferir(a)-precoAConferir(b)) || a.preco - b.preco);
         tituloGuia.innerHTML = `Tem até ${moeda(ateValor)}?<br>Ache aqui num clique.`;
         subGuia.textContent = `Só o que cabe em ${moeda(ateValor)}, do menor preço pro maior. #publi`;
         document.title = `Ofertas até ${moeda(ateValor)} — Drop de Ofertas Kynos`;
@@ -159,7 +159,7 @@
           : `<div class="vazio vazio-guia"><strong>Nada até ${moeda(ateValor)} agora.</strong><span>Tenta um valor um pouco maior ou vê todas as faixas.</span><span class="vazio-acoes"><button type="button" class="btn btn-oferta" data-ver-todas>Ver todas as faixas</button></span></div>`;
       } else if (faixaAtiva !== null) {
         const [nomeFaixa, min, max] = FAIXAS[faixaAtiva];
-        const daFaixa = validasUnicas.filter((o) => o.preco >= min && o.preco < max).sort((a, b) => a.preco - b.preco);
+        const daFaixa = validasUnicas.filter((o) => o.preco >= min && o.preco < max).sort((a, b) => (precoAConferir(a)-precoAConferir(b)) || a.preco - b.preco);
         tituloGuia.innerHTML = (nomeFaixa.startsWith("Acima") ? `Ofertas ${nomeFaixa.charAt(0).toLowerCase() + nomeFaixa.slice(1)}` : `Ofertas na faixa ${nomeFaixa}`) + "<br>que cabem no bolso.";
         subGuia.textContent = `Mostrando só a faixa ${nomeFaixa}. Toque de novo no chip pra ver todas. #publi`;
         document.title = `Ofertas ${nomeFaixa} — Drop de Ofertas Kynos`;
@@ -172,7 +172,7 @@
         document.title = "Por orçamento: tem até R$ 200? Ache aqui — Drop de Ofertas Kynos";
         info.textContent = `${validasUnicas.length} ofertas no Drop, separadas por faixa.`;
         FAIXAS.forEach(([nome, min, max], i) => {
-          const daFaixa = validasUnicas.filter((o) => o.preco >= min && o.preco < max).sort((a, b) => a.preco - b.preco);
+          const daFaixa = validasUnicas.filter((o) => o.preco >= min && o.preco < max).sort((a, b) => (precoAConferir(a)-precoAConferir(b)) || a.preco - b.preco);
           if (!daFaixa.length) return;
           html += secaoHTML("faixa" + i, nome, daFaixa);
         });

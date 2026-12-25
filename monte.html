@@ -7,7 +7,7 @@
 <meta name="description" content="Editor de planta da casa: escolha cômodos, espaços e ofertas reais, veja o total e a economia.">
 <link rel="canonical" href="https://ofertas.kynoslabs.com.br/monte.html">
 <link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="styles.css?v=20261225-polimento87">
+<link rel="stylesheet" href="styles.css?v=20261225-polimento88">
 <script>try{var _t=localStorage.getItem("drop:tema")||(document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/)||[])[1];document.documentElement.dataset.tema=_t==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -319,13 +319,17 @@ html[data-tema="claro"] .price{color:#292524}
 /* polimento79: nada coberto pela barra/pilula flutuante */
 .panel{padding-bottom:96px}
 @media(max-width:820px){.panel{padding-bottom:110px}.editor{padding-bottom:70px;box-sizing:border-box}}
+
+.top{gap:10px;flex-wrap:wrap}.top .cta,.top .ghost{margin-left:6px;white-space:nowrap}
+.slot .pr{white-space:nowrap;overflow:visible;max-width:none}
+.catSearch{width:100%;box-sizing:border-box;padding:12px 14px}
+@media(max-width:820px){.slot .pr{font-size:10px;padding:2px 6px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4039651654349639" crossorigin="anonymous"></script>
 </head>
 <body class="tema-natal home-ml">
 <div class="top" role="toolbar" aria-label="Ações do Monte a sua casa">
   <a class="ghost voltar-monte" href="./" aria-label="Voltar pras ofertas">&larr; Voltar pras ofertas</a>
-  <div class="search"><input id="topSearch" placeholder="Buscar oferta..."><button id="topSearchBtn" aria-label="Buscar">Buscar</button></div>
   <span class="pill hideM"><b>1</b> Cômodo · <b>2</b> Espaço · <b>3</b> Produto</span>
   <span class="totalChip" id="totalChip" title="Total da montagem">Total R$ 0,00</span>
   <button class="ghost" id="saveBtn">Salvar</button>
@@ -391,7 +395,7 @@ html[data-tema="claro"] .price{color:#292524}
 
 <div class="modal" id="modal"><div class="modalBox"><h3 style="margin-top:0" id="modalTitle">Seu orçamento</h3><div id="modalBody"></div><button class="bigBtn" id="modalClose">Fechar</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="header-footer.js?v=20261225-polimento87"></script>
+<script src="header-footer.js?v=20261225-polimento88"></script>
 <script src="icons.js?v=20261225-polimento79"></script>
 <script src="supabase-config.js?v=20261225-polimento79"></script>
 <script src="monte.js?v=20261225-polimento79"></script>

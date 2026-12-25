@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento86c";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento88";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -360,7 +360,8 @@ function relevanciaBusca(o) {
   const casados = termos.filter((t) => termoCasaTexto(t, alvo)).length;
   if (casados === termos.length) {
     const titulo = semAcento(o.titulo);
-    const forte = termos.some((t) => titulo.startsWith(t) || semAcento(o.categoria) === t);
+    /* polimento88: termo no titulo = exato (cueca no titulo nao e parecido) */
+    const forte = termos.every((t) => termoCasaTexto(t, titulo)) || termos.some((t) => semAcento(o.categoria) === t);
     return forte || termos.length > 1 ? 2 : 1;
   }
   if (!casados) return 0;
@@ -392,7 +393,7 @@ function passa(o) {
 function ordenarLista(lista) {
   const l = [...lista];
   switch (estado.ordenar) {
-    case "menor-preco": return l.sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12));
+    case "menor-preco": return l.sort((a, b) => (precoAConferir(a)-precoAConferir(b)) || (a.preco ?? 1e12) - (b.preco ?? 1e12)); /* polimento88: a conferir no fim */
     case "maior-preco": return l.sort((a, b) => (b.preco ?? -1) - (a.preco ?? -1));
     case "maior-desconto": return l.sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     case "recentes": return l.sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
@@ -865,7 +866,7 @@ function renderFeed() {
     estado.busca ? `Busca: “${estado.busca}”` : "",
     estado.soFavoritos ? "Meus favoritos" : "",
   ].filter(Boolean);
-  /* polimento86c: titulo sempre diz a ordenacao ativa */
+  /* polimento88: titulo sempre diz a ordenacao ativa */
   const rotuloOrdem = estado.ordenar === "menor-preco" ? "Menor preço primeiro"
     : estado.ordenar === "maior-desconto" ? "Maior desconto primeiro"
     : estado.ordenar === "maior-preco" ? "Maior preço primeiro"
@@ -1071,11 +1072,13 @@ function ligarTiles(raiz) {
 
 /* ---------- filtros (facetas geradas dos dados) ---------- */
 function contagem(fn, ignorar) {
-  const salvo = { categorias: estado.categorias, lojas: estado.lojas };
+  const salvo = { categorias: estado.categorias, lojas: estado.lojas, attr: ignorar && ignorar.startsWith("attr:") ? estado.atributos[ignorar.slice(5)] : undefined };
   if (ignorar === "categoria") estado.categorias = new Set();
   if (ignorar === "loja") estado.lojas = new Set();
+  if (ignorar && ignorar.startsWith("attr:")) estado.atributos[ignorar.slice(5)] = new Set();
   const n = ofertasDistintas().filter((o) => passa(o) && fn(o)).length;
   estado.categorias = salvo.categorias; estado.lojas = salvo.lojas;
+  if (ignorar && ignorar.startsWith("attr:")) { if (salvo.attr) estado.atributos[ignorar.slice(5)] = salvo.attr; else delete estado.atributos[ignorar.slice(5)]; }
   return n;
 }
 function grupoCheck(titulo, itens, selecionados, aoMudar) {
@@ -1094,7 +1097,7 @@ function renderFiltros() {
   const gruposAttr = chavesAttr.map((chave) => {
     const valores = [...new Set(ofertas.map((o) => atributosDaOferta(o)[chave]).filter((v) => v !== undefined && v !== ""))]
       .sort((a, b) => (isNaN(a) || isNaN(b)) ? String(a).localeCompare(String(b)) : a - b)
-      .map((v) => ({ valor: String(v), rotulo: rotuloAtributo(chave, v), qtd: contagem((o) => String(atributosDaOferta(o)[chave] ?? "") === String(v)) })).filter((i) => i.qtd > 0);
+      .map((v) => ({ valor: String(v), rotulo: rotuloAtributo(chave, v), qtd: contagem((o) => String(atributosDaOferta(o)[chave] ?? "") === String(v), "attr:" + chave) })).filter((i) => i.qtd > 0);
     return { chave, html: grupoCheck(nomeAtributo(chave), valores, estado.atributos[chave] || new Set()) };
   });
 
