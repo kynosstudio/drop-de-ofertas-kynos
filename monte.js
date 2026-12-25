@@ -679,9 +679,9 @@ function renderCatalog(){
    +(ofertaAtual?`<br><span class="muted">Na planta: <b>${esc(slotNome(slotAtual))}</b> por ${BRL(ofertaAtual.preco)}${precoAConferir(ofertaAtual)?" (preço a conferir)":""}</span> <button type="button" class="mini removeBtn" id="removeAtual">Remover item</button>`:"");
   const rb=$("#removeAtual");if(rb)rb.onclick=()=>removeItem(S.selRoom,slotAtual.id);
  $("#catalog").innerHTML=items.length?items.map(o=>`
-  <article class="card"><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261225-polimento51" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
-   <div class="cardBody"><b><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261225-polimento51">${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
-    ${o.precoAntigo>o.preco&&desconto(o)?`<span class="old">${BRL(o.precoAntigo)}</span><br>`:""}
+  <article class="card"><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261225-polimento52" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
+   <div class="cardBody"><b><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261225-polimento52">${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
+    <span class="old">${o.precoAntigo>o.preco&&desconto(o)?BRL(o.precoAntigo):""}</span>
     <span class="price">${BRL(o.preco)}</span> ${desconto(o)?`<span class="off">${desconto(o)}% OFF</span>`:""} ${precoAConferir(o)?`<span class="off conferirSelo">preço a conferir</span>`:""}
     <div class="store">Anúncio na ${esc(LOJAS[o.loja]||o.loja||"loja")}${o.vendedor?" · vendedor "+esc(o.vendedor):""} · link de afiliado #publi${o.ultimaVerificacao&&Number.isFinite(new Date(o.ultimaVerificacao).getTime())?`<br>Preço conferido em ${new Date(o.ultimaVerificacao).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"})} às ${new Date(o.ultimaVerificacao).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})} · pode mudar na loja`:""}</div>
     <button class="addBtn" data-add="${o.id}">${slot&&slot.ofertaId?"Trocar na Planta":"Adicionar à Planta"}</button>

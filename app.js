@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento51";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento52";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -285,7 +285,7 @@ function nomeAtributo(chave) {
 
 /* ---------- filtragem combinada ---------- */
 const semAcento = (t) => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-/* polimento51: endereco unico e legivel — home em "/", categoria em
+/* polimento52: endereco unico e legivel — home em "/", categoria em
    "/?cat=perifericos". Link antigo (index.html?cat=Periféricos) continua
    abrindo: lerURL aceita nome com acento/maiuscula e normaliza. */
 const slugCategoria = (c) => semAcento(c).trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -407,10 +407,10 @@ function estrelas(o) {
   return `<div class="avaliacao">${icon("star").repeat(cheias)} <span>${String(o.avaliacao).replace(".", ",")}${o.avaliacoes ? " (" + o.avaliacoes + ")" : ""}</span></div>`;
 }
 function precoHTML(v) {
+  /* polimento52: formato unico em todo o site — "R$ 1.234,56",
+     sempre com espaco e centavos (mesmo moeda() dos mini-cards). */
   if (v === null || v === undefined) return "";
-  const [reais, centavos] = Number(v).toFixed(2).split(".");
-  const reaisFmt = Number(reais).toLocaleString("pt-BR");
-  return `<span class="preco-ml"><small>R$</small> ${reaisFmt}${centavos !== "00" ? `<sup>${centavos}</sup>` : ""}</span>`;
+  return `<span class="preco-ml">${moeda(v)}</span>`;
 }
 function miniGrafico(o) {
   const pts = (o.historicoPreco || []).map((h) => Number(h.preco ?? h.valor)).filter((v) => v > 0);
@@ -454,7 +454,7 @@ function cardHTML(o) {
       <div class="slot-avaliacao">${estrelas(o)}</div>
       <div class="slot-antigo">${o.precoAntigo && d ? `<div class="preco-antigo"><s>${moeda(o.precoAntigo)}</s></div>` : ""}</div>
       ${o.preco !== null ? `<div class="preco-linha">${precoHTML(o.preco)}${d ? `<span class="off-ml">${d}% OFF</span>` : ""}</div>` : ""}
-      ${seloValidadeHTML(o)}
+      <div class="slot-validade">${seloValidadeHTML(o)}</div>
       <div class="card-rodape">
         ${badgeLoja(o)}${seloCupomHTML(o)}${selosDadosHTML(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
@@ -676,12 +676,12 @@ function blocoCardHTML(o) {
   return `<a class="bloco-card" href="${esc(urlProduto(o))}" aria-label="${esc(o.titulo)}">
     <span class="fav-btn bloco-fav ${favB ? "ativo" : ""}" data-fav="${esc(o.id)}" role="button" aria-label="${favB ? "Desfavoritar" : "Favoritar"}: ${esc(o.titulo)}">${icon(favB ? "heart-fill" : "heart")}</span>
     ${o.numero ? `<span class="selo-numero bloco-numero">nº ${o.numero}</span>` : ""}
-    <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off">-${d}%</span>` : ""}</span>
+    <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off off-ml">${d}% OFF</span>` : ""}</span>
     <span class="bloco-titulo">${esc(o.titulo)}</span>
     <span class="bloco-avaliacao">${estrelas(o)}</span>
     <span class="bloco-antigo">${o.precoAntigo && d ? `<s>${moeda(o.precoAntigo)}</s>` : ""}</span>
     <span class="bloco-preco">${moeda(o.preco)}</span>
-    ${seloValidadeHTML(o, "bloco-validade")}
+    <span class="slot-validade bloco-slot-validade">${seloValidadeHTML(o, "bloco-validade")}</span>
     <span class="bloco-loja">${esc(lojaDe(o).nome)}${seloTamanho(o) ? " · Tam. " + esc(seloTamanho(o)) : ""} ${seloConferirHTML(o)}</span>
   </a>`;
 }
@@ -786,13 +786,12 @@ function renderFeed() {
 
   const nomesLojas = [...estado.lojas].map((l) => (LOJAS[l] || {}).nome || l);
   const partesOnde = [
-    estado.categorias.size ? [...estado.categorias].join(" + ") : "",
     nomesLojas.length ? nomesLojas.join(" + ") : "",
     estado.busca ? `Busca: “${estado.busca}”` : "",
     estado.soFavoritos ? "Meus favoritos" : "",
   ].filter(Boolean);
   const ondeEstou = partesOnde.length ? partesOnde.join(" · ")
-    : estado.modoBusca ? "Todas as ofertas" : "Ofertas filtradas";
+    : estado.categorias.size ? "" : estado.modoBusca ? "Todas as ofertas" : "Ofertas filtradas";
   /* titulo acompanha o filtro: loja filtrada entra no nome da aba */
   document.title = estado.busca ? `“${estado.busca}”${nomesLojas.length ? " na " + nomesLojas.join(" + ") : ""} — Drop de Ofertas Kynos`
     : estado.categorias.size && nomesLojas.length ? `${[...estado.categorias].join(" + ")} na ${nomesLojas.join(" + ")} — Drop de Ofertas Kynos`
@@ -819,7 +818,7 @@ function renderFeed() {
     por('link[rel="canonical"]', "href", canon);
   })();
   $("#resultado-info").innerHTML = filtrando()
-    ? `Você está em: <strong>${esc(ondeEstou)}</strong> · ${lista.length} ${lista.length === 1 ? "oferta encontrada" : "ofertas encontradas"}`
+    ? `${ondeEstou ? `Você está em: <strong>${esc(ondeEstou)}</strong> · ` : ""}${lista.length} ${lista.length === 1 ? "oferta encontrada" : "ofertas encontradas"}`
     : ofertas.length ? `${ofertasValidasDistintas().length} ofertas no drop` : "";
 
   if (!ofertas.length) {
@@ -838,8 +837,10 @@ function renderFeed() {
     const soParecidos = estado.busca && lista.length && lista.every((o) => relevanciaBusca(o) === 1);
     const { culpados, ativos } = lista.length ? { culpados: [], ativos: [] } : filtroQueZerou();
     const culpado = culpados[0] || null;
+    const tituloCat = estado.categorias.size === 1 && !estado.busca
+      ? `<div class="categoria-cabeca"><h2>${esc([...estado.categorias][0])}</h2><span>${lista.length} ${lista.length === 1 ? "oferta" : "ofertas"}</span></div>` : "";
     feed.innerHTML = lista.length
-      ? `${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>relevanciaBusca(b)-relevanciaBusca(a)).map(cardHTML).join("")}</div>`
+      ? tituloCat + `${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>relevanciaBusca(b)-relevanciaBusca(a)).map(cardHTML).join("")}</div>`
       : `<div class="vazio" role="status"><strong>Não achei ${estado.busca ? `“${esc(estado.busca)}”` : "oferta"} com esses filtros</strong>
         ${culpado ? `<span class="vazio-culpado">Quem zerou foi ${esc(culpado.rotulo)} — sem esse filtro aparecem ${culpado.n} ${culpado.n === 1 ? "oferta" : "ofertas"}.</span>`
           : ativos.length ? `<span class="vazio-culpado">A combinação de ${esc(ativos.join(" + "))} zerou a lista.</span>` : ""}
@@ -1075,7 +1076,7 @@ function renderFiltros() {
 function renderChips() {
   const chips = [];
   if (estado.busca) chips.push({ rotulo: `“${estado.busca}”`, limpar: () => { estado.busca = ""; $("#busca").value = ""; } });
-  estado.categorias.forEach((c) => chips.push({ rotulo: c, limpar: () => estado.categorias.delete(c) }));
+  estado.categorias.forEach((c) => chips.push({ rotulo: "Limpar categoria", limpar: () => estado.categorias.delete(c) }));
   estado.lojas.forEach((l) => chips.push({ rotulo: (LOJAS[l] || {}).nome || l, limpar: () => estado.lojas.delete(l) }));
   Object.entries(estado.atributos).forEach(([chave, valores]) =>
     valores.forEach((v) => chips.push({ rotulo: `${nomeAtributo(chave)}: ${rotuloAtributo(chave, v)}`, limpar: () => valores.delete(v) })));
@@ -1350,6 +1351,7 @@ function ligarCarrossel() {
   const ir = (i) => { atual = (i + total) % total; pintar(); reiniciar(); };
   const reiniciar = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !arrastando) ir(atual + 1); }, 6000); };
   dots.forEach((d) => d.addEventListener("click", () => ir(Number(d.dataset.dot))));
+  document.querySelectorAll("[data-hero-nav]").forEach((b) => b.addEventListener("click", () => ir(atual + Number(b.dataset.heroNav))));
   trilho.addEventListener("pointerdown", (e) => {
     arrastando = true; inicioX = e.clientX; deltaX = 0;
     trilho.classList.add("arrastando"); trilho.setPointerCapture(e.pointerId);
@@ -1369,8 +1371,16 @@ function ligarCarrossel() {
   trilho.addEventListener("click", (e) => {
     if (Date.now() < suprimirCliqueAte) { e.preventDefault(); e.stopPropagation(); suprimirCliqueAte = 0; }
   }, true);
-  trilho.closest(".hero-carrossel")?.addEventListener("mouseenter", () => clearInterval(timer));
-  trilho.closest(".hero-carrossel")?.addEventListener("mouseleave", reiniciar);
+  const heroEl = trilho.closest(".hero-carrossel");
+  let pausaAte = 0;
+  const pausar = (ms = 9000) => { clearInterval(timer); pausaAte = Date.now() + ms;
+    setTimeout(() => { if (Date.now() >= pausaAte && !heroEl?.matches(":hover,:focus-within")) reiniciar(); }, ms + 50); };
+  heroEl?.addEventListener("mouseenter", () => clearInterval(timer));
+  heroEl?.addEventListener("mouseleave", reiniciar);
+  heroEl?.addEventListener("focusin", () => clearInterval(timer));
+  heroEl?.addEventListener("focusout", () => pausar(4000));
+  heroEl?.addEventListener("pointerdown", () => pausar(9000), { passive: true });
+  heroEl?.addEventListener("touchstart", () => pausar(9000), { passive: true });
   pintar(); reiniciar();
 }
 

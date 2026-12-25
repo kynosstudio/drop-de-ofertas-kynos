@@ -193,10 +193,10 @@
   function cardSemelhante(x) {
     const d = descontoConfiavel(x);
     return `<a class="card-semelhante" href="produto.html?id=${encodeURIComponent(x.id)}">
-      <span class="foto"><img src="${esc(x.imagem)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.card-semelhante').remove()">${d ? `<span class="off">-${d}%</span>` : ""}</span>
+      <span class="foto"><img src="${esc(x.imagem)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.card-semelhante').remove()">${d ? `<span class="off off-ml">${d}% OFF</span>` : ""}</span>
       <span class="corpo">
         <h3>${esc(x.titulo)}</h3>
-        ${x.precoAntigo && d ? `<span class="antigo"><s>${moeda(x.precoAntigo)}</s></span>` : ""}
+        <span class="slot-antigo">${x.precoAntigo && d ? `<span class="antigo"><s>${moeda(x.precoAntigo)}</s></span>` : ""}</span>
         <span class="preco">${moeda(x.preco)}</span>
         <span class="loja">${esc(lojaDe(x).nome)} ${seloConferir(x)}</span>
       </span>
