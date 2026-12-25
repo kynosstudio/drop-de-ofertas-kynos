@@ -2713,7 +2713,7 @@ body.rolou .topbar-in{padding-top:3px!important;padding-bottom:3px!important}
 body.rolou .mainnav-link{padding-top:4px!important;padding-bottom:4px!important}
 :focus-visible{outline:3px solid #ffb81c;outline-offset:2px}
 
-/* ===== polimento47: tema claro legivel + header claro leve + app + produto =====
+/* ===== polimento48: tema claro legivel + header claro leve + app + produto =====
    Decisao hero/paineis escuros no claro: vitrine emoldurada de proposito
    (Natal escuro com moldura dourada forte), nao sobra nao convertida. */
 html[data-tema="claro"] .topbar,html[data-tema="claro"] .home-ml .topbar{background:#fff7ea!important;color:#292524!important;border-bottom:3px solid #f25c05!important;box-shadow:0 3px 14px rgba(120,70,10,.14)!important}
@@ -2767,7 +2767,7 @@ html[data-tema="claro"] .trilha-produto a{color:#9a3412!important}
 .zoom-conta{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;padding:5px 14px;border-radius:999px;font-weight:800;font-size:.85rem}
 body.zoom-aberto{overflow:hidden}
 
-/* ===== polimento47: fila pos-hotfix ===== */
+/* ===== polimento48: fila pos-hotfix ===== */
 /* guirlanda nao come logo/busca/botao: menor, mais pra fora, atras do header */
 body.tema-natal .guirlanda-real{width:min(190px,22vw)!important;top:-26px!important;left:-72px!important;z-index:20!important;opacity:.92!important}
 body.tema-natal .guirlanda-real.dir{left:auto!important;right:-72px!important}
@@ -2813,7 +2813,7 @@ html[data-tema="claro"] .rodape-insta{color:#9a3412;border-color:#dcc7a3;backgro
 .sug-cabeca{margin:0;padding:10px 14px 4px;font-size:.8rem;font-weight:800;opacity:.75}
 .vazio-atalhos a{font-weight:800}
 
-/* ===== polimento47: re-revisao pos-hotfix ===== */
+/* ===== polimento48: re-revisao pos-hotfix ===== */
 .chip-ativo{animation:none!important;position:static}
 .chips-rapidos button.ativo{background:#c2410c!important;color:#fff!important;border-color:#9a3412!important;box-shadow:inset 0 0 0 2px #fff3}
 body.rolou .faixa-sazonal{display:none}
@@ -2827,7 +2827,7 @@ html[data-tema="claro"] body.tema-natal .guirlanda-real,html[data-tema="claro"] 
 html[data-tema="claro"] .filtro-item .qtd,html[data-tema="claro"] .sidebar .qtd{color:#7c2d12!important;background:#ffedd5!important}
 html[data-tema="claro"] .chip-preco,html[data-tema="claro"] .secao-qtd{color:#7c2d12!important;background:#fde68a!important}
 
-/* ===== polimento47: rodape, marca, chips, Noel, zoom ===== */
+/* ===== polimento48: rodape, marca, chips, Noel, zoom ===== */
 .rodape-cats-lista{display:flex!important;flex-direction:column;gap:9px;min-height:0}
 .rodape .brand,html[data-tema="claro"] .rodape .brand,html[data-tema="escuro"] .rodape .brand{color:#fff!important}
 .rodape .brand-txt small{color:#ffb81c!important}
@@ -2837,7 +2837,7 @@ html[data-tema="claro"] .faixas button{color:#9a3412!important;font-weight:700}
 @media(max-width:760px){.papai-noel{left:-64px!important}}
 .zoom-foto img{width:min(96vw,1100px);height:auto;max-height:88vh;object-fit:contain}
 
-/* ===== polimento47: cards esparsos padrao unico + vida contida ===== */
+/* ===== polimento48: cards esparsos padrao unico + vida contida ===== */
 @media(min-width:641px){
  .fileira.poucos,.fileira.poucos-1,.fileira.poucos-2{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(218px,260px))!important;justify-content:start;gap:14px;overflow:visible}
  .fileira.poucos .card,.fileira.poucos-1 .card{display:flex!important;flex-direction:column;max-width:260px!important;width:100%}
@@ -2864,7 +2864,7 @@ html.reveal-ready .secao.visivel,html.reveal-ready .how.visivel,html.reveal-read
  .card:hover{transform:none}
 }
 
-/* ===== polimento47: Noel atras do texto, chip inequivoco, animacao visivel ===== */
+/* ===== polimento48: Noel atras do texto, chip inequivoco, animacao visivel ===== */
 .brand{position:relative}
 .brand-logo-wrap{z-index:1}
 .brand .papai-noel{width:56px!important;height:56px!important;left:-62px!important;top:-20px!important;z-index:0!important}
@@ -2879,3 +2879,67 @@ html.reveal-ready .secao.visivel,html.reveal-ready .how.visivel,html.reveal-read
 @media(hover:hover){.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(0,0,0,.32)}.cat-tile:hover{transform:translateY(-3px)}}
 .cat-tile{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 @media(prefers-reduced-motion:reduce){html.reveal-ready .secao,html.reveal-ready .how,html.reveal-ready .blocos-destaque,.reveal{opacity:1;transform:none;transition:none}.card:hover,.cat-tile:hover{transform:none}}
+
+/* ===== polimento48: preco na primeira tela + guirlanda visivel =====
+   Causa guirlanda invisivel: injecao so na home + regras finais
+   width190/left-72/top-26/z20 (atras do header sticky z90) e
+   position:absolute. Agora fixa nos cantos, acima do header,
+   abaixo das gavetas, em todas as paginas tema-natal. */
+body.tema-natal .guirlanda-real{display:block!important;position:fixed!important;top:0!important;left:0!important;right:auto!important;
+  width:min(248px,26vw)!important;height:auto!important;z-index:95!important;opacity:.97!important;pointer-events:none!important;transform:none!important;
+  -webkit-mask-image:radial-gradient(122% 122% at 0 0,#000 60%,transparent 84%)!important;
+  mask-image:radial-gradient(122% 122% at 0 0,#000 60%,transparent 84%)!important}
+body.tema-natal .guirlanda-real.dir{left:auto!important;right:0!important;transform:scaleX(-1)!important;
+  -webkit-mask-image:radial-gradient(122% 122% at 100% 0,#000 60%,transparent 84%)!important;
+  mask-image:radial-gradient(122% 122% at 100% 0,#000 60%,transparent 84%)!important}
+body.tema-natal:not(.home-ml) .guirlanda-real{width:min(176px,20vw)!important;opacity:.92!important}
+@media(max-width:760px){body.tema-natal .guirlanda-real{width:122px!important;opacity:.9!important}}
+/* Noel intencional: espiando no canto da logo, inteiro na tela, fora das letras */
+.brand .papai-noel{width:46px!important;height:46px!important;left:-13px!important;top:-17px!important;z-index:3!important;transform:rotate(-8deg)}
+@media(max-width:760px){.brand .papai-noel{width:36px!important;height:36px!important;left:-10px!important;top:-13px!important}}
+/* header enxuto estilo loja: diferencial continua, altura cai */
+.topbar-in{padding-top:5px!important;padding-bottom:5px!important;gap:12px}
+.brand img{width:42px;height:42px}
+.mainnav-in{padding-top:3px!important;padding-bottom:3px!important;scrollbar-width:none}
+.mainnav-in::-webkit-scrollbar{display:none}
+.mainnav-link{padding:5px 11px!important;font-size:.87rem!important}
+/* categorias: sem barra visivel, respiro + fade nas bordas, ativo inteiro */
+.catnav .wrap{justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none!important;
+  padding:3px 30px 5px!important;scroll-padding-inline:30px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+.catnav .wrap::-webkit-scrollbar{display:none!important;width:0;height:0}
+.catnav button{flex:none}
+/* bola da busca longe do texto */
+body.home-ml.tema-natal .busca-natal::before{left:-21px!important;top:-13px!important}
+body.home-ml.tema-natal .busca-natal::after{left:-13px!important;top:-20px!important}
+/* hero banner, nao tela: preco/desconto da 1a fileira sem rolar */
+body.home-ml.tema-natal .hero-in{min-height:118px!important;padding-top:12px!important;padding-bottom:24px!important;gap:16px}
+body.home-ml.tema-natal .hero-txt h1{font-size:clamp(1.45rem,2.8vw,2.05rem)!important}
+body.home-ml.tema-natal .hero-sub{margin:6px 0 10px!important;font-size:.94rem!important}
+body.home-ml.tema-natal .hero-logo{width:min(104px,18vw)!important}
+.hero-acoes .btn{padding:8px 18px!important}
+/* confianca vira linha fina; achadinhos compactos */
+.confianca-strip{padding:7px 14px!important;margin-top:8px!important;font-size:.86rem!important}
+.faixa-rapida{margin-top:4px!important}
+.faixa-rapida .circulo{width:34px!important;height:34px!important}
+.layout{padding-top:6px}
+.secao{margin-top:14px!important}
+@media(max-width:760px){
+  body.home-ml.tema-natal .hero-in{min-height:96px!important;padding-top:9px!important;padding-bottom:20px!important}
+  body.home-ml.tema-natal .hero-txt{margin-left:0!important}
+  body.home-ml.tema-natal .hero-txt h1{font-size:1.22rem!important}
+  .confianca-strip{display:none!important}
+  .brand img{width:40px;height:40px}
+}
+/* destaque/Natal com estrela igual a grade; antigo legivel */
+.bloco-avaliacao{display:block;min-height:1.25em}
+.bloco-card .avaliacao{font-size:.8rem;display:inline-flex;align-items:center;gap:2px}
+.preco-antigo,.bloco-antigo{font-size:.92rem!important;color:var(--texto2,#c9c2b4)!important;font-weight:700}
+html[data-tema="claro"] .preco-antigo,html[data-tema="claro"] .bloco-antigo{color:#57534e!important}
+/* por orcamento: chip ativo claro, desabilitado com contraste AA */
+.guia-chips button.ativo{background:#c2410c!important;color:#fff!important;border-color:#9a3412!important;font-weight:900}
+.guia-chips button:disabled{color:#57534e!important;background:#efe9db!important;border-color:#d9c9a8!important;opacity:1!important;cursor:not-allowed}
+html[data-tema="escuro"] .guia-chips button:disabled{color:#c9c2b4!important;background:#26282f!important;border-color:#4a4e5a!important}
+/* modal baixar app: icone de menu desenhado, sem glifo */
+.menu-icone{display:inline-flex;vertical-align:-3px;color:#f97316;background:rgba(249,115,22,.14);border-radius:6px;padding:2px}

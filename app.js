@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento47";
+const VERSAO = window.DROP_VERSAO || "20261224-polimento48";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -35,7 +35,7 @@ let CATEGORIAS_BASE = [...(window.DROP_CATEGORIAS_BASE || ["Monitores", "Perifé
 function inferirCategoria(titulo, atual) {
   return window.dropClassificarCategoria ? window.dropClassificarCategoria(titulo, atual) : (atual || "Outros");
 }
-/* P0 polimento47: nao redeclarar ICONE_CATEGORIA (ja existe em icons.js;
+/* P0 polimento48: nao redeclarar ICONE_CATEGORIA (ja existe em icons.js;
    a redeclaracao era SyntaxError e matava a home inteira) */
 const ICONE_CATEGORIA_HOME = { "Monitores": "monitor", "Periféricos": "keyboard", "Áudio": "headphones", "PC Gamer": "bolt", "Informática": "monitor", "Celulares": "phone", "Games": "gamepad", "Casa Tech": "sparkles", "Casa": "sofa", "Ferramentas": "tag", "Roupas": "shirt", "Beleza": "sparkles", "Esporte": "dumbbell", "Mobilidade": "bike", "Brinquedos": "blocks", "Outros": "bag" };
 
@@ -648,6 +648,7 @@ function blocoCardHTML(o) {
     ${o.numero ? `<span class="selo-numero bloco-numero">nº ${o.numero}</span>` : ""}
     <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off">-${d}%</span>` : ""}</span>
     <span class="bloco-titulo">${esc(o.titulo)}</span>
+    <span class="bloco-avaliacao">${estrelas(o)}</span>
     <span class="bloco-antigo">${o.precoAntigo && d ? `<s>${moeda(o.precoAntigo)}</s>` : ""}</span>
     <span class="bloco-preco">${moeda(o.preco)}</span>
     ${seloValidadeHTML(o, "bloco-validade")}
@@ -710,7 +711,7 @@ function sugestaoTermo(q) {
 }
 function renderFeed() {
   document.body.classList.toggle("filtrando", filtrando());
-  const ach = $("#achadinhos-lojas"); if (ach && ach.innerHTML) ach.hidden = filtrando(); const alta=$("#em-alta"); if(alta){renderEmAlta();alta.hidden=false;} /* polimento47: ordenar ligava modoBusca->filtrando e escondia a faixa; classe nunca re-renderizava */
+  const ach = $("#achadinhos-lojas"); if (ach && ach.innerHTML) ach.hidden = filtrando(); const alta=$("#em-alta"); if(alta){renderEmAlta();alta.hidden=false;} /* polimento48: ordenar ligava modoBusca->filtrando e escondia a faixa; classe nunca re-renderizava */
   requestAnimationFrame(() => window.__reveal?.());
   const feed = $("#feed");
   const lista = ordenarLista(ofertas.filter(passa));
@@ -1154,8 +1155,12 @@ function renderCatnav() {
   const ICONE_CAT = ICONE_CATEGORIA_HOME;
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && !estado.categorias.size) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
-  const ativa = $("#catnav").querySelector("button.ativa");
-  if (ativa) $("#catnav").scrollTo({ left: ativa.offsetLeft - $("#catnav").clientWidth / 2 + ativa.clientWidth / 2, behavior: "smooth" });
+  const nav = $("#catnav"), ativa = nav.querySelector("button.ativa");
+  if (ativa) { /* chip ativo inteiro visivel, sem cortar o primeiro (justify center + overflow cortava) */
+    const ini = ativa.offsetLeft, fim = ini + ativa.clientWidth, visIni = nav.scrollLeft + 28, visFim = nav.scrollLeft + nav.clientWidth - 28;
+    if (ini < visIni) nav.scrollTo({ left: Math.max(0, ini - 28), behavior: "smooth" });
+    else if (fim > visFim) nav.scrollTo({ left: fim - nav.clientWidth + 28, behavior: "smooth" });
+  }
   $("#catnav").querySelectorAll("[data-navcat]").forEach((b) => b.addEventListener("click", () => {
     estado.categorias = b.dataset.navcat === "Todas" ? new Set() : new Set([b.dataset.navcat]);
     if (b.dataset.navcat !== "Todas") registrarEvento("categoria", { categoria: b.dataset.navcat });
@@ -1498,4 +1503,4 @@ async function init() {
   renderCupomBanner();
   if (location.hash === "#favoritos") abrirFavoritos(true);
 }
-init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261224-polimento47">Recarregar a vitrine</a></p></div>`; });
+init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261224-polimento48">Recarregar a vitrine</a></p></div>`; });

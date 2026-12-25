@@ -7,7 +7,7 @@
 <meta name="description" content="Editor de planta da casa: escolha cômodos, espaços e ofertas reais, veja o total e a economia.">
 <link rel="canonical" href="https://ofertas.kynoslabs.com.br/monte.html">
 <link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="styles.css?v=20261224-polimento47">
+<link rel="stylesheet" href="styles.css?v=20261224-polimento48">
 <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -165,7 +165,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:in
 #toolsToggle{display:block}
 @media(max-width:820px){.mainnav-monte{display:none}.editor{height:calc(100dvh - 45px - 58px)}}
 
-/* polimento47: desktop largura cheia, uma rolagem so, nada cortado */
+/* polimento48: desktop largura cheia, uma rolagem so, nada cortado */
 @media(min-width:821px){
  .editor{grid-template-columns:280px minmax(0,1fr) 340px;height:auto;min-height:640px;align-items:stretch}
  .panel{overflow:visible}
@@ -180,7 +180,7 @@ html[data-tema="claro"] body{background:#fff7ea;color:#292524}
 html[data-tema="claro"] .panel,html[data-tema="claro"] .center,html[data-tema="claro"] .top{background:#fffdf7;color:#292524}
 html[data-tema="claro"] .viewport{background:#fdf3df}
 
-/* polimento47: causa era .voltar-topo injetado dentro do main.editor (grid) deslocando colunas; excluido no header-footer. Grid explicito aqui. */
+/* polimento48: causa era .voltar-topo injetado dentro do main.editor (grid) deslocando colunas; excluido no header-footer. Grid explicito aqui. */
 @media(min-width:821px){
  .editor{display:grid!important;grid-template-columns:280px minmax(0,1fr) 340px!important;width:100%;max-width:none;margin:0;align-items:start}
  .editor>.panel.left{grid-column:1;position:sticky;top:0;max-height:100dvh;overflow-y:auto}
@@ -218,7 +218,7 @@ html[data-tema="claro"] .step.on{background:#ffedd5;color:#7c2d12}
 html[data-tema="claro"] .tool{color:#57534e}
 html[data-tema="claro"] .total{color:#292524}
 
-/* polimento47: uma rolagem so, sem area morta, claro AA */
+/* polimento48: uma rolagem so, sem area morta, claro AA */
 @media(min-width:821px){
  .editor{align-items:stretch!important}
  .editor>.panel.left{position:static!important;max-height:none!important;overflow:visible!important}
@@ -232,6 +232,22 @@ html[data-tema="claro"] .slot .hint,html[data-tema="claro"] .slot .nm{color:#444
 html[data-tema="claro"] .empty{background:#fff!important;color:#292524!important;border-color:#a8a29e!important}
 html[data-tema="claro"] .room{background:rgba(255,237,213,.85)!important;border-color:#78716c!important}
 html[data-tema="claro"] .muted{color:#44403c!important}
+
+/* polimento48: regua inteira, uma rolagem, legibilidade */
+.rulerX{top:-30px;font-size:11.5px;font-weight:700;color:#c4cddd}
+.rulerX span{background:rgba(13,17,24,.85);padding:1px 5px;border-radius:5px}
+.rulerY{left:-38px;font-size:11.5px;font-weight:700;color:#c4cddd}
+.rulerY span{background:rgba(13,17,24,.85);padding:1px 5px;border-radius:5px}
+.planWrap{top:calc(50% + 16px)}
+.toolbox{scrollbar-width:none}.toolbox::-webkit-scrollbar{display:none}
+@media(min-width:821px){
+ .panel,.editor>.panel.left,.editor>.panel.right{overflow:visible!important;max-height:none!important;position:static!important}
+ .tree{font-size:13.5px}.slotNode{font-size:13px}.panel h3{font-size:12px}
+ .ctx{font-size:13.5px}.cardBody b{font-size:14px}.empty{font-size:13.5px}
+ .roomName{font-size:11px}
+}
+html[data-tema="claro"] .rulerX,html[data-tema="claro"] .rulerY{color:#44403c}
+html[data-tema="claro"] .rulerX span,html[data-tema="claro"] .rulerY span{background:rgba(255,247,234,.92)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4039651654349639" crossorigin="anonymous"></script>
 </head>
@@ -302,8 +318,8 @@ html[data-tema="claro"] .muted{color:#44403c!important}
 
 <div class="modal" id="modal"><div class="modalBox"><h3 style="margin-top:0" id="modalTitle">Seu orçamento</h3><div id="modalBody"></div><button class="bigBtn" id="modalClose">Fechar</button></div></div>
 <div class="toast" id="toast"></div>
-<script src="header-footer.js?v=20261224-polimento47"></script>
-<script src="icons.js?v=20261224-polimento47"></script>
-<script src="monte.js?v=20261224-polimento47"></script>
+<script src="header-footer.js?v=20261224-polimento48"></script>
+<script src="icons.js?v=20261224-polimento48"></script>
+<script src="monte.js?v=20261224-polimento48"></script>
 </body>
 </html>

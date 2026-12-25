@@ -568,8 +568,8 @@ function renderCatalog(){
  const slot=selSlotObj(),{items,contexto}=catalogItems();
  $("#ctx").innerHTML=contexto+`<br><span class="muted">${plural(items.length,"oferta encontrada","ofertas encontradas")}</span>`;
  $("#catalog").innerHTML=items.length?items.map(o=>`
-  <article class="card"><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento47" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
-   <div class="cardBody"><b><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento47">${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
+  <article class="card"><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento48" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
+   <div class="cardBody"><b><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261224-polimento48">${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
     ${o.precoAntigo>o.preco?`<span class="old">${BRL(o.precoAntigo)}</span><br>`:""}
     <span class="price">${BRL(o.preco)}</span> ${desconto(o)?`<span class="off">${desconto(o)}% OFF</span>`:""}
     <div class="store">${esc(LOJAS[o.loja]||o.loja||"")}</div>
