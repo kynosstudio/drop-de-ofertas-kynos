@@ -3691,7 +3691,7 @@ html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
 #resultado,#buscar-lojas,#melhores{scroll-margin-top:170px}
 @media(max-width:640px){.comp-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.comp-foto{height:140px}.comp-preco-linha .preco{font-size:1.25rem}.comp-card{padding:9px}}
 
-/* polimento69: Comparar refeito mobile primeiro, padrao Buscape/KaBuM.
+/* polimento70: Comparar refeito mobile primeiro, padrao Buscape/KaBuM.
    Card largura util inteira no celular, foto grande, preco grande,
    botao numa linha so, nada de metade vazia nem textao interno. */
 .pagina{max-width:1180px;padding:18px 14px 48px}
@@ -3719,7 +3719,7 @@ html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
   .busca-comp input{min-width:0}
 }
 
-/* polimento69 whatsapp glifo certo, título comparar, botão uma linha, selo menor preço */
+/* polimento70 whatsapp glifo certo, título comparar, botão uma linha, selo menor preço */
 html{scroll-padding-top:190px}
 .pagina h1,#resultado h2{scroll-margin-top:190px}
 @media(max-width:760px){html{scroll-padding-top:170px}.pagina h1,#resultado h2{scroll-margin-top:170px}}
@@ -3730,3 +3730,32 @@ html{scroll-padding-top:190px}
 .cmp-ord.ativo{background:#f97316;border-color:#f97316;color:#fff}
 
 .comp-btn{white-space:nowrap}
+
+/* polimento70: correcao Comparar (re-revisao Andy/Cristian)
+   titulo inteiro sob header, secao acompanha ordenacao, titulo do
+   card legivel sem cortar palavra, um voltar so, desktop largo
+   aproveitado sem esticar card esparso. */
+html{scroll-padding-top:220px}
+#resultado,#buscar-lojas,#melhores,.pagina-comp h1,#resultado h2{scroll-margin-top:220px}
+@media(max-width:760px){html{scroll-padding-top:200px}#resultado,#buscar-lojas,#melhores,.pagina-comp h1,#resultado h2{scroll-margin-top:200px}}
+.pagina-comp{max-width:min(1440px,calc(100vw - 32px))}
+.pagina-comp .comp-grade{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.pagina-comp .comp-foto{height:240px}
+.comp-titulo{-webkit-line-clamp:3;line-clamp:3;min-height:3.9em;overflow-wrap:break-word;word-break:normal;hyphens:none}
+@media(min-width:901px){
+  .pagina-comp .comp-grade[data-qtd="1"]{grid-template-columns:minmax(0,520px)}
+  .pagina-comp .comp-grade[data-qtd="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-card,
+  .pagina-comp .comp-grade[data-qtd="2"] .comp-card{flex-direction:row;align-items:stretch}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-foto-wrap,
+  .pagina-comp .comp-grade[data-qtd="2"] .comp-foto-wrap{flex:0 0 44%;display:flex;align-items:center;background:#fff}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-foto,
+  .pagina-comp .comp-grade[data-qtd="2"] .comp-foto{height:100%;min-height:230px}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-corpo,
+  .pagina-comp .comp-grade[data-qtd="2"] .comp-corpo{justify-content:center}
+}
+@media(max-width:700px){
+  .pagina-comp{max-width:100%}
+  .pagina-comp .comp-grade{grid-template-columns:1fr}
+  .comp-titulo{min-height:0}
+}

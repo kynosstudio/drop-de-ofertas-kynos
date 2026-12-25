@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento69">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento69">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento70">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento70">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento69" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento70" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -74,7 +74,7 @@
     <nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link ativa" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons</a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="./#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav>
   </header>
 
-  <main class="pagina">
+  <main class="pagina pagina-comp">
     <a class="voltar-comp" href="./"><span data-icon="chevL"></span> Voltar</a>
     <h1><span data-icon="scale"></span> <span id="titulo-comp">Comparar sem enrolação</span></h1>
     <form class="busca-comp busca-grande" id="form-busca" role="search">
@@ -94,14 +94,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261225-polimento69" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento70" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261225-polimento69"></script>
-  <script src="icons.js?v=20261225-polimento69"></script>
-  <script src="supabase-config.js?v=20261225-polimento69"></script>
+  <script src="header-footer.js?v=20261225-polimento70"></script>
+  <script src="icons.js?v=20261225-polimento70"></script>
+  <script src="supabase-config.js?v=20261225-polimento70"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -195,7 +195,7 @@
       return `<article class="comp-card ${menor ? "menor" : ""}">
         ${img ? `<a class="comp-foto-wrap" href="${esc(o.link)}" target="_blank" rel="noopener sponsored"><img class="comp-foto" src="${esc(img)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>` : ""}
         <div class="comp-corpo">${badgeLoja(o)}
-        <strong class="comp-titulo">${esc(o.titulo)}</strong>
+        <strong class="comp-titulo" title="${esc(o.titulo)}">${esc(o.titulo)}</strong>
         <span class="comp-preco-linha">${o.precoAntigo && d ? `<span class="antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}<span class="preco">${moeda(o.preco)}</span>${d ? `<span class="off-ml">${d}% OFF</span>` : ""}${menor ? `<span class="selo-menor">menor preço</span>` : ""}</span>
         ${seloConferir(o)}${o.freteGratis ? `<span class="extra">Frete grátis</span>` : ""}${o.cupom?.codigo ? `<span class="extra">Cupom ${esc(o.cupom.codigo)}</span>` : ""}
         <a class="btn btn-oferta comp-btn" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver na ${esc(lojaDe(o).nome)}</a></div>
@@ -204,12 +204,19 @@
     function gradeCards(lista, destacarMenor) {
       const itens = deduplicar(lista).sort((a,b)=>window.__cmpOrd==="desconto"?(descontoConfiavel(b)-descontoConfiavel(a))||((a.preco??1e12)-(b.preco??1e12)):(a.preco??1e12)-(b.preco??1e12));
       const min = itens.length ? Math.min(...itens.map(o=>o.preco??1e12)) : null;
-      return `<div class="comp-grade">${itens.map(o=>opcaoHTML(o, !!(destacarMenor && o.preco===min && itens.length>1))).join("")}</div>`;
+      return `<div class="comp-grade" data-qtd="${itens.length}">${itens.map(o=>opcaoHTML(o, !!(destacarMenor && o.preco===min && itens.length>1))).join("")}</div>`;
+    }
+    function rolarParaResultado() {
+      const alvo = document.querySelector("#resultado h2") || document.querySelector("#resultado");
+      const header = document.querySelector(".topbar");
+      const respiro = (header ? header.offsetHeight : 0) + 16;
+      const y = alvo.getBoundingClientRect().top + window.scrollY - respiro;
+      window.scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
     function ligarComparar(raiz) {
       (raiz||document).querySelectorAll("[data-comparar]").forEach(b=>b.onclick=()=>{
         document.querySelector("#busca-comp").value=b.dataset.comparar; limparErroComp(); sincronizarURLComp(true); render();
-        document.querySelector("#resultado").scrollIntoView({behavior:"smooth",block:"start"});
+        rolarParaResultado();
       });
     }
     function pontosHTML(lista){
@@ -366,8 +373,7 @@
     }
     function render() {
       const busca = document.querySelector("#busca-comp").value.trim().toLowerCase();
-      const cat = document.querySelectorAll(".cmp-ord").forEach(b=>b.addEventListener("click",()=>{window.__cmpOrd=b.dataset.ord;document.querySelectorAll(".cmp-ord").forEach(x=>x.classList.toggle("ativo",x===b));render();}));
-    document.querySelector("#categoria").value;
+      const cat = document.querySelector("#categoria").value;
       let lista = ofertas.filter((o) => o.status !== "invalida" && o.status !== "expirada");
       if (cat) lista = lista.filter((o) => o.categoria === cat);
       if (busca) {
@@ -412,12 +418,12 @@
 
 if (busca || cat) {
         resultado.innerHTML = lista.length
-          ? `<h2>Menor preço primeiro</h2>` + gradeCards(lista, true)
+          ? `<h2>${window.__cmpOrd === "desconto" ? "Maior desconto primeiro" : "Menor preço primeiro"}</h2>` + gradeCards(lista, true)
           : `<div class="vazio vazio-comp"><strong>Não achei “${esc(busca)}” no Drop ainda.</strong><span>Vê nas outras lojas abaixo.</span></div>`;
         melhores.innerHTML = "";
       } else {
         const destaques = [...lista].sort((a,b)=>descontoConfiavel(b)-descontoConfiavel(a)).slice(0,8);
-        resultado.innerHTML = destaques.length ? `<h2>Ofertas pra comparar</h2>` + gradeCards(destaques, false) : "";
+        resultado.innerHTML = destaques.length ? `<h2>${window.__cmpOrd === "desconto" ? "Maior desconto primeiro" : window.__cmpOrd === "preco" ? "Menor preço primeiro" : "Ofertas pra comparar"}</h2>` + gradeCards(destaques, false) : "";
         melhores.innerHTML = "";
       }
       ligarComparar(document);
@@ -459,7 +465,7 @@ if (busca || cat) {
         `<button type="button" class="atalho-comp" data-atalho="${t}">${t}</button>`).join("");
       document.querySelectorAll("[data-atalho]").forEach((b) => b.onclick = () => {
         document.querySelector("#busca-comp").value = b.dataset.atalho; limparErroComp(); sincronizarURLComp(true); render();
-        document.querySelector("#resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+        rolarParaResultado();
       });
       const params = new URLSearchParams(location.search);
       if (params.get("q")) document.querySelector("#busca-comp").value = params.get("q");
@@ -501,7 +507,7 @@ if (busca || cat) {
       input.value = q;
       sincronizarURLComp(true);
       render();
-      document.querySelector("#resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+      rolarParaResultado();
     });
     document.querySelector("#busca-comp").addEventListener("input", () => {
       limparErroComp();
@@ -514,6 +520,11 @@ if (busca || cat) {
       document.querySelector("#categoria").value = params.get("cat") || "";
       limparErroComp(); render();
     });
+    document.querySelectorAll(".cmp-ord").forEach((b) => b.addEventListener("click", () => {
+      window.__cmpOrd = b.dataset.ord;
+      document.querySelectorAll(".cmp-ord").forEach((x) => x.classList.toggle("ativo", x === b));
+      render();
+    }));
     carregar();
   </script>
 </body>
