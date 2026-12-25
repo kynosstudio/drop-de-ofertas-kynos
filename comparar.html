@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento77">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento77">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento78">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento78">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento77" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento78" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -94,14 +94,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261225-polimento77" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento78" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261225-polimento77"></script>
-  <script src="icons.js?v=20261225-polimento77"></script>
-  <script src="supabase-config.js?v=20261225-polimento77"></script>
+  <script src="header-footer.js?v=20261225-polimento78"></script>
+  <script src="icons.js?v=20261225-polimento78"></script>
+  <script src="supabase-config.js?v=20261225-polimento78"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -127,23 +127,22 @@
     const vitrineLoja = (o) => { const l = lojaDe(o); return `<div class="loja-vitrine loja-${esc(l.classe)}"><span class="loja-vitrine-logo">${logoLojaHTML(l)}</span><span class="loja-vitrine-txt"><strong>${esc(l.nome)}</strong><small>oferta na loja</small></span></div>`; };
     /* card proprio da loja sem produto/preco lidos: vitrine + buscar la,
        rotulado sem preco conferido, nunca comparacao fingida */
-    /* polimento77: loja visivel em mini-vitrine honesta, estado curto
+    /* polimento78: loja visivel em mini-vitrine honesta, estado curto
        do que trava o preco ao vivo; produto real entra quando a fonte liberar */
     const ESTADO_LOJA = {
-      mercadolivre: "app em revisão", amazon: "preço do Drop",
-      kabum: "sem fonte de preço", pichau: "sem fonte de preço",
-      terabyte: "sem fonte de preço", magalu: "sem fonte de preço",
-      temu: "aguardando aprovação", shein: "aguardando chave",
-      casasbahia: "aguardando chave", ponto: "aguardando chave", extra: "aguardando chave",
+      mercadolivre: "preço no Drop · app em revisão", amazon: "preço no Drop",
+      kabum: "aguardando Awin", magalu: "aguardando Awin",
+      pichau: "sem API de preço", terabyte: "sem API de preço",
+      temu: "aguardando aprovação", shein: "aguardando chave Lomadee",
+      casasbahia: "aguardando chave Lomadee", ponto: "aguardando chave Lomadee", extra: "aguardando chave Lomadee",
     };
-    /* polimento77: produto DENTRO do card da loja oficial (foto+titulo do
-       mesmo produto buscado); preco so quando a fonte real trouxer, senao
-       estado honesto com o motivo, sem fingir comparacao */
-    const cardLojaBusca = (chave, url, termo, ancora) => { const l = lojaDe(chave); const estado = ESTADO_LOJA[chave] || "sem preço conferido";
-      const foto = ancora && (ancora.imagem || (ancora.imagens && ancora.imagens[0]));
-      const titulo = ancora ? ancora.titulo : termo;
-      const produto = `<span class="loja-card-produto">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span class="loja-card-produto-txt"><strong>${esc(titulo)}</strong><small>Preço na loja · ${esc(estado)}</small></span></span>`;
-      return `<a class="loja-card-busca loja-${esc(l.classe)}" href="${url(termo)}" target="_blank" rel="noopener" aria-label="Buscar ${esc(titulo)} na ${esc(l.nome)} (${esc(estado)})"><span class="loja-card-topo"><span class="loja-vitrine-logo">${logoLojaHTML(l)}</span><span class="loja-vitrine-txt"><strong>${esc(l.nome)}</strong><small>${esc(estado)}</small></span></span>${produto}<span class="loja-card-acao">Ver preço na loja <span aria-hidden="true">›</span></span></a>`; };
+    /* polimento78: loja sem API liberada NAO ganha card de produto e NAO
+       recebe foto/titulo copiados do Drop. Fica so um aviso pequeno e
+       honesto (logo inteira + nome + o que falta), fora da grade de
+       comparacao. Card de loja oficial so com produto real da API,
+       renderizado em #outras-lojas-api no padrao aprovado. */
+    const avisoLoja = (chave) => { const l = lojaDe(chave); const estado = ESTADO_LOJA[chave] || "aguardando liberação";
+      return `<span class="loja-aguardando loja-${esc(l.classe)}"><span class="loja-vitrine-logo">${logoLojaHTML(l)}</span><span class="loja-aguardando-txt"><strong>${esc(l.nome)}</strong><small>${esc(estado)}</small></span></span>`; };
     const desconto = (o) => (!o.precoAntigo || !o.preco || o.precoAntigo <= o.preco) ? 0 : Math.round((1 - o.preco / o.precoAntigo) * 100);
     /* polimento49: preco antigo nao confiavel nao vira %OFF/veredito */
     const precoAConferir = (o) => !!(o.conferirPreco || o.revisao) || desconto(o) >= 65
@@ -381,10 +380,9 @@
       if (!termo && ancora) termo = modeloCompleto(ancora);
       if (!termo) { el.innerHTML = ""; return; }
       const outras = BUSCA_LOJAS.filter(([chave]) => !conferidas.has(lojaDe(chave).nome));
-      /* polimento77: oficiais SEMPRE visiveis embaixo em mini-vitrine
-         (logo inteira, cor da loja, estado curto do que trava); produto
-         real da API entra acima no mesmo padrao. Sem fingir preco. */
-      el.innerHTML = `<div id="outras-lojas-api"></div><h2>Nas lojas oficiais</h2><p class="mini">${antesBusca ? "Compare nas lojas oficiais: busque um produto acima ou toque numa loja pra ver o preço do destaque lá." : "Mesmo produto em cada loja: toque pra ver o preço lá. Preço aqui só quando a loja libera a leitura."}</p><div class="lojas-cards-busca">${outras.map(([chave,url])=>cardLojaBusca(chave,url,termo,ancora)).join("")}</div>`;
+      /* polimento78: oficiais sem API = aviso pequeno honesto, sem
+         produto copiado; produto real da API entra acima em card. */
+      el.innerHTML = `<div id="outras-lojas-api"></div><h2>Nas lojas oficiais</h2><p class="mini">${antesBusca ? "Produto e preço de loja oficial entram aqui quando a API da loja libera a leitura. Por enquanto, comparação com preço real é a dos cards do Drop acima." : "Mesmo produto com preço real só entra aqui quando a API da loja libera a leitura — nada copiado do card do Drop."}</p><p class="mini lojas-aguardando-titulo">Aguardando liberação de preço:</p><div class="lojas-aguardando">${outras.map(([chave])=>avisoLoja(chave)).join("")}</div>`;
       outrasLojasAPI(termo).then((pacote) => {
         const alvo = document.querySelector("#outras-lojas-api");
         if (!alvo || !pacote) return;
@@ -396,7 +394,7 @@
         itens.forEach(o=>{o.fonteExterna=pacote.fonte;o.horaLeitura=hora;});
         alvo.innerHTML = `<h2>Nas lojas oficiais — mesmo modelo</h2><p class="mini">Menor preço primeiro.</p>` + gradeCards(itens, true);
         const comProduto = new Set(itens.map(o=>o.loja));
-        document.querySelectorAll(".loja-card-busca").forEach(c=>{ if ([...comProduto].some(l=>c.classList.contains("loja-"+l))) c.remove(); });
+        document.querySelectorAll(".loja-aguardando").forEach(c=>{ if ([...comProduto].some(l=>c.classList.contains("loja-"+l))) c.remove(); });
       });
     }
     function render() {
@@ -446,7 +444,7 @@
 
 if (busca || cat) {
         if (lista.length) {
-          /* polimento77 Buscape: mesmo produto em lojas diferentes junto,
+          /* polimento78 Buscape: mesmo produto em lojas diferentes junto,
              menor primeiro e destacado; resto em grade de ofertas */
           const emMulti = new Set(multi.flat().map((o) => o.id));
           const resto = lista.filter((o) => !emMulti.has(o.id));
@@ -468,7 +466,7 @@ if (busca || cat) {
       const ancora = lista.length ? ((busca || cat)
         ? [...lista].sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12))[0]
         : [...lista].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a))[0]) : null;
-      /* polimento77: oficiais visiveis ANTES da busca tambem, com o
+      /* polimento78: oficiais visiveis ANTES da busca tambem, com o
          produto destaque dentro dos cards; depois da busca, o produto
          buscado. Conferidas so filtram depois da busca. */
       if (busca || cat) buscarNasLojas(ancora ? modeloCompleto(ancora) : busca, new Set(lista.map((o) => lojaDe(o).nome)), ancora);
