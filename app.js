@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento37";
+const VERSAO = window.DROP_VERSAO || "20261224-polimento38";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -29,28 +29,13 @@ const LOJAS_PADRAO = {
   shein: { nome: "SHEIN", classe: "shein", sigla: "SN" },
 };
 
-let CATEGORIAS_BASE = ["Monitores", "Periféricos", "Áudio", "PC Gamer", "Celulares", "Games", "Casa Tech", "Roupas", "Casa", "Beleza", "Esporte", "Mobilidade", "Brinquedos"];
-/* categoria pelo título: corrige "Outros" antigo e classifica o novo */
-const REGRAS_CATEGORIA = [
-  ["Mobilidade", /triciclo|bicicleta|bike|patinete|moto el[ée]trica|scooter|hoverboard/i],
-  ["Roupas", /cueca|meia|camiseta|camisa|cal[çc]a|bermuda|t[êe]nis|sapato|chinelo|vestido|blusa|jaqueta|bon[ée]|kit \d+ pares/i],
-  ["Beleza", /perfume|shampoo|condicionador|maquiagem|batom|skincare|hidratante|protetor solar|barbeador|secador de cabelo|chapinha/i],
-  ["Esporte", /bola de|halter|anilha|colchonete|garrafa t[ée]rmica|mochila|barraca|pesca|camping|skate|patins/i],
-  ["Brinquedos", /brinquedo|lego|boneca|pel[úu]cia|quebra-cabe[çc]a|jogo de tabuleiro|heroquest/i],
-  ["Casa", /chaleira|panela|jogo de cama|len[çc]ol|toalha|cortina|tapete|mesa de|mesa gamer|cadeira|sof[áa]|guarda-roupa|estante|prateleira|lumin[áa]ria|abajur/i],
-  ["Casa Tech", /air fryer|fritadeira|rob[ôo] aspirador|aspirador|echo|alexa|smart tv|organizador|geladeira|fog[ãa]o|micro-ondas|cafeteira|liquidificador|ventilador|ar-condicionado|m[áa]quina de lavar/i],
-  ["Monitores", /monitor|ultrawide/i],
-  ["Periféricos", /teclado|mouse|mousepad|headset|webcam|controle|gamepad/i],
-  ["Áudio", /fone|caixa de som|soundbar|microfone/i],
-  ["PC Gamer", /placa de v[íi]deo|processador|ryzen|ssd|nvme|mem[óo]ria ram|placa-m[ãa]e|fonte|gabinete|notebook|pc gamer/i],
-  ["Celulares", /smartphone|celular|iphone|galaxy|redmi|smartwatch/i],
-  ["Games", /playstation|xbox|nintendo|jogo|game/i],
-];
+let CATEGORIAS_BASE = [...(window.DROP_CATEGORIAS_BASE || ["Monitores", "Periféricos", "Áudio", "PC Gamer", "Informática", "Celulares", "Games", "Casa Tech", "Casa", "Ferramentas", "Roupas", "Beleza", "Esporte", "Mobilidade", "Brinquedos", "Outros"])];
+/* Classificacao unica em supabase-config.js (dropClassificarCategoria):
+   regra forte do titulo vence categoria gravada errada. */
 function inferirCategoria(titulo, atual) {
-  if (atual && atual !== "Outros") return atual;
-  return REGRAS_CATEGORIA.find(([, re]) => re.test(titulo || ""))?.[0] || atual || "Outros";
+  return window.dropClassificarCategoria ? window.dropClassificarCategoria(titulo, atual) : (atual || "Outros");
 }
-
+const ICONE_CATEGORIA = { "Monitores": "monitor", "Periféricos": "keyboard", "Áudio": "headphones", "PC Gamer": "bolt", "Informática": "monitor", "Celulares": "phone", "Games": "gamepad", "Casa Tech": "sparkles", "Casa": "sofa", "Ferramentas": "tag", "Roupas": "shirt", "Beleza": "sparkles", "Esporte": "dumbbell", "Mobilidade": "bike", "Brinquedos": "blocks", "Outros": "bag" };
 
 const FAIXAS_PRECO = [
   { rotulo: "Até R$ 100", min: null, max: 100 },
@@ -95,6 +80,33 @@ function moeda(v) {
 function desconto(o) {
   if (!o.precoAntigo || !o.preco || o.precoAntigo <= o.preco) return 0;
   return Math.round((1 - o.preco / o.precoAntigo) * 100);
+}
+/* Credibilidade do desconto (polimento38): desconto de 65%+ costuma
+   ser preco de lista inflado do vendedor. Nao apaga nem inventa preco:
+   sai dos destaques (dia/Natal/ate R$50/achadinhos) e ganha selo
+   "preco a conferir" ate a equipe conferir na loja. Preco suspeito
+   sem desconto (organizador de cabos caro) segue a mesma regra. */
+const TETO_DESCONTO_DESTAQUE = 65;
+function precoAConferir(o) {
+  if (o.conferirPreco || o.revisao) return true;
+  if (desconto(o) >= TETO_DESCONTO_DESTAQUE) return true;
+  if (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150) return true;
+  return false;
+}
+const destaqueCredivel = (o) => desconto(o) > 0 && !precoAConferir(o);
+function seloTamanho(o) {
+  if (!["Roupas", "Esporte"].includes(o.categoria)) return "";
+  const m = String(o.titulo || "").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i);
+  return m ? m[1].toUpperCase() : "";
+}
+const ehExpansao = (o) => /expans[aã]o/i.test(o.titulo || "") && /jogo|tabuleiro|heroquest/i.test(o.titulo || "");
+function selosDadosHTML(o) {
+  const tam = seloTamanho(o);
+  return [
+    tam ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(tam)}</span>` : "",
+    ehExpansao(o) ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : "",
+    precoAConferir(o) ? `<span class="selo-dado selo-conferir" title="Desconto muito alto ou preço fora da faixa: confira o preço antigo na loja">preço a conferir</span>` : "",
+  ].join("");
 }
 
 /* Numeracao do dia: ordem estavel por maior desconto (ofertas do dia = 1..4).
@@ -198,7 +210,7 @@ function badgeLoja(o) {
   const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${sigla}'">` : sigla;
   return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`;
 }
-function limparTitulo(t){return String(t||"Oferta").replace(/AjustáVel/g,"Ajustável").replace(/\bE\b(?=\s[A-ZÁÉÍÓÚ])/g,"e").replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\s{2,}/g," ").replace(/[\s\-–—|·:]+$/,"").trim()||"Oferta";}
+function limparTitulo(t){return window.dropLimparTitulo ? window.dropLimparTitulo(t) : String(t||"Oferta").trim()||"Oferta";}
 function normalizar(o) {
   return {
     id: o.id || Math.random().toString(36).slice(2),
@@ -229,6 +241,7 @@ function normalizar(o) {
     validade: o.validade || o.expira_em || o.expiraEm || "",
     historicoPreco: o.historicoPreco || o.historico_preco || [],
     ultimaVerificacao: o.ultimaVerificacao || o.ultima_verificacao || o.verificadoEm || "",
+    conferirPreco: !!(o.conferirPreco || o.revisao),
     numero: null,
   };
 }
@@ -402,7 +415,7 @@ function cardHTML(o) {
       ${o.preco !== null ? `<div class="preco-linha">${precoHTML(o.preco)}${d ? `<span class="off-ml">${d}% OFF</span>` : ""}</div>` : ""}
       ${seloValidadeHTML(o)}
       <div class="card-rodape">
-        ${badgeLoja(o)}
+        ${badgeLoja(o)}${selosDadosHTML(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
       </div>
       <div class="card-acoes">
@@ -439,7 +452,47 @@ function ligarGalerias(raiz) {
     }
   });
 }
+/* Copiar codigo (S2): clipboard API falha sem foco/permissao e o
+   catch antigo engolia o erro mostrando "copiado" igual. Agora:
+   clipboard -> fallback textarea/execCommand -> manual selecionavel,
+   com feedback visual persistente no botao (4s) nas duas superficies. */
+async function copiarTextoSeguro(texto) {
+  try { await navigator.clipboard.writeText(texto); return true; } catch {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = texto; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    const ok = document.execCommand("copy"); ta.remove();
+    return !!ok;
+  } catch { return false; }
+}
+let copiarCupomLigado = false;
+function ligarCopiarCupom() {
+  if (copiarCupomLigado) return; copiarCupomLigado = true;
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-cupom],[data-cupom-banner]");
+    if (!b) return;
+    const codigo = b.dataset.cupom || b.dataset.cupomBanner;
+    if (!b.dataset.rotuloOriginal) b.dataset.rotuloOriginal = b.innerHTML;
+    clearTimeout(b._timerCopiar);
+    const ok = await copiarTextoSeguro(codigo);
+    b.classList.toggle("copiado", ok);
+    b.classList.toggle("copiar-manual", !ok);
+    b.innerHTML = ok
+      ? icon("check") + " Código copiado: <strong>" + esc(codigo) + "</strong>"
+      : "Copie manualmente: <strong>" + esc(codigo) + "</strong>";
+    b.setAttribute("aria-live", "polite");
+    toast(ok ? "Cupom " + codigo + " copiado! Cola na loja na hora de pagar."
+             : "Não consegui copiar sozinho — código na tela: " + codigo);
+    b._timerCopiar = setTimeout(() => {
+      b.innerHTML = b.dataset.rotuloOriginal;
+      b.classList.remove("copiado", "copiar-manual");
+    }, 4000);
+  });
+}
 function ligarCards(raiz) {
+  ligarCopiarCupom();
   ligarGalerias(raiz);
   raiz.querySelectorAll("[data-fav]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); alternarFavorito(b.dataset.fav); }));
   raiz.querySelectorAll("[data-comparar]").forEach((b) => b.addEventListener("click", () => abrirComparacao(b.dataset.comparar)));
@@ -457,12 +510,7 @@ function ligarCards(raiz) {
     else if (escolha === "2") window.open("https://t.me/share/url?url=" + encodeURIComponent(o.link) + "&text=" + encodeURIComponent(texto), "_blank");
     else if (escolha === "3") { try { await navigator.clipboard.writeText(o.link); toast("Link copiado!"); } catch {} }
   }));
-  raiz.querySelectorAll("[data-cupom]").forEach((b) => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.cupom); } catch {}
-    const rotulo = b.innerHTML; b.textContent = "Código copiado!";
-    setTimeout(() => { b.innerHTML = rotulo; }, 2200);
-    toast("Cupom " + b.dataset.cupom + " copiado!");
-  }));
+  /* copiar cupom: delegacao global em ligarCopiarCupom() */
 }
 
 /* ---------- feed ---------- */
@@ -563,10 +611,10 @@ function secaoRelacionada(excluir){
     cats.forEach(([c,v])=>{if(o.categoria.toLowerCase()===c)n+=v*3});
     return n};
   const lista=ofertas.filter(o=>!excluir.has(o.id)&&ofertaAtiva(o))
-    .map(o=>[pontuar(o),o]).filter(([n])=>n>0).sort((a,b)=>b[0]-a[0]||desconto(b[1])-desconto(a[1])).slice(0,12).map(([,o])=>o);
+    .map(o=>[pontuar(o),o]).filter(([n])=>n>0).sort((a,b)=>b[0]-a[0]||desconto(b[1])-desconto(a[1])).slice(0,8).map(([,o])=>o);
   if(lista.length<2) return "";
   const rotulo=cats[0]?.[0]||termos[0]?.[0]||"teu gosto";
-  return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Relacionado ao que você pesquisou</h2><span class="secao-sub">${esc(rotulo)}</span></div><div class="fileira">${lista.map(cardHTML).join("")}</div></section>`;
+  return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Você pesquisou por ${esc(rotulo)}</h2><span class="secao-sub">atalho do teu histórico neste aparelho · mostrando ${lista.length} ofertas</span></div><div class="fileira">${lista.map(cardHTML).join("")}</div></section>`;
 }
 
 /* Blocos grandes estilo vitrine (Natal / Ofertas do dia): card inteiro
@@ -582,7 +630,7 @@ function blocoCardHTML(o) {
     <span class="bloco-antigo">${o.precoAntigo && d ? `<s>${moeda(o.precoAntigo)}</s>` : ""}</span>
     <span class="bloco-preco">${moeda(o.preco)}</span>
     ${seloValidadeHTML(o, "bloco-validade")}
-    <span class="bloco-loja">${esc(lojaDe(o).nome)}</span>
+    <span class="bloco-loja">${esc(lojaDe(o).nome)}${seloTamanho(o) ? " · Tam. " + esc(seloTamanho(o)) : ""}</span>
   </a>`;
 }
 const CATS_PRESENTE = new Set(["Beleza", "Roupas", "Brinquedos", "Esporte", "Casa", "Casa Tech", "Áudio", "Periféricos", "Games", "Celulares", "Monitores"]);
@@ -591,7 +639,7 @@ function selecionarNatal(validas, excluir) {
     + (CATS_PRESENTE.has(o.categoria) ? 25 : 0)
     + (/perfume|presente|kit|mochila|vestido|escova|manta|fone|headset|smart tv|monitor|air fryer|fritadeira|brinquedo|lego|pel[úu]cia|smartwatch|echo|alexa/i.test(o.titulo) ? 20 : 0)
     + (o.preco <= 150 ? 12 : o.preco <= 300 ? 8 : o.preco <= 600 ? 4 : 0);
-  const ordenadas = validas.filter((o) => !excluir.has(o.id))
+  const ordenadas = validas.filter((o) => !excluir.has(o.id) && !precoAConferir(o))
     .sort((a, b) => pontuar(b) - pontuar(a) || desconto(b) - desconto(a));
   const escolhidas = [], porCat = {};
   for (const o of ordenadas) {
@@ -680,7 +728,7 @@ function renderFeed() {
   });
   const validas = distintos.filter((o) => ofertaAtiva(o));
   const comFoto = validas.filter((o) => o.imagem && o.preco !== null && o.link && o.link !== "#");
-  const ofertasDoDia = [...comFoto].sort((a, b) => desconto(b) - desconto(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
+  const ofertasDoDia = comFoto.filter(destaqueCredivel).sort((a, b) => desconto(b) - desconto(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
   const ofertasNatal = selecionarNatal(comFoto, new Set(ofertasDoDia.map((o) => o.id)));
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
@@ -692,7 +740,7 @@ function renderFeed() {
   }
   html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
   const jaDestaque = new Set([...terminaLogo, ...ofertasDoDia, ...ofertasNatal].map((o) => o.id));
-  const ate50 = validas.filter((o) => !jaDestaque.has(o.id) && o.preco !== null && o.preco <= 50)
+  const ate50 = validas.filter((o) => !jaDestaque.has(o.id) && !precoAConferir(o) && o.preco !== null && o.preco <= 50)
     .sort((a, b) => desconto(b) - desconto(a) || a.preco - b.preco).slice(0, 12);
   if (ate50.length >= 2) {
     html += `<section class="secao" aria-label="Achados por até 50 reais">
@@ -700,6 +748,7 @@ function renderFeed() {
       <div class="fileira${ate50.length <= 2 ? " poucos poucos-" + ate50.length : ""}">${ate50.map(cardHTML).join("")}</div></section>`;
   }
   html += secaoRelacionada(new Set([...jaDestaque, ...ate50].map((o) => o.id)));
+  html += `<p class="legenda-numero">Cada oferta tem um <strong>nº</strong> no card: busca pelo número (ex.: 12) pra achar ela de novo rapidinho.</p>`;
   html += `<section class="secao"><div class="secao-head"><h2>Categorias</h2></div>
     <div class="cat-tiles">${tilesCategorias()}</div></section>`;
   const cuponsAtivos = cuponsAtivosTodos();
@@ -712,6 +761,7 @@ function renderFeed() {
         ${cupomContextoHTML(c)}
         ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}" aria-label="Copiar código ${esc(c.codigo)}">${icon('copy')} Copiar código: <strong>${esc(c.codigo)}</strong></button>` : ""}
         ${(c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
+        ${c.loja ? `<p class="cupom-loja-info">${validas.filter((o) => o.loja === c.loja).length} ofertas do ${esc(lojaDe(c.loja).nome)} no Drop agora${validas.some((o) => o.loja === c.loja && destaqueCredivel(o)) ? ", até " + Math.max(...validas.filter((o) => o.loja === c.loja && destaqueCredivel(o)).map(desconto)) + "% OFF conferido" : ""}. <button type="button" class="link-btn" data-loja-circ="${esc(c.loja)}">Ver ofertas da loja</button></p>` : ""}
       </div>`).join("")}</div></section>`;
   }
   /* categoria mostra TODAS as ofertas validas dela (mesmo as que ja
@@ -723,6 +773,7 @@ function renderFeed() {
     const daCat = ordenarLista(validas.filter((o) => o.categoria === cat));
     if (!daCat.length) continue;
     html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)} <span class="secao-qtd">${daCat.length}</span></h2>
+      <span class="secao-sub">mostrando ${daCat.length} de ${daCat.length}${daCat.length > 4 ? " · arrasta pra ver mais" : ""}</span>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
       <div class="fileira${daCat.length <= 2 ? " poucos poucos-" + daCat.length : ""}">${daCat.map(cardHTML).join("")}</div></section>`;
   }
@@ -812,7 +863,7 @@ function renderFiltros() {
     <div class="filtro-grupo"><h3>Desconto mínimo</h3>
       ${[0, 10, 30, 50].map((d) => `<label><input type="radio" name="desconto" value="${d}" ${estado.descontoMin === d ? "checked" : ""}> ${d === 0 ? "Qualquer desconto" : d + "% OFF ou mais"}</label>`).join("")}
     </div>
-    <div class="filtro-grupo filtro-frete"><label><input type="checkbox" id="f-frete" ${estado.freteGratis ? "checked" : ""}> Frete grátis</label></div>
+    ${ofertas.some((o) => o.freteGratis) ? `<div class="filtro-grupo filtro-frete"><label><input type="checkbox" id="f-frete" ${estado.freteGratis ? "checked" : ""}> Frete grátis</label></div>` : ""}
     <details class="mais-filtros"><summary>Mais filtros</summary>
     ${gruposAttr.map((g) => g.html).join("")}
     <div class="filtro-grupo"><h3>Período</h3>
@@ -851,7 +902,7 @@ function renderFiltros() {
   $("#filtros").querySelectorAll("input[name=periodo]").forEach((r) =>
     r.addEventListener("change", () => { estado.periodoHoras = r.value === "" ? null : Number(r.value); render(); }));
   $("#f-invalidas").addEventListener("change", (e) => { estado.mostrarInvalidas = e.target.checked; render(); });
-  $("#f-frete").addEventListener("change", (e) => { estado.freteGratis = e.target.checked; render(); });
+  $("#f-frete")?.addEventListener("change", (e) => { estado.freteGratis = e.target.checked; render(); });
   $("#f-favoritos").addEventListener("change", (e) => { estado.soFavoritos = e.target.checked; render(); });
 }
 
@@ -1057,7 +1108,7 @@ function renderCatnav() {
   const qtdCat = (c) => validasNav.filter((o) => o.categoria === c).length;
   const cats = ["Todas", ...new Set([...CATEGORIAS_BASE, ...ofertas.map((o) => o.categoria)])]
     .filter((c) => c === "Todas" || qtdCat(c) > 0 || estado.categorias.has(c));
-  const ICONE_CAT = { "Monitores": "monitor", "Periféricos": "keyboard", "Áudio": "headphones", "PC Gamer": "bolt", "Celulares": "phone", "Games": "gamepad", "Casa Tech": "sparkles", "Roupas": "shirt", "Casa": "sofa", "Beleza": "sparkles", "Esporte": "dumbbell", "Mobilidade": "bike", "Brinquedos": "blocks" };
+  const ICONE_CAT = ICONE_CATEGORIA;
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && !estado.categorias.size) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const ativa = $("#catnav").querySelector("button.ativa");
@@ -1194,12 +1245,7 @@ function renderCupomBanner() {
       : (c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
     <a class="cupom-ver-todos" href="${urlV("cupons.html")}">Ver todos os cupons ›</a></div>`;
   el.hidden = false;
-  el.querySelector("[data-cupom-banner]")?.addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(e.currentTarget.dataset.cupomBanner); } catch {}
-    const btn = e.currentTarget, rotulo = btn.innerHTML; btn.textContent = "Código copiado!";
-    setTimeout(() => { btn.innerHTML = rotulo; }, 2200);
-    toast("Cupom " + btn.dataset.cupomBanner + " copiado!");
-  });
+  ligarCopiarCupom();
 }
 
 /* Busca com sugestões (inspirado no Buscapé): produto, foto e preço enquanto digita */
@@ -1250,7 +1296,7 @@ function renderAchadinhos() {
   const el = $("#achadinhos-lojas"); if (!el) return;
   const porLoja = [...new Set(ofertas.map((o) => o.loja))].map((loja) => {
     const daLoja = ofertas.filter((o) => o.loja === loja && ofertaAtiva(o));
-    return { loja, nome: lojaDe(daLoja[0] || { loja }).nome, maior: Math.max(0, ...daLoja.map(desconto)), n: daLoja.length };
+    return { loja, nome: lojaDe(daLoja[0] || { loja }).nome, maior: Math.max(0, ...daLoja.filter(destaqueCredivel).map(desconto)), n: daLoja.length };
   }).filter((x) => x.n > 0).sort((a, b) => b.maior - a.maior);
   if (!porLoja.length) { el.hidden = true; return; }
   el.innerHTML = `<div class="secao-head"><h2>Achadinhos por loja</h2></div>
@@ -1268,7 +1314,7 @@ function renderEmAlta() {
     `<span class="chips-rapidos">
        <button type="button" data-rapido="menor">Menor preço</button>
        <button type="button" data-rapido="desconto">Maior desconto</button>
-       <button type="button" data-rapido="frete">Frete grátis</button>
+       ${ofertas.some((o) => o.freteGratis) ? `<button type="button" data-rapido="frete">Frete grátis</button>` : ""}
        <button type="button" data-rapido="cupom">Com cupom</button>
      </span>`;
   el.querySelectorAll("[data-rapido]").forEach((b) => b.addEventListener("click", () => {

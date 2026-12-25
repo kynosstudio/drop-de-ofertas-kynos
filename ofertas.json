@@ -20,7 +20,7 @@
   "ofertas": [
     {
       "id": "tenis-olympikus-corre-max-turbo-corrida-4-envio-full-off-whi-2026-12-24",
-      "titulo": "Tênis Olympikus Corre Max Turbo Corrida 4 Envio Full Off White 38 Br",
+      "titulo": "Tênis Olympikus Corre Max Turbo Corrida 4 Envio Full Off White 38",
       "categoria": "Esporte",
       "loja": "mercadolivre",
       "atributos": {},
@@ -42,7 +42,7 @@
     {
       "id": "soprador-de-ar-portatil-woosh-recarregavel-para-limpeza-e-ac-2026-12-24",
       "titulo": "Soprador de Ar Portátil Woosh Recarregável, Para Limpeza e Acender Churrasqueira",
-      "categoria": "Outros",
+      "categoria": "Ferramentas",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 42.99,
@@ -86,7 +86,7 @@
     {
       "id": "cafeteira-italiana-carneiri-de-aco-inoxidavel-para-6-xicaras-2026-12-24",
       "titulo": "Cafeteira Italiana Carneiri de Aço Inoxidável para 6 Xícaras e Fogão de Indução",
-      "categoria": "Casa Tech",
+      "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 50.99,
@@ -128,7 +128,7 @@
     },
     {
       "id": "cesto-de-roupa-suja-de-bambu-com-tampa-e-alcas-70-litros-beg-2026-12-24",
-      "titulo": "Cesto De Roupa Suja De Bambu Com Tampa E Alças 70 Litros Bege Liso",
+      "titulo": "Cesto De Roupa Suja De Bambu Com Tampa e Alças 70 Litros Bege Liso",
       "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
@@ -193,11 +193,11 @@
     },
     {
       "id": "tapete-refrescante-gelado-grande-60-x-90cm-caes-e-gatos-pet--2026-12-24",
-      "titulo": "Tapete Refrescante Gelado Grande 60 X 90cm Caes E Gatos Pet Azul-celeste",
+      "titulo": "Tapete Refrescante Gelado Grande 60 X 90cm Caes e Gatos Pet Azul-celeste",
       "categoria": "Casa",
       "loja": "mercadolivre",
       "atributos": {},
-      "preco": 70.0,
+      "preco": 70,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_840987-MLB122114295271_112026-F.jpg",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_840987-MLB122114295271_112026-F.jpg"
@@ -214,8 +214,8 @@
     },
     {
       "id": "bolsa-feminina-baguete-verniz-ombro-e-mao-alca-ajustavel-r-3-2026-12-24",
-      "titulo": "Bolsa Feminina Baguete Verniz Ombro E Mão Alça Ajustável",
-      "categoria": "Roupas",
+      "titulo": "Bolsa Feminina Baguete Verniz Ombro e Mão Alça Ajustável",
+      "categoria": "Outros",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 37.46,
@@ -237,7 +237,7 @@
     {
       "id": "esfregao-eletrico-mop-versatil-7-em-1-limpeza-360-giratoria--2026-12-24",
       "titulo": "Esfregão Elétrico Mop Versátil 7 Em 1 Limpeza 360 Giratória Branco",
-      "categoria": "Casa",
+      "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 53.99,
@@ -254,7 +254,8 @@
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:04.539Z",
       "precoAntigo": 246,
-      "desconto": 78
+      "desconto": 78,
+      "conferirPreco": true
     },
     {
       "id": "notebook-gamer-predator-helios-neo-16-phn16-73-96sw-com-ia-i-2026-12-24",
@@ -281,7 +282,7 @@
       "criadoEm": "2026-12-24T19:22:13.339Z"
     },
     {
-      "id": "copo-termico-grande-1200ml-com-alca-e-canudo-em-aco-inoxidav-2026-12-24",
+      "id": "copo-termico-grande-1200ML-com-alca-e-canudo-em-aco-inoxidav-2026-12-24",
       "titulo": "Copo Térmico Grande 1200ML com Alça e Canudo em Aço Inoxidável",
       "categoria": "Casa",
       "loja": "shopee",
@@ -304,7 +305,7 @@
     {
       "id": "creatina-monohidratada-pura-300g-dark-lab-2026-12-24",
       "titulo": "Creatina Monohidratada Pura 300g Dark Lab",
-      "categoria": "Esporte",
+      "categoria": "Beleza",
       "loja": "shopee",
       "atributos": {},
       "preco": 39.9,
@@ -325,7 +326,7 @@
     {
       "id": "jogo-de-chave-catraca-40-46-pecas-caixa-de-ferramentas-2026-12-24",
       "titulo": "Jogo de Chave Catraca 40/46 peças Caixa de Ferramentas",
-      "categoria": "Outros",
+      "categoria": "Ferramentas",
       "loja": "shopee",
       "atributos": {},
       "preco": 29.9,
@@ -341,7 +342,8 @@
       "ultimaVerificacao": "2026-12-24T14:53:06.161Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T14:53:06.161Z",
-      "desconto": 67
+      "desconto": 67,
+      "conferirPreco": true
     },
     {
       "id": "fone-de-ouvido-sem-fio-com-cancelamento-de-ruido-bluetooth-p-2026-12-24",
@@ -362,11 +364,12 @@
       "ultimaVerificacao": "2026-12-24T14:53:05.972Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T14:53:05.972Z",
-      "desconto": 70
+      "desconto": 70,
+      "conferirPreco": true
     },
     {
       "id": "ventilador-de-coluna-40cm-super-power-vsp40c-6-pas-127v-40-c-2026-12-24",
-      "titulo": "Ventilador De Coluna 40cm Super Power Vsp40c 6 Pás 127v 40 Cm Preto 127v 6",
+      "titulo": "Ventilador De Coluna 40cm Super Power Vsp40c 6 Pás 127v Preto",
       "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {
@@ -478,7 +481,7 @@
     },
     {
       "id": "eps-3091-churrasqueira-eletrica-sem-fumaca-grill-ajuste-de-t-2026-12-24",
-      "titulo": "Eps-3091 Churrasqueira Elétrica Sem Fumaça Grill Ajuste de temperatura Epsilon",
+      "titulo": "Churrasqueira Elétrica Sem Fumaça Grill Ajuste de temperatura Epsilon (EPS-3091)",
       "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {},
@@ -496,12 +499,13 @@
       "ultimaVerificacao": "2026-12-24T12:08:03.363Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:03.363Z",
-      "desconto": 66
+      "desconto": 66,
+      "conferirPreco": true
     },
     {
       "id": "balanca-digital-bioimpedancia-profissional-smart-imc-bluetoo-2026-12-24",
-      "titulo": "Balança Digital Bioimpedância Profissional smart imc Bluetooth Corporal Aparelho Alta Capacidade aplicativo App para Android e para IOS Balança De Banheiro Academia",
-      "categoria": "Casa",
+      "titulo": "Balança Digital Bioimpedância Profissional smart imc Bluetooth Corporal Aparelho Alta Capacidade aplicativo para Android e para IOS Balança De Banheiro Academia",
+      "categoria": "Casa Tech",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 23.68,
@@ -518,7 +522,8 @@
       "ultimaVerificacao": "2026-12-24T12:08:03.007Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:03.007Z",
-      "desconto": 72
+      "desconto": 72,
+      "conferirPreco": true
     },
     {
       "id": "mochila-viagem-masculina-40l-grande-impermeavel-reforcada-pa-2026-12-24",
@@ -540,7 +545,8 @@
       "ultimaVerificacao": "2026-12-24T12:08:02.612Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:02.612Z",
-      "desconto": 75
+      "desconto": 75,
+      "conferirPreco": true
     },
     {
       "id": "vestido-feminino-curto-alfaiataria-elegante-com-cinto-muscle-2026-12-24",
@@ -562,7 +568,8 @@
       "ultimaVerificacao": "2026-12-24T06:58:09.966Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:09.966Z",
-      "desconto": 70
+      "desconto": 70,
+      "conferirPreco": true
     },
     {
       "id": "lego-disney-princess-mini-bella-e-tiana-com-castelo-43291-r--2026-12-24",
@@ -611,7 +618,7 @@
     {
       "id": "relogio-smartwatch-redmiwatch-5-active-xiaomi-preto-r-275-98-2026-12-24",
       "titulo": "Relógio Smartwatch Redmiwatch 5 Active Xiaomi Preto",
-      "categoria": "Esporte",
+      "categoria": "Celulares",
       "loja": "mercadolivre",
       "atributos": {},
       "preco": 285.18,
@@ -741,7 +748,7 @@
       "desconto": 48
     },
     {
-      "id": "escova-secadora-mondial-1300w-es-50-r-104-2026-12-24",
+      "id": "escova-secadora-mondial-1300W-es-50-r-104-2026-12-24",
       "titulo": "Escova Secadora, Mondial, 1300W - ES-50",
       "categoria": "Beleza",
       "loja": "mercadolivre",
@@ -901,8 +908,8 @@
     },
     {
       "id": "organizador-de-cabos-ajustavel-organizador-de-cabo-organizad-2026-12-23",
-      "titulo": "Organizador de Cabos, Ajustável Organizador de Cabo, Organizador de Cabos E Fios Mesa, Calha Organizadora de Cabo, Organizador de Fios E Cabos, Esconder Fios, Organizador de Fios Sem Perfuração",
-      "categoria": "Outros",
+      "titulo": "Organizador de Cabos, Ajustável Organizador de Cabo, Organizador de Cabos e Fios Mesa, Calha Organizadora de Cabo, Esconder Fios, Organizador de Fios Sem Perfuração",
+      "categoria": "Informática",
       "loja": "amazon",
       "atributos": {},
       "preco": 218.49,
@@ -930,12 +937,13 @@
         "https://m.media-amazon.com/images/I/61gq-WxSkiL._AC_SL1500_.jpg",
         "https://m.media-amazon.com/images/I/8164lXTLOjL._AC_SL1496_.jpg",
         "https://m.media-amazon.com/images/I/71Ap4gC2KuL._AC_SL1500_.jpg"
-      ]
+      ],
+      "conferirPreco": true
     },
     {
       "id": "notebook-asus-vivobook-15-intel-core-i5-16-gb-512-gb-ssd-w11-2026-12-23",
       "titulo": "Notebook ASUS Vivobook 15, Intel Core i5, 16 GB, 512 GB SSD W11 Home, 15.6'' FHD, Quiet Blue -X1504VA-NJ1745W",
-      "categoria": "PC Gamer",
+      "categoria": "Informática",
       "loja": "amazon",
       "atributos": {
         "potencia": "1745W",
@@ -1039,7 +1047,7 @@
     {
       "id": "expansao-de-jogo-de-tabuleiro-avalon-hill-heroquest-2026-12-23",
       "titulo": "Expansão de Jogo de Tabuleiro Avalon Hill HeroQuest",
-      "categoria": "Games",
+      "categoria": "Brinquedos",
       "loja": "amazon",
       "atributos": {},
       "preco": 347.85,
@@ -1072,7 +1080,7 @@
     },
     {
       "id": "ar-condicionado-split-inverter-ii-24000-btus-elgin-eco-com-w-2026-12-23",
-      "titulo": "Ar-Condicionado Split Inverter II 24000 BTUs Elgin Eco com Wi-Fi Integrado High Wall Quente e Frio HJQI24C2WC/HJQE24C2CC 220V",
+      "titulo": "Ar-Condicionado Split Inverter II 24000 BTUs Elgin Eco com Wi-Fi Integrado High Wall Quente e Frio HJQI24C2WC/HJQE24C2CC 220v",
       "categoria": "Casa Tech",
       "loja": "amazon",
       "atributos": {
@@ -1109,7 +1117,7 @@
       "desconto": 20
     },
     {
-      "id": "fonte-de-alimentacao-msi-mag-a850gls-pcie5-80-plus-gold-850w-2026-12-23",
+      "id": "fonte-de-alimentacao-msi-mag-a850gls-pcie5-80-plus-gold-850W-2026-12-23",
       "titulo": "Fonte de Alimentação MSI MAG A850GLS PCIE5, 80 Plus Gold, 850W",
       "categoria": "PC Gamer",
       "loja": "amazon",
@@ -1148,7 +1156,7 @@
       "desconto": 16
     },
     {
-      "id": "fritadeira-sem-oleo-air-fryer-4l-mondial-1500w-afn-40-bft-r--2026-12-23",
+      "id": "fritadeira-sem-oleo-air-fryer-4l-mondial-1500W-afn-40-bft-r--2026-12-23",
       "titulo": "Fritadeira Sem Óleo Air Fryer 4L Mondial 1500W AFN-40-BFT",
       "categoria": "Casa Tech",
       "loja": "mercadolivre",
@@ -1177,7 +1185,8 @@
         "https://http2.mlstatic.com/D_NQ_NP_866262-MLA99776946004_122025-P.webp"
       ],
       "avaliacao": 4.9,
-      "desconto": 66
+      "desconto": 66,
+      "conferirPreco": true
     },
     {
       "id": "teclado-mecanico-gamer-redragon-k617-compacto-fizz-rgb-cinza-2026-12-23",
@@ -1239,7 +1248,7 @@
     },
     {
       "id": "monitor-gamer-samsung-com-tela-de-27-165hz-e-resolucao-qhd-p-2026-12-23",
-      "titulo": "Monitor Gamer Samsung Com Tela De 27 165hz E Resolução Qhd+ Preto",
+      "titulo": "Monitor Gamer Samsung Com Tela De 27 165hz e Resolução Qhd+ Preto",
       "categoria": "Monitores",
       "loja": "mercadolivre",
       "atributos": {

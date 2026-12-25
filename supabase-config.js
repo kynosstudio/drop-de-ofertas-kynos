@@ -9,8 +9,88 @@ window.DROP_SUPABASE = {
 /* Categorias: base fixa + criadas pelo admin no dashboard.
    As criadas ficam numa linha de configuração da ofertas_site (leitura pública,
    escrita só admin pelo RLS) — sem precisar de tabela nova. */
-window.DROP_CATEGORIAS_BASE = ["Monitores","Periféricos","Áudio","PC Gamer","Celulares","Games","Casa Tech","Roupas","Casa","Beleza","Esporte","Mobilidade","Brinquedos","Outros"];
+window.DROP_CATEGORIAS_BASE = ["Monitores","Periféricos","Áudio","PC Gamer","Informática","Celulares","Games","Casa Tech","Casa","Ferramentas","Roupas","Beleza","Esporte","Mobilidade","Brinquedos","Outros"];
 window.DROP_CATEGORIAS_ID = "__categorias__";
+
+/* ===== Classificacao unica (polimento38) =====
+   Regra unica pra home, tracker, dashboard e produto. Ordem importa:
+   a primeira regra forte que casa com o titulo vence, mesmo se a
+   categoria gravada estiver errada. Sem regra forte, mantem a gravada;
+   "Outros" sem regra continua "Outros" (achados).
+   - Ferramentas: ferramenta manual/eletrica de obra e limpeza pesada
+     ("jogo de chave" e ferramenta, nao Games).
+   - Casa Tech: eletrico/eletronico/smart de casa. Casa: manual,
+     decoracao e enxoval (cafeteira italiana de fogao = Casa;
+     chaleira eletrica = Casa Tech; escova secadora = Beleza).
+   - Celulares: celular e wearable conectado (smartwatch).
+   - PC Gamer: setup e componentes gamer; notebook comum =
+     Informatica. Tenis de corrida/academia = Esporte; roupa e
+     calcado casual = Roupas. Bolsa/mochila de viagem = Outros
+     (acessorio, sem gaveta forcada). Suplemento = Beleza. */
+window.dropClassificarCategoria = function (titulo, atual) {
+  const t = String(titulo || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const regras = [
+    ["Ferramentas", /jogo de chave|chave catraca|caixa de ferramentas|soprador|furadeira|parafusadeira|lixadeira|martelo|alicate|trena|compressor de ar|serra (eletrica|circular|tupia)/],
+    ["Brinquedos", /lego|brinquedo|boneca|pelucia|quebra-cabeca|jogo de tabuleiro|heroquest|expansao de jogo/],
+    ["Games", /playstation|xbox|nintendo|console|\bps[45]\b|jogo (de )?(ps[45]|xbox|switch)|game pass/],
+    ["Celulares", /smartphone|celular|iphone|galaxy|smartwatch|relogio smart|redmi ?watch|tablet/],
+    ["Mobilidade", /triciclo|bicicleta|patinete|scooter|hoverboard|moto eletrica/],
+    ["Casa", /cafeteira italiana|cafeteira de fogao/],
+    ["Beleza", /perfume|creatina|whey|suplemento|shampoo|condicionador|maquiagem|batom|skincare|hidratante|protetor solar|barbeador|escova secadora|secador de cabelo|chapinha|desodorante colonia/],
+    ["Esporte", /tenis.*(corrida|academia|caminhada)|bola de|halter|anilha|colchonete|barraca|camping|skate|patins|luva de boxe/],
+    ["Outros", /^(bolsa|mochila)\b|mochila (viagem|de viagem|escolar)/],
+    ["Roupas", /cueca|meia|camiseta|camisa|calca|bermuda|vestido|blusa|jaqueta|chinelo|sapato|tenis|kit \d+ pares/],
+    ["Monitores", /monitor|ultrawide/],
+    ["Periféricos", /teclado|mouse|mousepad|webcam|gamepad|headset|controle (sem fio|bluetooth|gamer)/],
+    ["Áudio", /fone|headphone|caixa de som|soundbar|microfone|earbud|airpods/],
+    ["Informática", /notebook(?! gamer)|computador|organizador de cabos|calha organizadora|hub usb|impressora/],
+    ["PC Gamer", /placa de video|processador|ryzen|placa-mae|gabinete|notebook gamer|pc gamer|ssd|nvme|memoria ram|fonte de alimentacao|fonte .*\b(850w|750w|650w|gold|pcie)/],
+    ["Casa Tech", /eletric|smart|bluetooth|air fryer|fritadeira|aspirador|echo|alexa|geladeira|micro-ondas|cafeteira|liquidificador|ventilador|ar-condicionado|ar condicionado|maquina de lavar|balanca.*(bioimpedancia|imc)/],
+    ["Casa", /chaleira|panela|jogo de cama|lencol|toalha|cortina|tapete|mesa|cadeira|sofa|guarda-roupa|estante|prateleira|luminaria|abajur|jogo de facas|aparelho de jantar|manta|cesto|pano de prato|copo termico|cobre leito/],
+  ];
+  for (const [cat, re] of regras) if (re.test(t)) return cat;
+  return atual && atual !== "Outros" ? atual : "Outros";
+};
+/* Limpeza de titulo na exibicao/entrada: nao inventa especificacao,
+   so tira preco/loja do fim, codigo liderando, repeticao e fragmento
+   cortado no fim. Tamanho e expansao viram selo, nao somem do titulo. */
+window.dropLimparTitulo = function (titulo) {
+  let t = String(titulo || "Oferta").trim();
+  t = t.replace(/\s*-\s*R\$[\d.,]+\s*$/i, "").replace(/\s*\|\s*Mercado Livre.*$/i, "");
+  t = t.replace(/AjustáVel/g, "Ajustável").replace(/\bE\b(?=\s[A-ZÁÉÍÓÚ])/g, "e");
+  t = t.replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi, "").replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi, "");
+  const codigo = t.match(/^([A-Za-z]{2,}-?\d{3,})\s+(?=[A-ZÁÉÍÓÚ])/);
+  if (codigo) t = t.slice(codigo[0].length).trim() + " (" + codigo[1].toUpperCase() + ")";
+  /* segmentos repetidos separados por virgula (organizador de cabos) */
+  if (t.includes(",")) {
+    const vistos = [], partes = [];
+    for (const parte of t.split(",")) {
+      const chave = parte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 2);
+      const repetido = vistos.some((v) => {
+        const comuns = chave.filter((w) => v.includes(w)).length;
+        return chave.length && comuns / chave.length >= 0.6;
+      });
+      if (!repetido && parte.trim()) { partes.push(parte.trim()); vistos.push(chave); }
+    }
+    if (partes.length) t = partes.join(", ");
+  }
+  /* especificacao repetida simples: "127v ... 127v", "40cm ... 40 Cm" */
+  const specsVistas = new Set();
+  t = t.replace(/\b(\d+)\s*(v|cm|ml|w)\b/gi, (m, n, u) => {
+    const chave = n + u.toLowerCase();
+    if (specsVistas.has(chave)) return "";
+    specsVistas.add(chave); return m;
+  });
+  t = t.replace(/\b(aplicativo)\s+App\b/gi, "$1");
+  /* fragmento cortado no fim: "38 Br", "127v 6", "HJQI24C2WC/" */
+  t = t.replace(/\s+\d{2}\s+Br$/i, (m) => m.replace(/\s+Br$/i, ""));
+  t = t.replace(/\s+\d{1,2}$/, (m) => (/\d+v\b/i.test(t) ? "" : m));
+  t = t.replace(/\s+[A-Z0-9]{6,}\/?$/, (m) => (m.includes("/") ? "" : m));
+  t = t.replace(/[\s\-–—|·:,/]+$/, "").replace(/\s{2,}/g, " ").trim();
+  return t || "Oferta";
+};
+
 window.dropCarregarCategorias = async function () {
   try {
     const cfg = window.DROP_SUPABASE;
@@ -73,6 +153,8 @@ window.DROP_GANCHOS_PADRAO = {
   "ventilador": "🥵 Esse calor tá pedindo socorro? Olha esse preço antes que acabe.",
   "Casa Tech": "🏠 Tua casa merece esse upgrade — e teu bolso agradece o desconto.",
   "Casa": "🏠 Tua casa merece esse upgrade — e teu bolso agradece o desconto.",
+  "Informática": "💻 Computador bom pagando menos — teu bolso agradece o desconto.",
+  "Ferramentas": "🛠️ Ferramenta certa, preço certo — teu bolso agradece o desconto.",
   "PC Gamer": "🎮 Setup novo, FPS lá em cima sem estourar o orçamento.",
   "Periféricos": "🎮 Teu setup merece esse upgrade — e teu bolso agradece o desconto.",
   "Áudio": "🎧 Som de verdade pagando menos — teu ouvido agradece.",

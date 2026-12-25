@@ -2559,3 +2559,90 @@ html[data-tema="claro"] .preco-produto,html[data-tema="claro"] .cupom-oferta .pr
 .cupom-oferta strong{font-size:.92rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cupom-oferta .preco{font-size:1.35rem;margin-top:auto}
 .codigo-visivel{font-weight:800}
+
+/* ===== polimento38: dados + residuos S1-S4 ===== */
+/* S1: preco inteiro na dobra com margem (~150px liberados no desktop:
+   hero -30, faixa rapida -14, cupom -8, header -8, bloco foto 4/3->16/10
+   -35, antigo+preco na mesma linha -20, cabecalho do bloco -12) */
+.topbar-in{padding-top:2px;padding-bottom:2px}
+.brand img{width:34px;height:34px}
+.mainnav-link{padding:2px 9px}
+.catnav button{padding:1px 8px}
+body.home-ml.tema-natal .hero-in{min-height:118px;padding-top:10px;padding-bottom:22px;gap:14px}
+body.home-ml.tema-natal .hero-txt h1{font-size:clamp(1.3rem,2.2vw,1.75rem)}
+body.home-ml.tema-natal .hero-sub{margin:4px 0 8px;font-size:.9rem}
+body.home-ml.tema-natal .hero-acoes .btn{padding:7px 16px;font-size:.92rem}
+body.home-ml.tema-natal .hero-logo{width:min(84px,15vw)}
+.faixa-rapida{margin-top:4px;gap:12px}
+.faixa-rapida .circulo{width:36px;height:36px;font-size:.5rem}
+.faixa-rapida .circulo-badge{width:16px;height:16px}
+.cupom-banner{margin-top:4px}
+.cupom-banner-in{padding:4px 10px;font-size:.88rem}
+.layout{padding-top:4px}
+.blocos-destaque{margin-top:6px}
+.bloco{padding:8px 10px}
+.bloco-head h2{font-size:1.05rem}
+.bloco-head p{font-size:.8rem}
+.bloco-img img{aspect-ratio:16/10}
+.bloco-titulo{margin-top:4px;font-size:.86rem;min-height:2.4em}
+.bloco-antigo{display:inline;min-height:0;font-size:.78rem}
+.bloco-preco{display:inline;min-height:0;font-size:1.12rem;margin-left:6px}
+.bloco-loja{display:block;margin-top:2px;font-size:.74rem}
+/* S4: Noel maior espiando sem cobrir o D; slide 3 natalino de verdade;
+   bolinha da busca inteira dentro da caixa; titulos com presenca */
+body.home-ml.tema-natal .papai-noel{width:84px;height:84px;top:-30px;left:-46px;z-index:3}
+.brand{margin-left:34px}
+body.home-ml.tema-natal .hero-comparador{background:
+  radial-gradient(6px 6px at 14% 66%,rgba(255,184,28,.95) 60%,transparent 61%),
+  radial-gradient(5px 5px at 34% 20%,rgba(255,82,82,.9) 60%,transparent 61%),
+  radial-gradient(6px 6px at 58% 70%,rgba(255,243,196,.95) 60%,transparent 61%),
+  radial-gradient(5px 5px at 76% 24%,rgba(74,222,128,.85) 60%,transparent 61%),
+  radial-gradient(6px 6px at 90% 64%,rgba(255,184,28,.95) 60%,transparent 61%),
+  radial-gradient(760px 360px at 85% 15%,rgba(255,184,28,.3),transparent 60%),
+  radial-gradient(600px 320px at 8% 90%,rgba(200,30,30,.4),transparent 60%),
+  linear-gradient(115deg,#0d2b1a,#14532d 48%,#7f1d1d)!important}
+body.home-ml.tema-natal .hero-comparador .hero-logo{width:min(72px,13vw)}
+body.home-ml.tema-natal .busca-natal::before{left:8px;top:50%;width:19px;height:19px;transform:translateY(-50%)}
+body.home-ml.tema-natal .busca-natal::after{display:none}
+body.home-ml.tema-natal .busca-natal input{padding-left:36px}
+body.home-ml.tema-natal .secao-head{border-bottom:2px solid rgba(255,184,28,.55)}
+body.home-ml.tema-natal .secao-head h2{padding-left:20px;color:#fff}
+body.home-ml.tema-natal .secao-head h2::before{width:12px;height:12px;box-shadow:0 0 12px rgba(255,184,28,1)}
+html[data-tema="claro"] body.home-ml.tema-natal .secao-head h2{color:#1c1d21}
+.secao-qtd{background:var(--laranja,#f25c05);color:#fff;border:1px solid var(--dourado,#ffb81c);min-width:26px;height:26px}
+/* S3: grade de categorias preenche a ultima fileira; cupom unico cheio */
+.cat-tiles,.home-ml .cat-tiles{display:flex;flex-wrap:wrap;gap:10px}
+.cat-tile{flex:1 1 118px;max-width:none}
+.cupons:has(> :only-child) .cupom-box{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 18px;text-align:left;padding:18px 22px}
+.cupons:has(> :only-child) .cupom-valor{font-size:1.7rem;grid-row:span 3}
+.cupom-loja-info{margin:4px 0 0;font-size:.86rem}
+.cupom-loja-info .link-btn{color:var(--dourado,#ffb81c);font-weight:800}
+/* S2: feedback de copiar visivel e persistente */
+.cupom-codigo.copiado,.btn-copiar-cupom.copiado{background:#15803d!important;border-color:#4ade80!important;color:#fff!important}
+.cupom-codigo.copiar-manual,.btn-copiar-cupom.copiar-manual{background:#7f1d1d!important;border-color:#ff5252!important;color:#fff!important;user-select:text}
+/* selos de dado: tamanho, expansao, preco a conferir */
+.selo-dado{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:900;line-height:1.5}
+.selo-tamanho{background:#26282f;color:#ffb81c;border:1px solid rgba(255,184,28,.6)}
+.selo-expansao{background:#7f1d1d;color:#fff;border:1px solid #ff5252}
+.selo-conferir{background:rgba(255,184,28,.16);color:#ffb81c;border:1px dashed rgba(255,184,28,.75)}
+html[data-tema="claro"] .selo-conferir{color:#92400e}
+html[data-tema="claro"] .selo-tamanho{background:#fff1e6;color:#92400e}
+.card-rodape{flex-wrap:wrap;gap:6px}
+.legenda-numero{margin:14px 2px 0;font-size:.85rem;color:var(--texto2,#c9c2b4)}
+.legenda-numero strong{color:var(--dourado,#ffb81c)}
+.rodape-cats-lista{display:flex;flex-direction:column;gap:2px}
+.rodape-em-breve{opacity:.55;display:flex;gap:6px;align-items:center}
+.rodape-em-breve small{font-size:.66rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--dourado,#ffb81c);border:1px solid rgba(255,184,28,.5);border-radius:999px;padding:0 6px}
+@media(max-width:760px){
+  body.home-ml.tema-natal .hero-in{min-height:104px;padding-top:8px;padding-bottom:20px}
+  body.home-ml.tema-natal .hero-txt{margin-left:46px}
+  body.home-ml.tema-natal .hero-txt h1{font-size:1.16rem}
+  body.home-ml.tema-natal .hero-sub{font-size:.84rem;margin:3px 0 7px}
+  body.home-ml.tema-natal .papai-noel{width:60px;height:60px;top:-20px;left:-32px}
+  .brand{margin-left:24px}
+  .faixa-rapida .circulo{width:34px;height:34px}
+  .bloco-img img{aspect-ratio:16/10}
+  .cupons:has(> :only-child) .cupom-box{grid-template-columns:1fr;text-align:center}
+  .cupons:has(> :only-child) .cupom-valor{grid-row:auto}
+  .cat-tile{flex:1 1 96px}
+}

@@ -1,4 +1,4 @@
-function limparTitulo(t){return String(t||"Oferta").replace(/AjustáVel/g,"Ajustável").replace(/\bE\b(?=\s[A-ZÁÉÍÓÚ])/g,"e").replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\s{2,}/g," ").replace(/[\s\-–—|·:]+$/,"").trim()||"Oferta";}
+function limparTitulo(t){return window.dropLimparTitulo?window.dropLimparTitulo(t):String(t||"Oferta");}
 const CANAL = "https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26";
 const CFG = window.DROP_SUPABASE || {};
 const app = document.querySelector("#app");
@@ -186,16 +186,15 @@ async function iniciar() {
 }
 
 
-const REGRAS_CATEGORIA = [
-  ["Mobilidade", /triciclo|bicicleta|patinete|scooter/i],
-  ["Roupas", /cueca|meia|camiseta|calça|bermuda|tênis|chinelo|vestido/i],
-  ["Beleza", /perfume|shampoo|maquiagem|skincare|barbeador/i],
-  ["Esporte", /halter|colchonete|mochila|barraca|skate/i],
-  ["Brinquedos", /brinquedo|lego|boneca|pelúcia|jogo de tabuleiro/i],
-  ["Casa", /chaleira|panela|lençol|toalha|cortina|tapete|mesa|cadeira|sofá|luminária/i],
-];
-const corrigirCategoria = (o) => (o.categoria && o.categoria !== "Outros") ? o.categoria
-  : (REGRAS_CATEGORIA.find(([, re]) => re.test(o.titulo || ""))?.[0] || o.categoria || "Outros");
+/* Classificacao unica (supabase-config.js), igual a home. */
+const corrigirCategoria = (o) => window.dropClassificarCategoria
+  ? window.dropClassificarCategoria(o.titulo, o.categoria) : (o.categoria || "Outros");
+const pendenciasDado = (o) => [
+  !(o.precoAntigo > o.preco) ? "sem preço antigo" : "",
+  !o.avaliacao ? "sem avaliação" : "",
+  o.categoria === "Outros" ? "categoria Outros" : "",
+  (o.precoAntigo && o.preco && Math.round((1 - o.preco / o.precoAntigo) * 100) >= 65) ? "desconto 65%+ a conferir" : "",
+].filter(Boolean);
 
 let TODAS_CATEGORIAS = [];
 async function carregar() {
@@ -502,6 +501,7 @@ function render() {
       <div class="card-img">${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy">` : ""}</div>
       <div class="card-body">
         <span class="loja-badge">${esc(o.categoria)}${o.loja ? " · " + esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}${modo === "site" && o.origem ? " · " + esc(o.origem) : ""}</span>
+        ${pendenciasDado(o).length ? `<span class="conferir-badge">Dado faltando: ${esc(pendenciasDado(o).join(" · "))}</span>` : ""}
         <h3 title="${esc(limparTitulo(o.titulo))}">${esc(limparTitulo(o.titulo))}</h3>
         ${o.precoAntigo ? `<div class="preco-antigo">De: <s>${moeda(o.precoAntigo)}</s></div>` : ""}
         ${o.preco != null ? `<div class="preco"><small>R$</small> ${moeda(o.preco).replace("R$", "").trim()}</div>` : ""}

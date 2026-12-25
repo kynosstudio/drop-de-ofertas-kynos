@@ -3,7 +3,7 @@
    da página pública, cadastra no Supabase e a oferta aparece no site e no tracker. */
 (function () {
   const CFG = window.DROP_SUPABASE || {};
-  let CATEGORIAS = ["Monitores", "Periféricos", "Áudio", "PC Gamer", "Celulares", "Games", "Casa Tech", "Roupas", "Casa", "Beleza", "Esporte", "Mobilidade", "Brinquedos", "Outros"];
+  let CATEGORIAS = [...(window.DROP_CATEGORIAS_BASE || ["Monitores", "Periféricos", "Áudio", "PC Gamer", "Informática", "Celulares", "Games", "Casa Tech", "Casa", "Ferramentas", "Roupas", "Beleza", "Esporte", "Mobilidade", "Brinquedos", "Outros"])];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const sessao = () => { try { return JSON.parse(localStorage.getItem("drop:sessao") || "null"); } catch { return null; } };
@@ -25,24 +25,19 @@
   }
 
   function adivinharCategoria(titulo) {
-    const t = titulo.toLowerCase();
-    const regras = [
-      ["Monitores", /monitor|tela de \d|smart tv|\btv\b/],
-      ["Periféricos", /teclado|mouse|mousepad|webcam|controle|joystick|headset gamer/],
-      ["Áudio", /fone|headphone|caixa de som|soundbar|microfone|earbud|airpods/],
-      ["PC Gamer", /placa de v[ií]deo|processador|mem[oó]ria ram|ssd|nvme|placa-m[aã]e|gabinete|fonte|cooler|notebook|pc gamer|computador/],
-      ["Celulares", /celular|smartphone|iphone|galaxy|redmi|moto g|tablet/],
-      ["Games", /playstation|xbox|nintendo|console|jogo|game|ps5|ps4/],
-      ["Mobilidade", /triciclo|bicicleta|bike|patinete|moto el[eé]trica|scooter/i],
-      ["Roupas", /cueca|meia|camiseta|camisa|cal[cç]a|bermuda|t[eê]nis|sapato|chinelo|vestido|blusa|jaqueta/i],
-      ["Beleza", /perfume|shampoo|maquiagem|batom|skincare|hidratante|barbeador|secador de cabelo/i],
-      ["Esporte", /bola de|halter|anilha|colchonete|mochila|barraca|camping|skate/i],
-      ["Brinquedos", /brinquedo|lego|boneca|pel[uú]cia|jogo de tabuleiro/i],
-      ["Casa", /chaleira|panela|jogo de cama|len[cç]ol|toalha|cortina|tapete|mesa|cadeira|sof[aá]|guarda-roupa|estante|lumin[aá]ria/i],
-      ["Casa Tech", /air fryer|fritadeira|geladeira|fog[aã]o|micro-ondas|aspirador|cafeteira|liquidificador|ventilador|ar-condicionado|m[aá]quina de lavar/],
-    ];
-    for (const [cat, re] of regras) if (re.test(t)) return cat;
-    return "Outros";
+    return window.dropClassificarCategoria ? window.dropClassificarCategoria(titulo, "Outros") : "Outros";
+  }
+  /* Aviso de entrada: campo faltando nao trava, mas fica visivel pra
+     equipe completar (preco antigo/avaliacao nao se inventa). */
+  function avisoDados(oferta, categoria) {
+    const faltas = [
+      !(oferta.precoAntigo > oferta.preco) ? "sem preço antigo (sem desconto na vitrine)" : "",
+      !oferta.avaliacao ? "sem avaliação" : "",
+      categoria === "Outros" ? "categoria Outros — confere se não tem categoria certa" : "",
+      (oferta.precoAntigo && oferta.preco && Math.round((1 - oferta.preco / oferta.precoAntigo) * 100) >= 65)
+        ? "desconto de 65%+ — preço antigo a conferir, fora dos destaques até conferir" : "",
+    ].filter(Boolean);
+    return faltas.length ? ` <strong>Atenção ao dado:</strong> ${esc(faltas.join(" · "))}.` : "";
   }
   const responsavelDe = (cat) => (["Casa Tech", "Casa", "Roupas", "Beleza"].includes(cat) ? "Carioca" : "Cristian");
   const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
@@ -247,7 +242,7 @@
         }
         throw e;
       }
-      status.innerHTML = `Publicado: <strong>${esc(oferta.titulo)}</strong> (${esc(categoria)}, fila de ${esc(registro.responsavel)}). ` +
+      status.innerHTML = `Publicado: <strong>${esc(oferta.titulo)}</strong> (${esc(categoria)}, fila de ${esc(registro.responsavel)}).` + avisoDados(oferta, categoria) + " " +
         `<a href="index.html" target="_blank">Ver no site</a> · <a href="tracker.html" target="_blank">Ver no tracker</a>. Cola o próximo!`;
       return true;
     }

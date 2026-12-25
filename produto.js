@@ -29,12 +29,7 @@
     const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc(l.sigla)}'">` : esc(l.sigla);
     return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`;
   }
-  function limparTitulo(t) {
-    return String(t || "Oferta").replace(/AjustáVel/g, "Ajustável")
-      .replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi, "")
-      .replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi, "")
-      .replace(/\s{2,}/g, " ").replace(/[\s\-–—|·:]+$/, "").trim() || "Oferta";
-  }
+  function limparTitulo(t) { return window.dropLimparTitulo ? window.dropLimparTitulo(t) : String(t || "Oferta"); }
   function normalizarCupom(c) {
     if (!c) return null;
     if (typeof c === "string") return c.trim() ? { codigo: c.trim() } : null;
@@ -45,8 +40,8 @@
     const imagem = o.imagem || imagens[0] || "";
     return {
       id: String(o.id || ""),
-      titulo: limparTitulo(o.titulo),
-      categoria: o.categoria || "Outros",
+      titulo: window.dropLimparTitulo ? window.dropLimparTitulo(o.titulo) : o.titulo,
+      categoria: window.dropClassificarCategoria ? window.dropClassificarCategoria(o.titulo, o.categoria) : (o.categoria || "Outros"),
       loja: String(o.loja || "mercadolivre").toLowerCase(),
       preco: o.preco ?? null,
       precoAntigo: o.precoAntigo ?? o.preco_antigo ?? null,
@@ -245,7 +240,7 @@
       </section>
 
       <section class="info-produto">
-        <div class="info-topo">${badgeLoja(o)}<span class="categoria-produto">${esc(o.categoria)}</span></div>
+        <div class="info-topo">${badgeLoja(o)}<span class="categoria-produto">${esc(o.categoria)}</span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${desconto(o) >= 65 ? `<span class="selo-dado selo-conferir">preço antigo a conferir na loja</span>` : ""}</div>
         <h1>${esc(o.titulo)}</h1>
         ${o.avaliacao ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")}${o.avaliacoes ? `<span>(${esc(o.avaliacoes)} avaliações na loja)</span>` : ""}</div>` : ""}
         ${o.precoAntigo && d ? `<div class="preco-antigo-produto"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
