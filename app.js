@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento76";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento81";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -602,7 +602,7 @@ function ligarCopiarCupom() {
 function ligarCards(raiz) {
   ligarCopiarCupom();
   ligarGalerias(raiz);
-  raiz.querySelectorAll("[data-fav]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); alternarFavorito(b.dataset.fav); }));
+  raiz.querySelectorAll("[data-fav]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); alternarFavorito(b.dataset.fav, b); }));
   raiz.querySelectorAll("[data-comparar]").forEach((b) => b.addEventListener("click", () => abrirComparacao(b.dataset.comparar)));
   raiz.querySelectorAll("[data-compartilhar]").forEach((b) => b.addEventListener("click", async () => {
     const o = ofertas.find((x) => x.id === b.dataset.compartilhar); if (!o) return;
@@ -1288,7 +1288,24 @@ function limparFiltros(opcoes = {}) {
 }
 
 /* ---------- favoritos ---------- */
-function alternarFavorito(id) {
+function coracoesAoFavoritar(origem) {
+  if (!origem || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = origem.getBoundingClientRect();
+  for (let i = 0; i < 7; i++) {
+    const c = document.createElement("span");
+    c.className = "coracao-voa"; c.setAttribute("aria-hidden", "true");
+    c.innerHTML = icon("heart-fill");
+    c.style.left = (r.left + r.width / 2) + "px";
+    c.style.top = (r.top + r.height / 2) + "px";
+    c.style.setProperty("--dx", (Math.random() * 90 - 45) + "px");
+    c.style.setProperty("--dy", (-46 - Math.random() * 54) + "px");
+    c.style.setProperty("--giro", (Math.random() * 50 - 25) + "deg");
+    c.style.animationDelay = (i * 45) + "ms";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 1150);
+  }
+}
+function alternarFavorito(id, origem) {
   id = String(id);
   let lista = favoritos();
   const indice = lista.indexOf(id);
@@ -1311,7 +1328,7 @@ function alternarFavorito(id) {
       toast("Favorito restaurado");
       render(); renderFavoritos();
     });
-  } else toast("Salvo nos favoritos!");
+  } else { toast("Salvo nos favoritos!"); coracoesAoFavoritar(origem); }
   render();
   renderFavoritos();
 }
@@ -1932,7 +1949,7 @@ async function init() {
     e.preventDefault(); limparFiltros({ topo: true });
   });
   $("#btn-favoritos").addEventListener("click", (e) => { e.preventDefault(); abrirFavoritos(true, { push: true }); });
-  $("#fechar-favoritos").addEventListener("click", () => abrirFavoritos(false));
+  $("#fechar-favoritos")?.addEventListener("click", () => abrirFavoritos(false));
   $("#drawer-bg").addEventListener("click", () => abrirFavoritos(false));
   /* gaveta de filtros no celular: fundo, X, Esc e Aplicar fecham */
   const filtrosBg = document.createElement("div");
@@ -1953,7 +1970,17 @@ async function init() {
   };
   $("#abrir-filtros").addEventListener("click", () => abrirFiltros(true));
   flutuante.addEventListener("click", () => abrirFiltros(true));
-  $("#fechar-filtros").addEventListener("click", () => abrirFiltros(false));
+  /* polimento81: flutuante nunca cobre preco nem o voltar ao topo:
+     fica a esquerda e recolhe rolando pra baixo, volta pra cima */
+  let ultimoYFlut = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    if (Math.abs(y - ultimoYFlut) > 24) {
+      flutuante.classList.toggle("recolhe", y > ultimoYFlut && y > 320);
+      ultimoYFlut = y;
+    }
+  }, { passive: true });
+  $("#fechar-filtros")?.addEventListener("click", () => abrirFiltros(false));
   filtrosBg.addEventListener("click", () => abrirFiltros(false));
   aplicar.addEventListener("click", () => { abrirFiltros(false); irProsResultados(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { abrirFiltros(false); abrirFavoritos(false); } });
