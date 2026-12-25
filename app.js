@@ -11,7 +11,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-leitura1";
+const VERSAO = window.DROP_VERSAO || "20261224-polimento34";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -606,11 +606,10 @@ function selecionarNatal(validas, excluir) {
 function blocosDestaqueHTML(natal, dia) {
   if (!natal.length && !dia.length) return "";
   return `<div class="blocos-destaque">
-    ${natal.length ? `<section class="bloco bloco-natal" aria-label="Ofertas de Natal">
-      <span class="bloco-luzes" aria-hidden="true"></span>
-      <div class="bloco-head"><h2>${icon("tree")} Ofertas de Natal <span>pra você</span></h2><p>Presente sem pagar caro</p></div>
+    ${natal.length ? `<section class="bloco bloco-natal" aria-label="Ofertas pra fechar o ano">
+      <div class="bloco-head"><h2>${icon("sparkles")} Pra fechar o ano <span>pagando menos</span></h2><p>Preço conferido no garimpo</p></div>
       <div class="bloco-grade">${natal.map(blocoCardHTML).join("")}</div>
-      <a class="bloco-mais" href="${urlV("guia.html")}">Presente por orçamento ›</a>
+      <a class="bloco-mais" href="${urlV("guia.html")}">Por orçamento ›</a>
     </section>` : ""}
     ${dia.length ? `<section class="bloco bloco-dia" aria-label="Ofertas do dia">
       <div class="bloco-head"><h2>${icon("flame")} Ofertas do dia</h2><p>Maiores descontos de hoje</p></div>
@@ -701,11 +700,14 @@ function renderFeed() {
     <div class="cat-tiles">${tilesCategorias()}</div></section>`;
   const cuponsAtivos = cuponsAtivosTodos();
   if (cuponsAtivos.length) {
-    html += `<section class="secao"><div class="secao-head"><h2>${icon("ticket")} Cupons ativos</h2></div>
+    html += `<section class="secao"><div class="secao-head"><h2>${icon("ticket")} Cupons ativos</h2><span class="secao-sub">${cuponsAtivos.length} ${cuponsAtivos.length === 1 ? "cupom" : "cupons"}</span></div>
       <div class="cupons">${cuponsAtivos.map((c) => `<div class="cupom-box">
-        <button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}">${esc(c.codigo)} ${icon('copy')}</button>
-        <p>${esc([c.desconto, c.descricao].filter(Boolean).join(" — "))}</p>
-        ${(c.linkAtivar || c.link) ? `<a href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar cupom ›</a>` : ""}
+        <strong class="cupom-valor">${esc(c.desconto || c.valor || "Cupom")}</strong>
+        ${c.loja ? badgeLoja(c.loja) : ""}
+        ${c.descricao ? `<p>${esc(c.descricao)}</p>` : ""}
+        ${cupomContextoHTML(c)}
+        ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}">${esc(c.codigo)} ${icon('copy')}</button>` : ""}
+        ${(c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
       </div>`).join("")}</div></section>`;
   }
   /* categoria nao repete o que ja esta nos destaques acima */
@@ -717,7 +719,7 @@ function renderFeed() {
     if (!daCat.length) continue;
     html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)}</h2>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
-      <div class="fileira">${daCat.map(cardHTML).join("")}</div></section>`;
+      <div class="fileira${daCat.length <= 2 ? " poucos poucos-" + daCat.length : ""}">${daCat.map(cardHTML).join("")}</div></section>`;
   }
   feed.innerHTML = html;
   ativarArrastoFileiras(feed);
@@ -1089,11 +1091,25 @@ function ligarRevealInterno() {
 
 /* ---------- faixa de diferencial, cupom no topo e datas fortes ---------- */
 function cuponsAtivosTodos() {
+  /* MESMA regra de cupons.html: vale cupom com codigo OU link de ativacao,
+     dedupe por codigo/link + loja. Badge, faixa e secao contam daqui. */
   const mapa = new Map();
-  const valido = (c) => c && c.codigo && c.status !== "expirado" && (!c.validade || new Date(c.validade) >= new Date());
-  for (const c of cupons) if (valido(c)) mapa.set(c.codigo, c);
-  for (const o of ofertas) if (valido(o.cupom)) mapa.set(o.cupom.codigo, { ...o.cupom, loja: o.loja });
+  const valido = (c) => c && (c.codigo || c.link || c.linkAtivar) && c.status !== "expirado" && c.ativo !== false
+    && (!c.validade || new Date(c.validade) >= new Date());
+  const chave = (c) => (c.codigo || c.link || c.linkAtivar) + "|" + (c.loja || "");
+  for (const c of cupons) if (valido(c)) mapa.set(chave(c), c);
+  for (const o of ofertas) if (valido(o.cupom)) mapa.set(chave({ ...o.cupom, loja: o.loja }), { ...o.cupom, loja: o.loja });
   return [...mapa.values()];
+}
+function cupomContextoHTML(c) {
+  const minimo = c.minimo || c.compraMinima || c.valorMinimo;
+  const condicoes = c.condicoes || c.condicao || c.regras || c.categoria;
+  const validade = c.validade && Number.isFinite(new Date(c.validade).getTime())
+    ? "Válido até " + new Date(c.validade).toLocaleDateString("pt-BR") : "";
+  const comoUsar = c.codigo ? "Copie o código e cole na loja na hora de pagar."
+    : (c.linkAtivar || c.link) ? "Ative na loja antes de fechar a compra." : "";
+  return [minimo ? "Compra mínima: " + minimo : "", condicoes, validade, comoUsar]
+    .filter(Boolean).map((t) => `<p class="cupom-ctx">${esc(t)}</p>`).join("");
 }
 function proximaDataForte(hoje = new Date()) {
   const domingo = (ano, mes, n) => { const d = new Date(ano, mes, 1); d.setDate(1 + ((7 - d.getDay()) % 7) + (n - 1) * 7); return d; };
@@ -1115,6 +1131,19 @@ function proximaDataForte(hoje = new Date()) {
   const [nome, data] = todos[0];
   return { nome, data, dias: Math.round((data - inicio) / 86400e3) };
 }
+function renderFrescor() {
+  const el = $("#frescor"); if (!el) return;
+  const tempos = ofertas.flatMap((o) => [o.ultimaVerificacao, o.criadoEm])
+    .map((t) => new Date(t).getTime()).filter(Number.isFinite);
+  if (!tempos.length) { el.hidden = true; return; }
+  const d = new Date(Math.max(...tempos));
+  const tz = { timeZone: "America/Sao_Paulo" };
+  const hoje = new Date().toLocaleDateString("pt-BR", tz) === d.toLocaleDateString("pt-BR", tz);
+  const hora = d.toLocaleTimeString("pt-BR", { ...tz, hour: "2-digit", minute: "2-digit" });
+  el.textContent = hoje ? `Atualizado hoje às ${hora}`
+    : `Atualizado em ${d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" })} às ${hora}`;
+  el.hidden = false;
+}
 function renderDiferencial() {
   const ativos = cuponsAtivosTodos();
   const badge = $("#nav-cupons-count");
@@ -1134,11 +1163,12 @@ function renderCupomBanner() {
   const lojaCupom = (LOJAS[c.loja] || {}).nome || c.loja || "";
   const valorCupom = c.desconto || c.valor || "";
   el.innerHTML = `<div class="cupom-banner-in">${icon("ticket")}
-    <span><strong>${ativos.length} ${ativos.length === 1 ? "cupom ativo" : "cupons ativos"}${lojaCupom ? " na " + esc(lojaCupom) : ""}:</strong> ${esc([valorCupom, c.descricao].filter(Boolean).join(" — ") || "desconto na loja")}</span>
-    <button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}">${esc(c.codigo)} ${icon('copy')}</button>
-    <a href="${urlV("cupons.html")}">Ver todos os cupons ›</a></div>`;
+    <span><strong>${ativos.length} ${ativos.length === 1 ? "cupom ativo" : "cupons ativos"}:</strong> ${esc([valorCupom, lojaCupom, c.descricao].filter(Boolean).join(" — ") || "desconto na loja")}</span>
+    ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}">${esc(c.codigo)} ${icon('copy')}</button>`
+      : (c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
+    <a class="cupom-ver-todos" href="${urlV("cupons.html")}">Ver todos os cupons ›</a></div>`;
   el.hidden = false;
-  el.querySelector("[data-cupom-banner]").addEventListener("click", async (e) => {
+  el.querySelector("[data-cupom-banner]")?.addEventListener("click", async (e) => {
     try { await navigator.clipboard.writeText(e.currentTarget.dataset.cupomBanner); } catch {}
     toast("Cupom " + e.currentTarget.dataset.cupomBanner + " copiado!");
   });
@@ -1322,6 +1352,7 @@ async function init() {
   ligarReveal();
   render();
   renderFavoritos();
+  renderFrescor();
   renderDiferencial();
   renderCupomBanner();
   if (location.hash === "#favoritos") abrirFavoritos(true);

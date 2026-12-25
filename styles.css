@@ -2194,3 +2194,79 @@ html[data-tema="escuro"] .busca-comp input::placeholder{color:#a8a29e}
 html[data-tema="escuro"] .codigo-visivel{background:#2a1c0d;color:#fdba74}
 html[data-tema="claro"] .cupom-linha{color:#1c1917}
 html[data-tema="claro"] .cupom-linha p{color:#44403c}
+
+/* ===== Lote 1 (24/12 noite): preco na primeira tela =====
+   Faixas fundidas/compactas, busca legivel, cupom com contexto.
+   Identidade mantida: grafite + dourado, laranja so no ativo/CTA. */
+/* topo enxuto */
+.topbar-in{padding-top:5px;padding-bottom:5px;gap:10px}
+.brand img{width:42px;height:42px}
+.search{flex:1 1 360px;min-width:250px}
+.search input{padding:9px 14px}
+.top-actions{gap:5px}
+.top-actions .top-btn:not(.whats)>span:last-child{display:none}
+.top-btn.whats{white-space:nowrap;font-weight:800}
+.mainnav-in{padding-top:3px;padding-bottom:3px}
+.mainnav-link{padding:4px 11px;font-size:.87rem}
+.catnav .wrap{padding-top:2px;padding-bottom:3px}
+.catnav button{padding:3px 10px;font-size:.85rem}
+body.home-ml .faixa-aviso{padding:5px 16px;font-size:.88rem}
+/* achadinhos + em alta numa faixa so */
+.faixa-rapida{display:flex;align-items:center;gap:18px;margin-top:8px;flex-wrap:wrap}
+.faixa-rapida .achadinhos-lojas{display:flex;align-items:center;gap:12px;margin-top:0}
+.faixa-rapida .achadinhos-lojas .secao-head{margin:0}
+.faixa-rapida .achadinhos-lojas .secao-head h2{font-size:.95rem;white-space:nowrap}
+.faixa-rapida .circulos-lojas{gap:10px;padding:2px}
+.faixa-rapida .circulo{width:56px;height:56px;font-size:.62rem;border-width:1px}
+.faixa-rapida .circulo strong{font-size:.78rem}
+.faixa-rapida .circulo-badge{width:22px;height:22px;font-size:.58rem;margin-bottom:1px}
+.faixa-rapida .circulo-loja{gap:3px;font-size:.78rem}
+.faixa-rapida .em-alta{margin-top:0;flex:1;min-width:280px}
+.faixa-rapida .em-alta button{padding:5px 11px;font-size:.86rem}
+/* cupom: faixa fina, link legivel nos dois temas */
+.cupom-banner{margin-top:8px}
+.cupom-banner-in{padding:8px 14px;gap:10px}
+.cupom-banner-in a.cupom-ver-todos{color:#ffb81c;font-weight:900;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+html[data-tema="claro"] .cupom-banner-in a.cupom-ver-todos{color:#9a3412}
+.cupom-box{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.cupom-valor{font-size:1.35rem;font-weight:900;color:var(--laranja)}
+.cupom-box p{margin:0}
+.cupom-ctx{font-size:.85rem;opacity:.85}
+.cupom-ativar{font-weight:900;color:#ffb81c;text-decoration:underline;text-underline-offset:3px}
+html[data-tema="claro"] .cupom-ativar{color:#9a3412}
+/* feed sobe: toolbar fina, bloco com foto 4/3, preco inteiro na tela */
+.layout{padding-top:8px}
+.toolbar{padding:6px 12px}
+.frescor{font-size:.82rem;font-weight:700;color:#ffb81c;white-space:nowrap}
+html[data-tema="claro"] .frescor{color:#9a3412}
+.blocos-destaque{margin-top:10px;gap:12px}
+.bloco{padding:12px 14px 12px}
+.bloco-head{margin-bottom:8px}
+body.home-ml .bloco-head h2{font-size:1.12rem}
+.bloco-grade{gap:10px}
+.bloco-card{padding:8px}
+.bloco-img img{aspect-ratio:4/3}
+.bloco-titulo{margin-top:6px}
+.bloco-mais{margin-top:9px;padding:6px 13px;font-size:.85rem}
+/* categoria com 1-2 ofertas: card estica, sem buracao preto */
+.fileira.poucos{overflow:visible}
+.fileira.poucos .card{flex:1 1 260px;min-width:228px;max-width:380px}
+.fileira.poucos-1 .card{max-width:420px}
+@media(max-width:1100px){.brand-txt small{display:none}.search{min-width:200px}}
+@media(max-width:860px){
+  .search{min-width:0;flex:none}
+  .top-actions .top-btn.whats{display:none!important}
+  .faixa-rapida{margin-top:0}
+  .frescor{font-size:.68rem}
+  .toolbar{gap:6px}
+  .bloco-img img{aspect-ratio:4/3}
+}
+@media(max-width:640px){
+  .faixa-sazonal{font-size:.78rem!important;padding:4px 8px!important}
+  .mainnav-in{padding:6px 12px 2px}
+  .catnav .wrap{padding:3px 12px 7px}
+  .cupom-banner{margin-top:6px!important}
+  .layout{padding-top:4px}
+  .blocos-destaque{margin-top:6px}
+  .fileira.poucos .card{min-width:0;max-width:none}
+}
