@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261225-polimento58";
+  const VERSAO = "20261225-polimento59";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -32,7 +32,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261225-polimento58" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261225-polimento59" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -81,7 +81,7 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261225-polimento58" alt="Drop de Ofertas" width="52" height="52"></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261225-polimento59" alt="Drop de Ofertas" width="52" height="52"></span>
       </a>
       <form class="search busca-natal" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
@@ -90,7 +90,7 @@
         <button class="top-btn tema-btn" id="btn-tema" type="button" title="Tema claro ou escuro" aria-label="Usar tema claro"><span data-icon="sun"></span> </button>
         <button class="top-btn sino" id="btn-novidades" type="button" title="Ofertas e cupons novos desde sua última visita" aria-label="Ofertas novas" aria-haspopup="true"><span data-icon="bell"></span> <b id="novidades-count" hidden>0</b></button>
         <a class="top-btn" id="btn-favoritos" href="./#favoritos"><span data-icon="heart"></span> <span>Favoritos</span> <b id="fav-count">${favs}</b></a>
-        <button class="top-btn btn-redes" id="btn-redes" type="button" title="Redes do Drop" aria-label="Abrir redes do Drop" aria-haspopup="true"><span data-icon="instagram"></span><span data-icon="discord"></span><span data-icon="telegram"></span><span data-icon="chat"></span></button>
+        <button class="top-btn btn-redes" id="btn-redes" type="button" title="Redes do Drop" aria-label="Abrir redes do Drop" aria-haspopup="true"><span data-icon="instagram"></span><span data-icon="discord"></span><span data-icon="telegram"></span><span data-icon="whatsapp"></span></button>
         <button class="btn-baixar-app" id="btn-baixar-app" type="button" aria-label="Baixar o aplicativo Ofertas Kynos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></button>
       </nav>
     </div>
@@ -110,10 +110,10 @@
   /* polimento58: barra lateral de redes, links oficiais do Cristian */
   (function redes() {
     const REDES = [
+      ["whatsapp", "WhatsApp", "Canal de ofertas", canal],
       ["instagram", "Instagram", "@promoskynos", "https://www.instagram.com/promoskynos/"],
       ["discord", "Discord", "Comunidade do Drop", "https://discord.gg/K2crkxEwvp"],
       ["telegram", "Telegram", "Canal do Drop", "https://t.me/+F8m-jSI2leg1NjVh"],
-      ["chat", "WhatsApp", "Canal de ofertas", canal],
       ["facebook", "Facebook", "Drop de Ofertas Kynos", "https://www.facebook.com/profile.php?id=61597875546289"],
       ["youtube", "YouTube", "@promoskynos", youtube],
       ["tiktok", "TikTok", "@kynos680", tiktok],
@@ -238,7 +238,7 @@
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261225-polimento58" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261225-polimento59" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
         <p>Preço baixo sem enrolação: garimpo diário, comparador e cupons.</p>
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
@@ -252,7 +252,7 @@
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>Preço pode mudar na loja — confira antes de fechar. Links de afiliado identificados. #publi</span><span class="rodape-versao">versão 20261225-polimento58</span><a href="${urlV("tracker.html")}">Área da equipe</a></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja — confira antes de fechar. Links de afiliado identificados. #publi</span><span class="rodape-versao">versão 20261225-polimento59</span><a href="${urlV("tracker.html")}">Área da equipe</a></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -626,7 +626,7 @@ if ("serviceWorker" in navigator) {
     recarregou = true; location.reload();
   });
   addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261225-polimento58"), { updateViaCache: "none" })
+    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261225-polimento59"), { updateViaCache: "none" })
       .then((reg) => reg.update()).catch(() => {});
   });
 }

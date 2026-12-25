@@ -3525,3 +3525,13 @@ html[data-tema="claro"] .guirlanda{display:none!important}
 .rede-item strong{display:block;font-size:16px}
 .rede-item small{display:block;opacity:.75;font-size:13px}
 @media(max-width:760px){.brand-logo-wrap img{width:40px!important;height:40px!important}.btn-redes{gap:3px;padding:0 7px}.btn-redes .icon{width:15px;height:15px}}
+
+/* polimento59: claro sem guirlanda, Natal discreto sem cobrir, tema e WhatsApp visiveis */
+html[data-tema="claro"] .guirlanda-real,html[data-tema="claro"] .guirlanda{display:none!important}
+.guirlanda-real{width:min(96px,10vw)!important;top:-104px!important;left:-66px!important;z-index:1!important;opacity:.62!important;pointer-events:none!important;filter:none!important}
+.guirlanda-real.dir{left:auto!important;right:-66px!important}
+@media(max-width:760px){.guirlanda-real{width:72px!important;top:-78px!important;left:-48px!important}.guirlanda-real.dir{right:-48px!important}}
+.top-btn.tema-btn{color:var(--texto,#fff)!important;min-width:42px;justify-content:center}
+.top-btn.tema-btn .icon,.top-btn.tema-btn svg{width:20px!important;height:20px!important;display:block;stroke:currentColor;opacity:1!important;visibility:visible!important}
+html[data-tema="claro"] .top-btn.tema-btn{color:#1f2937!important}
+.btn-redes .icon{width:18px!important;height:18px!important;display:block}
