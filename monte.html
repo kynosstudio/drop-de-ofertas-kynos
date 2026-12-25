@@ -7,7 +7,7 @@
 <meta name="description" content="Editor de planta da casa: escolha cômodos, espaços e ofertas reais, veja o total e a economia.">
 <link rel="canonical" href="https://ofertas.kynoslabs.com.br/monte.html">
 <link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="styles.css?v=20261224-polimento45">
+<link rel="stylesheet" href="styles.css?v=20261224-polimento46">
 <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -165,7 +165,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:in
 #toolsToggle{display:block}
 @media(max-width:820px){.mainnav-monte{display:none}.editor{height:calc(100dvh - 45px - 58px)}}
 
-/* polimento45: desktop largura cheia, uma rolagem so, nada cortado */
+/* polimento46: desktop largura cheia, uma rolagem so, nada cortado */
 @media(min-width:821px){
  .editor{grid-template-columns:280px minmax(0,1fr) 340px;height:auto;min-height:640px;align-items:stretch}
  .panel{overflow:visible}
@@ -179,7 +179,46 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:in
 html[data-tema="claro"] body{background:#fff7ea;color:#292524}
 html[data-tema="claro"] .panel,html[data-tema="claro"] .center,html[data-tema="claro"] .top{background:#fffdf7;color:#292524}
 html[data-tema="claro"] .viewport{background:#fdf3df}
+
+/* polimento46: causa era .voltar-topo injetado dentro do main.editor (grid) deslocando colunas; excluido no header-footer. Grid explicito aqui. */
+@media(min-width:821px){
+ .editor{display:grid!important;grid-template-columns:280px minmax(0,1fr) 340px!important;width:100%;max-width:none;margin:0;align-items:start}
+ .editor>.panel.left{grid-column:1;position:sticky;top:0;max-height:100dvh;overflow-y:auto}
+ .editor>.center{grid-column:2;min-width:0;position:sticky;top:0;height:100dvh;min-height:640px}
+ .editor>.panel.right{grid-column:3;overflow:visible}
+ .viewport{flex:1;min-height:480px}
+ .planWrap{width:min(980px,94%)}
+}
+@media(min-width:821px) and (max-width:1180px){.editor{grid-template-columns:230px minmax(0,1fr) 290px!important}}
+.cardLink{color:inherit;text-decoration:none;display:block}.cardBody b .cardLink{display:inline}
+.cardLink:hover{text-decoration:underline}
+/* Monte claro AA */
+html[data-tema="claro"] body{background:#fff7ea;color:#292524}
+html[data-tema="claro"] .top,html[data-tema="claro"] .panel,html[data-tema="claro"] .center,html[data-tema="claro"] .steps,html[data-tema="claro"] .toolbox,html[data-tema="claro"] .sceneHead{background:#fffdf7;color:#292524;border-color:#e8dfcf}
+html[data-tema="claro"] #guideBar{background:#fff3e2!important;color:#292524!important;border-color:#e8dfcf!important}
+html[data-tema="claro"] #guideBar strong{color:#7c2d12!important}
+html[data-tema="claro"] .ghost,html[data-tema="claro"] .mini,html[data-tema="claro"] .tab,html[data-tema="claro"] .addRoom,html[data-tema="claro"] .mobileActions button,html[data-tema="claro"] .mobileBar button{background:#fff3e2;color:#7c2d12;border-color:#d9a05b}
+html[data-tema="claro"] .search,html[data-tema="claro"] .catSearch{background:#fff;border-color:#d9a05b;color:#292524}
+html[data-tema="claro"] .search input{color:#292524}
+html[data-tema="claro"] .panel h3,html[data-tema="claro"] .sceneHead,html[data-tema="claro"] .muted,html[data-tema="claro"] .store,html[data-tema="claro"] .old,html[data-tema="claro"] .sortRow,html[data-tema="claro"] .toolMeta{color:#57534e}
+html[data-tema="claro"] .roomHead,html[data-tema="claro"] .slotNode,html[data-tema="claro"] .ctx{color:#292524}
+html[data-tema="claro"] .ctx{background:#fff3e2;border-color:#e8dfcf}
+html[data-tema="claro"] .roomHead:hover,html[data-tema="claro"] .slotNode:hover{background:#fff1e6}
+html[data-tema="claro"] .roomHead.sel,html[data-tema="claro"] .slotNode.sel{background:#ffedd5}
+html[data-tema="claro"] .card{background:#fff;border-color:#e8dfcf;color:#292524}
+html[data-tema="claro"] .price{color:#9a3412}
+html[data-tema="claro"] .viewport{background:#fdf3df}
+html[data-tema="claro"] .plan{background:rgba(255,253,247,.96);border-color:#a8a29e}
+html[data-tema="claro"] .room{background:rgba(255,243,226,.65);border-color:#a8a29e}
+html[data-tema="claro"] .roomName{color:#57534e}
+html[data-tema="claro"] .slot{background:rgba(255,255,255,.96);color:#292524;border-color:#a8a29e}
+html[data-tema="claro"] .slot .hint{color:#57534e}
+html[data-tema="claro"] .step{background:#fff3e2;color:#57534e;border-color:#e8dfcf}
+html[data-tema="claro"] .step.on{background:#ffedd5;color:#7c2d12}
+html[data-tema="claro"] .tool{color:#57534e}
+html[data-tema="claro"] .total{color:#292524}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4039651654349639" crossorigin="anonymous"></script>
 </head>
 <body class="tema-natal home-ml">
 <div class="top" role="toolbar" aria-label="Ações do Monte a sua casa">
@@ -248,8 +287,8 @@ html[data-tema="claro"] .viewport{background:#fdf3df}
 
 <div class="modal" id="modal"><div class="modalBox"><h3 style="margin-top:0" id="modalTitle">Seu orçamento</h3><div id="modalBody"></div><button class="bigBtn" id="modalClose">Fechar</button></div></div>
 <div class="toast" id="toast"></div>
-<script src="header-footer.js?v=20261224-polimento45"></script>
-<script src="icons.js?v=20261224-polimento45"></script>
-<script src="monte.js?v=20261224-polimento45"></script>
+<script src="header-footer.js?v=20261224-polimento46"></script>
+<script src="icons.js?v=20261224-polimento46"></script>
+<script src="monte.js?v=20261224-polimento46"></script>
 </body>
 </html>
