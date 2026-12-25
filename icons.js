@@ -65,7 +65,7 @@ const ICON_PATHS = {
 function icon(nome, classe = "") {
   const path = ICON_PATHS[nome] || ICON_PATHS.tag;
   const preenchido = nome === "heart-fill" || nome === "whatsapp";
-  return `<svg class="icon ${classe}" viewBox="0 0 24 24" fill="${preenchido ? "currentColor" : "none"}" stroke="${preenchido ? "none" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${preenchido ? ICON_PATHS.heart : path}</svg>`;
+  return `<svg class="icon ${classe}" viewBox="0 0 24 24" fill="${preenchido ? "currentColor" : "none"}" stroke="${preenchido ? "none" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${nome === "heart-fill" ? ICON_PATHS.heart : path}</svg>`;
 }
 const ICONE_CATEGORIA = {
   "Monitores": "monitor", "Periféricos": "keyboard", "Áudio": "headphones",

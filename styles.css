@@ -3691,7 +3691,7 @@ html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
 #resultado,#buscar-lojas,#melhores{scroll-margin-top:170px}
 @media(max-width:640px){.comp-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.comp-foto{height:140px}.comp-preco-linha .preco{font-size:1.25rem}.comp-card{padding:9px}}
 
-/* polimento68: Comparar refeito mobile primeiro, padrao Buscape/KaBuM.
+/* polimento69: Comparar refeito mobile primeiro, padrao Buscape/KaBuM.
    Card largura util inteira no celular, foto grande, preco grande,
    botao numa linha so, nada de metade vazia nem textao interno. */
 .pagina{max-width:1180px;padding:18px 14px 48px}
@@ -3718,3 +3718,15 @@ html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
   .comp-btn{padding:11px 8px;font-size:.95rem}
   .busca-comp input{min-width:0}
 }
+
+/* polimento69 whatsapp glifo certo, título comparar, botão uma linha, selo menor preço */
+html{scroll-padding-top:190px}
+.pagina h1,#resultado h2{scroll-margin-top:190px}
+@media(max-width:760px){html{scroll-padding-top:170px}.pagina h1,#resultado h2{scroll-margin-top:170px}}
+.oferta-card .btn,.cmp-card .btn-loja{white-space:nowrap}
+.cmp-selo{display:inline-block;background:#f59e0b;color:#1a1205;font-weight:800;font-size:.72rem;padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.cmp-ordenar{display:flex;gap:8px;margin:10px 0}
+.cmp-ord{border:1px solid var(--borda,#333);background:transparent;color:inherit;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}
+.cmp-ord.ativo{background:#f97316;border-color:#f97316;color:#fff}
+
+.comp-btn{white-space:nowrap}
