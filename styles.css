@@ -4269,3 +4269,109 @@ body,.topbar,.mainnav,footer,.card,.comp-card,.drawer,.sidebar,.loja-vitrine,.lo
   .drawer,.coracao-voa{animation:none!important}
   html,body,.topbar,.mainnav,footer,.card,.comp-card,.drawer,.sidebar{transition:none!important}
 }
+
+/* ===== polimento84: itens restantes etapa1+2 (analise 83) ===== */
+/* ITEM 1: header rolado em UMA linha — logo, busca, icones e
+   navegacao principal lado a lado; categorias somem, nav nunca. */
+body.header-compacto header.topbar,body.rolou header.topbar{
+  display:flex!important;align-items:center;gap:10px;flex-wrap:nowrap;
+  padding:4px 14px;min-height:0}
+body.header-compacto .topbar-in,body.rolou .topbar-in{
+  flex:1 1 auto;min-width:0;max-width:none;margin:0;
+  padding:0!important;gap:10px!important}
+body.header-compacto .mainnav,body.rolou .mainnav{
+  display:block!important;flex:0 1 auto;min-width:0;
+  background:transparent!important;border:0!important}
+body.header-compacto .mainnav-in,body.rolou .mainnav-in{
+  max-width:none;margin:0;padding:0!important;flex-wrap:nowrap!important;
+  overflow-x:auto!important;scrollbar-width:none;justify-content:flex-start!important}
+body.header-compacto .mainnav-in::-webkit-scrollbar,body.rolou .mainnav-in::-webkit-scrollbar{display:none}
+body.header-compacto .mainnav-link,body.rolou .mainnav-link{
+  flex:none!important;white-space:nowrap;padding:5px 10px!important;
+  font-size:.86rem!important;min-height:32px;flex-direction:row!important}
+body.header-compacto .catnav,body.rolou .catnav{display:none!important}
+body.header-compacto .brand,body.rolou .brand{margin-left:30px!important;flex:none}
+body.header-compacto .brand-logo-wrap img,body.rolou .brand-logo-wrap img{width:34px!important;height:34px!important}
+body.header-compacto .search,body.rolou .search{flex:1 1 auto;min-width:120px;height:40px;min-height:40px}
+body.header-compacto .top-actions,body.rolou .top-actions{flex:none;display:flex;align-items:center;gap:4px}
+@media(min-width:761px){
+  body.header-compacto .topbar-in,body.rolou .topbar-in{
+    display:grid!important;grid-template-columns:auto minmax(160px,1fr) auto;align-items:center}
+  body.header-compacto .search,body.rolou .search{max-width:520px;justify-self:stretch}
+}
+@media(max-width:760px){
+  body.header-compacto header.topbar,body.rolou header.topbar{gap:6px;padding:4px 8px}
+  body.header-compacto .topbar-in,body.rolou .topbar-in{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px!important}
+  body.header-compacto .brand,body.rolou .brand{margin-left:24px!important}
+  body.header-compacto .brand-logo-wrap img,body.rolou .brand-logo-wrap img{width:30px!important;height:30px!important}
+  body.header-compacto .search,body.rolou .search{order:0!important;flex:1 1 70px;min-width:64px;height:38px;min-height:38px}
+  body.header-compacto .search input,body.rolou .search input{padding:6px 8px;font-size:.9rem;min-width:0}
+  body.header-compacto .search button,body.rolou .search button{width:38px;flex:none}
+  body.header-compacto .top-btn,body.rolou .top-btn{padding:5px 6px!important}
+  body.header-compacto #btn-favoritos span:not([data-icon]),body.rolou #btn-favoritos span:not([data-icon]){display:none!important}
+  body.header-compacto .btn-redes,body.rolou .btn-redes{display:none!important}
+  body.header-compacto .mainnav,body.rolou .mainnav{flex:0 1 34%}
+  body.header-compacto .mainnav-link,body.rolou .mainnav-link{padding:4px 8px!important;font-size:.8rem!important;min-height:30px}
+  body.header-compacto .mainnav-link .icon,body.rolou .mainnav-link .icon{width:16px;height:16px}
+}
+/* ITEM 3: gaveta espelho nos DOIS temas, mesmo nivel de efeito.
+   Claro com alfa baixo de verdade (fundo percebido desfocado),
+   texto escuro legivel por cima, sem faixa destoando no topo. */
+.drawer,.instalar-ajuda{
+  backdrop-filter:blur(30px) saturate(1.8)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.8)!important}
+html[data-tema="escuro"] .drawer,html[data-tema="escuro"] .instalar-ajuda{
+  background:rgba(20,22,28,.46)!important;color:#f5f1e8!important}
+html[data-tema="claro"] .drawer,html[data-tema="claro"] .instalar-ajuda{
+  background:rgba(255,252,246,.38)!important;color:#292524!important;
+  border-left:1px solid rgba(255,255,255,.65)}
+html[data-tema="claro"] .drawer .rede-item,html[data-tema="claro"] .drawer .fav-item,
+html[data-tema="claro"] .drawer .novidade-item,html[data-tema="claro"] .drawer .vazio{
+  background:rgba(255,255,255,.30)!important;border-color:rgba(41,37,36,.16)!important;color:#292524!important}
+html[data-tema="escuro"] .drawer .rede-item,html[data-tema="escuro"] .drawer .fav-item,
+html[data-tema="escuro"] .drawer .novidade-item,html[data-tema="escuro"] .drawer .vazio{
+  background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important}
+.drawer-head,.redes-painel .drawer-head,.novidades-painel .drawer-head,
+.sidebar .side-head{background:transparent!important;backdrop-filter:none!important}
+@media(max-width:900px){
+  .home-ml .sidebar{backdrop-filter:blur(30px) saturate(1.8)!important;-webkit-backdrop-filter:blur(30px) saturate(1.8)!important}
+  html[data-tema="escuro"] .home-ml .sidebar{background:rgba(20,22,28,.48)!important}
+  html[data-tema="claro"] .home-ml .sidebar{background:rgba(255,252,246,.42)!important}
+}
+/* ITEM 4: animacoes verificaveis — gaveta desliza com fade em
+   .55s (perceptivel a olho nu), tema transiciona em .65s. */
+.drawer{animation:gavetaEntra84 .55s cubic-bezier(.22,.9,.28,1) both!important}
+@keyframes gavetaEntra84{from{transform:translateX(120px);opacity:0}55%{opacity:1}to{transform:none;opacity:1}}
+.drawer-bg,.instalar-fundo{animation:fadeIn .4s ease both}
+.instalar-ajuda{animation:gavetaSobe84 .5s cubic-bezier(.22,.9,.28,1) both!important}
+@keyframes gavetaSobe84{from{transform:translate(-50%,34px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+html.tema-trocando body,html.tema-trocando .topbar,html.tema-trocando .mainnav,
+html.tema-trocando footer,html.tema-trocando .card,html.tema-trocando .comp-card,
+html.tema-trocando .drawer,html.tema-trocando .sidebar,html.tema-trocando .catnav,
+html.tema-trocando .loja-aguardando,html.tema-trocando .rede-item{
+  transition:background-color .65s ease,color .65s ease,border-color .65s ease!important}
+@media(prefers-reduced-motion:reduce){
+  .drawer,.instalar-ajuda{animation:none!important}
+  html.tema-trocando body,html.tema-trocando .topbar,html.tema-trocando .card{transition:none!important}
+}
+/* polimento84 ajuste prints: nav inteira sem corte no desktop,
+   busca proporcional no celular rolado */
+@media(min-width:761px){
+  body.header-compacto .search,body.rolou .search{max-width:400px}
+  body.header-compacto #btn-favoritos span:not([data-icon]),body.rolou #btn-favoritos span:not([data-icon]){display:none!important}
+  body.header-compacto .mainnav-link,body.rolou .mainnav-link{padding:5px 8px!important;font-size:.84rem!important}
+  body.header-compacto .mainnav-in,body.rolou .mainnav-in{gap:2px}
+}
+@media(max-width:760px){
+  body.header-compacto .btn-baixar-app,body.rolou .btn-baixar-app{display:none!important}
+  body.header-compacto .search,body.rolou .search{flex:1 1 56px;min-width:52px}
+  body.header-compacto .mainnav,body.rolou .mainnav{flex:0 1 40%}
+  body.header-compacto .top-btn,body.rolou .top-btn{padding:4px 5px!important}
+}
+html[data-tema="claro"] .drawer,html[data-tema="claro"] .instalar-ajuda{background:rgba(255,252,246,.46)!important}
+@media(max-width:760px){
+  body.header-compacto .search button,body.rolou .search button{width:32px}
+  body.header-compacto .search,body.rolou .search{flex:1 1 84px;min-width:76px}
+  body.header-compacto .mainnav,body.rolou .mainnav{flex:0 1 32%}
+}
