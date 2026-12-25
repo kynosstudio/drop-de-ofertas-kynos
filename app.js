@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento54";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento55";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -1019,6 +1019,7 @@ function renderFeed() {
       <div class="fileira${daCat.length <= 2 ? " poucos poucos-" + daCat.length : ""}">${daCat.map(cardHTML).join("")}</div></section>`;
   }
   feed.innerHTML = html;
+  window.__atualizarFavCount?.();
   ativarArrastoFileiras(feed);
   feed.querySelector("[data-ver-tudo]")?.addEventListener("click", () => {
     estado.modoBusca = true;

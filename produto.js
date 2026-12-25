@@ -125,7 +125,7 @@
     return termo.length >= 8 ? termo : palavras.slice(0, 8).join(" ");
   }
   const favoritos = () => window.dropFavoritosIds ? window.dropFavoritosIds()
-    : (() => { try { const f = JSON.parse(localStorage.getItem("drop:favoritos") || "[]"); return [...new Set((Array.isArray(f) ? f : []).map(String))]; } catch { return []; } })();
+    : (() => { try { const f = JSON.parse(localStorage.getItem("drop:favoritos") || "[]"); return [...new Set((Array.isArray(f) ? f : []) .map(String).filter(Boolean))]; } catch { return []; } })();
   const origemProduto = (() => { try { const o = JSON.parse(sessionStorage.getItem("drop:origem-produto") || "null");
     return o && o.url && Date.now() - o.quando < 30 * 60000 ? o : null; } catch { return null; } })();
 
@@ -284,10 +284,6 @@
             <button class="gal-nav gal-prox" id="gal-prox" type="button" aria-label="Próxima foto">${icon("chevR")}</button>
             <span class="gal-conta-produto" id="gal-conta">1/${fotos.length}</span>` : ""}
         </div>
-        <div class="acoes-rapidas">
-          <button class="acao-produto ${fav ? "ativo" : ""}" data-acao-fav type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
-          <button class="acao-produto" data-acao-share type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
-        </div>
         ${fotos.length > 1 ? `<div class="miniaturas">${fotos.map((u, i) => `
           <button class="miniatura ${i === 0 ? "ativa" : ""}" type="button" data-foto="${i}" aria-label="Foto ${i + 1}">
             <img src="${esc(u)}" alt="" loading="lazy" decoding="async" onerror="this.closest('.miniatura').remove()">
@@ -312,7 +308,7 @@
         <p class="detalhe-linha confianca-produto">${icon("shield")} <span>Preço garimpado${quandoConferido(o) ? " e conferido em " + quandoConferido(o) : ""} no anúncio ${art(loja.nome, "no")} ${esc(loja.nome)}${o.vendedor ? " · vendedor: " + esc(o.vendedor) : " · vendedor você confere no anúncio"}${o.avaliacao ? "" : " · sem avaliação registrada aqui"}. Preço e estoque podem mudar na loja.</span></p>
         ${o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span id="validade-texto">${esc(textoValidade(o))}</span></p>` : ""}
         ${fim && !o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span>Esta oferta saiu do ar. Veja os semelhantes abaixo.</span></p>` : ""}
-        ${o.obs ? `<p class="detalhe-linha"><span>${esc(o.obs)}</span></p>` : ""}
+        ${o.obs && !/^\s*(pix|no pix|à vista|a vista)\s*$/i.test(o.obs) ? `<p class="detalhe-linha"><span>${esc(o.obs)}</span></p>` : ""}
         ${o.cupom ? `<div class="cupom-produto">${icon("ticket")}
           <span>${esc(o.cupom.descricao || "Cupom pra usar na loja")}${(() => { const c = o.cupom; const min = c.minimo || c.compraMinima || c.valorMinimo; const cond = c.condicoes || c.condicao || c.regras; const val = c.validade && Number.isFinite(new Date(c.validade).getTime()) ? "válido até " + new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : ""; const faltam = [!val && "validade", !min && "compra mínima", !cond && "condições"].filter(Boolean); return [val, min ? "compra mínima: " + min : "", cond || "", faltam.length ? "a loja não informou " + faltam.join(", ") + " aqui — confira antes de fechar" : ""].filter(Boolean).map((t) => " · " + esc(t)).join(""); })()}</span>
           ${o.cupom.codigo ? `<button class="cupom-codigo grande" id="copiar-cupom" type="button">${esc(o.cupom.codigo)} ${icon("copy")}</button>` : ""}
