@@ -2270,3 +2270,149 @@ body.home-ml .bloco-head h2{font-size:1.12rem}
   .blocos-destaque{margin-top:6px}
   .fileira.poucos .card{min-width:0;max-width:none}
 }
+
+/* ===== Natal restaurado (24/12 noite, polimento35) =====
+   Pedido do Cristian: estetica natalina de volta (guirlanda realista
+   nos cantos, Papai Noel na logo, hero-carrossel, luzinhas, bloco de
+   Natal com cara de Natal), sem desfazer o lote 1 (preco na primeira
+   tela, busca legivel, cupons, categorias, Canal WhatsApp).
+   Assets originais reaproveitados: guirlanda/Noel embutidos no
+   header-footer.js, hero/bloco-luzes/neve que ja existiam no CSS. */
+
+/* religa o que o anti-AI-slop e o mobile simples tinham escondido */
+body.home-ml.tema-natal .guirlanda-real{display:block!important}
+body.home-ml.tema-natal .papai-noel{display:block!important}
+body.home-ml.tema-natal .luzinha{display:block!important}
+body.home-ml.tema-natal .bloco-luzes{display:block!important}
+body.home-ml.tema-natal .arvore-natal{display:block!important;pointer-events:none}
+body.home-ml.tema-natal .bloco-natal::after{content:""!important}
+
+/* guirlanda realista pendurada nos dois cantos, na frente, sem
+   bloquear clique e sem cobrir logo/busca/menu (tamanho contido,
+   pontas desvanecendo). Asset original: canto superior esquerdo;
+   o lado direito e o espelho. */
+body.home-ml.tema-natal .guirlanda-real{position:fixed;top:0;left:0;
+  width:min(216px,24vw);height:auto;z-index:40;pointer-events:none;
+  opacity:.95;transform:none;mix-blend-mode:screen;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));
+  -webkit-mask-image:radial-gradient(118% 118% at 0 0,#000 58%,transparent 82%);
+  mask-image:radial-gradient(118% 118% at 0 0,#000 58%,transparent 82%)}
+body.home-ml.tema-natal .guirlanda-real.dir{left:auto;right:0;transform:scaleX(-1);
+  -webkit-mask-image:radial-gradient(118% 118% at 100% 0,#000 58%,transparent 82%);
+  mask-image:radial-gradient(118% 118% at 100% 0,#000 58%,transparent 82%)}
+
+/* Papai Noel espiando atras da logo, sem tampar a logo */
+body.home-ml.tema-natal .brand-logo-wrap{position:relative;overflow:visible}
+body.home-ml.tema-natal .papai-noel{position:absolute;width:40px;height:40px;
+  top:-9px;left:-17px;z-index:3;pointer-events:none}
+body.home-ml.tema-natal .topbar{overflow:visible;border-bottom:2px solid var(--dourado);
+  box-shadow:0 2px 0 rgba(46,139,79,.55),0 8px 26px rgba(0,0,0,.4)}
+
+/* toque de Natal na busca: bolinha pendurada no canto + borda dourada */
+body.home-ml.tema-natal .busca-natal{position:relative;border:1px solid rgba(255,184,28,.55)}
+body.home-ml.tema-natal .busca-natal::before{content:"";position:absolute;
+  left:-7px;top:-11px;width:17px;height:17px;border-radius:50%;z-index:4;
+  pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#ffd9a0,#d7263d 55%,#7f1d1d);
+  box-shadow:0 0 10px rgba(255,184,28,.75)}
+body.home-ml.tema-natal .busca-natal::after{content:"";position:absolute;
+  left:0;top:-18px;width:2px;height:8px;background:var(--dourado);
+  z-index:4;pointer-events:none}
+body.home-ml.tema-natal .busca-natal:focus-within{border-color:var(--dourado);
+  box-shadow:0 0 0 2px rgba(255,184,28,.25)}
+
+/* hero de Natal = carrossel compacto: 3 slides, arrastar mouse/toque
+   (ligarCarrossel no app.js), pontinhos com ativo em pilula laranja
+   sobrepostos embaixo pra nao roubar altura da primeira tela */
+body.home-ml.tema-natal .hero-carrossel{position:relative;overflow:hidden}
+body.home-ml.tema-natal .hero-in{min-height:196px;padding-top:20px;padding-bottom:30px;gap:20px}
+body.home-ml.tema-natal .hero-tag{margin-bottom:6px;font-size:.8rem}
+body.home-ml.tema-natal .hero-txt h1{font-size:clamp(1.7rem,3.4vw,2.45rem);line-height:1.05}
+body.home-ml.tema-natal .hero-sub{margin:9px 0 14px;font-size:1rem}
+body.home-ml.tema-natal .hero-acoes .btn{padding:10px 22px;font-size:1rem}
+body.home-ml.tema-natal .hero-logo{width:min(150px,22vw);border-width:4px}
+body.home-ml.tema-natal .hero-sistemas{display:none!important}
+body.home-ml.tema-natal .hero-slide::before{content:"";position:absolute;
+  top:0;left:0;right:0;height:16px;z-index:2;pointer-events:none;
+  background-image:radial-gradient(5px 5px at 18px 9px,#ff5252 60%,transparent 61%),
+    radial-gradient(5px 5px at 58px 9px,#ffb81c 60%,transparent 61%),
+    radial-gradient(5px 5px at 98px 9px,#4ade80 60%,transparent 61%),
+    radial-gradient(5px 5px at 138px 9px,#fff3c4 60%,transparent 61%);
+  background-size:160px 16px;background-repeat:repeat-x;
+  filter:drop-shadow(0 0 5px rgba(255,184,28,.85))}
+body.home-ml.tema-natal .hero-in{position:relative;z-index:1}
+body.home-ml.tema-natal .hero-slide .arvore-natal{position:absolute;left:14px;
+  bottom:0;width:72px;opacity:.95;z-index:1;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+body.home-ml.tema-natal .hero-dots{position:absolute;left:0;right:0;bottom:0;
+  z-index:5;padding:0;gap:2px}
+body.home-ml.tema-natal .hero-dots button{width:40px;height:32px}
+body.home-ml.tema-natal .hero-dots button.ativo::after{width:36px;
+  border-radius:999px;background:var(--laranja)}
+
+/* bloco de Natal com cara de Natal: pinheiro + vermelho + dourado,
+   neve leve e fileira de luzinhas no topo (CSS original do bloco) */
+body.home-ml.tema-natal .bloco-natal{position:relative;
+  background:radial-gradient(520px 260px at 88% -10%,rgba(255,184,28,.32),transparent 62%),
+    radial-gradient(460px 300px at -10% 108%,rgba(200,30,30,.34),transparent 60%),
+    linear-gradient(150deg,#0d2b1a,#14532d 46%,#1b1b1f 115%);
+  border:1px solid rgba(255,184,28,.5);border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.35)}
+body.home-ml.tema-natal .bloco-dia{position:relative;border-radius:14px;
+  background:radial-gradient(520px 280px at 92% -12%,rgba(255,122,26,.45),transparent 62%),
+    radial-gradient(420px 280px at -8% 110%,rgba(255,184,28,.25),transparent 60%),
+    linear-gradient(150deg,#2a1503,#7c2d12 52%,#1b1b1f 118%);
+  border:1px solid rgba(255,122,26,.5);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+body.home-ml.tema-natal .bloco-head h2{color:#fff}
+body.home-ml.tema-natal .bloco-natal .bloco-head h2 span{color:#ffb81c}
+body.home-ml.tema-natal .bloco-natal .bloco-off{background:#15803d}
+body.home-ml.tema-natal .bloco-mais{background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px}
+body.home-ml.tema-natal .bloco-mais:hover{background:rgba(255,255,255,.26)}
+
+/* arvorezinhas discretas no "como funciona" e no rodape */
+body.home-ml.tema-natal .how .arvore-natal{position:absolute;right:14px;bottom:8px;
+  width:60px;opacity:.9;z-index:0}
+body.home-ml.tema-natal footer .arvore-natal{position:absolute;left:12px;bottom:0;
+  width:54px;opacity:.9;z-index:0}
+
+/* mobile: usuario comum no celular */
+@media(max-width:760px){
+  body.home-ml.tema-natal .guirlanda-real{width:124px;opacity:.92}
+  body.home-ml.tema-natal .papai-noel{width:31px;height:31px;top:-8px;left:-12px}
+  body.home-ml.tema-natal .hero-in{min-height:162px;padding-top:17px;padding-bottom:28px}
+  body.home-ml.tema-natal .hero-txt{margin-left:42px}
+  body.home-ml.tema-natal .hero-txt h1{font-size:1.38rem}
+  body.home-ml.tema-natal .hero-sub{font-size:.92rem;margin:7px 0 11px}
+  body.home-ml.tema-natal .hero-acoes .btn{padding:9px 16px;font-size:.95rem}
+  body.home-ml.tema-natal .hero-acoes .btn-hero-sec{display:none}
+  body.home-ml.tema-natal .hero-slide .arvore-natal{width:54px;left:7px}
+  body.home-ml.tema-natal .how .arvore-natal{width:44px}
+  body.home-ml.tema-natal footer .arvore-natal{width:42px}
+}
+@media(max-width:640px){
+  /* fileiras arrastaveis de verdade (swipe), cards menores:
+     ~2,4 cards aparecendo e o proximo espiando */
+  body.home-ml.tema-natal .fileira:not(.poucos){display:flex;gap:10px;
+    overflow-x:auto;overflow-y:hidden;padding:10px 2px 8px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none}
+  body.home-ml.tema-natal .fileira:not(.poucos)::-webkit-scrollbar{display:none}
+  body.home-ml.tema-natal .fileira:not(.poucos) .card{flex:0 0 42vw;
+    min-width:0!important;max-width:190px!important;scroll-snap-align:start}
+  body.home-ml.tema-natal .fileira.poucos{display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible}
+  /* categoria Todas fixa na esquerda, fundo solido por cima do swipe */
+  body.home-ml.tema-natal .catnav button.cat-todas{position:sticky;left:0;
+    z-index:7;flex:none;background:#26282f;
+    box-shadow:14px 0 14px -8px rgba(0,0,0,.65)}
+  body.home-ml.tema-natal .catnav button.cat-todas.ativa{
+    background:linear-gradient(90deg,#f25c05,#ff7a1a)}
+  html[data-tema="claro"] body.home-ml.tema-natal .catnav button.cat-todas:not(.ativa){
+    background:#fff1e6}
+}
+@media(prefers-reduced-motion:reduce){
+  body.home-ml.tema-natal .bloco-natal::after{animation:none}
+  body.home-ml.tema-natal .hero-logo{animation:none}
+  body.home-ml.tema-natal .luzinha{display:none!important}
+}

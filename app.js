@@ -4,14 +4,15 @@
    filtros, badges e botões se adaptam sozinhos. */
 
 const CANAL = "https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26";
-/* Carrossel grande da home: escondido por enquanto (codigo mantido).
-   Pra voltar, troque pra true. No lugar entra a faixa compacta abaixo. */
-const MOSTRAR_CARROSSEL = false;
+/* Hero de Natal = carrossel da home (restaurado 24/12 a pedido do
+   Cristian: estetica natalina de volta). Com ele ligado, a faixa
+   compacta de aviso fica escondida pra nao duplicar. */
+const MOSTRAR_CARROSSEL = true;
 const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento34";
+const VERSAO = window.DROP_VERSAO || "20261224-polimento35";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -606,8 +607,9 @@ function selecionarNatal(validas, excluir) {
 function blocosDestaqueHTML(natal, dia) {
   if (!natal.length && !dia.length) return "";
   return `<div class="blocos-destaque">
-    ${natal.length ? `<section class="bloco bloco-natal" aria-label="Ofertas pra fechar o ano">
-      <div class="bloco-head"><h2>${icon("sparkles")} Pra fechar o ano <span>pagando menos</span></h2><p>Preço conferido no garimpo</p></div>
+    ${natal.length ? `<section class="bloco bloco-natal" aria-label="Ofertas de Natal pra você">
+      <span class="bloco-luzes" aria-hidden="true"></span>
+      <div class="bloco-head"><h2>${icon("sparkles")} Ofertas de Natal <span>pra você</span></h2><p>Preço conferido no garimpo</p></div>
       <div class="bloco-grade">${natal.map(blocoCardHTML).join("")}</div>
       <a class="bloco-mais" href="${urlV("guia.html")}">Por orçamento ›</a>
     </section>` : ""}
@@ -1154,7 +1156,7 @@ function renderCupomBanner() {
   const ativos = cuponsAtivosTodos();
   const titulo = $("#hero-natal-titulo"), btn = $("#hero-natal-btn");
   if (titulo && btn && ativos.length) {
-    titulo.innerHTML = "Cupons e ofertas<br>pra fechar o ano<br><span>pagando menos</span>";
+    titulo.innerHTML = "Ofertas de Natal e cupons<br>pra você <span>pagando menos</span>";
     btn.textContent = "Ver cupons"; btn.href = urlV("cupons.html");
   }
   if (!el) return;
