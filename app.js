@@ -12,10 +12,10 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento52";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento53";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
-const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
+const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
 
 const LOJAS_PADRAO = {
   mercadolivre: { nome: "Mercado Livre", classe: "mercadolivre", sigla: "ML" },
@@ -64,6 +64,7 @@ const estado = {
   mostrarInvalidas: false,
   ordenar: "relevancia",
   modoBusca: false,
+  categoriaInvalida: "",
 };
 
 let LOJAS = { ...LOJAS_PADRAO };
@@ -295,17 +296,79 @@ const categoriaDoParam = (v) => {
   return conhecidas.find((c) => slugCategoria(c) === alvo) || String(v || "").trim();
 };
 const caminhoHome = () => location.pathname.replace(/index\.html$/i, "");
-/* 2 = termo é o produto (título começa com ele ou é a categoria); 1 = só aparece no meio (parecido); 0 = nada */
+/* polimento53: busca que entende gente.
+   - plural: "tenis/celulares/fones" casa singular e vice-versa
+     (raiz sem -oes/-es/-s, comparada por prefixo).
+   - sinonimo: celular=smartphone, fone=headphone, tv=televisao,
+     relogio=smartwatch, geladeira=refrigerador, pc=computador...
+   - frase longa: palavra de enchimento ("quero um X barato em
+     promocao pra...") nao zera; vale o termo que importa.
+   - resultado parcial: frase com varias palavras devolve quem casa
+     a maior parte (>= metade, min. 1 forte), marcado parecido (1);
+     quem casa tudo vem primeiro (2). */
+const BUSCA_ENCHIMENTO = new Set(["quero","queria","procuro","busco","achar","ache","um","uma","uns","umas","o","a","os","as","de","da","do","das","dos","em","no","na","nos","nas","pra","para","por","com","sem","que","seja","barato","barata","baratos","promocao","oferta","ofertas","desconto","melhor","melhores","bom","boa","novo","nova","original","comprar","preco","loja","site","drop","kynos","meu","minha","favor"]);
+const BUSCA_SINONIMOS = {
+  celular:["smartphone","iphone","galaxy"], smartphone:["celular","iphone","galaxy"],
+  fone:["headphone","headset","earbud","airpods"], headphone:["fone"], headset:["fone"],
+  tv:["televisao"], televisao:["tv"],
+  relogio:["smartwatch","watch"], smartwatch:["relogio","watch"],
+  geladeira:["refrigerador"], refrigerador:["geladeira"],
+  pc:["computador","notebook"], computador:["pc","notebook"], notebook:["laptop","computador"], laptop:["notebook"],
+  sofa:["estofado"], fritadeira:["fryer"], fryer:["fritadeira"],
+  perfume:["fragrancia","colonia","parfum"], tenis:["calcado","corrida"], calcado:["tenis"],
+  ar:["condicionado"], condicionado:["ar"], tela:["monitor","tv"], monitor:["tela"],
+  jogo:["game","games"], game:["jogo","games"], roupa:["roupas","vestido","camisa","calca"],
+  casa:["casa"], cozinha:["panela","cafeteira","fritadeira","fryer","jantar","facas"],
+};
+/* plural ambiguo (fone+s x celular+es): gera as duas raizes */
+const raizesBusca = (w) => {
+  const r = String(w || ""), out = new Set([r]);
+  if (r.length > 4 && r.endsWith("oes")) out.add(r.slice(0, -3) + "ao");
+  if (r.length > 4 && r.endsWith("es")) out.add(r.slice(0, -2));
+  if (r.length > 2 && r.endsWith("s")) out.add(r.slice(0, -1));
+  return [...out];
+};
+const raizBusca = (w) => raizesBusca(w).sort((a, b) => a.length - b.length)[0];
+function termosBusca() {
+  const brutos = semAcento(estado.busca).split(/[^a-z0-9]+/).filter(Boolean);
+  const uteis = brutos.filter((w) => !BUSCA_ENCHIMENTO.has(w));
+  return (uteis.length ? uteis : brutos).slice(0, 8);
+}
+function termoCasaTexto(termo, texto) {
+  const palavras = texto.split(/[^a-z0-9]+/).filter(Boolean);
+  const variantes = [termo, ...(BUSCA_SINONIMOS[termo] || []), ...(BUSCA_SINONIMOS[raizBusca(termo)] || [])];
+  return variantes.some((v) => {
+    const rvs = raizesBusca(v);
+    return palavras.some((p) => p === v || raizesBusca(p).some((rp) => rvs.includes(rp))
+      || rvs.some((rv) => rv.length >= 4 && p.startsWith(rv)));
+  });
+}
+/* 2 = casa todos os termos uteis; 1 = parcial/parecido; 0 = nada */
+function pontuacaoBusca(o) {
+  const termos = termosBusca(); if (!termos.length) return 0;
+  const alvo = semAcento(o.titulo) + " " + semAcento(o.categoria) + " " + semAcento(o.marca)
+    + " " + semAcento(lojaDe(o).nome) + " " + semAcento((o.tags || []).join(" "));
+  return termos.filter((t) => termoCasaTexto(t, alvo)).length;
+}
 function relevanciaBusca(o) {
   const nb = numeroBuscado();
   if (nb !== null) return o.numero === nb ? 2 : 0;
-  const termos = semAcento(estado.busca).split(/\s+/).filter(Boolean);
+  const termos = termosBusca();
   if (!termos.length) return 2;
-  const titulo = semAcento(o.titulo), cat = semAcento(o.categoria);
-  const alvo = titulo + " " + cat + " " + semAcento(o.marca) + " " + semAcento(lojaDe(o).nome) + " " + semAcento(o.tags.join(" "));
-  if (!termos.every((p) => alvo.includes(p))) return 0;
-  const forte = termos.every((p) => titulo.startsWith(p) || cat === p || new RegExp("(^|\\s)" + p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "(s|es)?(\\s|$)").test(titulo.split(/[,\-]/)[0]));
-  return forte ? 2 : 1;
+  const alvo = semAcento(o.titulo) + " " + semAcento(o.categoria) + " " + semAcento(o.marca)
+    + " " + semAcento(lojaDe(o).nome) + " " + semAcento((o.tags || []).join(" "));
+  const casados = termos.filter((t) => termoCasaTexto(t, alvo)).length;
+  if (casados === termos.length) {
+    const titulo = semAcento(o.titulo);
+    const forte = termos.some((t) => titulo.startsWith(t) || semAcento(o.categoria) === t);
+    return forte || termos.length > 1 ? 2 : 1;
+  }
+  if (!casados) return 0;
+  /* parcial em frase longa: boa parte dos termos, ou o termo
+     principal (o produto) casando sozinho */
+  if (termos.length < 3) return 0;
+  if (casados >= 2 && casados / termos.length >= 0.4) return 1;
+  return termoCasaTexto(termos[0], alvo) ? 1 : 0;
 }
 function passa(o) {
   const e = estado;
@@ -333,7 +396,7 @@ function ordenarLista(lista) {
     case "maior-preco": return l.sort((a, b) => (b.preco ?? -1) - (a.preco ?? -1));
     case "maior-desconto": return l.sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     case "recentes": return l.sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
-    default: return l.sort((a, b) => (b.destaque - a.destaque) || descontoConfiavel(b) - descontoConfiavel(a));
+    default: return l.sort((a, b) => (estado.busca ? (relevanciaBusca(b) - relevanciaBusca(a)) || (pontuacaoBusca(b) - pontuacaoBusca(a)) : 0) || (b.destaque - a.destaque) || descontoConfiavel(b) - descontoConfiavel(a));
   }
 }
 function filtrando() {
@@ -402,9 +465,11 @@ function abrirComparacao(id) {
 
 /* ---------- cards ---------- */
 function estrelas(o) {
-  if (!o.avaliacao) return "";
+  /* polimento53: nota so aparece com a contagem de avaliacoes;
+     nota sem contagem nao afirma nada e fica escondida. */
+  if (!o.avaliacao || !Number(o.avaliacoes)) return "";
   const cheias = Math.round(o.avaliacao);
-  return `<div class="avaliacao">${icon("star").repeat(cheias)} <span>${String(o.avaliacao).replace(".", ",")}${o.avaliacoes ? " (" + o.avaliacoes + ")" : ""}</span></div>`;
+  return `<div class="avaliacao">${icon("star").repeat(cheias)} <span>${String(o.avaliacao).replace(".", ",")} (${Number(o.avaliacoes).toLocaleString("pt-BR")} ${Number(o.avaliacoes) === 1 ? "avaliação" : "avaliações"})</span></div>`;
 }
 function precoHTML(v) {
   /* polimento52: formato unico em todo o site — "R$ 1.234,56",
@@ -651,21 +716,32 @@ function registrarInteresse(tipo,dados={}){
     if(dados.categoria) bump(it.categorias,dados.categoria,tipo==="clique_produto"?2:1);
     localStorage.setItem("drop:interesses",JSON.stringify(it));}catch{}
 }
+let _relacionadaIds = new Set();
 function secaoRelacionada(excluir){
+  _relacionadaIds = new Set();
   const it=interessesLocais();
   const termos=Object.entries(it.termos||{}).sort((a,b)=>b[1]-a[1]);
-  const cats=Object.entries(it.categorias||{}).sort((a,b)=>b[1]-a[1]);
-  const total=termos.reduce((n,[,v])=>n+v,0)+cats.reduce((n,[,v])=>n+v,0);
-  if(total<3) return "";
-  const pontuar=(o)=>{let n=0;const txt=semAcento(o.titulo+" "+o.categoria+" "+(o.marca||""));
-    termos.forEach(([t,v])=>{if(txt.includes(t))n+=v*2});
-    cats.forEach(([c,v])=>{if(o.categoria.toLowerCase()===c)n+=v*3});
-    return n};
+  if(!termos.length) return "";
+  const total=termos.reduce((n,[,v])=>n+v,0);
+  if(total<2) return "";
+  /* polimento53: trilha de busca recente so mostra relacionado ao
+     termo pesquisado (mesma regra plural/sinonimo da busca), sem
+     repetir item dentro da fileira nem os ja excluidos. */
+  const [termoTopo] = termos[0];
+  const pontuar=(o)=>{const txt=semAcento(o.titulo+" "+o.categoria+" "+(o.marca||""));
+    let n=0; termos.forEach(([t,v])=>{if(termoCasaTexto(t,txt))n+=v*2});
+    return termoCasaTexto(termoTopo,txt) ? n : 0};
+  const vistos=new Set();
   const lista=ofertas.filter(o=>!excluir.has(o.id)&&ofertaAtiva(o))
-    .map(o=>[pontuar(o),o]).filter(([n])=>n>0).sort((a,b)=>b[0]-a[0]||descontoConfiavel(b[1])-descontoConfiavel(a[1])).slice(0,8).map(([,o])=>o);
+    .map(o=>[pontuar(o),o]).filter(([n])=>n>0)
+    .sort((a,b)=>b[0]-a[0]||descontoConfiavel(b[1])-descontoConfiavel(a[1]))
+    .map(([,o])=>o)
+    .filter(o=>{const k=o.link&&o.link!=="#"?"l:"+o.link:"i:"+o.id;
+      if(vistos.has(k))return false; vistos.add(k); return true;})
+    .slice(0,8);
   if(lista.length<2) return "";
-  const rotulo=cats[0]?.[0]||termos[0]?.[0]||"teu gosto";
-  return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Você pesquisou por ${esc(rotulo)}</h2><span class="secao-sub">atalho do teu histórico neste aparelho · mostrando ${lista.length} ofertas</span></div><div class="fileira">${lista.map(cardHTML).join("")}</div></section>`;
+  _relacionadaIds = new Set(lista.map(o=>o.id));
+  return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Você pesquisou por ${esc(termoTopo)}</h2><span class="secao-sub">relacionado à tua busca neste aparelho · mostrando ${lista.length} ofertas</span></div><div class="fileira">${lista.map(cardHTML).join("")}</div></section>`;
 }
 
 /* Blocos grandes estilo vitrine (Natal / Ofertas do dia): card inteiro
@@ -840,7 +916,7 @@ function renderFeed() {
     const tituloCat = estado.categorias.size === 1 && !estado.busca
       ? `<div class="categoria-cabeca"><h2>${esc([...estado.categorias][0])}</h2><span>${lista.length} ${lista.length === 1 ? "oferta" : "ofertas"}</span></div>` : "";
     feed.innerHTML = lista.length
-      ? tituloCat + `${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>relevanciaBusca(b)-relevanciaBusca(a)).map(cardHTML).join("")}</div>`
+      ? tituloCat + `${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>(relevanciaBusca(b)-relevanciaBusca(a))||(pontuacaoBusca(b)-pontuacaoBusca(a))).map(cardHTML).join("")}</div>`
       : `<div class="vazio" role="status"><strong>Não achei ${estado.busca ? `“${esc(estado.busca)}”` : "oferta"} com esses filtros</strong>
         ${culpado ? `<span class="vazio-culpado">Quem zerou foi ${esc(culpado.rotulo)} — sem esse filtro aparecem ${culpado.n} ${culpado.n === 1 ? "oferta" : "ofertas"}.</span>`
           : ativos.length ? `<span class="vazio-culpado">A combinação de ${esc(ativos.join(" + "))} zerou a lista.</span>` : ""}
@@ -863,6 +939,20 @@ function renderFeed() {
       manterCategoria: !culpado?.rotulo.startsWith("a categoria"),
     }));
     ligarCards(feed);
+    return;
+  }
+
+  /* polimento53: categoria invalida no endereco = estado claro com
+     saida, e o endereco e corrigido (sem o cat invalido) na hora. */
+  if (estado.categoriaInvalida && !filtrando()) {
+    const invalida = estado.categoriaInvalida;
+    feed.innerHTML = `<div class="vazio" role="status"><strong>Essa categoria não existe aqui: “${esc(invalida)}”</strong>
+      <span>O link pode estar errado ou a categoria mudou de nome. Escolhe uma das categorias do Drop:</span>
+      <span class="vazio-acoes"><button class="btn btn-oferta" id="cat-invalida-todas" type="button">Ver todas as ofertas</button></span></div>
+      <section class="secao"><div class="secao-head"><h2>Categorias</h2></div>
+        <div class="cat-tiles">${tilesCategorias()}</div></section>`;
+    $("#cat-invalida-todas")?.addEventListener("click", () => { estado.categoriaInvalida = ""; estado.modoBusca = true; render(); irTopoCategoria(); });
+    ligarTiles(feed);
     return;
   }
 
@@ -918,7 +1008,7 @@ function renderFeed() {
   const catsPresentes = [...new Set(validas.map((o) => o.categoria))];
   const cats = [...CATEGORIAS_BASE.filter((c) => catsPresentes.includes(c)),
     ...catsPresentes.filter((c) => !CATEGORIAS_BASE.includes(c)).sort((a, b) => a.localeCompare(b, "pt-BR"))];
-  const jaMostradas = new Set([...jaDestaque, ...ate50.map((o) => o.id)]);
+  const jaMostradas = new Set([...jaDestaque, ...ate50.map((o) => o.id), ..._relacionadaIds]); /* polimento53: dedupe por tela */
   for (const cat of cats) {
     const totalCat = validas.filter((o) => o.categoria === cat).length;
     const daCat = ordenarLista(validas.filter((o) => o.categoria === cat && !jaMostradas.has(o.id)));
@@ -936,7 +1026,7 @@ function renderFeed() {
     irTopoCategoria();
   });
   feed.querySelectorAll("[data-ver-cat]").forEach((b) => b.addEventListener("click", () => {
-    estado.categorias = new Set([b.dataset.verCat]);
+    estado.categoriaInvalida = ""; estado.categorias = new Set([b.dataset.verCat]);
     render();
     irTopoCategoria();
   }));
@@ -968,7 +1058,7 @@ function tilesCategorias() {
 }
 function ligarTiles(raiz) {
   raiz.querySelectorAll("[data-cat-tile]").forEach((b) => b.addEventListener("click", () => {
-    estado.categorias = new Set([b.dataset.catTile]); registrarEvento("categoria", { categoria: b.dataset.catTile });
+    estado.categoriaInvalida = ""; estado.categorias = new Set([b.dataset.catTile]); registrarEvento("categoria", { categoria: b.dataset.catTile });
     render();
     irTopoCategoria();
   }));
@@ -1088,7 +1178,7 @@ function renderChips() {
   if (estado.soFavoritos) chips.push({ rotulo: "Favoritos", limpar: () => { estado.soFavoritos = false; } });
 
   $("#chips-ativos").innerHTML = chips.map((c, i) =>
-    `<span class="chip-ativo">${esc(c.rotulo)}<button type="button" data-chip="${i}" aria-label="Remover filtro">${icon("x")}</button></span>`).join("");
+    `<span class="chip-ativo"><span class="chip-rotulo" title="${esc(c.rotulo)}">${esc(c.rotulo)}</span><button type="button" data-chip="${i}" aria-label="Remover filtro ${esc(c.rotulo)}">${icon("x")}</button></span>`).join("");
   $("#chips-ativos").querySelectorAll("[data-chip]").forEach((b) =>
     b.addEventListener("click", () => { const y = window.scrollY; chips[Number(b.dataset.chip)].limpar(); render(); requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" })); }));
 
@@ -1150,7 +1240,10 @@ function lerURL() {
   const p = new URLSearchParams(location.search);
   estado.busca = (p.get("q") || "").trim();
   const input = $("#busca"); if (input) input.value = estado.busca;
-  estado.categorias = new Set(p.get("cat") ? p.get("cat").split(",").filter(Boolean).map(categoriaDoParam).filter(Boolean) : []);
+  const catsParam = p.get("cat") ? p.get("cat").split(",").filter(Boolean) : [];
+  const conhecidasCat = new Set([...CATEGORIAS_BASE, ...ofertas.map((o) => o.categoria)].map(slugCategoria));
+  estado.categoriaInvalida = catsParam.find((c) => !conhecidasCat.has(slugCategoria(c))) || "";
+  estado.categorias = new Set(catsParam.filter((c) => conhecidasCat.has(slugCategoria(c))).map(categoriaDoParam).filter(Boolean));
   estado.lojas = new Set(p.get("loja") ? p.get("loja").split(",").filter(Boolean) : []);
   estado.atributos = {};
   p.forEach((v, k) => { if (k.startsWith("attr_")) estado.atributos[k.slice(5)] = new Set(v.split(",").filter(Boolean)); });
@@ -1176,7 +1269,7 @@ function limparFiltros(opcoes = {}) {
   const y = window.scrollY;
   const catMantida = o.manterCategoria && estado.categorias.size ? [...estado.categorias].join(" + ") : "";
   if (!o.manterBusca) { estado.busca = ""; const i = $("#busca"); if (i) i.value = ""; }
-  if (!o.manterCategoria) estado.categorias.clear();
+  if (!o.manterCategoria) { estado.categorias.clear(); estado.categoriaInvalida = ""; }
   estado.lojas.clear();
   Object.values(estado.atributos).forEach((s) => s.clear());
   estado.precoMin = estado.precoMax = null; avisoPrecoFaixa = "";
@@ -1417,7 +1510,7 @@ function renderCatnav() {
   }
   $("#catnav").querySelectorAll("[data-navcat]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.navcat === "Todas") { estado.categorias = new Set(); estado.modoBusca = true; }
-    else { estado.categorias = new Set([b.dataset.navcat]); registrarEvento("categoria", { categoria: b.dataset.navcat }); }
+    else { estado.categoriaInvalida = ""; estado.categorias = new Set([b.dataset.navcat]); registrarEvento("categoria", { categoria: b.dataset.navcat }); }
     render();
     irTopoCategoria();
   }));
@@ -1804,6 +1897,13 @@ async function init() {
     if (feed) feed.innerHTML = `<div class="vazio" role="alert"><strong>Não consegui carregar as ofertas agora.</strong><span>Pode ser conexão ou cache antigo do navegador.</span><p><button class="btn btn-oferta" type="button" id="tentar-de-novo">Tentar de novo</button> <a class="btn-sec" href="./">Recarregar a vitrine</a></p><p class="vazio-atalhos"><a href="${urlV("cupons.html")}">Cupons</a> · <a href="${CANAL}" target="_blank" rel="noopener">Canal no WhatsApp</a> · <a href="${urlV("comparar.html")}">Comparar preços</a></p></div>`;
     document.querySelector("#tentar-de-novo")?.addEventListener("click", () => location.reload());
     return;
+  }
+  /* categoria extra do banco so e conhecida depois de carregar:
+     se o "invalida" do endereco era uma dessas, vira categoria. */
+  if (estado.categoriaInvalida) {
+    const conhecida = [...CATEGORIAS_BASE, ...ofertas.map((o) => o.categoria)]
+      .find((c) => slugCategoria(c) === slugCategoria(estado.categoriaInvalida));
+    if (conhecida) { estado.categorias = new Set([conhecida]); estado.categoriaInvalida = ""; }
   }
   numerarOfertas();
   ofertasCarregadas = true;

@@ -3228,3 +3228,70 @@ body.home-ml.tema-natal .hero-dots button.ativo::after{width:40px;height:14px}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .card-galeria .gal-trilho{bottom:26px!important}
+
+/* ===== polimento53 ===== */
+/* hero: um h1 so; os outros slides usam .hero-titulo (subtitulo
+   com a mesma cara) */
+.hero-txt .hero-titulo{font-size:clamp(1.65rem,3.6vw,2.55rem);line-height:1.12;margin:0;color:#fff;text-transform:uppercase;letter-spacing:.01em;font-weight:900}
+.hero-txt .hero-titulo span{color:var(--dourado)}
+.hero-slide .hero-txt .hero-titulo{transition:opacity .65s ease,transform .65s cubic-bezier(.25,.8,.25,1);transition-delay:.13s}
+.hero-slide:not(.slide-ativo) .hero-txt .hero-titulo{opacity:0;transform:translateY(14px)}
+@media(max-width:760px){.hero-txt .hero-titulo{font-size:1.45rem;line-height:1.2}}
+/* chip de termo longo: rotulo corta com reticencias, fechar sempre
+   visivel e com alvo de toque confortavel */
+.chips-ativos{max-width:100%}
+.chip-ativo{max-width:min(100%,420px);min-height:44px;padding:4px 4px 4px 14px}
+.chip-rotulo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chip-ativo button{flex:none;width:40px;height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer}
+/* contraste: texto pequeno legivel nos dois temas + rodape */
+.mini,.obs,.resultado-info{color:#d8d2c4}
+html[data-tema="claro"] .mini,html[data-tema="claro"] .obs,html[data-tema="claro"] .resultado-info{color:#44403c}
+.rodape{color:#d8d2c4}
+.rodape-col a{color:#e7e1d3;min-height:44px;display:inline-flex;align-items:center;padding:6px 0}
+.rodape-fim{color:#cfc8b8;font-size:.88rem}
+.rodape-fim a{color:#f0e9da;min-height:44px;display:inline-flex;align-items:center;padding:6px 2px;font-weight:700}
+.rodape-marca p{color:#d8d2c4}
+html[data-tema="claro"] .rodape-col a,html[data-tema="claro"] .rodape-fim a{color:#f0e9da}
+/* placeholder de imagem no tom do tema, sem retangulo creme */
+.sem-img{background:var(--superficie2,#2e3038);color:var(--dourado,#ffb81c)}
+html[data-tema="claro"] .sem-img{background:#ececf0;color:#c2410c}
+.card-galeria{background:var(--superficie2,#2e3038)}
+html[data-tema="claro"] .card-galeria{background:#ececf0}
+html[data-tema="claro"] .skeleton-card span{background:linear-gradient(100deg,#e7e7ec 40%,#f4f4f7 50%,#e7e7ec 60%);background-size:200% 100%}
+.novidade-sem{background:var(--superficie2,#2e3038)}
+html[data-tema="claro"] .novidade-sem{background:#ececf0;color:#c2410c}
+/* novidades: rodape com ativar notificacoes sempre a vista */
+.novidades-painel{display:flex;flex-direction:column}
+#lista-novidades{overflow-y:auto;min-height:0}
+.novidades-rodape{position:sticky;bottom:0;background:inherit;padding-bottom:6px}
+#ativar-notificacao{width:100%;min-height:48px}
+#ativar-notificacao[disabled]{opacity:.85;cursor:default}
+/* dica de arrastar as trilhas, visivel sem poluir */
+.fileira-dica{font-size:.8rem;font-weight:800;color:var(--dourado,#ffb81c);white-space:nowrap;animation:dica-arrasta 1.6s ease-in-out infinite}
+html[data-tema="claro"] .fileira-dica{color:#c2410c}
+@keyframes dica-arrasta{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+/* Monte: voltar visivel na barra */
+.voltar-monte{display:inline-flex!important;align-items:center;min-height:44px;padding:8px 14px;font-weight:900;text-decoration:none;white-space:nowrap}
+/* animacoes evidentes e elegantes: entrada, hover, tema, filtro */
+body,.topbar,.mainnav,.rodape,.card,.drawer,.sidebar{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+@keyframes entra-card{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#feed .card,#feed .bloco-card,.cupom-box,.cat-tile{animation:entra-card .45s cubic-bezier(.25,.8,.25,1) both}
+#feed .card:nth-child(2),#feed .bloco-card:nth-child(2){animation-delay:.05s}
+#feed .card:nth-child(3),#feed .bloco-card:nth-child(3){animation-delay:.1s}
+#feed .card:nth-child(4),#feed .bloco-card:nth-child(4){animation-delay:.15s}
+#feed .card:nth-child(n+5){animation-delay:.2s}
+.card{transition:transform .25s ease,box-shadow .25s ease,background-color .35s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.32)}
+.card .card-img img,.card .gal-slide img{transition:transform .35s ease}
+.card:hover .card-img img,.card:hover .gal-slide img{transform:scale(1.045)}
+.cat-tile,.cupom-box,.mainnav-link,.btn,.btn-sec{transition:transform .22s ease,background-color .3s ease,color .3s ease,box-shadow .22s ease}
+.cat-tile:hover,.cupom-box:hover{transform:translateY(-3px)}
+body.filtrando #feed{animation:entra-card .35s ease both}
+.chip-ativo{animation:pop .3s ease}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .hero-slide:not(.slide-ativo) .hero-txt .hero-titulo{opacity:1;transform:none}
+  .card:hover,.cat-tile:hover,.cupom-box:hover{transform:none}
+  .card:hover .card-img img,.card:hover .gal-slide img{transform:none}
+  .fileira-dica{animation:none}
+}

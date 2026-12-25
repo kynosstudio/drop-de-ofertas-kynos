@@ -42,6 +42,10 @@
     return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`;
   }
   function limparTitulo(t) { return window.dropLimparTitulo ? window.dropLimparTitulo(t) : String(t || "Oferta"); }
+  /* genero: "no/do Mercado Livre", "na/da Amazon" */
+  const art = (nome, forma) => window.dropArtigoLoja ? window.dropArtigoLoja(nome, forma)
+    : (forma === "do" ? (/mercado livre/i.test(nome) ? "do" : "da") : (/mercado livre/i.test(nome) ? "no" : "na"));
+  const urlCurta = (x) => window.dropUrlProduto ? window.dropUrlProduto(x) : "produto.html?id=" + encodeURIComponent(x.id);
   function normalizarCupom(c) {
     if (!c) return null;
     if (typeof c === "string") return c.trim() ? { codigo: c.trim() } : null;
@@ -167,15 +171,20 @@
   }
 
   function semelhantes(o, ofertas) {
-    /* Semelhante de verdade: mesma categoria E palavra do tipo de produto
-       em comum (ou varias palavras fortes). Desconto/loja nao criam
-       semelhanca. Sem isso, a secao muda de nome (ver render). */
+    /* polimento53: mesma categoria primeiro (semelhante de verdade),
+       depois o resto por desconto; sem repetir item na trilha
+       (dedupe por link/id/titulo) nem o proprio produto. */
     const genericas = new Set(["kit","com","para","sem","mais","novo","nova","original","preto","branco","cinza","azul","verde","rosa","grande","pequeno","masculino","feminino","unissex","casa","oferta"]);
     const palavras = new Set(semAcento(o.titulo).split(/[^a-z0-9]+/).filter((p) => p.length > 3 && !genericas.has(p)));
     const tipoProduto = semAcento(o.titulo).split(/[^a-z0-9]+/).find((p) => p.length > 3 && !genericas.has(p)) || "";
-    return ofertas
-      .filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem)
-      .map((x) => {
+    const vistos = new Set([o.id, o.link, semAcento(o.titulo)]);
+    const dedupe = (lista) => lista.filter((x) => {
+      const chaves = [x.id, x.link, semAcento(x.titulo)];
+      if (chaves.some((k) => k && vistos.has(k))) return false;
+      chaves.forEach((k) => k && vistos.add(k)); return true;
+    });
+    const base = ofertas.filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem);
+    const pontuados = base.map((x) => {
         const palavrasX = new Set(semAcento(x.titulo).split(/[^a-z0-9]+/));
         const comuns = [...palavras].filter((p) => palavrasX.has(p)).length;
         let pontos = comuns * 15;
@@ -186,13 +195,16 @@
       })
       .filter(([p, x, comuns]) => p >= 70 && comuns >= 1 && (o.categoria === "Outros" ? comuns >= 3 : x.categoria === o.categoria))
       .sort((a, b) => b[0] - a[0] || descontoConfiavel(b[1]) - descontoConfiavel(a[1]))
-      .slice(0, 8)
       .map(([, x]) => x);
+    const mesmaCat = base.filter((x) => x.categoria === o.categoria)
+      .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
+    const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
+    return dedupe([...pontuados, ...mesmaCat, ...resto]).slice(0, 8);
   }
 
   function cardSemelhante(x) {
     const d = descontoConfiavel(x);
-    return `<a class="card-semelhante" href="produto.html?id=${encodeURIComponent(x.id)}">
+    return `<a class="card-semelhante" href="${esc(urlCurta(x))}">
       <span class="foto"><img src="${esc(x.imagem)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.card-semelhante').remove()">${d ? `<span class="off off-ml">${d}% OFF</span>` : ""}</span>
       <span class="corpo">
         <h3>${esc(x.titulo)}</h3>
@@ -220,7 +232,7 @@
     const loja = lojaDe(o);
     const fotos = o.imagens.slice(0, 8);
     const fav = favoritos().includes(o.id);
-    const urlProduto = location.origin + location.pathname + "?id=" + encodeURIComponent(o.id);
+    const urlProduto = location.origin + location.pathname + "?" + urlCurta(o).split("?")[1]; /* endereco curto legivel */
     const outras = (() => {
       const chave = chaveModelo(o);
       if (!chave) return [];
@@ -235,7 +247,7 @@
     }
     specs.push(["Categoria", o.categoria], ["Loja", loja.nome]);
     if (o.vendedor) specs.push(["Vendedor", o.vendedor]);
-    if (o.avaliacao) specs.push(["Avaliação na loja", String(o.avaliacao).replace(".", ",") + (o.avaliacoes ? " (" + o.avaliacoes + " avaliações)" : "")]);
+    if (o.avaliacao && Number(o.avaliacoes)) specs.push(["Avaliação na loja", String(o.avaliacao).replace(".", ",") + " (" + Number(o.avaliacoes).toLocaleString("pt-BR") + " avaliações)"]);
     if (o.freteGratis) specs.push(["Frete", "Frete grátis no anúncio"]);
     if (o.parcelas) specs.push(["Parcelas", o.parcelas]);
     if (d) specs.push(["Desconto", d + "% OFF sobre o preço antigo do anúncio"]);
@@ -245,7 +257,7 @@
 
     document.title = o.titulo + " — Drop de Ofertas Kynos";
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.content = `${o.titulo} por ${moeda(o.preco)} na ${loja.nome}. Veja a oferta no Drop de Ofertas Kynos. #publi`;
+    if (metaDesc) metaDesc.content = `${o.titulo} por ${moeda(o.preco)} ${art(loja.nome, "no")} ${loja.nome}. Veja a oferta no Drop de Ofertas Kynos. #publi`;
     const por = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
     por('meta[property="og:title"]', "content", document.title);
     por('meta[property="og:description"]', "content", metaDesc ? metaDesc.content : "");
@@ -285,7 +297,7 @@
       <section class="info-produto">
         <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="./">Início</a> <span aria-hidden="true">›</span> <a href="${origemProduto && origemProduto.categoria === o.categoria ? esc(origemProduto.url) : "./?cat=" + semAcento(o.categoria).replace(/[^a-z0-9]+/g, "-")}">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${seloConferir(o)}</div>
         <h1>${esc(o.titulo)}</h1>
-        ${o.avaliacao ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")}${o.avaliacoes ? `<span>(${esc(o.avaliacoes)} avaliações na loja)</span>` : ""}</div>` : ""}
+        ${o.avaliacao && Number(o.avaliacoes) ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")} <span>(${Number(o.avaliacoes).toLocaleString("pt-BR")} ${Number(o.avaliacoes) === 1 ? "avaliação" : "avaliações"} na loja)</span></div>` : ""}
         ${o.precoAntigo && d ? `<div class="preco-antigo-produto"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
         <div class="preco-linha-produto">
           <span class="preco-produto">${o.preco !== null ? moeda(o.preco) : "Ver preço na loja"}</span>
@@ -297,7 +309,7 @@
         ${o.freteGratis ? `<p class="detalhe-linha">${icon("truck")} <strong>Frete grátis</strong> <span>no anúncio</span></p>`
           : `<p class="detalhe-linha">${icon("truck")} <span>Frete: <strong>a confirmar na loja</strong> (varia pelo seu CEP)</span></p>`}
         ${!o.parcelas && o.preco !== null ? `<p class="detalhe-linha">${icon("wallet")} <span>Parcelas e formas de pagamento: <strong>confira na loja</strong></span></p>` : ""}
-        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>Preço garimpado${quandoConferido(o) ? " e conferido em " + quandoConferido(o) : ""} no anúncio na ${esc(loja.nome)}${o.vendedor ? " · vendedor: " + esc(o.vendedor) : " · vendedor você confere no anúncio"}${o.avaliacao ? "" : " · sem avaliação registrada aqui"}. Preço e estoque podem mudar na loja.</span></p>
+        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>Preço garimpado${quandoConferido(o) ? " e conferido em " + quandoConferido(o) : ""} no anúncio ${art(loja.nome, "no")} ${esc(loja.nome)}${o.vendedor ? " · vendedor: " + esc(o.vendedor) : " · vendedor você confere no anúncio"}${o.avaliacao ? "" : " · sem avaliação registrada aqui"}. Preço e estoque podem mudar na loja.</span></p>
         ${o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span id="validade-texto">${esc(textoValidade(o))}</span></p>` : ""}
         ${fim && !o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span>Esta oferta saiu do ar. Veja os semelhantes abaixo.</span></p>` : ""}
         ${o.obs ? `<p class="detalhe-linha"><span>${esc(o.obs)}</span></p>` : ""}
@@ -308,8 +320,8 @@
 
         ${fim
           ? `<span class="btn-loja encerrada">${icon("clock")} Oferta encerrada</span>`
-          : `<a class="btn-loja" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${icon("cart")} Ver ${loja.nome === "Mercado Livre" ? "no" : "na"} ${esc(loja.nome)}</a>
-        <p class="afiliado-junto">Anúncio na ${esc(loja.nome)}${o.vendedor ? " · vendedor " + esc(o.vendedor) : ""} · <strong>link de afiliado #publi</strong>, sem custo extra pra você</p>`}
+          : `<a class="btn-loja" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${icon("cart")} Ver ${art(loja.nome, "no")} ${esc(loja.nome)}</a>
+        <p class="afiliado-junto">Anúncio ${art(loja.nome, "no")} ${esc(loja.nome)} — página ${art(loja.nome, "do")} ${esc(loja.nome)}${o.vendedor ? " · vendedor " + esc(o.vendedor) : ""} · <strong>link de afiliado #publi</strong>, sem custo extra pra você</p>`}
         <div class="acoes-produto">
           <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" data-acao-fav type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
           <button class="acao-produto" id="btn-compartilhar" data-acao-share type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
@@ -360,12 +372,20 @@
       if (Math.abs(dx) > 40) mostrar(atual + (dx < 0 ? 1 : -1));
       toqueX = null;
     }, { passive: true });
-    function fecharZoom() { document.querySelector(".zoom-foto")?.remove(); document.body.classList.remove("zoom-aberto"); }
+    let soltarFocoZoom = () => {}, quemAbriuZoom = null;
+    function fecharZoom() {
+      const z = document.querySelector(".zoom-foto"); if (!z) return;
+      soltarFocoZoom(); soltarFocoZoom = () => {};
+      z.remove(); document.body.classList.remove("zoom-aberto");
+      if (quemAbriuZoom && quemAbriuZoom.focus) quemAbriuZoom.focus();
+      quemAbriuZoom = null;
+    }
     function abrirZoom() {
       if (!fotos.length) return;
       fecharZoom();
       const z = document.createElement("div");
-      z.className = "zoom-foto"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", "Foto ampliada do produto");
+      quemAbriuZoom = document.activeElement && document.activeElement !== document.body ? document.activeElement : grande;
+      z.className = "zoom-foto"; z.setAttribute("role", "dialog"); z.setAttribute("aria-modal", "true"); z.setAttribute("aria-label", "Foto ampliada do produto");
       z.innerHTML = `<button type="button" class="zoom-fechar" aria-label="Fechar foto ampliada">×</button>
         ${fotos.length > 1 ? `<button type="button" class="zoom-nav zoom-ant" aria-label="Foto anterior">‹</button><button type="button" class="zoom-nav zoom-prox" aria-label="Próxima foto">›</button>` : ""}
         <img src="${esc(fotos[atual])}" alt="${esc(o.titulo)}">
@@ -387,8 +407,13 @@
       }, { passive: true });
       document.body.appendChild(z);
       document.body.classList.add("zoom-aberto");
+      soltarFocoZoom = window.dropPrenderFoco ? window.dropPrenderFoco(z, fecharZoom) : () => {};
+      z.querySelector(".zoom-fechar")?.focus?.();
     }
-    if (grande) { grande.title = "Clique pra ampliar"; grande.style.cursor = "zoom-in"; }
+    if (grande) { grande.title = "Clique pra ampliar"; grande.style.cursor = "zoom-in";
+      grande.tabIndex = 0; grande.setAttribute("role", "button");
+      grande.setAttribute("aria-label", "Ampliar foto do produto");
+      grande.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirZoom(); } }); }
 
     /* validade ao vivo */
     if (o.validade) {
@@ -452,30 +477,18 @@
     /* barra de compra no celular */
     const barra = document.querySelector("#barra-compra");
     barra.hidden = false;
-    barra.innerHTML = `<span class="valor">${o.preco !== null ? moeda(o.preco) : ""}${d ? `<small>${d}% OFF na ${esc(loja.nome)} · link de afiliado</small>` : precoAConferir(o) ? `<small>preço a conferir na ${esc(loja.nome)} · link de afiliado</small>` : `<small>${esc(loja.nome)} · link de afiliado</small>`}</span>`
+    barra.innerHTML = `<span class="valor">${o.preco !== null ? moeda(o.preco) : ""}${d ? `<small>${d}% OFF ${art(loja.nome, "no")} ${esc(loja.nome)} · link de afiliado</small>` : precoAConferir(o) ? `<small>preço a conferir ${art(loja.nome, "no")} ${esc(loja.nome)} · link de afiliado</small>` : `<small>${esc(loja.nome)} · link de afiliado</small>`}</span>`
       + (fim ? `<a class="encerrada" href="#semelhantes">Ver semelhantes</a>`
-             : `<a href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver ${loja.nome === "Mercado Livre" ? "no" : "na"} ${esc(loja.nome)}</a>`);
+             : `<a href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver ${art(loja.nome, "no")} ${esc(loja.nome)}</a>`);
 
-    /* semelhantes */
+    /* semelhantes: mesma categoria primeiro, sem repetir (semelhantes()) */
     const lista = semelhantes(o, ofertas);
-    if (lista.length >= 2) {
+    if (lista.length) {
+      const mesmaCat = lista.filter((x) => x.categoria === o.categoria).length;
       document.querySelector("#semelhantes").hidden = false;
-      document.querySelector("#semelhantes h2").textContent = "Produtos semelhantes";
+      document.querySelector("#semelhantes h2").textContent =
+        mesmaCat >= 2 ? "Produtos semelhantes" : "Mais ofertas pra você";
       document.querySelector("#grade-semelhantes").innerHTML = lista.map(cardSemelhante).join("");
-    } else if (lista.length === 1) {
-      const resto = ofertas.filter((x) => x.id !== o.id && x.id !== lista[0].id && !encerrada(x) && x.preco !== null && x.imagem)
-        .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a)).slice(0, 7);
-      document.querySelector("#semelhantes").hidden = false;
-      document.querySelector("#semelhantes h2").textContent = "Um semelhante e mais ofertas pra você";
-      document.querySelector("#grade-semelhantes").innerHTML = [...lista, ...resto].map(cardSemelhante).join("");
-    } else {
-      const mais = ofertas.filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem)
-        .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a)).slice(0, 8);
-      if (mais.length) {
-        document.querySelector("#semelhantes").hidden = false;
-        document.querySelector("#semelhantes h2").textContent = "Mais ofertas pra você";
-        document.querySelector("#grade-semelhantes").innerHTML = mais.map(cardSemelhante).join("");
-      }
     }
   }
 
@@ -489,7 +502,13 @@
     }
     const id = new URLSearchParams(location.search).get("id") || "";
     const ofertas = await carregarOfertas();
-    const o = ofertas.find((x) => x.id === id);
+    /* link compartilhado antigo (id longo) e endereco curto novo
+       abrem o mesmo produto; o endereco exibido vira o curto. */
+    const o = ofertas.find((x) => x.id === id)
+      || (window.dropSlugProduto ? ofertas.find((x) => window.dropSlugProduto(x) === id) : null);
+    if (o && window.dropSlugProduto && id !== window.dropSlugProduto(o)) {
+      try { history.replaceState(null, "", location.pathname + "?id=" + encodeURIComponent(window.dropSlugProduto(o))); } catch {}
+    }
     if (!o) {
       document.querySelector("#produto").innerHTML = `<div class="estado-produto">
         <h1>Produto não encontrado</h1>
@@ -497,8 +516,11 @@
         <p><a class="btn btn-oferta" href="index.html">Ver ofertas</a>
         <a class="btn-sec" href="${CANAL}" target="_blank" rel="noopener">Entrar no canal</a></p>
       </div>`;
+      const vistosRec = new Set();
       const recentes = ofertas.filter((x) => !encerrada(x) && x.preco !== null && x.imagem)
-        .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a)).slice(0, 8);
+        .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a))
+        .filter((x) => { const k = x.link || x.id; if (vistosRec.has(k)) return false; vistosRec.add(k); return true; })
+        .slice(0, 8);
       if (recentes.length) {
         document.querySelector("#semelhantes").hidden = false;
         document.querySelector("#semelhantes h2").textContent = "Mais ofertas pra você";

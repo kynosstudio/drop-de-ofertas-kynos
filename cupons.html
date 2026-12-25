@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Cupons — Drop de Ofertas Kynos</title>
   <meta name="description" content="Cupons ativos do Drop de Ofertas: copia o código, ativa na loja e aproveita o desconto.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento52">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento52">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento53">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento53">
   <style>
     body{background:#17181c}
     .pagina{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
@@ -39,7 +39,7 @@
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento52" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento53" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
   </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link ativa" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="./#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina">
@@ -54,9 +54,9 @@
     <section id="cupons-ofertas" hidden><h2>Ofertas pra usar com cupom</h2><div class="cupons-ofertas-grade" id="cupons-ofertas-grade"></div></section>
     <p><a href="./">← Voltar pras ofertas</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p>
   </main>
-  <script src="header-footer.js?v=20261225-polimento52"></script>
-  <script src="icons.js?v=20261225-polimento52"></script>
-  <script src="supabase-config.js?v=20261225-polimento52"></script>
+  <script src="header-footer.js?v=20261225-polimento53"></script>
+  <script src="icons.js?v=20261225-polimento53"></script>
+  <script src="supabase-config.js?v=20261225-polimento53"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const LOJAS = { mercadolivre: ["Mercado Livre","ML"], amazon: ["Amazon","AM"], kabum: ["KaBuM","K!"], pichau: ["Pichau","PC"], terabyte: ["TerabyteShop","TB"], shopee: ["Shopee","SH"], magalu: ["Magalu","MG"], temu: ["Temu","TM"], shein: ["SHEIN","SN"] };
@@ -108,11 +108,11 @@
       const nomeLoja = lojaFiltro ? (LOJAS[lojaFiltro] || [lojaFiltro])[0] : "";
       const titulo = document.querySelector("#cupons-titulo");
       if (titulo) titulo.textContent = buscaCupomAtual ? `Cupons pra “${buscaCupomAtual}”`
-        : nomeLoja ? `Cupons da ${nomeLoja}` : "Cupons pra pagar menos";
+        : nomeLoja ? `Cupons ${window.dropArtigoLoja ? window.dropArtigoLoja(nomeLoja, "do") : "da"} ${nomeLoja}` : "Cupons pra pagar menos";
       document.title = buscaCupomAtual ? `Cupons pra “${buscaCupomAtual}” — Drop de Ofertas Kynos`
-        : nomeLoja ? `Cupons da ${nomeLoja} — Drop de Ofertas Kynos` : "Cupons — Drop de Ofertas Kynos";
+        : nomeLoja ? `Cupons ${window.dropArtigoLoja ? window.dropArtigoLoja(nomeLoja, "do") : "da"} ${nomeLoja} — Drop de Ofertas Kynos` : "Cupons — Drop de Ofertas Kynos";
       if (subCup) subCup.textContent = (buscaCupomAtual || nomeLoja)
-        ? `${lista.length} de ${ativos.length} ${ativos.length === 1 ? "cupom" : "cupons"}${nomeLoja ? " da " + nomeLoja : ""}${buscaCupomAtual ? ` pra “${buscaCupomAtual}”` : ""}. #publi`
+        ? `${lista.length} de ${ativos.length} ${ativos.length === 1 ? "cupom" : "cupons"}${nomeLoja ? " " + (window.dropArtigoLoja ? window.dropArtigoLoja(nomeLoja, "do") : "da") + " " + nomeLoja : ""}${buscaCupomAtual ? ` pra “${buscaCupomAtual}”` : ""}. #publi`
         : ativos.length + (ativos.length === 1 ? " cupom ativo. " : " cupons ativos. ") + "Código na tela: copia e cola na loja. #publi";
       document.querySelectorAll("[data-loja-cup]").forEach((b) => {
         const ativo = b.dataset.lojaCup === lojaFiltro;
@@ -135,7 +135,7 @@
           ${(c.linkAtivar || c.link) ? `<a class="btn-sec" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja</a>` : ""}
         </div>`).join("") + `</div>`
         : (buscaCupomAtual || lojaFiltro)
-          ? `<div class="vazio vazio-cupons" role="status"><span class="vazio-icone">${icon("ticket")}</span><strong>Nenhum cupom ${buscaCupomAtual ? `pra “${esc(buscaCupomAtual)}”` : ""}${nomeLoja ? ` da ${esc(nomeLoja)}` : ""}</strong>
+          ? `<div class="vazio vazio-cupons" role="status"><span class="vazio-icone">${icon("ticket")}</span><strong>Nenhum cupom ${buscaCupomAtual ? `pra “${esc(buscaCupomAtual)}”` : ""}${nomeLoja ? ` ${window.dropArtigoLoja ? window.dropArtigoLoja(nomeLoja, "do") : "da"} ${esc(nomeLoja)}` : ""}</strong>
             <span>Confere a escrita ou limpa a busca pra ver os ${ativos.length} ${ativos.length === 1 ? "cupom ativo" : "cupons ativos"}.</span>
             <span class="vazio-acoes"><button type="button" class="btn btn-oferta" id="cupons-limpar-busca">Limpar busca e filtro</button>
             <a class="btn-sec" href="./">Ver ofertas do dia</a></span></div>`
@@ -197,15 +197,17 @@
         return (o.conferirPreco || o.revisao || d >= 65 || (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150)) ? 0 : d; };
       const aConferir = (o) => { const d = o.precoAntigo && o.preco && o.precoAntigo > o.preco ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
         return !!(o.conferirPreco || o.revisao) || d >= 65 || (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150); };
+      const vistosRel = new Set();
       const rel = ofertasRel.filter((o) => o.preco != null && o.imagem && o.status !== "expirada" && o.status !== "invalida")
         .sort((a, b) => (lojasAtivas.has(b.loja) - lojasAtivas.has(a.loja)) || (descConf(b) - descConf(a)))
+        .filter((o) => { const k = o.link || o.id; if (vistosRel.has(k)) return false; vistosRel.add(k); return true; })
         .slice(0, 4);
       if (rel.length) {
         document.querySelector("#cupons-ofertas").hidden = false;
         document.querySelector("#cupons-ofertas-grade").innerHTML = rel.map((o) => `
-          <a class="cupom-oferta" href="produto.html?id=${encodeURIComponent(o.id)}">
+          <a class="cupom-oferta" href="${window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id)}">
             <img src="${esc(o.imagem)}" alt="" loading="lazy">
-            <strong>${esc(String(o.titulo || "").replace(/\s*-\s*R\$.*$/, ""))}</strong>
+            <strong>${esc(window.dropLimparTitulo ? window.dropLimparTitulo(o.titulo) : String(o.titulo || "").replace(/\s*-\s*R\$.*$/, ""))}</strong>
             ${badgeLoja(o.loja)}
             <span class="preco">${window.dropMoeda(o.preco)}</span>
             ${descConf(o) ? `<span class="off-ml">${descConf(o)}% OFF</span>` : aConferir(o) ? `<span class="selo-dado selo-conferir">preço a conferir</span>` : ""}

@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento52">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento52">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento53">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento53">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento52" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento53" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -93,14 +93,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261225-polimento52" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento53" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261225-polimento52"></script>
-  <script src="icons.js?v=20261225-polimento52"></script>
-  <script src="supabase-config.js?v=20261225-polimento52"></script>
+  <script src="header-footer.js?v=20261225-polimento53"></script>
+  <script src="icons.js?v=20261225-polimento53"></script>
+  <script src="supabase-config.js?v=20261225-polimento53"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -126,12 +126,13 @@
 
     let ofertas = [];
 
-    function limparTitulo(t){return String(t||"Oferta").replace(/AjustáVel/g,"Ajustável").replace(/\bE\b(?=\s[A-ZÁÉÍÓÚ])/g,"e").replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\s{2,}/g," ").replace(/[\s\-–—|·:]+$/,"").trim()||"Oferta";}
+    function limparTitulo(t){return window.dropLimparTitulo?window.dropLimparTitulo(t):String(t||"Oferta").trim();}
     function normalizar(o) {
       return {
         id: o.id || Math.random().toString(36).slice(2),
         titulo: limparTitulo(o.titulo),
-        categoria: (o.categoria && o.categoria !== "Outros") ? o.categoria : (/triciclo|bicicleta|patinete/i.test(o.titulo||"") ? "Mobilidade" : /cueca|meia|camiseta|tênis/i.test(o.titulo||"") ? "Roupas" : /chaleira|panela|mesa|cadeira|sofá/i.test(o.titulo||"") ? "Casa" : /perfume|shampoo|maquiagem/i.test(o.titulo||"") ? "Beleza" : /brinquedo|lego|jogo de tabuleiro/i.test(o.titulo||"") ? "Brinquedos" : (o.categoria || "Outros")),
+        categoria: window.dropClassificarCategoria ? window.dropClassificarCategoria(o.titulo, o.categoria) : (o.categoria || "Outros"), /* polimento53: classificacao unica */
+        categoriaLegada: (o.categoria && o.categoria !== "Outros") ? o.categoria : (/triciclo|bicicleta|patinete/i.test(o.titulo||"") ? "Mobilidade" : /cueca|meia|camiseta|tênis/i.test(o.titulo||"") ? "Roupas" : /chaleira|panela|mesa|cadeira|sofá/i.test(o.titulo||"") ? "Casa" : /perfume|shampoo|maquiagem/i.test(o.titulo||"") ? "Beleza" : /brinquedo|lego|jogo de tabuleiro/i.test(o.titulo||"") ? "Brinquedos" : (o.categoria || "Outros")),
         loja: (o.loja || "mercadolivre").toLowerCase(),
         preco: o.preco ?? null,
         precoAntigo: o.precoAntigo ?? o.preco_antigo ?? null,
@@ -180,7 +181,7 @@
       const cap=t.match(/(\d+(?:[.,]\d+)?)\s*(?:l|litros)\b/i); add("capacidade",cap?cap[1]+"L":"");
       return Object.entries(a).filter(([,v])=>v!=null&&v!=="").map(([k,v])=>({k,v:String(v),n:parseFloat(String(v).replace(",","."))||0}));
     }
-    const estrelas=(o)=>o.avaliacao?`<span class="estrelas">${icon("star")} ${String(o.avaliacao).replace(".",",")}</span>${o.avaliacoes?` <span class="mini">(${Number(o.avaliacoes).toLocaleString("pt-BR")})</span>`:""}`:"";
+    const estrelas=(o)=>o.avaliacao&&Number(o.avaliacoes)?`<span class="estrelas">${icon("star")} ${String(o.avaliacao).replace(".",",")}</span> <span class="mini">(${Number(o.avaliacoes).toLocaleString("pt-BR")} avaliações)</span>`:"";
     function opcaoHTML(o, menor, ocultarTitulo) {
       const d = descontoConfiavel(o); const hist = menorPreco30d(o); const specs=specsDe(o);
       const imgs=o.imagens&&o.imagens.length?o.imagens:(o.imagem?[o.imagem]:[]);
@@ -199,8 +200,8 @@
         ${o.vendedor ? `<span class="extra">Vendedor: ${esc(o.vendedor)}</span>` : ""}
         ${o.parcelas ? `<span class="extra">${esc(o.parcelas)}</span>` : ""}
         ${hist !== null && o.preco !== null && hist < o.preco ? `<span class="historico-preco">Já esteve ${moeda(hist)} em 30 dias</span>` : ""}
-        <a class="btn btn-oferta" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ir pra ${esc(lojaDe(o).nome)}</a>
-        <span class="afiliado-junto">Anúncio na ${esc(lojaDe(o).nome)} · link de afiliado #publi</span>
+        <a class="btn btn-oferta" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ir ${window.dropArtigoLoja?window.dropArtigoLoja(lojaDe(o).nome,"ao"):"à"} ${esc(lojaDe(o).nome)}</a>
+        <span class="afiliado-junto">Anúncio ${window.dropArtigoLoja?window.dropArtigoLoja(lojaDe(o).nome,"no"):"na"} ${esc(lojaDe(o).nome)} — página ${window.dropArtigoLoja?window.dropArtigoLoja(lojaDe(o).nome,"do"):"da"} ${esc(lojaDe(o).nome)} · link de afiliado #publi</span>
       </div>`;
     }
     function pontosHTML(lista){
@@ -209,7 +210,7 @@
       const minP=Math.min(...itens.map(o=>o.preco));
       const aspectos=[
         ["Preço",o=>Math.round(minP/o.preco*100)],
-        ["Avaliação",o=>o.avaliacao?Math.round(o.avaliacao/5*100):null],
+        ["Avaliação",o=>o.avaliacao&&Number(o.avaliacoes)?Math.round(o.avaliacao/5*100):null],
         ["Desconto conferido",o=>descontoConfiavel(o)||null],
         ["Frete/cupom",o=>(o.freteGratis?60:0)+(o.cupom?.codigo?40:0)||null],
       ];
@@ -254,7 +255,8 @@
       const porChave = new Map();
       for (const o of lista) {
         const modelo = chaveModelo(o);
-        const chave = modelo ? modelo + "|" + o.loja : "link:" + (o.link || o.id);
+        const chave = modelo ? modelo + "|" + o.loja
+          : "t:" + o.titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") + "|" + o.loja;
         const atual = porChave.get(chave);
         if (!atual || (o.preco ?? 1e12) < (atual.preco ?? 1e12)) porChave.set(chave, o);
       }
@@ -362,10 +364,28 @@
       let lista = ofertas.filter((o) => o.status !== "invalida" && o.status !== "expirada");
       if (cat) lista = lista.filter((o) => o.categoria === cat);
       if (busca) {
-        const palavras = busca.split(/\s+/).filter(Boolean);
-        const casa = (o, ps) => ps.every((p) => (o.titulo + " " + o.categoria + " " + o.marca + " " + lojaDe(o).nome).toLowerCase().includes(p));
-        const exata = lista.filter((o) => casa(o, palavras));
-        lista = exata.length ? exata : lista.filter((o) => casa(o, palavras.slice(0, 2)));
+        /* polimento53: plural/sinonimo/frase longa com parcial,
+           mesma regra da home. */
+        const semAc = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const raizes = (w) => { const out = new Set([w]);
+          if (w.length > 4 && w.endsWith("oes")) out.add(w.slice(0, -3) + "ao");
+          if (w.length > 4 && w.endsWith("es")) out.add(w.slice(0, -2));
+          if (w.length > 2 && w.endsWith("s")) out.add(w.slice(0, -1));
+          return [...out]; };
+        const raiz = (w) => raizes(w).sort((a, b) => a.length - b.length)[0];
+        const SIN = { celular:["smartphone","iphone","galaxy"], smartphone:["celular"], fone:["headphone","headset","earbud"], tv:["televisao"], relogio:["smartwatch"], smartwatch:["relogio"], geladeira:["refrigerador"], pc:["computador","notebook"], notebook:["laptop"], fritadeira:["fryer"], fryer:["fritadeira"], perfume:["colonia","parfum"], tenis:["corrida"] };
+        const enchimento = new Set(["quero","um","uma","de","da","do","em","no","na","pra","para","com","barato","promocao","oferta","melhor","comprar"]);
+        const brutos = semAc(busca).split(/[^a-z0-9]+/).filter(Boolean);
+        const palavras = (brutos.filter((w) => !enchimento.has(w)).length ? brutos.filter((w) => !enchimento.has(w)) : brutos).slice(0, 8);
+        const casaTermo = (o, termo) => {
+          const alvo = semAc(o.titulo + " " + o.categoria + " " + o.marca + " " + lojaDe(o).nome).split(/[^a-z0-9]+/);
+          return [termo, ...(SIN[termo] || []), ...(SIN[raiz(termo)] || [])]
+            .some((v) => alvo.some((p) => p === v || raizes(p).some((rp) => raizes(v).includes(rp)) || raizes(v).some((rv) => rv.length >= 4 && p.startsWith(rv))));
+        };
+        const pontuadas = lista.map((o) => [palavras.filter((t) => casaTermo(o, t)).length, o])
+          .filter(([n, o]) => n === palavras.length || (palavras.length >= 3 && ((n >= 2 && n / palavras.length >= 0.4) || casaTermo(o, palavras[0]))))
+          .sort((a, b) => b[0] - a[0]);
+        lista = pontuadas.map(([, o]) => o);
       }
 
       const grupos = agrupar(lista);
@@ -395,7 +415,9 @@
         resultado.innerHTML = multi.length
           ? `<h2>Comparando agora no Drop</h2>` + multi.slice(0, 4).map(grupoHTML).join("")
           : "";
-        const destaques = [...lista].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a)).slice(0, 6);
+        const nosGrupos = new Set(multi.slice(0, 4).flat().map((o) => o.link || o.id));
+        const destaques = [...lista].filter((o) => !nosGrupos.has(o.link || o.id))
+          .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a)).slice(0, 6);
         melhores.innerHTML = destaques.length
           ? `<h2>Escolha pra comparar</h2><div class="sugestoes-comp">${destaques.map((o) => `
               <button type="button" class="sugestao-comp" data-sugestao="${esc(modeloCompleto(o))}">

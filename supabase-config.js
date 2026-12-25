@@ -22,7 +22,12 @@ window.DROP_CATEGORIAS_ID = "__categorias__";
    - Casa Tech: eletrico/eletronico/smart de casa. Casa: manual,
      decoracao e enxoval (cafeteira italiana de fogao = Casa;
      chaleira eletrica = Casa Tech; escova secadora = Beleza).
-   - Celulares: celular e wearable conectado (smartwatch).
+   - Celulares: so celular/smartphone/tablet. Smartwatch/relogio
+     smart = Perifericos (wearable, nao e celular: categoria
+     "Celulares" com so smartwatch enganava quem procurava celular).
+   - Bolsa feminina/de ombro = Roupas (acessorio de moda, nao
+     "Outros"); mochila de viagem segue Outros.
+   - Tapete/item pet (caes/gatos/pet) = Outros, nao Casa.
    - PC Gamer: setup e componentes gamer; notebook comum =
      Informatica. Tenis de corrida/academia = Esporte; roupa e
      calcado casual = Roupas. Bolsa/mochila de viagem = Outros
@@ -33,12 +38,15 @@ window.dropClassificarCategoria = function (titulo, atual) {
     ["Ferramentas", /jogo de chave|chave catraca|caixa de ferramentas|soprador|furadeira|parafusadeira|lixadeira|martelo|alicate|trena|compressor de ar|serra (eletrica|circular|tupia)/],
     ["Brinquedos", /lego|brinquedo|boneca|pelucia|quebra-cabeca|jogo de tabuleiro|heroquest|expansao de jogo/],
     ["Games", /playstation|xbox|nintendo|console|\bps[45]\b|jogo (de )?(ps[45]|xbox|switch)|game pass/],
-    ["Celulares", /smartphone|celular|iphone|galaxy|smartwatch|relogio smart|redmi ?watch|tablet/],
+    ["Outros", /\bpet\b|caes e gatos|para (caes|gatos|cachorro)|tapete (refrescante|gelado)/],
+    ["Periféricos", /smartwatch|relogio smart|redmi ?watch|pulseira inteligente/],
+    ["Roupas", /^(bolsa)\b|bolsa (feminina|de ombro|baguete|transversal)/],
+    ["Celulares", /smartphone|celular|iphone|galaxy|tablet/],
     ["Mobilidade", /triciclo|bicicleta|patinete|scooter|hoverboard|moto eletrica/],
     ["Casa", /cafeteira italiana|cafeteira de fogao/],
     ["Beleza", /perfume|creatina|whey|suplemento|shampoo|condicionador|maquiagem|batom|skincare|hidratante|protetor solar|barbeador|escova secadora|secador de cabelo|chapinha|desodorante colonia/],
     ["Esporte", /tenis.*(corrida|academia|caminhada)|bola de|halter|anilha|colchonete|barraca|camping|skate|patins|luva de boxe/],
-    ["Outros", /^(bolsa|mochila)\b|mochila (viagem|de viagem|escolar)/],
+    ["Outros", /^mochila\b|mochila (viagem|de viagem|escolar)/],
     ["Roupas", /cueca|meia|camiseta|camisa|calca|bermuda|vestido|blusa|jaqueta|chinelo|sapato|tenis|kit \d+ pares/],
     ["Monitores", /monitor|ultrawide/],
     ["Periféricos", /teclado|mouse|mousepad|webcam|gamepad|headset|controle (sem fio|bluetooth|gamer)/],
@@ -56,6 +64,17 @@ window.dropClassificarCategoria = function (titulo, atual) {
    cortado no fim. Tamanho e expansao viram selo, nao somem do titulo. */
 window.dropLimparTitulo = function (titulo) {
   let t = String(titulo || "Oferta").trim();
+  /* polimento53: titulo limpo na exibicao (dado bruto intocado):
+     sem emoji/simbolo de marca, sem jargao de envio do anuncio,
+     grafia comum corrigida, preposicao em caixa baixa. */
+  t = t.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ")
+    .replace(/[®™©]/g, "")
+    .replace(/\b(envio full|full express|frete gr[aá]tis|pronta entrega|promoção|promocao|oferta imperd[ií]vel)\b/gi, " ")
+    .replace(/\bCaes\b/g, "Cães").replace(/\bIOS\b/g, "iOS")
+    .replace(/\bWi-?fi\b/gi, "Wi-Fi").replace(/\bbluetooth\b/gi, "Bluetooth")
+    .replace(/\bC\/(?=\w)/g, "com ")
+    .replace(/\s+/g, " ").trim();
+  t = t.replace(/\s(De|Da|Do|Das|Dos|Com|Para|Em|E|Por)(?=\s)/g, (m, w) => " " + w.toLowerCase());
   t = t.replace(/\s*-\s*R\$[\d.,]+\s*$/i, "").replace(/\s*\|\s*Mercado Livre.*$/i, "");
   t = t.replace(/AjustáVel/g, "Ajustável").replace(/\bE\b(?=\s[A-ZÁÉÍÓÚ])/g, "e");
   t = t.replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi, "").replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi, "");
@@ -183,3 +202,27 @@ window.dropMoeda = (v) => v == null || v === "" ? "" : "R$ " + Number(v).toLocal
    guarda a chave oficial (Mercado Livre/Lomadee) no servidor. Vazio = so
    links de busca, sem preco de fora. Nunca colocar chave secreta aqui. */
 window.DROP_COMPARAR_API = "";
+
+/* polimento53: endereco do detalhe curto e legivel.
+   "produto.html?id=tenis-olympikus-corre-max-1a2b3c" em vez do id
+   longo com data. O link antigo (id completo) continua abrindo:
+   a pagina do produto resolve id exato OU este slug. */
+window.dropSlugProduto = function (o) {
+  const base = String(window.dropLimparTitulo ? window.dropLimparTitulo(o && o.titulo) : ((o && o.titulo) || "oferta")).toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+    .split("-").filter((w) => w && !/^(de|da|do|com|para|em|e|a|o)$/.test(w))
+    .slice(0, 5).join("-").slice(0, 42).replace(/-$/, "");
+  const id = String((o && o.id) || "");
+  let h = 0; for (let i = 0; i < id.length; i++) h = ((h * 31) + id.charCodeAt(i)) >>> 0;
+  return (base || "oferta") + "-" + h.toString(36).slice(-6).padStart(6, "0");
+};
+window.dropUrlProduto = function (o) {
+  return "produto.html?id=" + encodeURIComponent(window.dropSlugProduto(o));
+};
+/* Genero da loja: "no Mercado Livre / pagina do Mercado Livre",
+   "na Amazon / pagina da Amazon". */
+window.dropArtigoLoja = function (nome, forma) {
+  const masc = /mercado livre|temu/i.test(String(nome || ""));
+  return { no: masc ? "no" : "na", do: masc ? "do" : "da", ao: masc ? "ao" : "à" }[forma] || (masc ? "no" : "na");
+};

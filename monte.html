@@ -7,7 +7,7 @@
 <meta name="description" content="Editor de planta da casa: escolha cômodos, espaços e ofertas reais, veja o total e a economia.">
 <link rel="canonical" href="https://ofertas.kynoslabs.com.br/monte.html">
 <link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="styles.css?v=20261225-polimento52">
+<link rel="stylesheet" href="styles.css?v=20261225-polimento53">
 <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -301,7 +301,7 @@ html[data-tema="claro"] .off.conferirSelo{color:#92400e}
 .search,.catSearch{border-radius:12px;min-height:44px}
 .search input,.catSearch{font-size:15px}
 .card{border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-.card img{background:#f7f4ec;padding:10px;box-sizing:border-box;border-bottom:1px solid #232a38}
+.card img{background:#26282f;padding:10px;box-sizing:border-box;border-bottom:1px solid #232a38}
 .cardBody b{min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .old{display:block;min-height:1.25em;font-size:.92rem;font-weight:700}
 .price{font-size:1.45rem;font-weight:950;color:#fff;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
@@ -309,7 +309,7 @@ html[data-tema="claro"] .price{color:#292524}
 .off{background:#15803d;color:#fff;font-size:.78rem;font-weight:900;border-radius:6px;padding:3px 7px;cursor:default;pointer-events:none;white-space:nowrap}
 .off.conferirSelo{pointer-events:none}
 .addBtn{min-height:44px;border-radius:10px;padding:10px 14px}
-.slot img{background:#f7f4ec;border:1px solid rgba(0,0,0,.08);border-radius:8px;padding:2px;box-sizing:border-box}
+.slot img{background:#26282f;border:1px solid rgba(0,0,0,.08);border-radius:8px;padding:2px;box-sizing:border-box}
 .slot .pr{font-size:12px;padding:2px 8px}
 .viewport{padding:34px 46px 18px;box-sizing:border-box}
 .rulerX{top:-30px}.rulerY{left:-42px}
@@ -319,6 +319,7 @@ html[data-tema="claro"] .price{color:#292524}
 </head>
 <body class="tema-natal home-ml">
 <div class="top" role="toolbar" aria-label="Ações do Monte a sua casa">
+  <a class="ghost voltar-monte" href="./" aria-label="Voltar pras ofertas">&larr; Voltar pras ofertas</a>
   <div class="search"><input id="topSearch" placeholder="Buscar oferta..."><button id="topSearchBtn" aria-label="Buscar">Buscar</button></div>
   <span class="pill hideM"><b>1</b> Cômodo · <b>2</b> Espaço · <b>3</b> Produto</span>
   <span class="totalChip" id="totalChip" title="Total da montagem">Total R$ 0,00</span>
@@ -385,8 +386,9 @@ html[data-tema="claro"] .price{color:#292524}
 
 <div class="modal" id="modal"><div class="modalBox"><h3 style="margin-top:0" id="modalTitle">Seu orçamento</h3><div id="modalBody"></div><button class="bigBtn" id="modalClose">Fechar</button></div></div>
 <div class="toast" id="toast"></div>
-<script src="header-footer.js?v=20261225-polimento52"></script>
-<script src="icons.js?v=20261225-polimento52"></script>
-<script src="monte.js?v=20261225-polimento52"></script>
+<script src="header-footer.js?v=20261225-polimento53"></script>
+<script src="icons.js?v=20261225-polimento53"></script>
+<script src="supabase-config.js?v=20261225-polimento53"></script>
+<script src="monte.js?v=20261225-polimento53"></script>
 </body>
 </html>

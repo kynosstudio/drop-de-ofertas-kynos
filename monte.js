@@ -664,6 +664,10 @@ function catalogItems(){
   contexto=`Produtos para <b>${esc(room?room.nome:"a casa")}</b> — clique num espaço pra filtrar mais`;
  }
  items=items.filter(ativa);
+ /* polimento53: sem repetir item na trilha do catalogo */
+ const _vistosCat=new Set();
+ items=items.filter(o=>{const k=o.link&&o.link!=="#"?"l:"+o.link:"i:"+o.id;
+  if(_vistosCat.has(k))return false;_vistosCat.add(k);return true;});
  items.sort((a,b)=>S.sort==="price"?a.preco-b.preco:desconto(b)-desconto(a));
  return{items:items.slice(0,30),contexto};
 }
@@ -679,11 +683,11 @@ function renderCatalog(){
    +(ofertaAtual?`<br><span class="muted">Na planta: <b>${esc(slotNome(slotAtual))}</b> por ${BRL(ofertaAtual.preco)}${precoAConferir(ofertaAtual)?" (preço a conferir)":""}</span> <button type="button" class="mini removeBtn" id="removeAtual">Remover item</button>`:"");
   const rb=$("#removeAtual");if(rb)rb.onclick=()=>removeItem(S.selRoom,slotAtual.id);
  $("#catalog").innerHTML=items.length?items.map(o=>`
-  <article class="card"><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261225-polimento52" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
-   <div class="cardBody"><b><a class="cardLink" href="produto.html?id=${encodeURIComponent(o.id)}&v=20261225-polimento52">${esc(o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
+  <article class="card"><a class="cardLink" href="${window.dropUrlProduto?window.dropUrlProduto(o):"produto.html?id="+encodeURIComponent(o.id)}" aria-label="Ver oferta"><img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy"></a>
+   <div class="cardBody"><b><a class="cardLink" href="${window.dropUrlProduto?window.dropUrlProduto(o):"produto.html?id="+encodeURIComponent(o.id)}">${esc(window.dropLimparTitulo?window.dropLimparTitulo(o.titulo):o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
     <span class="old">${o.precoAntigo>o.preco&&desconto(o)?BRL(o.precoAntigo):""}</span>
     <span class="price">${BRL(o.preco)}</span> ${desconto(o)?`<span class="off">${desconto(o)}% OFF</span>`:""} ${precoAConferir(o)?`<span class="off conferirSelo">preço a conferir</span>`:""}
-    <div class="store">Anúncio na ${esc(LOJAS[o.loja]||o.loja||"loja")}${o.vendedor?" · vendedor "+esc(o.vendedor):""} · link de afiliado #publi${o.ultimaVerificacao&&Number.isFinite(new Date(o.ultimaVerificacao).getTime())?`<br>Preço conferido em ${new Date(o.ultimaVerificacao).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"})} às ${new Date(o.ultimaVerificacao).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})} · pode mudar na loja`:""}</div>
+    <div class="store">Anúncio ${window.dropArtigoLoja?window.dropArtigoLoja(LOJAS[o.loja]||o.loja||"loja","no"):"na"} ${esc(LOJAS[o.loja]||o.loja||"loja")}${o.vendedor?" · vendedor "+esc(o.vendedor):""} · link de afiliado #publi${o.ultimaVerificacao&&Number.isFinite(new Date(o.ultimaVerificacao).getTime())?`<br>Preço conferido em ${new Date(o.ultimaVerificacao).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"})} às ${new Date(o.ultimaVerificacao).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})} · pode mudar na loja`:""}</div>
     <button class="addBtn" data-add="${o.id}">${slot&&slot.ofertaId?"Trocar na Planta":"Adicionar à Planta"}</button>
     <div style="clear:both"></div>
    </div></article>`).join("")
