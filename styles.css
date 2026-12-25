@@ -4140,3 +4140,73 @@ html[data-tema="claro"] .drawer{background:rgba(255,253,248,.94)!important}
 .loja-badge.loja-pichau .loja-logo,.loja-badge.loja-terabyte .loja-logo,
 .loja-badge.loja-mercadolivre .loja-logo{width:58px!important;min-width:58px!important;background:#fff!important}
 .circulo-badge.mercadolivre img{background:#fff!important}
+
+/* ===== polimento82: correcao leva etapa1+2 (analise desktop 81) ===== */
+/* 1) Card unico proporcional: largura de card grande centralizado,
+   foto contida sem faixa branca morta, corpo preenche sem vao */
+@media(min-width:701px){
+  .pagina-comp .comp-grade[data-qtd="1"]{grid-template-columns:minmax(0,860px)!important;justify-content:center}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-card{align-items:stretch}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-foto-wrap{flex:0 0 40%;display:flex;align-items:center;justify-content:center;background:#fff;padding:14px;box-sizing:border-box}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-foto{width:100%;height:auto;max-height:300px;min-height:0!important;object-fit:contain}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-corpo{justify-content:center;gap:8px;padding:18px}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-btn{margin-top:12px}
+}
+@media(max-width:700px){
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-foto-wrap{display:flex;align-items:center;justify-content:center;background:#fff;padding:8px;box-sizing:border-box}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-foto{width:100%;height:auto;max-height:210px;min-height:0!important;object-fit:contain}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-corpo{justify-content:center}
+  .pagina-comp .comp-grade[data-qtd="1"] .comp-btn{margin-top:10px}
+}
+/* 2) Botao da loja: mesmo padrao laranja do site, texto forte */
+.pagina-comp .comp-btn,.comp-card .comp-btn{background:linear-gradient(180deg,#ff8a2a,#f25c05)!important;color:#fff!important;font-weight:950;text-shadow:0 1px 2px rgba(0,0,0,.25);border:0}
+.pagina-comp .comp-btn:hover{filter:brightness(1.07)}
+/* 3) Seletor acompanha o tema + chip da busca ativa aceso */
+html[data-tema="escuro"] .pagina-comp .cmp-ordenar select{background:#26282f!important;color:#f5f1e8!important;border-color:#4a4e5a!important}
+html[data-tema="claro"] .pagina-comp .cmp-ordenar select{background:#fff!important;color:#1c1917!important;border-color:#e7e0d2!important}
+.pagina-comp .atalho-comp.ativo{background:#f25c05!important;border-color:#f25c05!important;color:#fff!important;font-weight:950}
+/* 4) Categorias numa fileira rolavel so, nunca quebram; header
+   enxuga ao rolar (busca + nav principal), sem faixa alta fixa */
+.catnav .wrap{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.catnav .wrap::-webkit-scrollbar{display:none}
+.catnav button{flex:none!important;white-space:nowrap!important}
+.mainnav-in{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
+.mainnav-in::-webkit-scrollbar{display:none}
+.mainnav-link{flex:none!important;white-space:nowrap}
+.topbar{transition:box-shadow .3s ease}
+body.header-compacto .catnav{display:none!important}
+body.header-compacto .topbar-in{padding-top:3px!important;padding-bottom:3px!important}
+body.header-compacto .brand-logo-wrap img,body.header-compacto .brand img{width:36px!important;height:36px!important}
+body.header-compacto .mainnav-link{padding-top:2px!important;padding-bottom:2px!important;font-size:.84rem}
+/* 6) Gaveta de redes: logos reais coloridas igual ao topo */
+.rede-item .rede-icone{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;color:#fff!important}
+.rede-item .rede-icone svg,.rede-item .rede-icone .icon{width:22px!important;height:22px!important;display:block}
+.rede-item .rede-whatsapp{background:#25d366}.rede-item .rede-telegram{background:#2aabee}
+.rede-item .rede-instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.rede-item .rede-facebook{background:#1877f2}.rede-item .rede-youtube{background:#ff0000}
+.rede-item .rede-tiktok{background:#000}.rede-item .rede-discord{background:#5865f2}
+html[data-tema="escuro"] .rede-item{color:#f5f1e8!important;border-color:rgba(255,255,255,.16)}
+html[data-tema="claro"] .rede-item{color:#292524!important;border-color:rgba(0,0,0,.12)}
+.rede-item small{opacity:.88!important;font-weight:600}
+/* 7) Gaveta espelho de verdade: translucido com blur no painel */
+.drawer{backdrop-filter:blur(22px) saturate(1.5)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important}
+html[data-tema="escuro"] .drawer{background:rgba(31,33,38,.72)!important;border-left:1px solid rgba(255,255,255,.14)}
+html[data-tema="claro"] .drawer{background:rgba(255,253,248,.78)!important;border-left:1px solid rgba(0,0,0,.08)}
+@media(max-width:900px){
+  .home-ml .sidebar{backdrop-filter:blur(22px) saturate(1.5)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important}
+  html[data-tema="escuro"] .home-ml .sidebar{background:rgba(31,33,38,.74)!important}
+  html[data-tema="claro"] .home-ml .sidebar{background:rgba(255,253,248,.8)!important}
+}
+/* 8) Transicoes perceptiveis e rapidas: gaveta, tema, carrossel */
+.drawer{animation:gavetaEntra .38s cubic-bezier(.22,.9,.28,1) both}
+@keyframes gavetaEntra{from{transform:translateX(72px);opacity:0}to{transform:none;opacity:1}}
+body,.topbar,.mainnav,footer,.card,.comp-card,.drawer,.sidebar,.loja-vitrine,.loja-aguardando,.rede-item{
+  transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+.carrossel .slide,.hero .slide{transition:opacity .55s ease,transform .55s ease}
+/* 9) Entrada sem sobrepor texto: fade puro, sem deslocar letras */
+.card,.cupom-linha,.cupom-box,.cat-tile{animation:fadeIn .35s ease both!important}
+.cupom-linha h3,.card h3,.cupom-box h3{line-height:1.35;overflow-wrap:break-word}
+@media(prefers-reduced-motion:reduce){
+  .drawer{animation:none!important}
+  body,.topbar,.mainnav,footer,.card,.comp-card,.drawer,.sidebar{transition:none!important}
+}

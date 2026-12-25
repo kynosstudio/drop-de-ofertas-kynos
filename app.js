@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento81";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento82";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -1326,11 +1326,24 @@ function alternarFavorito(id, origem) {
       localStorage.setItem("drop:favoritos", JSON.stringify(atual));
       localStorage.setItem("drop:fav-precos", JSON.stringify(precosAntes));
       toast("Favorito restaurado");
-      render(); renderFavoritos();
+      atualizarBotoesFav(id, true); renderFavoritos();
     });
   } else { toast("Salvo nos favoritos!"); coracoesAoFavoritar(origem); }
-  render();
+  /* polimento82: sem re-render que pisca/desloca a grade; so o
+     botao muda no lugar. Com filtro So favoritos, render mantendo
+     a posicao de rolagem. */
+  atualizarBotoesFav(id, !tinha);
+  if (estado.soFavoritos) { const y = scrollY; render(); scrollTo(0, y); }
   renderFavoritos();
+}
+function atualizarBotoesFav(id, ativo) {
+  document.querySelectorAll(`[data-fav="${CSS.escape(String(id))}"]`).forEach((b) => {
+    b.classList.toggle("ativo", ativo);
+    b.innerHTML = icon(ativo ? "heart-fill" : "heart");
+    const rot = ativo ? "Desfavoritar" : "Favoritar";
+    if (b.getAttribute("aria-label")) b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/^(Desfavoritar|Favoritar)/, rot));
+    if (b.title) b.title = rot;
+  });
 }
 function renderFavoritos() {
   const ids = favoritos();
