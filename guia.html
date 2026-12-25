@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Por orçamento: tem até R$ 200? Ache aqui — Drop de Ofertas Kynos</title>
   <meta name="description" content="Tem até R$ 200, R$ 500 ou R$ 1.000 pra gastar? Escolhe a faixa e vê as ofertas reais do Drop num clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento49">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento49">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento50">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento50">
   <style>
     body{background:#17181c}
     .pagina{max-width:900px;margin:0 auto;padding:28px 16px 60px;line-height:1.65}
@@ -35,7 +35,7 @@
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="index.html"><img src="logo.jpg?v=20261225-polimento49" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="index.html"><img src="logo.jpg?v=20261225-polimento50" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
   </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link ativa" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="index.html#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina guia-visual">
@@ -43,12 +43,20 @@
     <h1 id="guia-titulo">Tem até R$ 200?<br>Ache aqui num clique.</h1>
     <p class="guia-sub" id="guia-sub">Escolhe o valor. Só o que cabe. #publi</p>
     <div class="guia-chips" id="guia-chips"></div>
+    <form class="guia-valor" id="guia-valor-form">
+      <label for="guia-valor">Tenho até R$</label>
+      <input id="guia-valor" type="text" inputmode="decimal" placeholder="350" autocomplete="off" aria-label="Valor máximo que você tem">
+      <button class="btn btn-oferta" type="submit">Achar</button>
+      <button class="btn-sec guia-copiar" type="button" id="guia-copiar-link">Copiar link</button>
+      <p class="guia-erro" id="guia-erro" role="alert" hidden></p>
+    </form>
+    <p class="guia-info" id="guia-info" role="status"></p>
     <div id="guia-ofertas"><div class="skeleton-grade" aria-hidden="true"><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div></div><p class="carregando-txt">Garimpando as ofertas…</p></div>
     <section class="anuncio" id="anuncio-topo" hidden></section>
   </main>
-  <script src="header-footer.js?v=20261225-polimento49"></script>
-  <script src="icons.js?v=20261225-polimento49"></script>
-  <script src="supabase-config.js?v=20261225-polimento49"></script>
+  <script src="header-footer.js?v=20261225-polimento50"></script>
+  <script src="icons.js?v=20261225-polimento50"></script>
+  <script src="supabase-config.js?v=20261225-polimento50"></script>
   <script>
     function limparTitulo(t){return String(t||"Oferta").replace(/AjustáVel/g,"Ajustável").replace(/\bE\b(?=\s[A-ZÁÉÍÓÚ])/g,"e").replace(/\s*[-–—|·:]\s*R\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\bR\$\s*[\d.]+(?:,\d{1,2})?\b/gi,"").replace(/\s{2,}/g," ").replace(/[\s\-–—|·:]+$/,"").trim()||"Oferta";}
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -59,7 +67,27 @@
       ["Até R$ 200", 0, 200], ["R$ 200–500", 200, 500], ["R$ 500–1.000", 500, 1000],
       ["R$ 1.000–2.500", 1000, 2500], ["Acima de R$ 2.500", 2500, 1e12],
     ];
-    let ofertas = [], faixaAtiva = null;
+    let ofertas = [], faixaAtiva = null, ateValor = null;
+    const mostrando = {}; /* contagem entregue por secao (ver mais) */
+    const PASSO = 8;
+    const faixaParam = (i) => ["0-200","200-500","500-1000","1000-2500","2500-"][i];
+    function sincronizarURLGuia(push) {
+      const params = new URLSearchParams();
+      if (ateValor !== null) params.set("ate", ateValor);
+      else if (faixaAtiva !== null) params.set("faixa", faixaParam(faixaAtiva));
+      const url = location.pathname + (params.toString() ? "?" + params : "");
+      if (url === location.pathname + location.search) return;
+      try { push ? history.pushState({ drop50: true }, "", url) : history.replaceState({ drop50: true }, "", url); } catch {}
+    }
+    function lerURLGuia() {
+      const params = new URLSearchParams(location.search);
+      const ate = Number(String(params.get("ate") || "").replace(",", "."));
+      ateValor = params.get("ate") && Number.isFinite(ate) && ate > 0 ? ate : null;
+      const idx = ["0-200","200-500","500-1000","1000-2500","2500-"].indexOf(params.get("faixa") || "");
+      faixaAtiva = ateValor !== null ? null : (idx >= 0 ? idx : null);
+      const input = document.querySelector("#guia-valor");
+      if (input) input.value = ateValor !== null ? String(ateValor).replace(".", ",") : "";
+    }
     const descontoBruto = (o) => o.precoAntigo && o.preco && o.precoAntigo > o.preco ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
     const precoAConferir = (o) => !!(o.conferirPreco || o.revisao) || descontoBruto(o) >= 65
       || (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150);
@@ -74,6 +102,15 @@
         <span class="guia-cat">${esc(o.categoria === "Outros" ? "" : o.categoria || "")} ${badgeLoja(o.loja)} ${precoAConferir(o) ? `<span class="selo-dado selo-conferir">preço a conferir</span>` : ""}</span>
         <span class="btn btn-oferta guia-btn">Ver oferta</span><span class="afiliado-junto">Anúncio na loja · link de afiliado #publi</span></a>`;
     }
+    function secaoHTML(chave, nome, daFaixa) {
+      const limite = mostrando[chave] || PASSO;
+      const itens = daFaixa.slice(0, limite);
+      const faltam = daFaixa.length - itens.length;
+      return `<h2>${nome} <span class="secao-qtd">${daFaixa.length}</span></h2>
+        <p class="mini">Mostrando ${itens.length} de ${daFaixa.length}${faltam ? "" : " — todas"} · preço e estoque podem mudar na loja</p>
+        <div class="guia-grade">${itens.map(card).join("")}</div>
+        ${faltam ? `<p class="guia-ver-mais-linha"><button type="button" class="btn btn-oferta guia-ver-mais" data-ver-mais="${chave}">Ver mais ${Math.min(PASSO, faltam)} de ${daFaixa.length}</button></p>` : ""}`;
+    }
     function render() {
       const vistosGuia = new Set();
       const validas = ofertas.filter((o) => {
@@ -86,32 +123,65 @@
       });
       document.querySelector("#guia-chips").innerHTML = FAIXAS.map(([nome, min, max], i) => {
         const n = validas.filter((o) => o.preco >= min && o.preco < max).length;
-        return `<button type="button" data-faixa="${i}" class="${faixaAtiva === i ? "ativo" : ""}" aria-pressed="${faixaAtiva === i}" ${n ? "" : "disabled"}>${nome}<b>${n}</b></button>`;
-      }).join("");
+        const ativo = ateValor === null && faixaAtiva === i;
+        return `<button type="button" data-faixa="${i}" class="${ativo ? "ativo" : ""}" aria-pressed="${ativo}" ${n || ativo ? "" : "disabled"}>${nome}<b>${n}</b></button>`;
+      }).join("") + (ateValor !== null ? `<button type="button" class="ativo" data-limpar-valor aria-pressed="true">Até ${moeda(ateValor)}<b>${validas.filter((o) => o.preco <= ateValor).length}</b></button>` : "");
       document.querySelectorAll("[data-faixa]").forEach((b) => b.onclick = () => {
-        faixaAtiva = faixaAtiva === Number(b.dataset.faixa) ? null : Number(b.dataset.faixa); render();
+        const i = Number(b.dataset.faixa);
+        faixaAtiva = faixaAtiva === i && ateValor === null ? null : i;
+        ateValor = null; document.querySelector("#guia-valor").value = "";
+        sincronizarURLGuia(true); render();
+      });
+      document.querySelector("[data-limpar-valor]")?.addEventListener("click", () => {
+        ateValor = null; document.querySelector("#guia-valor").value = "";
+        sincronizarURLGuia(true); render();
       });
       const tituloGuia = document.querySelector("#guia-titulo");
       const subGuia = document.querySelector("#guia-sub");
-      if (faixaAtiva !== null) {
-        const nomeFaixa = FAIXAS[faixaAtiva][0];
+      const info = document.querySelector("#guia-info");
+      let html = "";
+      if (ateValor !== null) {
+        const daFaixa = validas.filter((o) => o.preco <= ateValor).sort((a, b) => a.preco - b.preco);
+        tituloGuia.innerHTML = `Tem até ${moeda(ateValor)}?<br>Ache aqui num clique.`;
+        subGuia.textContent = `Só o que cabe em ${moeda(ateValor)}, do menor preço pro maior. #publi`;
+        document.title = `Ofertas até ${moeda(ateValor)} — Drop de Ofertas Kynos`;
+        info.textContent = `${daFaixa.length} ${daFaixa.length === 1 ? "oferta cabe" : "ofertas cabem"} em ${moeda(ateValor)}.`;
+        html = daFaixa.length ? secaoHTML("ate", `Até ${moeda(ateValor)}`, daFaixa)
+          : `<div class="vazio vazio-guia"><strong>Nada até ${moeda(ateValor)} agora.</strong><span>Tenta um valor um pouco maior ou vê todas as faixas.</span><span class="vazio-acoes"><button type="button" class="btn btn-oferta" data-ver-todas>Ver todas as faixas</button></span></div>`;
+      } else if (faixaAtiva !== null) {
+        const [nomeFaixa, min, max] = FAIXAS[faixaAtiva];
+        const daFaixa = validas.filter((o) => o.preco >= min && o.preco < max).sort((a, b) => a.preco - b.preco);
         tituloGuia.innerHTML = (nomeFaixa.startsWith("Acima") ? `Ofertas ${nomeFaixa.charAt(0).toLowerCase() + nomeFaixa.slice(1)}` : `Ofertas na faixa ${nomeFaixa}`) + "<br>que cabem no bolso.";
         subGuia.textContent = `Mostrando só a faixa ${nomeFaixa}. Toque de novo no chip pra ver todas. #publi`;
         document.title = `Ofertas ${nomeFaixa} — Drop de Ofertas Kynos`;
+        info.textContent = `${daFaixa.length} ${daFaixa.length === 1 ? "oferta" : "ofertas"} na faixa ${nomeFaixa}.`;
+        html = daFaixa.length ? secaoHTML("faixa" + faixaAtiva, nomeFaixa, daFaixa)
+          : `<div class="vazio vazio-guia"><strong>Nada na faixa ${nomeFaixa} agora.</strong><span>Essa faixa está vazia no Drop neste momento.</span><span class="vazio-acoes"><button type="button" class="btn btn-oferta" data-ver-todas>Ver todas as faixas</button></span></div>`;
       } else {
         tituloGuia.innerHTML = "Tem até R$ 200?<br>Ache aqui num clique.";
         subGuia.textContent = "Escolhe o valor. Só o que cabe. #publi";
         document.title = "Por orçamento: tem até R$ 200? Ache aqui — Drop de Ofertas Kynos";
+        info.textContent = `${validas.length} ofertas no Drop, separadas por faixa.`;
+        FAIXAS.forEach(([nome, min, max], i) => {
+          const daFaixa = validas.filter((o) => o.preco >= min && o.preco < max).sort((a, b) => a.preco - b.preco);
+          if (!daFaixa.length) return;
+          html += secaoHTML("faixa" + i, nome, daFaixa);
+        });
+        if (!html) html = `<div class="vazio vazio-guia"><strong>Nada por aqui agora.</strong><span>Volta já já que o garimpo não para.</span></div>`;
       }
-      let html = "";
-      FAIXAS.forEach(([nome, min, max], i) => {
-        if (faixaAtiva !== null && faixaAtiva !== i) return;
-        const daFaixa = validas.filter((o) => o.preco >= min && o.preco < max).sort((a, b) => a.preco - b.preco);
-        const itens = daFaixa.slice(0, 8);
-        if (!itens.length) return;
-        html += `<h2>${nome} <span class="secao-qtd">${daFaixa.length}</span></h2><p class="mini">Mostrando ${itens.length} de ${daFaixa.length} · preço e estoque podem mudar na loja</p><div class="guia-grade">${itens.map(card).join("")}</div>`;
+      document.querySelector("#guia-ofertas").innerHTML = html;
+      document.querySelectorAll("[data-ver-mais]").forEach((b) => b.onclick = () => {
+        const chave = b.dataset.verMais;
+        mostrando[chave] = (mostrando[chave] || PASSO) + PASSO;
+        const y = window.scrollY;
+        render();
+        window.scrollTo({ top: y, behavior: "auto" });
+        document.querySelector(`[data-ver-mais="${chave}"]`)?.focus({ preventScroll: true });
       });
-      document.querySelector("#guia-ofertas").innerHTML = html || `<div class="vazio"><strong>Nada nessa faixa agora.</strong></div>`;
+      document.querySelector("[data-ver-todas]")?.addEventListener("click", () => {
+        faixaAtiva = null; ateValor = null; document.querySelector("#guia-valor").value = "";
+        sincronizarURLGuia(true); render();
+      });
     }
     async function carregar() {
       try {
@@ -128,9 +198,33 @@
           }
         }
       } catch {}
-      if (faixaAtiva === null) { const v = ofertas.filter((o) => o.preco != null && o.status !== "invalida" && o.status !== "expirada"); const i = FAIXAS.findIndex(([, mn, mx]) => v.some((o) => o.preco >= mn && o.preco < mx)); faixaAtiva = i >= 0 ? i : null; }
+      lerURLGuia();
+      if (faixaAtiva === null && ateValor === null && !location.search) { const v = ofertas.filter((o) => o.preco != null && o.status !== "invalida" && o.status !== "expirada"); const i = FAIXAS.findIndex(([, mn, mx]) => v.some((o) => o.preco >= mn && o.preco < mx)); faixaAtiva = i >= 0 ? i : null; sincronizarURLGuia(false); }
       render();
     }
+    lerURLGuia();
+    document.querySelector("#guia-valor-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.querySelector("#guia-valor");
+      const erro = document.querySelector("#guia-erro");
+      const valor = Number(String(input.value).trim().replace(/\./g, "").replace(",", "."));
+      if (!input.value.trim() || !Number.isFinite(valor) || valor <= 0) {
+        erro.textContent = "Digite um valor válido, tipo 350 ou 1.200,50.";
+        erro.hidden = false; input.setAttribute("aria-invalid", "true"); input.focus(); return;
+      }
+      erro.hidden = true; input.removeAttribute("aria-invalid");
+      ateValor = Math.round(valor * 100) / 100; faixaAtiva = null;
+      mostrando.ate = PASSO;
+      sincronizarURLGuia(true); render();
+      document.querySelector("#guia-ofertas").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.querySelector("#guia-copiar-link").addEventListener("click", async (e) => {
+      const btn = e.currentTarget; const antes = btn.textContent;
+      try { await navigator.clipboard.writeText(location.href); btn.textContent = "Link copiado!"; }
+      catch { btn.textContent = "Copie da barra de endereço"; }
+      setTimeout(() => { btn.textContent = antes; }, 2200);
+    });
+    addEventListener("popstate", () => { lerURLGuia(); render(); });
     carregar();
   </script>
 </body>

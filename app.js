@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento49";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento50";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -69,11 +69,21 @@ const estado = {
 let LOJAS = { ...LOJAS_PADRAO };
 let ofertas = [];
 let cupons = [];
+/* polimento50: fluxo/historico. ofertasCarregadas separa "carregando"
+   de "vazio" (favoritos sem flash); historicoPronto so depois da
+   primeira renderizacao (antes disso replace, nunca push). */
+let ofertasCarregadas = false;
+let dadosFalharam = false;
+let historicoPronto = false;
+let aplicandoHistorico = false;
+let avisoPrecoFaixa = "";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const lerLS = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
-const favoritos = () => lerLS("drop:favoritos");
+/* Fonte unica dos favoritos: ids unicos, mesma conta do selo em
+   todas as paginas (header-footer expoe a mesma regra). */
+const favoritos = () => [...new Set((Array.isArray(lerLS("drop:favoritos")) ? lerLS("drop:favoritos") : []).map(String).filter(Boolean))];
 const postadas = () => lerLS("drop:postadas");
 
 function moeda(v) {
@@ -227,7 +237,7 @@ function badgeLoja(o) {
 function limparTitulo(t){return window.dropLimparTitulo ? window.dropLimparTitulo(t) : String(t||"Oferta").trim()||"Oferta";}
 function normalizar(o) {
   return {
-    id: o.id || Math.random().toString(36).slice(2),
+    id: String(o.id || Math.random().toString(36).slice(2)),
     titulo: limparTitulo(o.titulo),
     categoria: inferirCategoria(o.titulo, o.categoria),
     loja: (o.loja || "mercadolivre").toLowerCase(),
@@ -538,6 +548,8 @@ function ligarCards(raiz) {
 }
 
 /* ---------- feed ---------- */
+/* Troca de categoria (e Todas) sempre comeca do topo da pagina. */
+function irTopoCategoria() { window.scrollTo({ top: 0, behavior: "auto" }); }
 function irProsResultados() {
   const alvo = document.querySelector(".layout");
   if (!alvo) return;
@@ -595,8 +607,11 @@ function ativarArrastoFileiras(raiz) {
    categoria vista e clique em produto -> tabela eventos_site. */
 const _eventosRecentes = new Map();
 function registrarEvento(tipo, dados = {}) {
-  if (tipo === "busca" && dados.termo) { try { const h = JSON.parse(localStorage.getItem("drop:buscas") || "[]");
-    localStorage.setItem("drop:buscas", JSON.stringify([dados.termo, ...h.filter((x) => x !== dados.termo)].slice(0, 6))); } catch {} }
+  if (tipo === "busca" && dados.termo && dados.termo.trim()) { try { const termo = dados.termo.trim();
+    const chave = semAcento(termo);
+    const h = JSON.parse(localStorage.getItem("drop:buscas") || "[]");
+    /* sem duplicata por acento/caixa: "audio" e "Áudio" sao uma busca so */
+    localStorage.setItem("drop:buscas", JSON.stringify([termo, ...(Array.isArray(h) ? h : []).filter((x) => semAcento(String(x).trim()) !== chave)].slice(0, 6))); } catch {} }
   registrarInteresse(tipo,dados);
   try {
     const cfg = window.DROP_SUPABASE; if (!cfg?.url) return;
@@ -714,6 +729,43 @@ function sugestaoTermo(q) {
   for (const c of candidatos) { const d = dist(alvo, semAcento(c)); if (d < md) { md = d; melhor = c; } }
   return md <= 2 && semAcento(melhor) !== alvo ? melhor : "";
 }
+/* Vazio diz qual filtro zerou: relaxa um grupo por vez e conta.
+   Sem culpado unico, a combinacao e a culpada (lista os ativos). */
+function filtroQueZerou() {
+  const e = estado;
+  const salvo = { busca: e.busca, categorias: e.categorias, lojas: e.lojas, atributos: e.atributos,
+    precoMin: e.precoMin, precoMax: e.precoMax, descontoMin: e.descontoMin, freteGratis: e.freteGratis,
+    comCupom: e.comCupom, soFavoritos: e.soFavoritos, periodoHoras: e.periodoHoras, mostrarInvalidas: e.mostrarInvalidas };
+  const testes = [];
+  if (e.busca) testes.push({ rotulo: `a busca “${e.busca}”`, tirar: () => { e.busca = ""; const i = $("#busca"); if (i) i.value = ""; } });
+  if (e.categorias.size) testes.push({ rotulo: `a categoria ${[...e.categorias].join(" + ")}`, tirar: () => { e.categorias = new Set(); } });
+  if (e.lojas.size) testes.push({ rotulo: `a loja ${[...e.lojas].map((l) => (LOJAS[l] || {}).nome || l).join(" + ")}`, tirar: () => { e.lojas = new Set(); } });
+  if (e.precoMin !== null || e.precoMax !== null) testes.push({ rotulo: `a faixa de preço ${e.precoMin !== null ? moeda(e.precoMin) : "…"} – ${e.precoMax !== null ? moeda(e.precoMax) : "…"}`, tirar: () => { e.precoMin = e.precoMax = null; avisoPrecoFaixa = ""; } });
+  if (e.descontoMin) testes.push({ rotulo: `o desconto mínimo de ${e.descontoMin}%`, tirar: () => { e.descontoMin = 0; } });
+  if (e.freteGratis) testes.push({ rotulo: "o filtro Frete grátis", tirar: () => { e.freteGratis = false; } });
+  if (e.comCupom) testes.push({ rotulo: "o filtro Com cupom", tirar: () => { e.comCupom = false; } });
+  if (e.soFavoritos) testes.push({ rotulo: "o filtro Só favoritos", tirar: () => { e.soFavoritos = false; } });
+  if (e.periodoHoras) testes.push({ rotulo: "o filtro de período", tirar: () => { e.periodoHoras = null; } });
+  Object.entries(e.atributos).forEach(([chave, valores]) => {
+    if (valores.size) testes.push({ rotulo: `o filtro ${nomeAtributo(chave)}: ${[...valores].map((v) => rotuloAtributo(chave, v)).join(", ")}`,
+      tirar: () => { e.atributos = { ...e.atributos, [chave]: new Set() }; } });
+  });
+  const restaurar = () => Object.assign(e, salvo);
+  const culpados = [];
+  for (const teste of testes) {
+    restaurar(); teste.tirar();
+    const n = ofertasDistintas().filter(passa).length;
+    if (n > 0) culpados.push({ ...teste, n });
+  }
+  restaurar();
+  if (!culpados.length && !e.mostrarInvalidas) {
+    e.mostrarInvalidas = true;
+    const n = ofertasDistintas().filter(passa).length;
+    restaurar();
+    if (n > 0) culpados.push({ rotulo: "a validade (só tem oferta expirada/inválida aqui)", n, tirar: () => { e.mostrarInvalidas = true; } });
+  }
+  return { culpados, ativos: testes.map((x) => x.rotulo) };
+}
 function renderFeed() {
   document.body.classList.toggle("filtrando", filtrando());
   const ach = $("#achadinhos-lojas"); if (ach && ach.innerHTML) ach.hidden = filtrando(); const alta=$("#em-alta"); if(alta){renderEmAlta();alta.hidden=false;} /* polimento48: ordenar ligava modoBusca->filtrando e escondia a faixa; classe nunca re-renderizava */
@@ -722,11 +774,22 @@ function renderFeed() {
   /* fonte unica: mesma dedupe (link/id) dos chips/tiles/secoes */
   const lista = ordenarLista(ofertasDistintas().filter(passa));
 
-  const ondeEstou = estado.categorias.size ? [...estado.categorias].join(" + ")
-    : estado.busca ? `Busca: “${estado.busca}”`
-    : estado.soFavoritos ? "Meus favoritos"
+  const nomesLojas = [...estado.lojas].map((l) => (LOJAS[l] || {}).nome || l);
+  const partesOnde = [
+    estado.categorias.size ? [...estado.categorias].join(" + ") : "",
+    nomesLojas.length ? nomesLojas.join(" + ") : "",
+    estado.busca ? `Busca: “${estado.busca}”` : "",
+    estado.soFavoritos ? "Meus favoritos" : "",
+  ].filter(Boolean);
+  const ondeEstou = partesOnde.length ? partesOnde.join(" · ")
     : estado.modoBusca ? "Todas as ofertas" : "Ofertas filtradas";
-  document.title = estado.busca ? `“${estado.busca}” — Drop de Ofertas Kynos` : estado.categorias.size ? `${[...estado.categorias].join(" + ")} — Drop de Ofertas Kynos` : "Drop de Ofertas Kynos — promoções todo dia";
+  /* titulo acompanha o filtro: loja filtrada entra no nome da aba */
+  document.title = estado.busca ? `“${estado.busca}”${nomesLojas.length ? " na " + nomesLojas.join(" + ") : ""} — Drop de Ofertas Kynos`
+    : estado.categorias.size && nomesLojas.length ? `${[...estado.categorias].join(" + ")} na ${nomesLojas.join(" + ")} — Drop de Ofertas Kynos`
+    : nomesLojas.length ? `${nomesLojas.join(" + ")} — Drop de Ofertas Kynos`
+    : estado.categorias.size ? `${[...estado.categorias].join(" + ")} — Drop de Ofertas Kynos`
+    : estado.modoBusca ? "Todas as ofertas — Drop de Ofertas Kynos"
+    : "Drop de Ofertas Kynos — promoções todo dia";
   $("#resultado-info").innerHTML = filtrando()
     ? `Você está em: <strong>${esc(ondeEstou)}</strong> · ${lista.length} ${lista.length === 1 ? "oferta encontrada" : "ofertas encontradas"}`
     : ofertas.length ? `${ofertasValidasDistintas().length} ofertas no drop` : "";
@@ -745,11 +808,18 @@ function renderFeed() {
 
   if (filtrando()) {
     const soParecidos = estado.busca && lista.length && lista.every((o) => relevanciaBusca(o) === 1);
+    const { culpados, ativos } = lista.length ? { culpados: [], ativos: [] } : filtroQueZerou();
+    const culpado = culpados[0] || null;
     feed.innerHTML = lista.length
       ? `${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>relevanciaBusca(b)-relevanciaBusca(a)).map(cardHTML).join("")}</div>`
-      : `<div class="vazio"><strong>Não achei “${esc(estado.busca || "isso")}” no Drop ainda</strong>${sugestaoTermo(estado.busca) ? `Você quis dizer <button type="button" class="link-termo" id="quis-dizer">${esc(sugestaoTermo(estado.busca))}</button>? ` : ""}Limpa os filtros ou compara nas lojas.<br><br>
-        ${estado.busca ? `<a class="btn btn-laranja" href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas</a> <button class="btn btn-whats" id="pedir-canal" type="button">Pedir no canal</button> ` : ""}
-        <button class="btn btn-sec" id="vazio-limpar" type="button">Limpar filtros</button></div>`;
+      : `<div class="vazio" role="status"><strong>Não achei ${estado.busca ? `“${esc(estado.busca)}”` : "oferta"} com esses filtros</strong>
+        ${culpado ? `<span class="vazio-culpado">Quem zerou foi ${esc(culpado.rotulo)} — sem esse filtro aparecem ${culpado.n} ${culpado.n === 1 ? "oferta" : "ofertas"}.</span>`
+          : ativos.length ? `<span class="vazio-culpado">A combinação de ${esc(ativos.join(" + "))} zerou a lista.</span>` : ""}
+        ${sugestaoTermo(estado.busca) ? `<span>Você quis dizer <button type="button" class="link-termo" id="quis-dizer">${esc(sugestaoTermo(estado.busca))}</button>?</span>` : ""}
+        <span class="vazio-acoes">
+        ${culpado ? `<button class="btn btn-oferta" id="vazio-tirar-culpado" type="button">Tirar esse filtro</button>` : ""}
+        ${estado.busca ? `<a class="btn btn-laranja" href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas</a> <button class="btn btn-whats" id="pedir-canal" type="button">Pedir no canal</button>` : ""}
+        <button class="btn btn-sec" id="vazio-limpar" type="button">Limpar filtros</button></span></div>`;
     if (estado.busca && !lista.length) registrarEvento("busca_sem_resultado", { termo: estado.busca });
     $("#pedir-canal")?.addEventListener("click", async () => {
       registrarEvento("pedido", { termo: estado.busca });
@@ -757,8 +827,12 @@ function renderFeed() {
       window.open(CANAL, "_blank");
     });
     $("#quis-dizer")?.addEventListener("click", (e) => { estado.busca = e.target.textContent.trim(); $("#busca").value = estado.busca; render(); irProsResultados(); });
+    $("#vazio-tirar-culpado")?.addEventListener("click", () => { const y = window.scrollY; culpado.tirar(); render(); requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" })); });
     const lc = $("#vazio-limpar");
-    if (lc) lc.addEventListener("click", () => limparFiltros(true));
+    if (lc) lc.addEventListener("click", () => limparFiltros({
+      manterBusca: !!estado.busca && culpado?.rotulo !== `a busca “${estado.busca}”`,
+      manterCategoria: !culpado?.rotulo.startsWith("a categoria"),
+    }));
     ligarCards(feed);
     return;
   }
@@ -830,12 +904,12 @@ function renderFeed() {
   feed.querySelector("[data-ver-tudo]")?.addEventListener("click", () => {
     estado.modoBusca = true;
     render();
-    irProsResultados();
+    irTopoCategoria();
   });
   feed.querySelectorAll("[data-ver-cat]").forEach((b) => b.addEventListener("click", () => {
     estado.categorias = new Set([b.dataset.verCat]);
     render();
-    irProsResultados();
+    irTopoCategoria();
   }));
   feed.querySelectorAll("[data-loja-circ]").forEach((b) => b.addEventListener("click", () => {
     estado.lojas = new Set([b.dataset.lojaCirc]); estado.modoBusca = true; render(); irProsResultados();
@@ -867,7 +941,7 @@ function ligarTiles(raiz) {
   raiz.querySelectorAll("[data-cat-tile]").forEach((b) => b.addEventListener("click", () => {
     estado.categorias = new Set([b.dataset.catTile]); registrarEvento("categoria", { categoria: b.dataset.catTile });
     render();
-    irProsResultados();
+    irTopoCategoria();
   }));
 }
 
@@ -909,6 +983,7 @@ function renderFiltros() {
         <span>até</span>
         <label class="preco-campo">Máx. R$<input id="preco-max" type="number" min="0" inputmode="numeric" placeholder="sem limite" value="${estado.precoMax ?? ""}"></label>
       </div>
+      <p class="preco-aviso" id="preco-aviso" role="status" ${avisoPrecoFaixa ? "" : "hidden"}>${esc(avisoPrecoFaixa)}</p>
     </div>
     ${grupoCheck("Loja", lojas, estado.lojas)}
     <div class="filtro-grupo"><h3>Desconto mínimo</h3>
@@ -937,13 +1012,24 @@ function renderFiltros() {
     }));
   $("#filtros").querySelectorAll("[data-faixa]").forEach((b) => b.addEventListener("click", () => {
     const f = FAIXAS_PRECO[Number(b.dataset.faixa)];
-    estado.precoMin = f.min; estado.precoMax = f.max;
+    estado.precoMin = f.min; estado.precoMax = f.max; avisoPrecoFaixa = "";
     render();
   }));
   const pm = $("#preco-min"), pM = $("#preco-max");
   const aplicarPreco = () => {
-    estado.precoMin = pm.value === "" ? null : Number(pm.value);
-    estado.precoMax = pM.value === "" ? null : Number(pM.value);
+    const ler = (v) => { const n = Number(String(v).replace(",", ".")); return v === "" || !Number.isFinite(n) ? null : Math.max(0, n); };
+    let min = ler(pm.value), max = ler(pM.value);
+    avisoPrecoFaixa = "";
+    if (min !== null && max !== null && min > max) {
+      /* faixa invertida: valida, troca e avisa (nunca zera em silencio) */
+      [min, max] = [max, min];
+      avisoPrecoFaixa = `Faixa invertida: troquei pra ${moeda(min)} – ${moeda(max)}.`;
+      toast(avisoPrecoFaixa);
+    }
+    estado.precoMin = min; estado.precoMax = max;
+    pm.value = min ?? ""; pM.value = max ?? "";
+    const aviso = $("#preco-aviso");
+    if (aviso) { aviso.textContent = avisoPrecoFaixa; aviso.hidden = !avisoPrecoFaixa; }
     render(false);
   };
   pm.addEventListener("change", aplicarPreco);
@@ -966,7 +1052,7 @@ function renderChips() {
   Object.entries(estado.atributos).forEach(([chave, valores]) =>
     valores.forEach((v) => chips.push({ rotulo: `${nomeAtributo(chave)}: ${rotuloAtributo(chave, v)}`, limpar: () => valores.delete(v) })));
   if (estado.precoMin !== null || estado.precoMax !== null)
-    chips.push({ rotulo: `Preço: ${estado.precoMin !== null ? moeda(estado.precoMin) : "…"} – ${estado.precoMax !== null ? moeda(estado.precoMax) : "…"}`, limpar: () => { estado.precoMin = estado.precoMax = null; } });
+    chips.push({ rotulo: `Preço: ${estado.precoMin !== null ? moeda(estado.precoMin) : "…"} – ${estado.precoMax !== null ? moeda(estado.precoMax) : "…"}`, limpar: () => { estado.precoMin = estado.precoMax = null; avisoPrecoFaixa = ""; } });
   if (estado.descontoMin) chips.push({ rotulo: `${estado.descontoMin}% OFF+`, limpar: () => { estado.descontoMin = 0; } });
   if (estado.freteGratis) chips.push({ rotulo: "Frete grátis", limpar: () => { estado.freteGratis = false; } });
   if (estado.comCupom) chips.push({ rotulo: "Com cupom", limpar: () => { estado.comCupom = false; } });
@@ -975,8 +1061,16 @@ function renderChips() {
   $("#chips-ativos").innerHTML = chips.map((c, i) =>
     `<span class="chip-ativo">${esc(c.rotulo)}<button type="button" data-chip="${i}" aria-label="Remover filtro">${icon("x")}</button></span>`).join("");
   $("#chips-ativos").querySelectorAll("[data-chip]").forEach((b) =>
-    b.addEventListener("click", () => { chips[Number(b.dataset.chip)].limpar(); render(); }));
+    b.addEventListener("click", () => { const y = window.scrollY; chips[Number(b.dataset.chip)].limpar(); render(); requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" })); }));
 
+  sincronizarURL();
+}
+/* Historico de verdade: cada passo do usuario (categoria, filtro,
+   ordenacao, busca, limpar) vira uma entrada nova (pushState), sem
+   substituir a anterior. Render repetido com a mesma URL nao empilha.
+   A posicao de rolagem mora no state da entrada e e atualizada ao
+   rolar, entao Voltar restaura categoria/filtro/ordenacao/posicao. */
+function paramsDoEstado() {
   const params = new URLSearchParams();
   if (estado.busca) params.set("q", estado.busca);
   if (estado.categorias.size) params.set("cat", [...estado.categorias].join(","));
@@ -985,37 +1079,97 @@ function renderChips() {
   if (estado.precoMin !== null) params.set("min", estado.precoMin);
   if (estado.precoMax !== null) params.set("max", estado.precoMax);
   if (estado.descontoMin) params.set("off", estado.descontoMin);
+  if (estado.freteGratis) params.set("frete", "1");
+  if (estado.comCupom) params.set("cupom", "1");
+  if (estado.soFavoritos) params.set("fav", "1");
+  if (estado.periodoHoras) params.set("periodo", estado.periodoHoras);
+  if (estado.mostrarInvalidas) params.set("invalidas", "1");
+  if (estado.modoBusca && !estado.busca && !estado.categorias.size) params.set("todas", "1");
   if (estado.ordenar !== "relevancia") params.set("ordem", estado.ordenar);
-  history.replaceState(null, "", params.toString() ? "?" + params : location.pathname);
+  return params;
 }
+function urlDoEstado() {
+  const params = paramsDoEstado();
+  const gaveta = document.querySelector("#drawer-favoritos");
+  const hash = gaveta && !gaveta.hidden ? "#favoritos" : "";
+  return location.pathname + (params.toString() ? "?" + params : "") + hash;
+}
+function sincronizarURL() {
+  const url = urlDoEstado();
+  const atual = location.pathname + location.search + location.hash;
+  try {
+    if (!historicoPronto || aplicandoHistorico || url === atual) {
+      const scrollAnterior = history.state && typeof history.state.scroll === "number" ? history.state.scroll : window.scrollY;
+      history.replaceState({ drop50: true, scroll: aplicandoHistorico ? scrollAnterior : window.scrollY }, "", url);
+      return;
+    }
+    /* guarda a posicao da entrada que estamos deixando */
+    history.replaceState({ drop50: true, scroll: window.scrollY }, "", atual);
+    history.pushState({ drop50: true, scroll: window.scrollY }, "", url);
+  } catch {}
+}
+let _scrollTimer = null;
+addEventListener("scroll", () => {
+  if (!historicoPronto || aplicandoHistorico) return;
+  clearTimeout(_scrollTimer);
+  _scrollTimer = setTimeout(() => {
+    try { history.replaceState({ drop50: true, scroll: window.scrollY }, "", location.pathname + location.search + location.hash); } catch {}
+  }, 160);
+}, { passive: true });
 function lerURL() {
   const p = new URLSearchParams(location.search);
-  estado.busca = p.get("q") || "";
-  $("#busca").value = estado.busca;
-  if (p.get("cat")) estado.categorias = new Set(p.get("cat").split(","));
-  if (p.get("loja")) estado.lojas = new Set(p.get("loja").split(","));
-  p.forEach((v, k) => { if (k.startsWith("attr_")) estado.atributos[k.slice(5)] = new Set(v.split(",")); });
-  if (p.get("min")) estado.precoMin = Number(p.get("min"));
-  if (p.get("max")) estado.precoMax = Number(p.get("max"));
-  if (p.get("off")) estado.descontoMin = Number(p.get("off"));
-  if (p.get("ordem")) { estado.ordenar = p.get("ordem"); $("#ordenar").value = estado.ordenar; }
+  estado.busca = (p.get("q") || "").trim();
+  const input = $("#busca"); if (input) input.value = estado.busca;
+  estado.categorias = new Set(p.get("cat") ? p.get("cat").split(",").filter(Boolean) : []);
+  estado.lojas = new Set(p.get("loja") ? p.get("loja").split(",").filter(Boolean) : []);
+  estado.atributos = {};
+  p.forEach((v, k) => { if (k.startsWith("attr_")) estado.atributos[k.slice(5)] = new Set(v.split(",").filter(Boolean)); });
+  const num = (k) => { const n = Number(p.get(k)); return p.get(k) !== null && p.get(k) !== "" && Number.isFinite(n) ? Math.max(0, n) : null; };
+  estado.precoMin = num("min"); estado.precoMax = num("max");
+  avisoPrecoFaixa = "";
+  if (estado.precoMin !== null && estado.precoMax !== null && estado.precoMin > estado.precoMax) {
+    [estado.precoMin, estado.precoMax] = [estado.precoMax, estado.precoMin];
+    avisoPrecoFaixa = `Faixa invertida no link: troquei pra ${moeda(estado.precoMin)} – ${moeda(estado.precoMax)}.`;
+  }
+  estado.descontoMin = num("off") || 0;
+  estado.freteGratis = p.get("frete") === "1";
+  estado.comCupom = p.get("cupom") === "1";
+  estado.soFavoritos = p.get("fav") === "1";
+  estado.periodoHoras = num("periodo");
+  estado.mostrarInvalidas = p.get("invalidas") === "1";
+  estado.modoBusca = p.get("todas") === "1";
+  estado.ordenar = ["menor-preco", "maior-preco", "maior-desconto", "recentes"].includes(p.get("ordem")) ? p.get("ordem") : "relevancia";
+  const sel = $("#ordenar"); if (sel) sel.value = estado.ordenar;
 }
-function limparFiltros(manterBusca) {
-  if (manterBusca !== true) { estado.busca = ""; $("#busca").value = ""; }
-  estado.categorias.clear(); estado.lojas.clear();
+function limparFiltros(opcoes = {}) {
+  const o = typeof opcoes === "boolean" ? { manterBusca: opcoes } : opcoes;
+  const y = window.scrollY;
+  const catMantida = o.manterCategoria && estado.categorias.size ? [...estado.categorias].join(" + ") : "";
+  if (!o.manterBusca) { estado.busca = ""; const i = $("#busca"); if (i) i.value = ""; }
+  if (!o.manterCategoria) estado.categorias.clear();
+  estado.lojas.clear();
   Object.values(estado.atributos).forEach((s) => s.clear());
-  estado.precoMin = estado.precoMax = null;
+  estado.precoMin = estado.precoMax = null; avisoPrecoFaixa = "";
   estado.descontoMin = 0;
   estado.freteGratis = estado.comCupom = estado.soFavoritos = estado.soPendentes = false;
   estado.ordenar = "relevancia"; const selOrd = $("#ordenar"); if (selOrd) selOrd.value = "relevancia";
-  estado.periodoHoras = null; estado.mostrarInvalidas = false; estado.modoBusca = false;
-  render(); window.scrollTo({ top: 0, behavior: "auto" });
+  estado.periodoHoras = null; estado.mostrarInvalidas = false;
+  if (!o.manterCategoria && !o.manterBusca) estado.modoBusca = false;
+  render();
+  /* limpar permanece no contexto: mesma posicao, mesma categoria.
+     So vai pro topo quem pediu explicitamente (marca/Inicio). */
+  if (o.topo) window.scrollTo({ top: 0, behavior: o.suave ? "smooth" : "auto" });
+  else requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" }));
+  if (catMantida) toast(`Filtros limpos. Você continua em ${catMantida}.`);
 }
 
 /* ---------- favoritos ---------- */
 function alternarFavorito(id) {
+  id = String(id);
   let lista = favoritos();
-  const tinha = lista.includes(id);
+  const indice = lista.indexOf(id);
+  const tinha = indice >= 0;
+  const precosAntes = precosFavoritos();
   lista = tinha ? lista.filter((x) => x !== id) : [...lista, id];
   localStorage.setItem("drop:favoritos", JSON.stringify(lista));
   const precos = precosFavoritos();
@@ -1023,14 +1177,31 @@ function alternarFavorito(id) {
   if (tinha) delete precos[id];
   else if (oferta && oferta.preco !== null) precos[id] = oferta.preco;
   localStorage.setItem("drop:fav-precos", JSON.stringify(precos));
-  toast(tinha ? "Removido dos favoritos" : "Salvo nos favoritos!");
+  if (tinha) {
+    /* remover sempre com Desfazer, restaurando posicao e preco salvo */
+    toast("Removido dos favoritos", "Desfazer", () => {
+      const atual = favoritos().filter((x) => x !== id);
+      atual.splice(Math.min(indice, atual.length), 0, id);
+      localStorage.setItem("drop:favoritos", JSON.stringify(atual));
+      localStorage.setItem("drop:fav-precos", JSON.stringify(precosAntes));
+      toast("Favorito restaurado");
+      render(); renderFavoritos();
+    });
+  } else toast("Salvo nos favoritos!");
   render();
   renderFavoritos();
 }
 function renderFavoritos() {
-  const lista = favoritos().map((id) => ofertas.find((o) => o.id === id)).filter(Boolean);
-  $("#fav-count").textContent = lista.length;
-  $("#lista-favoritos").innerHTML = lista.length ? lista.map((o) => `
+  const ids = favoritos();
+  const selo = $("#fav-count"); if (selo) selo.textContent = ids.length;
+  const caixa = $("#lista-favoritos"); if (!caixa) return;
+  if (!ofertasCarregadas) {
+    /* carregando nao e vazio: nada de flash "nenhum favorito" */
+    caixa.innerHTML = `<div class="fav-carregando" role="status" aria-live="polite"><span class="fav-spinner" aria-hidden="true"></span><strong>Carregando favoritos…</strong><span>Buscando suas ofertas salvas.</span></div>`;
+    return;
+  }
+  const lista = ids.map((id) => ({ id, oferta: ofertas.find((o) => o.id === id) || null }));
+  caixa.innerHTML = lista.length ? lista.map(({ id, oferta: o }) => o ? `
     <div class="fav-item">
       ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">` : `<div class="fav-sem">${icon(ICONE_CATEGORIA_HOME[o.categoria] || "bag")}</div>`}
       <div>
@@ -1043,20 +1214,38 @@ function renderFavoritos() {
           <button class="btn-sec" data-desfav="${esc(o.id)}" type="button">Remover</button>
         </div>
       </div>
+    </div>` : `
+    <div class="fav-item fav-saiu">
+      <div class="fav-sem">${icon("heart")}</div>
+      <div>
+        <h3>${dadosFalharam ? "Não consegui carregar esta oferta agora" : "Esta oferta saiu do ar"}</h3>
+        <p class="mini">${dadosFalharam ? "Confira a conexão e recarregue." : "Ela continua contada nos favoritos até você remover."}</p>
+        <div class="fav-acoes"><button class="btn-sec" data-desfav="${esc(id)}" type="button">Remover</button></div>
+      </div>
     </div>`).join("")
     : `<div class="vazio" style="box-shadow:none"><strong>Nenhum favorito ainda</strong>
         Use o coração de uma oferta pra salvar ela aqui e acompanhar se o preço baixa.
-        <span class="vazio-acoes"><button type="button" class="btn btn-oferta" id="fav-ver-dia">Ver ofertas do dia</button>
+        <span class="vazio-acoes"><button type="button" class="btn btn-oferta" id="fav-voltar-ofertas">Voltar pras ofertas</button>
         <a class="btn-sec" href="cupons.html">Ver cupons</a></span></div>`;
-  $("#fav-ver-dia")?.addEventListener("click", () => { abrirFavoritos(false); limparFiltros(); document.querySelector("#feed")?.scrollIntoView({ behavior: "smooth" }); });
-  $("#lista-favoritos").querySelectorAll("[data-desfav]").forEach((b) =>
+  $("#fav-voltar-ofertas")?.addEventListener("click", () => {
+    abrirFavoritos(false);
+    /* volta pras ofertas sem expulsar do contexto atual */
+    document.querySelector("#feed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  caixa.querySelectorAll("[data-desfav]").forEach((b) =>
     b.addEventListener("click", () => alternarFavorito(b.dataset.desfav)));
 }
-function abrirFavoritos(abrir) {
-  $("#drawer-favoritos").hidden = !abrir;
-  $("#drawer-bg").hidden = !abrir;
+function abrirFavoritos(abrir, opcoes = {}) {
+  const gaveta = $("#drawer-favoritos"), fundo = $("#drawer-bg");
+  if (!gaveta || !fundo) return;
+  gaveta.hidden = !abrir;
+  fundo.hidden = !abrir;
   document.body.classList.toggle("gaveta-aberta", abrir);
   if (abrir) renderFavoritos();
+  if (opcoes.push && historicoPronto && !aplicandoHistorico) sincronizarURL();
+  else if (!abrir && location.hash === "#favoritos" && !aplicandoHistorico) {
+    try { history.replaceState({ drop50: true, scroll: window.scrollY }, "", location.pathname + location.search); } catch {}
+  }
 }
 
 /* ---------- WhatsApp / utilidades ---------- */
@@ -1087,12 +1276,19 @@ async function copiar(texto) {
   toast("Post copiado! Cola lá no canal.");
 }
 let toastTimer;
-function toast(msg) {
+function toast(msg, rotuloAcao, acao) {
   const t = $("#toast");
-  t.textContent = msg;
+  t.innerHTML = "";
+  const span = document.createElement("span"); span.textContent = msg; t.appendChild(span);
+  if (rotuloAcao && acao) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "toast-acao"; b.textContent = rotuloAcao;
+    b.addEventListener("click", () => { t.classList.remove("mostra"); clearTimeout(toastTimer); acao(); });
+    t.appendChild(b);
+  }
   t.classList.add("mostra");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("mostra"), 2600);
+  toastTimer = setTimeout(() => t.classList.remove("mostra"), rotuloAcao ? 6500 : 2600);
 }
 
 /* ---------- carrossel: transição suave, bolinhas clicáveis, arrastar ---------- */
@@ -1155,7 +1351,15 @@ function render(reconstruirFiltros = true) {
   renderCatnav();
   renderChips();
   renderFeed();
-  $("#fav-count").textContent = favoritos().length;
+  const selo = $("#fav-count"); if (selo) selo.textContent = favoritos().length;
+  /* estado ativo unico: Inicio so na vitrine sem filtro/categoria;
+     com categoria, so a categoria; em Todas, so Todas. */
+  const inicio = document.querySelector('.mainnav-link[href*="index.html"]');
+  if (inicio) {
+    const ativo = !filtrando() && estado.ordenar === "relevancia";
+    inicio.classList.toggle("ativa", ativo);
+    if (ativo) inicio.setAttribute("aria-current", "page"); else inicio.removeAttribute("aria-current");
+  }
 }
 function renderCatnav() {
   const validasNav = ofertasValidasDistintas();
@@ -1163,8 +1367,9 @@ function renderCatnav() {
   const cats = ["Todas", ...new Set([...CATEGORIAS_BASE, ...ofertas.map((o) => o.categoria)])]
     .filter((c) => c === "Todas" || qtdCat(c) > 0 || estado.categorias.has(c));
   const ICONE_CAT = ICONE_CATEGORIA_HOME;
+  const todasAtiva = !estado.categorias.size && estado.modoBusca && !estado.busca && !estado.lojas.size;
   $("#catnav").innerHTML = cats.map((c) =>
-    `<button type="button" data-navcat="${esc(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && !estado.categorias.size) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
+    `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const nav = $("#catnav"), ativa = nav.querySelector("button.ativa");
   if (ativa) { /* chip ativo inteiro visivel, sem cortar o primeiro (justify center + overflow cortava) */
     const ini = ativa.offsetLeft, fim = ini + ativa.clientWidth, visIni = nav.scrollLeft + 28, visFim = nav.scrollLeft + nav.clientWidth - 28;
@@ -1172,10 +1377,10 @@ function renderCatnav() {
     else if (fim > visFim) nav.scrollTo({ left: fim - nav.clientWidth + 28, behavior: "smooth" });
   }
   $("#catnav").querySelectorAll("[data-navcat]").forEach((b) => b.addEventListener("click", () => {
-    estado.categorias = b.dataset.navcat === "Todas" ? new Set() : new Set([b.dataset.navcat]);
-    if (b.dataset.navcat !== "Todas") registrarEvento("categoria", { categoria: b.dataset.navcat });
+    if (b.dataset.navcat === "Todas") { estado.categorias = new Set(); estado.modoBusca = true; }
+    else { estado.categorias = new Set([b.dataset.navcat]); registrarEvento("categoria", { categoria: b.dataset.navcat }); }
     render();
-    if (b.dataset.navcat !== "Todas") irProsResultados();
+    irTopoCategoria();
   }));
 }
 
@@ -1322,8 +1527,24 @@ function ligarSugestoes() {
   document.querySelectorAll(".sugestoes").forEach((e) => e.remove());
   const caixa = document.createElement("div");
   caixa.className = "sugestoes"; caixa.hidden = true;
+  caixa.setAttribute("role", "listbox"); caixa.id = "sugestoes-busca";
+  input.setAttribute("aria-expanded", "false");
+  input.setAttribute("aria-controls", "sugestoes-busca");
   document.body.appendChild(caixa);
-  const fechar = () => { caixa.hidden = true; };
+  let indiceAtivo = -1;
+  let suprimir = false; /* Escape fechou: so reabre digitando/seta/foco novo */
+  const itens = () => [...caixa.querySelectorAll("[data-sug]")];
+  const pintarAtivo = () => {
+    itens().forEach((b, i) => {
+      b.classList.toggle("ativa", i === indiceAtivo);
+      b.setAttribute("aria-selected", String(i === indiceAtivo));
+    });
+    const ativo = itens()[indiceAtivo];
+    if (ativo) { input.setAttribute("aria-activedescendant", ativo.id); ativo.scrollIntoView({ block: "nearest" }); }
+    else input.removeAttribute("aria-activedescendant");
+  };
+  const fechar = () => { caixa.hidden = true; indiceAtivo = -1; pintarAtivo(); input.setAttribute("aria-expanded", "false"); };
+  window.__fecharSugestoes = fechar;
   const posicionar = () => {
     const r = form.getBoundingClientRect();
     const largura = Math.min(Math.max(r.width, 560), innerWidth - 16);
@@ -1331,40 +1552,97 @@ function ligarSugestoes() {
     caixa.style.left = Math.min(Math.max(8, r.left), Math.max(8, innerWidth - largura - 8)) + "px";
     caixa.style.top = (r.bottom + 8) + "px";
   };
+  const lerRecentes = () => {
+    let hist = []; try { hist = JSON.parse(localStorage.getItem("drop:buscas") || "[]"); } catch {}
+    const vistos = new Set(); const limpos = [];
+    for (const h of Array.isArray(hist) ? hist : []) {
+      const termo = String(h || "").trim(); const chave = semAcento(termo);
+      if (!termo || vistos.has(chave)) continue;
+      vistos.add(chave); limpos.push(termo);
+    }
+    return limpos.slice(0, 6);
+  };
+  const escolher = (termo) => {
+    input.value = termo; estado.busca = String(termo).trim();
+    if (estado.busca) registrarEvento("busca", { termo: estado.busca });
+    fechar(); render(); irProsResultados();
+  };
   const mostrar = () => {
+    if (suprimir) return;
     const q = semAcento(input.value.trim());
-    if (!q) { /* foco vazio: historico real + categorias com mais ofertas */
-      let hist = []; try { hist = JSON.parse(localStorage.getItem("drop:buscas") || "[]"); } catch {}
-      const populares = [...new Set(ofertas.filter(ofertaAtiva).map((o) => o.categoria))].slice(0, 5);
-      const termos = [...new Set([...hist.slice(0, 4), ...populares])];
-      if (!termos.length) return fechar();
-      caixa.innerHTML = `<p class="sug-cabeca">${hist.length ? "Suas buscas e categorias em alta" : "Categorias em alta"}</p>` +
-        termos.map((t) => `<button type="button" class="sugestao sugestao-termo" data-sug="${esc(t)}"><span class="sug-txt">${esc(t)}</span></button>`).join("");
-      posicionar(); caixa.hidden = false; ligarCliques(); return;
+    indiceAtivo = -1;
+    if (!q) { /* foco vazio: recentes removiveis + categorias em alta */
+      const hist = lerRecentes();
+      const populares = [...new Set(ofertas.filter(ofertaAtiva).map((o) => o.categoria))]
+        .filter((c) => !hist.some((h) => semAcento(h) === semAcento(c))).slice(0, 5);
+      if (!hist.length && !populares.length) return fechar();
+      caixa.innerHTML =
+        (hist.length ? `<div class="sug-cabeca-linha"><p class="sug-cabeca">Buscas recentes</p><button type="button" class="sug-limpar" data-limpar-recentes>Limpar tudo</button></div>` +
+          hist.map((termo) => `<div class="sug-recente"><button type="button" class="sugestao sugestao-termo" role="option" aria-selected="false" data-sug="${esc(termo)}"><span class="sug-txt">${esc(termo)}</span></button><button type="button" class="sug-remover" data-remover-recente="${esc(termo)}" aria-label="Remover busca recente ${esc(termo)}" title="Remover">${icon("x")}</button></div>`).join("") : "") +
+        (populares.length ? `<p class="sug-cabeca">Categorias em alta</p>` +
+          populares.map((c) => `<button type="button" class="sugestao sugestao-termo" role="option" aria-selected="false" data-sug="${esc(c)}"><span class="sug-txt">${esc(c)}</span></button>`).join("") : "");
+      posicionar(); caixa.hidden = false; input.setAttribute("aria-expanded", "true"); ligarCliques(); return;
     }
     if (q.length < 2) return fechar();
     const achadas = ofertas.filter((o) => ofertaAtiva(o) &&
       semAcento(o.titulo + " " + o.categoria + " " + (o.marca || "")).includes(q)).slice(0, 6);
     if (!achadas.length) return fechar();
-    caixa.innerHTML = achadas.map((o) => `<button type="button" class="sugestao" data-sug="${esc(o.titulo)}">
-      ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">` : ""}
+    caixa.innerHTML = achadas.map((o) => `<button type="button" class="sugestao" role="option" aria-selected="false" data-sug="${esc(o.titulo)}">
+      <span class="sug-thumb">${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.classList.add('sem-foto')">` : ""}<span class="sug-thumb-icone" aria-hidden="true">${icon(ICONE_CATEGORIA_HOME[o.categoria] || "bag")}</span></span>
       <span class="sug-txt">${esc(o.titulo)}<small>${esc(lojaDe(o).nome)} · ${esc(o.categoria)}${precoAConferir(o) ? " · preço a conferir" : ""}</small></span>
       ${o.preco !== null ? `<strong>${moeda(o.preco)}</strong>` : ""}</button>`).join("");
-    posicionar(); caixa.hidden = false;
+    posicionar(); caixa.hidden = false; input.setAttribute("aria-expanded", "true");
     ligarCliques();
   };
   const ligarCliques = () => {
-    caixa.querySelectorAll("[data-sug]").forEach((b) => b.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-      input.value = b.dataset.sug; estado.busca = b.dataset.sug; registrarEvento("busca", { termo: estado.busca }); fechar(); render(); irProsResultados();
+    itens().forEach((b, i) => {
+      b.id = "sug-" + i;
+      b.addEventListener("mousedown", (e) => { e.preventDefault(); escolher(b.dataset.sug); });
+      b.addEventListener("mouseenter", () => { indiceAtivo = i; pintarAtivo(); });
+    });
+    caixa.querySelectorAll("[data-remover-recente]").forEach((b) => b.addEventListener("mousedown", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const chave = semAcento(b.dataset.removerRecente);
+      try { localStorage.setItem("drop:buscas", JSON.stringify(lerRecentes().filter((h) => semAcento(h) !== chave))); } catch {}
+      mostrar(); input.focus();
     }));
+    caixa.querySelector("[data-limpar-recentes]")?.addEventListener("mousedown", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      try { localStorage.removeItem("drop:buscas"); } catch {}
+      mostrar(); input.focus();
+    });
   };
   input.addEventListener("input", () => {
+    suprimir = false;
     if (!input.value.trim() && estado.busca) { estado.busca = ""; render(); }
     mostrar();
   });
-  input.addEventListener("focus", mostrar);
-  input.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+  input.addEventListener("focus", () => { suprimir = false; mostrar(); });
+  /* sair do campo (Tab/clique fora) fecha; foco dentro do painel, nao */
+  form.addEventListener("focusout", (e) => {
+    if (!form.contains(e.relatedTarget) && !caixa.contains(e.relatedTarget)) fechar();
+  });
+  input.addEventListener("blur", () => setTimeout(() => {
+    if (!form.contains(document.activeElement) && !caixa.contains(document.activeElement)) fechar();
+  }, 0));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      /* Escape fecha preservando o texto digitado */
+      e.preventDefault(); e.stopPropagation(); suprimir = true; fechar(); return;
+    }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (caixa.hidden) { suprimir = false; mostrar(); }
+      const lista = itens(); if (!lista.length) return;
+      indiceAtivo = e.key === "ArrowDown"
+        ? (indiceAtivo + 1) % lista.length
+        : (indiceAtivo - 1 + lista.length) % lista.length;
+      pintarAtivo(); return;
+    }
+    if (e.key === "Enter" && !caixa.hidden && indiceAtivo >= 0 && itens()[indiceAtivo]) {
+      e.preventDefault(); escolher(itens()[indiceAtivo].dataset.sug);
+    }
+  });
   form.addEventListener("submit", fechar);
   document.addEventListener("click", (e) => { if (!form.contains(e.target) && !caixa.contains(e.target)) fechar(); });
   addEventListener("resize", () => { if (!caixa.hidden) posicionar(); });
@@ -1412,8 +1690,31 @@ function renderEmAlta() {
 
 async function init() {
   lerURL();
+  if (avisoPrecoFaixa) setTimeout(() => toast(avisoPrecoFaixa), 400);
   if (location.hash === "#favoritos") abrirFavoritos(true);
-  addEventListener("hashchange", () => { if (location.hash === "#favoritos") abrirFavoritos(true); });
+  /* Voltar/Avancar do navegador: restaura estado da URL + rolagem
+     guardada na entrada, sem empilhar passo novo. */
+  addEventListener("popstate", (e) => {
+    aplicandoHistorico = true;
+    lerURL();
+    if (location.hash === "#favoritos") abrirFavoritos(true); else abrirFavoritos(false);
+    render();
+    const y = e.state && typeof e.state.scroll === "number" ? e.state.scroll : 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.scrollTo({ top: y, behavior: "auto" });
+      setTimeout(() => { aplicandoHistorico = false; }, 220);
+    }));
+  });
+  /* origem do detalhe: clicar num produto guarda categoria/rolagem
+     pra voltar exatamente pra ca (botao do navegador ou Voltar). */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href*="produto.html"]');
+    if (!a || e.defaultPrevented) return;
+    try { sessionStorage.setItem("drop:origem-produto", JSON.stringify({
+      url: location.pathname + location.search, scroll: window.scrollY,
+      categoria: [...estado.categorias][0] || "", busca: estado.busca, quando: Date.now(),
+    })); } catch {}
+  }, true);
   const feedEl = $("#feed");
   if (feedEl && !feedEl.innerHTML.trim()) feedEl.innerHTML = `<div class="skeleton-grade" aria-hidden="true">${'<div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span></div>'.repeat(8)}</div><p class="carregando-txt">Garimpando as ofertas…</p>`;
   try {
@@ -1458,6 +1759,7 @@ async function init() {
   } catch { /* banco fora do ar: site segue com o ofertas.json */ }
 
   if (falhouDados()) {
+    ofertasCarregadas = true; dadosFalharam = true; renderFavoritos();
     /* P0: nunca home vazia silenciosa (bundle/cache velho ou dados fora) */
     const feed = $("#feed");
     if (feed) feed.innerHTML = `<div class="vazio" role="alert"><strong>Não consegui carregar as ofertas agora.</strong><span>Pode ser conexão ou cache antigo do navegador.</span><p><button class="btn btn-oferta" type="button" id="tentar-de-novo">Tentar de novo</button> <a class="btn-sec" href="index.html?v=${VERSAO}">Recarregar a vitrine</a></p><p class="vazio-atalhos"><a href="${urlV("cupons.html")}">Cupons</a> · <a href="${CANAL}" target="_blank" rel="noopener">Canal no WhatsApp</a> · <a href="${urlV("comparar.html")}">Comparar preços</a></p></div>`;
@@ -1465,12 +1767,31 @@ async function init() {
     return;
   }
   numerarOfertas();
-  $("#search-form").addEventListener("submit", (e) => { e.preventDefault(); estado.busca = $("#busca").value.trim(); if (estado.busca) registrarEvento("busca", { termo: estado.busca }); render(); irProsResultados(); });
+  ofertasCarregadas = true;
+  $("#search-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const termo = $("#busca").value.trim();
+    if (!termo) {
+      /* busca so com espacos: topo, vitrine, sem area vazia */
+      $("#busca").value = ""; estado.busca = "";
+      window.__fecharSugestoes?.();
+      render(); window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    estado.busca = termo; registrarEvento("busca", { termo: estado.busca }); render(); irProsResultados();
+  });
   /* digitar só mostra sugestões: sem render nem rolagem até Enter ou clique numa sugestão */
-  $("#ordenar").addEventListener("change", (e) => { estado.ordenar = e.target.value; render(false); renderChips(); renderFeed(); });
-  $("#limpar-filtros").addEventListener("click", limparFiltros);
-  $("#brand").addEventListener("click", (e) => { e.preventDefault(); limparFiltros(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-  $("#btn-favoritos").addEventListener("click", (e) => { e.preventDefault(); abrirFavoritos(true); });
+  $("#ordenar").addEventListener("change", (e) => {
+    estado.ordenar = e.target.value;
+    if (estado.ordenar !== "relevancia") estado.modoBusca = true;
+    render(false);
+  });
+  $("#limpar-filtros").addEventListener("click", () => limparFiltros({ manterCategoria: true }));
+  $("#brand")?.addEventListener("click", (e) => { e.preventDefault(); limparFiltros({ topo: true, suave: true }); });
+  document.querySelector('.mainnav-link[href*="index.html"]')?.addEventListener("click", (e) => {
+    e.preventDefault(); limparFiltros({ topo: true });
+  });
+  $("#btn-favoritos").addEventListener("click", (e) => { e.preventDefault(); abrirFavoritos(true, { push: true }); });
   $("#fechar-favoritos").addEventListener("click", () => abrirFavoritos(false));
   $("#drawer-bg").addEventListener("click", () => abrirFavoritos(false));
   /* gaveta de filtros no celular: fundo, X, Esc e Aplicar fecham */
@@ -1499,11 +1820,11 @@ async function init() {
   document.querySelectorAll("[data-goto-cat]").forEach((b) => b.addEventListener("click", () => {
     estado.categorias = new Set([b.dataset.gotoCat]);
     render();
-    irProsResultados();
+    irTopoCategoria();
   }));
 
-  document.querySelectorAll('.mainnav-link[href*="#favoritos"], #btn-favoritos').forEach((a) =>
-    a.addEventListener("click", (e) => { e.preventDefault(); abrirFavoritos(true); }));
+  document.querySelectorAll('.mainnav-link[href*="#favoritos"]').forEach((a) =>
+    a.addEventListener("click", (e) => { e.preventDefault(); abrirFavoritos(true, { push: true }); }));
   aplicarCarrosselOuFaixa();
   ligarCarrossel();
   ligarContagens();
@@ -1518,5 +1839,19 @@ async function init() {
   renderDiferencial();
   renderCupomBanner();
   if (location.hash === "#favoritos") abrirFavoritos(true);
+  historicoPronto = true;
+  /* voltou do detalhe (link Voltar ou navegador sem bfcache):
+     restaura a rolagem da origem se o endereco e o mesmo */
+  try {
+    const origem = JSON.parse(sessionStorage.getItem("drop:origem-produto") || "null");
+    if (origem && origem.url === location.pathname + location.search && Date.now() - origem.quando < 30 * 60000) {
+      sessionStorage.removeItem("drop:origem-produto");
+      aplicandoHistorico = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.scrollTo({ top: origem.scroll || 0, behavior: "auto" });
+        setTimeout(() => { aplicandoHistorico = false; }, 220);
+      }));
+    }
+  } catch {}
 }
-init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261225-polimento49">Recarregar a vitrine</a></p></div>`; });
+init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261225-polimento50">Recarregar a vitrine</a></p></div>`; });

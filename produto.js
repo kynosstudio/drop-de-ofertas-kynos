@@ -120,7 +120,10 @@
     const termo = [...new Set(partes.join(" ").split(" ").filter(Boolean))].join(" ");
     return termo.length >= 8 ? termo : palavras.slice(0, 8).join(" ");
   }
-  const favoritos = () => { try { return JSON.parse(localStorage.getItem("drop:favoritos") || "[]"); } catch { return []; } };
+  const favoritos = () => window.dropFavoritosIds ? window.dropFavoritosIds()
+    : (() => { try { const f = JSON.parse(localStorage.getItem("drop:favoritos") || "[]"); return [...new Set((Array.isArray(f) ? f : []).map(String))]; } catch { return []; } })();
+  const origemProduto = (() => { try { const o = JSON.parse(sessionStorage.getItem("drop:origem-produto") || "null");
+    return o && o.url && Date.now() - o.quando < 30 * 60000 ? o : null; } catch { return null; } })();
 
   async function carregarOfertas() {
     let ofertas = [];
@@ -267,7 +270,7 @@
       </section>
 
       <section class="info-produto">
-        <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="index.html?v=20261225-polimento49">Início</a> <span aria-hidden="true">›</span> <a href="index.html?cat=${encodeURIComponent(o.categoria)}&v=20261225-polimento49">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${seloConferir(o)}</div>
+        <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="index.html?v=20261225-polimento50">Início</a> <span aria-hidden="true">›</span> <a href="${origemProduto && origemProduto.categoria === o.categoria ? esc(origemProduto.url) : "index.html?cat=" + encodeURIComponent(o.categoria) + "&v=20261225-polimento50"}">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${seloConferir(o)}</div>
         <h1>${esc(o.titulo)}</h1>
         ${o.avaliacao ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")}${o.avaliacoes ? `<span>(${esc(o.avaliacoes)} avaliações na loja)</span>` : ""}</div>` : ""}
         ${o.precoAntigo && d ? `<div class="preco-antigo-produto"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
@@ -297,7 +300,7 @@
         <div class="acoes-produto">
           <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
           <button class="acao-produto" id="btn-compartilhar" type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
-          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}&v=20261225-polimento49">${icon("scale")} <span>Comparar</span></a>
+          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}&v=20261225-polimento50">${icon("scale")} <span>Comparar</span></a>
         </div>
         <p class="aviso-loja">O botão leva pro anúncio na loja por um <strong>link de afiliado</strong>: se você comprar, o Drop pode ganhar uma comissão, sem custo extra pra você. Preço e estoque podem mudar — confira vendedor, frete e prazo lá. #publi</p>
 
@@ -385,20 +388,39 @@
     /* cupom */
     document.querySelector("#copiar-cupom")?.addEventListener("click", (e) => copiar(o.cupom.codigo, e.currentTarget, "Copiado!"));
 
-    /* favorito: mesmo cofre da home */
+    /* favorito: mesmo cofre da home, remover com Desfazer */
     document.querySelector("#btn-fav")?.addEventListener("click", (e) => {
+      const btn = e.currentTarget;
       let lista = favoritos();
-      const tinha = lista.includes(o.id);
-      lista = tinha ? lista.filter((x) => x !== o.id) : [...lista, o.id];
+      const indice = lista.indexOf(String(o.id));
+      const tinha = indice >= 0;
+      const precosAntes = (() => { try { return JSON.parse(localStorage.getItem("drop:fav-precos") || "{}"); } catch { return {}; } })();
+      lista = tinha ? lista.filter((x) => x !== String(o.id)) : [...lista, String(o.id)];
       localStorage.setItem("drop:favoritos", JSON.stringify(lista));
       try {
-        const precos = JSON.parse(localStorage.getItem("drop:fav-precos") || "{}");
+        const precos = { ...precosAntes };
         if (tinha) delete precos[o.id]; else if (o.preco !== null) precos[o.id] = o.preco;
         localStorage.setItem("drop:fav-precos", JSON.stringify(precos));
       } catch {}
-      e.currentTarget.classList.toggle("ativo", !tinha);
-      e.currentTarget.innerHTML = `${icon(!tinha ? "heart-fill" : "heart")} <span>${!tinha ? "Favoritado" : "Favoritar"}</span>`;
-      if (window.__atualizarFavCount) window.__atualizarFavCount();
+      const pintar = (fav) => { btn.classList.toggle("ativo", fav);
+        btn.innerHTML = `${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span>`;
+        if (window.__atualizarFavCount) window.__atualizarFavCount(); };
+      pintar(!tinha);
+      document.querySelector(".toast-desfazer")?.remove();
+      if (tinha) {
+        const barra = document.createElement("div");
+        barra.className = "toast toast-desfazer mostra"; barra.setAttribute("role", "status");
+        barra.innerHTML = `<span>Removido dos favoritos</span><button type="button" class="toast-acao">Desfazer</button>`;
+        barra.querySelector("button").addEventListener("click", () => {
+          const atual = favoritos().filter((x) => x !== String(o.id));
+          atual.splice(Math.min(indice, atual.length), 0, String(o.id));
+          localStorage.setItem("drop:favoritos", JSON.stringify(atual));
+          localStorage.setItem("drop:fav-precos", JSON.stringify(precosAntes));
+          pintar(true); barra.remove();
+        });
+        document.body.appendChild(barra);
+        setTimeout(() => barra.remove(), 6500);
+      }
     });
 
     /* compartilhar a pagina do produto */
@@ -442,6 +464,13 @@
   }
 
   async function init() {
+    if (origemProduto) {
+      const voltar = document.querySelector(".voltar");
+      if (voltar) {
+        voltar.href = origemProduto.url;
+        voltar.innerHTML = `${icon("chevL")} ${origemProduto.categoria ? "Voltar pra " + esc(origemProduto.categoria) : "Voltar pras ofertas"}`;
+      }
+    }
     const id = new URLSearchParams(location.search).get("id") || "";
     const ofertas = await carregarOfertas();
     const o = ofertas.find((x) => x.id === id);
