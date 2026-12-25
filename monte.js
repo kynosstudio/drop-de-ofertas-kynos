@@ -642,8 +642,12 @@ function render(){renderTools();renderPlan();renderTree();renderCatalog();render
 fetch("ofertas.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
  ofertas=(d.ofertas||d||[]).filter(ativa);
  byId={};ofertas.forEach(o=>byId[o.id]=o);
- if(!S.selRoom)S.selRoom=S.rooms[0]?.id;
- if(!S.selSlot)S.selSlot=selRoomObj()?.slots[0]?.id||null;
+ if(!S.selRoom||!S.selSlot){ /* abre num espaco que TEM oferta (nunca Sofa 0) */
+   outer: for(const r of S.rooms) for(const sl of r.slots)
+     if(matchSlot(sl.tipo).length){ S.selRoom=r.id; S.selSlot=sl.id; break outer; }
+   if(!S.selRoom)S.selRoom=S.rooms[0]?.id;
+   if(!S.selSlot)S.selSlot=selRoomObj()?.slots[0]?.id||null;
+ }
  if(hadSaved)prefill();
  render();if(hadSaved)save(true);
 }).catch(()=>{render();toast("Não consegui carregar as ofertas agora.")});
