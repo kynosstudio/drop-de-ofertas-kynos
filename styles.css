@@ -3630,7 +3630,7 @@ html[data-tema="claro"] .hero-natal .hero-sub{color:#44403c!important}
  .btn-redes .rede-icone{width:22px;height:22px}
 }
 
-/* polimento66: prints celular Cristian */
+/* polimento67: prints celular Cristian */
 @media(max-width:760px){
  /* enfeite nunca sobre interface no celular; claro sem guirlanda */
  .guirlanda-real{display:none!important}
@@ -3668,3 +3668,25 @@ html[data-tema="claro"] .hero-natal .hero-sub{color:#44403c!important}
  .secao-head .link-btn{flex:none;white-space:nowrap}
 }
 html[data-tema="claro"] .guirlanda-real{display:none!important}
+
+/* polimento67 etapa1: WhatsApp real legivel + comparar em cards */
+.btn-redes .rede-whatsapp{background:#25d366!important;color:#fff!important}
+.btn-redes .rede-whatsapp svg{width:17px!important;height:17px!important}
+.sidebar .rede-whatsapp,.drawer .rede-whatsapp{color:#25d366}
+.comp-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:12px 0 8px}
+.comp-card{background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+html[data-tema="escuro"] .comp-card{background:#1d1e23;border-color:#34363e;color:#f5f1e8}
+.comp-card.menor{border-color:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+.comp-foto{width:100%;height:210px;object-fit:contain;background:#f7f4ec;border-radius:12px;padding:8px;box-sizing:border-box}
+.comp-titulo{font-size:.98rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.comp-preco-linha{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.comp-preco-linha .preco{font-size:1.55rem;font-weight:900}
+.comp-fonte{font-size:.8rem;color:#6b7280}
+html[data-tema="escuro"] .comp-fonte{color:#b8b2a6}
+.comp-card .btn{margin-top:auto;text-align:center}
+.comp-comparar{background:none;border:0;color:#ea580c;font-weight:800;cursor:pointer;padding:4px}
+.reserva-lojas{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.reserva-lojas a{font-size:.82rem;padding:5px 10px;border:1px solid #d6d3d1;border-radius:999px;text-decoration:none}
+.voltar-comp{display:inline-flex;gap:4px;align-items:center;font-weight:800;text-decoration:none;margin:4px 0 2px}
+#resultado,#buscar-lojas,#melhores{scroll-margin-top:170px}
+@media(max-width:640px){.comp-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.comp-foto{height:140px}.comp-preco-linha .preco{font-size:1.25rem}.comp-card{padding:9px}}
