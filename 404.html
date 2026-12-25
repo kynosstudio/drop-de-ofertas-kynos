@@ -1,32 +1,63 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Página não encontrada — Drop de Ofertas Kynos</title><meta property="og:title" content="Drop de Ofertas Kynos"><meta property="og:description" content="Promoções todo dia, preço conferido."><meta property="og:type" content="website"><meta property="og:image" content="https://ofertas.kynoslabs.com.br/logo.jpg"><meta name="twitter:card" content="summary"><meta name="robots" content="noindex">
-<link rel="icon" href="/logo.jpg?v=20261225-polimento50">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
+<title>Página não encontrada — Drop de Ofertas Kynos</title>
+<meta name="description" content="Essa página não existe no Drop de Ofertas Kynos. Busque uma oferta ou volte pras promoções do dia.">
+<meta property="og:title" content="Drop de Ofertas Kynos"><meta property="og:description" content="Promoções todo dia, preço conferido."><meta property="og:type" content="website"><meta property="og:url" content="https://ofertas.kynoslabs.com.br/"><meta property="og:image" content="https://ofertas.kynoslabs.com.br/logo.jpg"><meta property="og:image:alt" content="Logo do Drop de Ofertas Kynos"><meta property="og:site_name" content="Drop de Ofertas Kynos"><meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Drop de Ofertas Kynos"><meta name="twitter:description" content="Promoções todo dia, preço conferido."><meta name="twitter:image" content="https://ofertas.kynoslabs.com.br/logo.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.jpg?v=20261225-polimento51">
+<link rel="apple-touch-icon" href="/logo.jpg?v=20261225-polimento51">
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#14161c;color:#f5f1e8;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box}
-main{max-width:560px;width:100%}
+:root{--fundo:#14161c;--superficie:#1d1f26;--texto:#f5f1e8;--texto2:#c9c2b4;--borda:#33363f;--destaque:#ffb81c}
+html[data-tema="claro"]{--fundo:#fff7ea;--superficie:#fffdf8;--texto:#292524;--texto2:#57534e;--borda:#dcc7a3;--destaque:#9a3412}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--fundo);color:var(--texto);min-height:100dvh;display:flex;flex-direction:column}
+header{border-bottom:3px solid #f25c05;background:var(--superficie)}
+.topo{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;color:var(--texto);text-decoration:none;font-weight:900}
+.marca img{width:42px;height:42px;border-radius:50%}
+.marca small{display:block;color:var(--destaque);font-size:.62rem;letter-spacing:.08em}
+.topo nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.topo nav a{color:var(--texto);text-decoration:none;font-weight:800;padding:9px 14px;border:1px solid var(--borda);border-radius:999px}
+.topo nav a.canal{background:#0b6e36;border-color:#0b6e36;color:#fff}
+main{flex:1;display:grid;place-items:center;text-align:center;padding:28px 20px;width:100%}
+.caixa{max-width:560px;width:100%}
 .luzes{height:5px;border-radius:99px;margin:0 auto 22px;max-width:340px;background-image:radial-gradient(circle,#ffb81c 2.4px,transparent 3.2px),radial-gradient(circle,#ff4d6d 2.4px,transparent 3.2px),radial-gradient(circle,#3ddc84 2.4px,transparent 3.2px);background-size:60px 5px,60px 5px,60px 5px;background-position:0 0,20px 0,40px 0}
-img{width:96px;height:96px;border-radius:50%}
-h1{margin:14px 0 6px}p{color:#c9c2b4}
+.caixa>img{width:96px;height:96px;border-radius:50%}
+h1{margin:14px 0 6px}p{color:var(--texto2)}
 form{display:flex;gap:8px;margin:20px 0}
-input{flex:1;min-width:0;padding:13px 15px;border-radius:99px;border:2px solid #33363f;background:#1d1f26;color:#fff;font-size:1rem}
+input{flex:1;min-width:0;padding:13px 15px;border-radius:99px;border:2px solid var(--borda);background:var(--superficie);color:var(--texto);font-size:1rem}
 button{padding:13px 20px;border:0;border-radius:99px;background:#f97316;color:#161006;font-weight:900;cursor:pointer}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
-nav a{padding:10px 16px;border:1px solid #33363f;border-radius:99px;color:#ffb81c;font-weight:800;text-decoration:none}
-nav a.principal{background:#f97316;color:#161006;border-color:#f97316}
-@media(prefers-color-scheme:light){body{background:#fff7ea;color:#292524}p{color:#57534e}input{background:#fff;color:#292524;border-color:#dcc7a3}}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.atalhos a{padding:10px 16px;border:1px solid var(--borda);border-radius:99px;color:var(--destaque);font-weight:800;text-decoration:none}
+.atalhos a.principal{background:#f97316;color:#161006;border-color:#f97316}
+footer{border-top:1px solid var(--borda);background:var(--superficie);color:var(--texto2)}
+.rodape{max-width:1100px;margin:0 auto;padding:16px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:.9rem}
+.rodape a{color:var(--destaque);font-weight:800;text-decoration:none}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4039651654349639" crossorigin="anonymous"></script>
-</head><body><main>
+</head><body>
+<header><div class="topo">
+<a class="marca" href="/"><img src="/logo.jpg?v=20261225-polimento51" alt="Drop de Ofertas Kynos"><span>Drop de Ofertas Kynos<small>PROMOÇÕES TODO DIA</small></span></a>
+<nav aria-label="Atalhos"><a class="canal" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener">Canal WhatsApp grátis</a><a href="https://www.instagram.com/promoskynos/" target="_blank" rel="noopener">Instagram @promoskynos</a></nav>
+</div></header>
+<main><div class="caixa">
 <div class="luzes" aria-hidden="true"></div>
-<img src="/logo.jpg?v=20261225-polimento50" alt="Drop de Ofertas Kynos">
+<img src="/logo.jpg?v=20261225-polimento51" alt="Drop de Ofertas Kynos">
 <h1>Essa oferta sumiu</h1>
 <p>A página não existe ou mudou de lugar. Busca aqui ou volta pras ofertas:</p>
 <form action="/" method="get" role="search">
 <input type="search" name="q" placeholder="Buscar oferta..." aria-label="Buscar oferta">
 <button type="submit">Buscar</button></form>
-<nav aria-label="Voltar">
-<a class="principal" href="/">Ver ofertas de hoje</a>
+<nav class="atalhos" aria-label="Voltar">
+<a class="principal" href="/">Ver ofertas agora</a>
 <a href="/cupons.html">Cupons</a><a href="/comparar.html">Comparar preços</a>
 <a href="/guia.html">Por orçamento</a><a href="/monte.html">Monte o seu</a>
 </nav>
-</main></body></html>
+</div></main>
+<footer><div class="rodape">
+<span>Drop de Ofertas Kynos · promoções todo dia</span>
+<span><a href="/">Ofertas</a> · <a href="/cupons.html">Cupons</a> · <a href="/sobre.html">Sobre</a> · <a href="/privacidade.html">Privacidade</a></span>
+<span>Links de afiliado identificados. #publi</span>
+</div></footer>
+</body></html>

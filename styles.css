@@ -3058,3 +3058,67 @@ html[data-tema="claro"] .guia-chips button:disabled{color:#44403c!important;back
 @media(max-width:640px){.guia-big img{height:104px!important}.guia-valor input{flex:1;min-width:110px}}
 /* cupons: filtro ativo e vazio de busca */
 #filtros-cupons .atalho-comp.ativo{background:#c2410c!important;color:#fff!important;border-color:#9a3412!important;font-weight:900}
+
+/* ===== polimento51: primeira visita ===== */
+/* chamada principal destacada; canal verde; baixar app discreto */
+.hero-acoes .btn-hero-principal{font-size:1.02rem!important;font-weight:950;padding:10px 22px!important;box-shadow:0 8px 22px rgba(0,0,0,.4)!important}
+.hero-acoes .btn-hero-canal{display:inline-flex!important;background:#0b6e36!important;color:#fff!important;border:2px solid #25d366!important;font-weight:900}
+.btn-baixar-app,html[data-tema="claro"] .btn-baixar-app,html[data-tema="escuro"] .btn-baixar-app{background:transparent!important;color:inherit!important;border:1px solid currentColor!important;opacity:.82;font-weight:800;box-shadow:none!important}
+.btn-baixar-app:hover{opacity:1;filter:none}
+@media(max-width:760px){
+  .hero-acoes{flex-wrap:nowrap;gap:8px}
+  .hero-acoes .btn-hero-principal{font-size:.92rem!important;padding:9px 14px!important;white-space:nowrap}
+  .hero-acoes .btn-hero-canal{font-size:.9rem!important;padding:8px 12px!important;white-space:nowrap}
+  body.home-ml.tema-natal .hero-sub{font-size:.84rem;line-height:1.3}
+}
+/* Instagram rotulado: rotulo visivel no desktop; no celular entra na mainnav */
+.top-btn.insta .top-rotulo{display:inline!important}
+.nav-insta{display:none!important}
+@media(max-width:860px){
+  .nav-insta{display:flex!important}
+  .top-btn.insta{display:none!important}
+}
+/* Noel decorativo: nunca clicavel, visivel no claro */
+.papai-noel,.brand .papai-noel{pointer-events:none!important;cursor:default!important}
+html[data-tema="claro"] .papai-noel{filter:drop-shadow(0 2px 5px rgba(124,45,18,.55))!important;outline:2px solid rgba(255,255,255,.9);outline-offset:-2px}
+/* carregamento: esqueleto no formato do card, sem pulo de altura */
+.skeleton-grade{grid-template-columns:repeat(auto-fill,minmax(218px,260px));justify-content:start;gap:14px}
+.skeleton-card{border-radius:8px;padding:10px;gap:8px}
+.sk-img{height:auto;aspect-ratio:4/3}
+.sk-preco{height:22px;width:55%}
+.catnav .wrap{min-height:40px}
+.resultado-info{min-height:1.4em}
+@media(max-width:760px){
+  .skeleton-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .catnav .wrap{min-height:42px}
+}
+/* modal baixar app: fundo, X, passo com quebra de texto */
+.instalar-fundo{position:fixed;inset:0;z-index:259;background:rgba(8,8,10,.62)}
+.instalar-ajuda{max-height:min(90dvh,640px);overflow-y:auto;overscroll-behavior:contain}
+.instalar-ajuda>strong{padding-right:44px}
+.instalar-ajuda li{overflow-wrap:anywhere}
+.instalar-ajuda li strong{display:inline;color:inherit}
+html[data-tema="claro"] .instalar-ajuda li strong{color:#7c2d12!important}
+.instalar-x{position:absolute;top:10px;right:10px;width:40px;height:40px;margin:0!important;padding:8px!important;border-radius:50%!important;background:#26282f!important;color:#fff!important;border:2px solid #ffb81c!important;display:grid;place-items:center;cursor:pointer}
+.instalar-x svg{width:20px;height:20px}
+html[data-tema="claro"] .instalar-x{background:#fff3e2!important;color:#7c2d12!important;border-color:#c2410c!important}
+body.modal-aberto{overflow:hidden!important}
+/* produto: seta com fundo de contraste, economia no claro, detalhes sem vazio */
+.gal-nav{background:#17181c!important;color:#fff!important;border:2px solid #fff!important}
+.gal-nav:hover{background:#c2410c!important;border-color:#ffb81c!important}
+html[data-tema="claro"] .economia{color:#166534!important}
+html[data-tema="claro"] .barra-compra .valor small{color:#166534!important}
+.specs-produto dl{margin:0}
+.spec-linha{border-bottom:1px solid var(--borda)!important}
+html[data-tema="claro"] .spec-linha dt{color:#57534e!important}
+.acoes-rapidas{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:var(--superficie)}
+.acoes-rapidas .acao-produto{min-height:44px}
+@media(max-width:860px){
+  /* foto inteira (contain) mais baixa + miniaturas + acoes na 1a tela */
+  .foto-principal{aspect-ratio:4/3!important}
+  .miniaturas{padding:6px 10px!important;gap:6px!important}
+  .miniatura{flex-basis:48px!important;width:48px!important;height:48px!important}
+  .acoes-rapidas{padding:8px 10px}
+  .pagina-produto{padding-top:10px!important}
+  .voltar{margin-bottom:8px!important}
+}

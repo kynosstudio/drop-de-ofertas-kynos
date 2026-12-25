@@ -162,7 +162,7 @@
   }
 
   function nomeAtributo(k) {
-    return { polegadas: "Polegadas", marca: "Marca", resolucao: "Resolução", hz: "Taxa de atualização", armazenamento: "Armazenamento", memoria: "Memória" }[k]
+    return { polegadas: "Polegadas", marca: "Marca", resolucao: "Resolução", hz: "Taxa de atualização", armazenamento: "Armazenamento", memoria: "Memória", potencia: "Potência", voltagem: "Voltagem", capacidade: "Capacidade" }[k]
       || k.charAt(0).toUpperCase() + k.slice(1);
   }
 
@@ -246,8 +246,17 @@
     document.title = o.titulo + " — Drop de Ofertas Kynos";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.content = `${o.titulo} por ${moeda(o.preco)} na ${loja.nome}. Veja a oferta no Drop de Ofertas Kynos. #publi`;
-    const ogImg = document.querySelector('meta[property="og:image"]');
-    if (ogImg && o.imagem) ogImg.content = o.imagem;
+    const por = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
+    por('meta[property="og:title"]', "content", document.title);
+    por('meta[property="og:description"]', "content", metaDesc ? metaDesc.content : "");
+    por('meta[property="og:url"]', "content", urlProduto);
+    por('link[rel="canonical"]', "href", urlProduto);
+    por('meta[name="twitter:title"]', "content", document.title);
+    por('meta[name="twitter:description"]', "content", metaDesc ? metaDesc.content : "");
+    if (o.imagem) {
+      por('meta[property="og:image"]', "content", o.imagem);
+      por('meta[name="twitter:image"]', "content", o.imagem);
+    }
 
     document.querySelector("#produto").innerHTML = `
     <div class="produto-grid">
@@ -263,6 +272,10 @@
             <button class="gal-nav gal-prox" id="gal-prox" type="button" aria-label="Próxima foto">${icon("chevR")}</button>
             <span class="gal-conta-produto" id="gal-conta">1/${fotos.length}</span>` : ""}
         </div>
+        <div class="acoes-rapidas">
+          <button class="acao-produto ${fav ? "ativo" : ""}" data-acao-fav type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
+          <button class="acao-produto" data-acao-share type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
+        </div>
         ${fotos.length > 1 ? `<div class="miniaturas">${fotos.map((u, i) => `
           <button class="miniatura ${i === 0 ? "ativa" : ""}" type="button" data-foto="${i}" aria-label="Foto ${i + 1}">
             <img src="${esc(u)}" alt="" loading="lazy" decoding="async" onerror="this.closest('.miniatura').remove()">
@@ -270,7 +283,7 @@
       </section>
 
       <section class="info-produto">
-        <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="index.html?v=20261225-polimento50">Início</a> <span aria-hidden="true">›</span> <a href="${origemProduto && origemProduto.categoria === o.categoria ? esc(origemProduto.url) : "index.html?cat=" + encodeURIComponent(o.categoria) + "&v=20261225-polimento50"}">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${seloConferir(o)}</div>
+        <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="./">Início</a> <span aria-hidden="true">›</span> <a href="${origemProduto && origemProduto.categoria === o.categoria ? esc(origemProduto.url) : "./?cat=" + semAcento(o.categoria).replace(/[^a-z0-9]+/g, "-")}">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${seloConferir(o)}</div>
         <h1>${esc(o.titulo)}</h1>
         ${o.avaliacao ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")}${o.avaliacoes ? `<span>(${esc(o.avaliacoes)} avaliações na loja)</span>` : ""}</div>` : ""}
         ${o.precoAntigo && d ? `<div class="preco-antigo-produto"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
@@ -298,9 +311,9 @@
           : `<a class="btn-loja" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">${icon("cart")} Ver ${loja.nome === "Mercado Livre" ? "no" : "na"} ${esc(loja.nome)}</a>
         <p class="afiliado-junto">Anúncio na ${esc(loja.nome)}${o.vendedor ? " · vendedor " + esc(o.vendedor) : ""} · <strong>link de afiliado #publi</strong>, sem custo extra pra você</p>`}
         <div class="acoes-produto">
-          <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
-          <button class="acao-produto" id="btn-compartilhar" type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
-          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}&v=20261225-polimento50">${icon("scale")} <span>Comparar</span></a>
+          <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" data-acao-fav type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
+          <button class="acao-produto" id="btn-compartilhar" data-acao-share type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
+          <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}">${icon("scale")} <span>Comparar</span></a>
         </div>
         <p class="aviso-loja">O botão leva pro anúncio na loja por um <strong>link de afiliado</strong>: se você comprar, o Drop pode ganhar uma comissão, sem custo extra pra você. Preço e estoque podem mudar — confira vendedor, frete e prazo lá. #publi</p>
 
@@ -389,7 +402,7 @@
     document.querySelector("#copiar-cupom")?.addEventListener("click", (e) => copiar(o.cupom.codigo, e.currentTarget, "Copiado!"));
 
     /* favorito: mesmo cofre da home, remover com Desfazer */
-    document.querySelector("#btn-fav")?.addEventListener("click", (e) => {
+    document.querySelectorAll("[data-acao-fav]").forEach((btnFav) => btnFav.addEventListener("click", (e) => {
       const btn = e.currentTarget;
       let lista = favoritos();
       const indice = lista.indexOf(String(o.id));
@@ -402,8 +415,11 @@
         if (tinha) delete precos[o.id]; else if (o.preco !== null) precos[o.id] = o.preco;
         localStorage.setItem("drop:fav-precos", JSON.stringify(precos));
       } catch {}
-      const pintar = (fav) => { btn.classList.toggle("ativo", fav);
-        btn.innerHTML = `${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span>`;
+      const pintar = (fav) => {
+        document.querySelectorAll("[data-acao-fav]").forEach((b) => {
+          b.classList.toggle("ativo", fav);
+          b.innerHTML = `${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span>`;
+        });
         if (window.__atualizarFavCount) window.__atualizarFavCount(); };
       pintar(!tinha);
       document.querySelector(".toast-desfazer")?.remove();
@@ -421,17 +437,17 @@
         document.body.appendChild(barra);
         setTimeout(() => barra.remove(), 6500);
       }
-    });
+    }));
 
     /* compartilhar a pagina do produto */
-    document.querySelector("#btn-compartilhar")?.addEventListener("click", async (e) => {
+    document.querySelectorAll("[data-acao-share]").forEach((btnShare) => btnShare.addEventListener("click", async (e) => {
       const texto = o.titulo + (o.preco !== null ? " por " + moeda(o.preco) + (d ? ` (${d}% OFF)` : precoAConferir(o) ? " (preço a conferir na loja)" : "") : "")
         + " no Drop de Ofertas Kynos #publi";
       if (navigator.share) {
         try { await navigator.share({ title: o.titulo, text: texto, url: urlProduto }); return; } catch {}
       }
       await copiar(urlProduto, e.currentTarget, "Link copiado!"); /* sem navigator.share: botao ja nasce "Copiar link" */
-    });
+    }));
 
     /* barra de compra no celular */
     const barra = document.querySelector("#barra-compra");

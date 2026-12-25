@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento50";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento51";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -285,6 +285,16 @@ function nomeAtributo(chave) {
 
 /* ---------- filtragem combinada ---------- */
 const semAcento = (t) => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+/* polimento51: endereco unico e legivel — home em "/", categoria em
+   "/?cat=perifericos". Link antigo (index.html?cat=Periféricos) continua
+   abrindo: lerURL aceita nome com acento/maiuscula e normaliza. */
+const slugCategoria = (c) => semAcento(c).trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const categoriaDoParam = (v) => {
+  const alvo = slugCategoria(v);
+  const conhecidas = [...CATEGORIAS_BASE, ...ofertas.map((o) => o.categoria)];
+  return conhecidas.find((c) => slugCategoria(c) === alvo) || String(v || "").trim();
+};
+const caminhoHome = () => location.pathname.replace(/index\.html$/i, "");
 /* 2 = termo é o produto (título começa com ele ou é a categoria); 1 = só aparece no meio (parecido); 0 = nada */
 function relevanciaBusca(o) {
   const nb = numeroBuscado();
@@ -790,6 +800,24 @@ function renderFeed() {
     : estado.categorias.size ? `${[...estado.categorias].join(" + ")} — Drop de Ofertas Kynos`
     : estado.modoBusca ? "Todas as ofertas — Drop de Ofertas Kynos"
     : "Drop de Ofertas Kynos — promoções todo dia";
+  /* previa social acompanha categoria/busca (HTML inicial ja traz a home) */
+  (() => {
+    const cats = [...estado.categorias];
+    const desc = cats.length
+      ? `Ofertas de ${cats.join(" + ")} garimpadas todo dia no Drop de Ofertas Kynos, com link direto pra loja.`
+      : estado.busca
+        ? `Resultados pra "${estado.busca}" no Drop de Ofertas Kynos, com link direto pra loja.`
+        : "Drop de Ofertas: promoções de tech, casa e muito mais garimpadas todo dia, com busca, filtros e link direto pra loja. Entre no canal do WhatsApp e receba primeiro.";
+    const canon = "https://ofertas.kynoslabs.com.br/" + (cats.length ? "?cat=" + cats.map(slugCategoria).join(",") : "");
+    const por = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+    por('meta[name="description"]', "content", desc);
+    por('meta[property="og:title"]', "content", document.title);
+    por('meta[property="og:description"]', "content", desc);
+    por('meta[property="og:url"]', "content", canon);
+    por('meta[name="twitter:title"]', "content", document.title);
+    por('meta[name="twitter:description"]', "content", desc);
+    por('link[rel="canonical"]', "href", canon);
+  })();
   $("#resultado-info").innerHTML = filtrando()
     ? `Você está em: <strong>${esc(ondeEstou)}</strong> · ${lista.length} ${lista.length === 1 ? "oferta encontrada" : "ofertas encontradas"}`
     : ofertas.length ? `${ofertasValidasDistintas().length} ofertas no drop` : "";
@@ -1073,7 +1101,7 @@ function renderChips() {
 function paramsDoEstado() {
   const params = new URLSearchParams();
   if (estado.busca) params.set("q", estado.busca);
-  if (estado.categorias.size) params.set("cat", [...estado.categorias].join(","));
+  if (estado.categorias.size) params.set("cat", [...estado.categorias].map(slugCategoria).join(","));
   if (estado.lojas.size) params.set("loja", [...estado.lojas].join(","));
   Object.entries(estado.atributos).forEach(([k, v]) => { if (v.size) params.set("attr_" + k, [...v].join(",")); });
   if (estado.precoMin !== null) params.set("min", estado.precoMin);
@@ -1092,13 +1120,14 @@ function urlDoEstado() {
   const params = paramsDoEstado();
   const gaveta = document.querySelector("#drawer-favoritos");
   const hash = gaveta && !gaveta.hidden ? "#favoritos" : "";
-  return location.pathname + (params.toString() ? "?" + params : "") + hash;
+  return caminhoHome() + (params.toString() ? "?" + params : "") + hash;
 }
 function sincronizarURL() {
   const url = urlDoEstado();
   const atual = location.pathname + location.search + location.hash;
+  const atualNormalizado = caminhoHome() + location.search + location.hash;
   try {
-    if (!historicoPronto || aplicandoHistorico || url === atual) {
+    if (!historicoPronto || aplicandoHistorico || url === atual || url === atualNormalizado) {
       const scrollAnterior = history.state && typeof history.state.scroll === "number" ? history.state.scroll : window.scrollY;
       history.replaceState({ drop50: true, scroll: aplicandoHistorico ? scrollAnterior : window.scrollY }, "", url);
       return;
@@ -1120,7 +1149,7 @@ function lerURL() {
   const p = new URLSearchParams(location.search);
   estado.busca = (p.get("q") || "").trim();
   const input = $("#busca"); if (input) input.value = estado.busca;
-  estado.categorias = new Set(p.get("cat") ? p.get("cat").split(",").filter(Boolean) : []);
+  estado.categorias = new Set(p.get("cat") ? p.get("cat").split(",").filter(Boolean).map(categoriaDoParam).filter(Boolean) : []);
   estado.lojas = new Set(p.get("loja") ? p.get("loja").split(",").filter(Boolean) : []);
   estado.atributos = {};
   p.forEach((v, k) => { if (k.startsWith("attr_")) estado.atributos[k.slice(5)] = new Set(v.split(",").filter(Boolean)); });
@@ -1354,7 +1383,7 @@ function render(reconstruirFiltros = true) {
   const selo = $("#fav-count"); if (selo) selo.textContent = favoritos().length;
   /* estado ativo unico: Inicio so na vitrine sem filtro/categoria;
      com categoria, so a categoria; em Todas, so Todas. */
-  const inicio = document.querySelector('.mainnav-link[href*="index.html"]');
+  const inicio = document.querySelector('.mainnav-link[data-nav-inicio]');
   if (inicio) {
     const ativo = !filtrando() && estado.ordenar === "relevancia";
     inicio.classList.toggle("ativa", ativo);
@@ -1716,7 +1745,7 @@ async function init() {
     })); } catch {}
   }, true);
   const feedEl = $("#feed");
-  if (feedEl && !feedEl.innerHTML.trim()) feedEl.innerHTML = `<div class="skeleton-grade" aria-hidden="true">${'<div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span></div>'.repeat(8)}</div><p class="carregando-txt">Garimpando as ofertas…</p>`;
+  if (feedEl && !feedEl.innerHTML.trim()) feedEl.innerHTML = `<div class="skeleton-grade" aria-hidden="true">${'<div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span><span class="sk-preco"></span></div>'.repeat(8)}</div><p class="carregando-txt">Garimpando as ofertas…</p>`;
   try {
     const r = await fetch("ofertas.json?v=" + Date.now());
     const dados = await r.json();
@@ -1762,7 +1791,7 @@ async function init() {
     ofertasCarregadas = true; dadosFalharam = true; renderFavoritos();
     /* P0: nunca home vazia silenciosa (bundle/cache velho ou dados fora) */
     const feed = $("#feed");
-    if (feed) feed.innerHTML = `<div class="vazio" role="alert"><strong>Não consegui carregar as ofertas agora.</strong><span>Pode ser conexão ou cache antigo do navegador.</span><p><button class="btn btn-oferta" type="button" id="tentar-de-novo">Tentar de novo</button> <a class="btn-sec" href="index.html?v=${VERSAO}">Recarregar a vitrine</a></p><p class="vazio-atalhos"><a href="${urlV("cupons.html")}">Cupons</a> · <a href="${CANAL}" target="_blank" rel="noopener">Canal no WhatsApp</a> · <a href="${urlV("comparar.html")}">Comparar preços</a></p></div>`;
+    if (feed) feed.innerHTML = `<div class="vazio" role="alert"><strong>Não consegui carregar as ofertas agora.</strong><span>Pode ser conexão ou cache antigo do navegador.</span><p><button class="btn btn-oferta" type="button" id="tentar-de-novo">Tentar de novo</button> <a class="btn-sec" href="./">Recarregar a vitrine</a></p><p class="vazio-atalhos"><a href="${urlV("cupons.html")}">Cupons</a> · <a href="${CANAL}" target="_blank" rel="noopener">Canal no WhatsApp</a> · <a href="${urlV("comparar.html")}">Comparar preços</a></p></div>`;
     document.querySelector("#tentar-de-novo")?.addEventListener("click", () => location.reload());
     return;
   }
@@ -1788,7 +1817,7 @@ async function init() {
   });
   $("#limpar-filtros").addEventListener("click", () => limparFiltros({ manterCategoria: true }));
   $("#brand")?.addEventListener("click", (e) => { e.preventDefault(); limparFiltros({ topo: true, suave: true }); });
-  document.querySelector('.mainnav-link[href*="index.html"]')?.addEventListener("click", (e) => {
+  document.querySelector('.mainnav-link[data-nav-inicio]')?.addEventListener("click", (e) => {
     e.preventDefault(); limparFiltros({ topo: true });
   });
   $("#btn-favoritos").addEventListener("click", (e) => { e.preventDefault(); abrirFavoritos(true, { push: true }); });
@@ -1854,4 +1883,4 @@ async function init() {
     }
   } catch {}
 }
-init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261225-polimento50">Recarregar a vitrine</a></p></div>`; });
+init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="./">Recarregar a vitrine</a></p></div>`; });

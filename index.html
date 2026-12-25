@@ -4,20 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
-  <title>Drop de Ofertas Kynos</title>
+  <title>Drop de Ofertas Kynos — promoções todo dia</title>
   <meta name="description" content="Drop de Ofertas: promoções de tech, casa e muito mais garimpadas todo dia, com busca, filtros e link direto pra loja. Entre no canal do WhatsApp e receba primeiro.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento50">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento51">
   <link rel="preconnect" href="https://http2.mlstatic.com">
   <link rel="preconnect" href="https://m.media-amazon.com">
   <link rel="preconnect" href="https://down-br.img.susercontent.com">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento50">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento51">
   <link rel="canonical" href="https://ofertas.kynoslabs.com.br/">
   <meta property="og:title" content="Drop de Ofertas Kynos">
   <meta property="og:description" content="Promoções garimpadas todo dia, comparador de preços, cupons e por orçamento.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ofertas.kynoslabs.com.br/">
   <meta property="og:image" content="https://ofertas.kynoslabs.com.br/logo.jpg">
+  <meta property="og:image:alt" content="Logo do Drop de Ofertas Kynos">
+  <meta property="og:site_name" content="Drop de Ofertas Kynos">
+  <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drop de Ofertas Kynos">
+  <meta name="twitter:description" content="Promoções garimpadas todo dia, comparador de preços, cupons e por orçamento.">
+  <meta name="twitter:image" content="https://ofertas.kynoslabs.com.br/logo.jpg">
+  <link rel="apple-touch-icon" href="logo.jpg?v=20261225-polimento51">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="application-name" content="Ofertas Kynos">
   <meta name="apple-mobile-web-app-title" content="Ofertas Kynos">
@@ -31,7 +38,7 @@
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="#" id="brand">
-        <img src="logo.jpg?v=20261225-polimento50" alt="Drop de Ofertas Kynos" width="52" height="52">
+        <img src="logo.jpg?v=20261225-polimento51" alt="Drop de Ofertas Kynos" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span>
       </a>
       <form class="search busca-natal" id="search-form" role="search">
@@ -43,28 +50,28 @@
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal WhatsApp</span></a>
       </nav>
     </div>
-    <nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="monte.html"><span data-icon="home"></span>Monte o seu</a><a class="mainnav-link" href="index.html#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal WhatsApp</a></div></nav>
+    <nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="monte.html"><span data-icon="home"></span>Monte o seu</a><a class="mainnav-link" href="./#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal WhatsApp</a></div></nav>
     <div class="catnav"><div class="wrap" id="catnav"></div></div>
   </header>
   <script>try{var f=JSON.parse(localStorage.getItem("drop:favoritos")||"[]");document.querySelector("#fav-count").textContent=new Set((Array.isArray(f)?f:[]).map(String)).size}catch(e){}</script>
 
   <!-- Hero de Natal = carrossel da home (MOSTRAR_CARROSSEL=true no app.js).
        A faixa de aviso fica escondida enquanto o carrossel estiver ligado. -->
-  <a class="faixa-aviso" id="faixa-aviso" href="guia.html"></a>
-  <section class="hero-carrossel" aria-label="Destaques do Drop" hidden>
+  <a class="faixa-aviso" id="faixa-aviso" href="guia.html" hidden></a>
+  <section class="hero-carrossel" aria-label="Destaques do Drop">
     <div class="hero-slides" id="slides">
-      <article class="hero-slide hero-natal">
+      <article class="hero-slide hero-natal slide-ativo">
         <div class="wrap hero-in">
           <div class="hero-txt">
             <p class="hero-tag">NATAL NO DROP</p>
             <h1 id="hero-natal-titulo">Ofertas de Natal pra você<br><span>pagando menos</span></h1>
-            <p class="hero-sub">Oferta garimpada todo dia, preço conferido.</p>
+            <p class="hero-sub">Compra direto na loja. Link de afiliado, sem custo extra pra você.</p>
             <div class="hero-acoes">
-              <a class="btn btn-hero" id="hero-natal-btn" href="#feed">Ver ofertas</a>
-              <a class="btn btn-hero-sec" href="comparar.html">Comparar preços</a>
+              <a class="btn btn-hero btn-hero-principal" id="hero-natal-btn" href="#feed">Ver ofertas agora</a>
+              <a class="btn btn-hero-sec btn-hero-canal" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener">Canal WhatsApp grátis</a>
             </div>
           </div>
-          <img src="logo.jpg?v=20261225-polimento50" alt="Drop de Ofertas" class="hero-logo">
+          <img src="logo.jpg?v=20261225-polimento51" alt="Drop de Ofertas" class="hero-logo">
         </div>
         <svg class="arvore-natal" viewBox="0 0 100 140" aria-hidden="true" focusable="false"><path d="M50 4l4.5 9.5L65 15l-7.6 7.2 2 10.3L50 27.4l-9.4 5.1 2-10.3L35 15l10.5-1.5z" fill="#ffb81c"/><path d="M50 22 L72 58 H60 L80 92 H64 L86 124 H14 L36 92 H20 L40 58 H28 Z" fill="#14532d"/><path d="M50 22 L72 58 H60 L80 92 H64 L86 124 H50 Z" fill="#1b6b3a" opacity=".65"/><path d="M30 66 Q50 78 70 64 M24 98 Q50 112 76 96" fill="none" stroke="#ffb81c" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/><g><circle cx="42" cy="52" r="4" fill="#d7263d"/><circle cx="59" cy="70" r="4" fill="#ffb81c"/><circle cx="38" cy="86" r="4.4" fill="#ff7a1a"/><circle cx="63" cy="102" r="4.4" fill="#d7263d"/><circle cx="47" cy="114" r="4" fill="#4ade80"/><circle cx="55" cy="40" r="3.4" fill="#fff3c4"/></g><rect x="44" y="124" width="12" height="12" rx="2" fill="#7c4a21"/></svg>
       </article>
@@ -79,7 +86,7 @@
               <a class="btn btn-hero-sec" href="cupons.html">Ver cupons</a>
             </div>
           </div>
-          <img src="logo.jpg?v=20261225-polimento50" alt="" class="hero-logo">
+          <img src="logo.jpg?v=20261225-polimento51" alt="" class="hero-logo">
         </div>
         <svg class="arvore-natal" viewBox="0 0 100 140" aria-hidden="true" focusable="false"><path d="M50 4l4.5 9.5L65 15l-7.6 7.2 2 10.3L50 27.4l-9.4 5.1 2-10.3L35 15l10.5-1.5z" fill="#ffb81c"/><path d="M50 22 L72 58 H60 L80 92 H64 L86 124 H14 L36 92 H20 L40 58 H28 Z" fill="#14532d"/><path d="M50 22 L72 58 H60 L80 92 H64 L86 124 H50 Z" fill="#1b6b3a" opacity=".65"/><path d="M30 66 Q50 78 70 64 M24 98 Q50 112 76 96" fill="none" stroke="#ffb81c" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/><g><circle cx="42" cy="52" r="4" fill="#d7263d"/><circle cx="59" cy="70" r="4" fill="#ffb81c"/><circle cx="38" cy="86" r="4.4" fill="#ff7a1a"/><circle cx="63" cy="102" r="4.4" fill="#d7263d"/><circle cx="47" cy="114" r="4" fill="#4ade80"/><circle cx="55" cy="40" r="3.4" fill="#fff3c4"/></g><rect x="44" y="124" width="12" height="12" rx="2" fill="#7c4a21"/></svg>
       </article>
@@ -99,7 +106,7 @@
               <a class="btn btn-hero-sec" href="guia.html">Por orçamento</a>
             </div>
           </div>
-          <img src="logo.jpg?v=20261225-polimento50" alt="" class="hero-logo">
+          <img src="logo.jpg?v=20261225-polimento51" alt="" class="hero-logo">
         </div>
         <svg class="arvore-natal" viewBox="0 0 100 140" aria-hidden="true" focusable="false"><path d="M50 4l4.5 9.5L65 15l-7.6 7.2 2 10.3L50 27.4l-9.4 5.1 2-10.3L35 15l10.5-1.5z" fill="#ffb81c"/><path d="M50 22 L72 58 H60 L80 92 H64 L86 124 H14 L36 92 H20 L40 58 H28 Z" fill="#14532d"/><path d="M50 22 L72 58 H60 L80 92 H64 L86 124 H50 Z" fill="#1b6b3a" opacity=".65"/><path d="M30 66 Q50 78 70 64 M24 98 Q50 112 76 96" fill="none" stroke="#ffb81c" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/><g><circle cx="42" cy="52" r="4" fill="#d7263d"/><circle cx="59" cy="70" r="4" fill="#ffb81c"/><circle cx="38" cy="86" r="4.4" fill="#ff7a1a"/><circle cx="63" cy="102" r="4.4" fill="#d7263d"/><circle cx="47" cy="114" r="4" fill="#4ade80"/><circle cx="55" cy="40" r="3.4" fill="#fff3c4"/></g><rect x="44" y="124" width="12" height="12" rx="2" fill="#7c4a21"/></svg>
       </article>
@@ -111,7 +118,7 @@
     <span><span data-icon="check"></span> Preço conferido no garimpo</span>
     <span><span data-icon="scale"></span> Compara antes de comprar</span>
     <span><span data-icon="heart"></span> Favorita e vê se baixou</span>
-    <span><span data-icon="cart"></span> Compra na loja</span>
+    <span><span data-icon="cart"></span> Compra na loja · link de afiliado sem custo extra</span>
   </section>
   <div class="wrap faixa-rapida"><section class="achadinhos-lojas" id="achadinhos-lojas" hidden></section><section class="em-alta" id="em-alta" hidden></section><span id="frescor" class="frescor" hidden></span></div>
   <section class="cupom-banner wrap" id="cupom-banner" hidden></section>
@@ -143,7 +150,7 @@
         </label>
       </div>
       <div id="chips-ativos" class="chips-ativos"></div>
-      <div id="feed"></div>
+      <div id="feed"><div class="skeleton-grade" aria-hidden="true"><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span><span class="sk-preco"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span><span class="sk-preco"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span><span class="sk-preco"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span><span class="sk-preco"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span><span class="sk-preco"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span><span class="sk-preco"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span><span class="sk-preco"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha"></span><span class="sk-linha curta"></span><span class="sk-preco"></span></div></div><p class="carregando-txt" role="status">Garimpando as ofertas…</p></div>
     </section>
   </main>
 
@@ -161,7 +168,7 @@
   <footer>
     <svg class="arvore-natal" viewBox="0 0 100 140" aria-hidden="true" focusable="false"><path d="M50 4l4.5 9.5L65 15l-7.6 7.2 2 10.3L50 27.4l-9.4 5.1 2-10.3L35 15l10.5-1.5z" fill="#ffb81c"/><path d="M50 22 L72 58 H60 L80 92 H64 L86 124 H14 L36 92 H20 L40 58 H28 Z" fill="#14532d"/><path d="M50 22 L72 58 H60 L80 92 H64 L86 124 H50 Z" fill="#1b6b3a" opacity=".65"/><path d="M30 66 Q50 78 70 64 M24 98 Q50 112 76 96" fill="none" stroke="#ffb81c" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/><g><circle cx="42" cy="52" r="4" fill="#d7263d"/><circle cx="59" cy="70" r="4" fill="#ffb81c"/><circle cx="38" cy="86" r="4.4" fill="#ff7a1a"/><circle cx="63" cy="102" r="4.4" fill="#d7263d"/><circle cx="47" cy="114" r="4" fill="#4ade80"/><circle cx="55" cy="40" r="3.4" fill="#fff3c4"/></g><rect x="44" y="124" width="12" height="12" rx="2" fill="#7c4a21"/></svg>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261225-polimento50" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento51" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> Canal no WhatsApp</a> · <a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a> · <a href="tracker.html">Tracker</a></span>
     </div>
   </footer>
@@ -176,9 +183,9 @@
   </aside>
 
   <div id="toast" class="toast" role="status"></div>
-  <script src="header-footer.js?v=20261225-polimento50"></script>
-  <script src="icons.js?v=20261225-polimento50"></script>
-  <script src="supabase-config.js?v=20261225-polimento50"></script>
-  <script src="app.js?v=20261225-polimento50"></script>
+  <script src="header-footer.js?v=20261225-polimento51"></script>
+  <script src="icons.js?v=20261225-polimento51"></script>
+  <script src="supabase-config.js?v=20261225-polimento51"></script>
+  <script src="app.js?v=20261225-polimento51"></script>
 </body>
 </html>
