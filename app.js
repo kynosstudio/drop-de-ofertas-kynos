@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261224-polimento43";
+const VERSAO = window.DROP_VERSAO || "20261224-polimento44";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => "produto.html?id=" + encodeURIComponent(o.id);
@@ -35,7 +35,7 @@ let CATEGORIAS_BASE = [...(window.DROP_CATEGORIAS_BASE || ["Monitores", "Perifé
 function inferirCategoria(titulo, atual) {
   return window.dropClassificarCategoria ? window.dropClassificarCategoria(titulo, atual) : (atual || "Outros");
 }
-/* P0 polimento43: nao redeclarar ICONE_CATEGORIA (ja existe em icons.js;
+/* P0 polimento44: nao redeclarar ICONE_CATEGORIA (ja existe em icons.js;
    a redeclaracao era SyntaxError e matava a home inteira) */
 const ICONE_CATEGORIA_HOME = { "Monitores": "monitor", "Periféricos": "keyboard", "Áudio": "headphones", "PC Gamer": "bolt", "Informática": "monitor", "Celulares": "phone", "Games": "gamepad", "Casa Tech": "sparkles", "Casa": "sofa", "Ferramentas": "tag", "Roupas": "shirt", "Beleza": "sparkles", "Esporte": "dumbbell", "Mobilidade": "bike", "Brinquedos": "blocks", "Outros": "bag" };
 
@@ -1498,4 +1498,4 @@ async function init() {
   renderCupomBanner();
   if (location.hash === "#favoritos") abrirFavoritos(true);
 }
-init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261224-polimento43">Recarregar a vitrine</a></p></div>`; });
+init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="index.html?v=20261224-polimento44">Recarregar a vitrine</a></p></div>`; });

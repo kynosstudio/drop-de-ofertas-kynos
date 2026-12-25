@@ -480,8 +480,9 @@ function addSlot(){
 /* ---------- Hierarquia e orçamento ---------- */
 function totals(){
  let total=0,eco=0,itens=0;const porComodo={};
+ const contadas=new Set();
  S.rooms.forEach(r=>{porComodo[r.id]=0;r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;
-  if(o){total+=o.preco;porComodo[r.id]+=o.preco;itens++;
+  if(o&&!contadas.has(o.id)){contadas.add(o.id);total+=o.preco;porComodo[r.id]+=o.preco;itens++;
    if(o.precoAntigo>o.preco)eco+=o.precoAntigo-o.preco;}})});
  return{total,eco,itens,porComodo};
 }
@@ -577,7 +578,7 @@ function renderCatalog(){
        return comOferta.length?`Neste cômodo tem oferta pra: ${comOferta.map(s=>`<button type="button" class="mini" data-ir-slot="${s.id}">${esc(slotNome(s))} (${matchSlot(s.tipo).filter(ativa).length})</button>`).join(" ")}<br><br>`:""})()}
      Ou busque um similar na caixa acima, veja as abas fora do cômodo, ou as ofertas do site.<br><br>
      <a href="index.html" style="color:#fb923c;font-weight:700">Ver ofertas do site →</a></div>`;
- document.querySelectorAll("[data-ir-slot]").forEach(b=>b.onclick=()=>{selectSlot(S.selRoom,b.dataset.irSlot)});
+ document.querySelectorAll("[data-ir-slot]").forEach(b=>b.onclick=()=>{S.query="";const cs=$("#catSearch");if(cs)cs.value="";const ts=$("#topSearch");if(ts)ts.value="";selectSlot(S.selRoom,b.dataset.irSlot);renderCatalog()});
  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToPlant(b.dataset.add));
 }
 function addToPlant(ofertaId){
@@ -589,6 +590,7 @@ function addToPlant(ofertaId){
   room.slots.push(slot);
  }
  const troca=!!slot.ofertaId;
+ S.rooms.forEach(r=>r.slots.forEach(s=>{if(s!==slot&&s.ofertaId===ofertaId)s.ofertaId=null}));
  slot.ofertaId=ofertaId;S.selSlot=slot.id;
  render();save(true);closeDrawers();if(isMobile())setStep(4);
  toast((troca?"Trocado na planta: ":"Adicionado à planta: ")+slotNome(slot),true);

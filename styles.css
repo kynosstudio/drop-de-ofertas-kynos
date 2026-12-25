@@ -2713,7 +2713,7 @@ body.rolou .topbar-in{padding-top:3px!important;padding-bottom:3px!important}
 body.rolou .mainnav-link{padding-top:4px!important;padding-bottom:4px!important}
 :focus-visible{outline:3px solid #ffb81c;outline-offset:2px}
 
-/* ===== polimento43: tema claro legivel + header claro leve + app + produto =====
+/* ===== polimento44: tema claro legivel + header claro leve + app + produto =====
    Decisao hero/paineis escuros no claro: vitrine emoldurada de proposito
    (Natal escuro com moldura dourada forte), nao sobra nao convertida. */
 html[data-tema="claro"] .topbar,html[data-tema="claro"] .home-ml .topbar{background:#fff7ea!important;color:#292524!important;border-bottom:3px solid #f25c05!important;box-shadow:0 3px 14px rgba(120,70,10,.14)!important}
@@ -2767,7 +2767,7 @@ html[data-tema="claro"] .trilha-produto a{color:#9a3412!important}
 .zoom-conta{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;padding:5px 14px;border-radius:999px;font-weight:800;font-size:.85rem}
 body.zoom-aberto{overflow:hidden}
 
-/* ===== polimento43: fila pos-hotfix ===== */
+/* ===== polimento44: fila pos-hotfix ===== */
 /* guirlanda nao come logo/busca/botao: menor, mais pra fora, atras do header */
 body.tema-natal .guirlanda-real{width:min(190px,22vw)!important;top:-26px!important;left:-72px!important;z-index:20!important;opacity:.92!important}
 body.tema-natal .guirlanda-real.dir{left:auto!important;right:-72px!important}
@@ -2813,7 +2813,7 @@ html[data-tema="claro"] .rodape-insta{color:#9a3412;border-color:#dcc7a3;backgro
 .sug-cabeca{margin:0;padding:10px 14px 4px;font-size:.8rem;font-weight:800;opacity:.75}
 .vazio-atalhos a{font-weight:800}
 
-/* ===== polimento43: re-revisao pos-hotfix ===== */
+/* ===== polimento44: re-revisao pos-hotfix ===== */
 .chip-ativo{animation:none!important;position:static}
 .chips-rapidos button.ativo{background:#c2410c!important;color:#fff!important;border-color:#9a3412!important;box-shadow:inset 0 0 0 2px #fff3}
 body.rolou .faixa-sazonal{display:none}
