@@ -202,6 +202,9 @@ window.dropMoeda = (v) => v == null || v === "" ? "" : "R$ " + Number(v).toLocal
    guarda a chave oficial (Mercado Livre/Lomadee) no servidor. Vazio = so
    links de busca, sem preco de fora. Nunca colocar chave secreta aqui. */
 window.DROP_COMPARAR_API = "";
+/* Canal Lomadee verificado (publico, sem segredo): deep links de reserva.
+   Preco de fora so via API com chave guardada como secret no Supabase. */
+window.DROP_LOMADEE_CHANNEL = "drop-de-ofertas-kynos";
 
 /* polimento53: endereco do detalhe curto e legivel.
    "produto.html?id=tenis-olympikus-corre-max-1a2b3c" em vez do id

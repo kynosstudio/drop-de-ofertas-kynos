@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento65">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento65">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento66">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento66">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -65,7 +65,7 @@
 <body class="tema-natal home-ml">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento65" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento66" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -93,14 +93,14 @@
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261225-polimento65" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261225-polimento66" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261225-polimento65"></script>
-  <script src="icons.js?v=20261225-polimento65"></script>
-  <script src="supabase-config.js?v=20261225-polimento65"></script>
+  <script src="header-footer.js?v=20261225-polimento66"></script>
+  <script src="icons.js?v=20261225-polimento66"></script>
+  <script src="supabase-config.js?v=20261225-polimento66"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -114,6 +114,9 @@
       magalu: { nome: "Magalu", classe: "magalu", sigla: "MG" },
       temu: { nome: "Temu", classe: "temu", sigla: "TM" },
       shein: { nome: "SHEIN", classe: "shein", sigla: "SN" },
+      casasbahia: { nome: "Casas Bahia", classe: "casasbahia", sigla: "CB" },
+      ponto: { nome: "Ponto", classe: "ponto", sigla: "PT" },
+      extra: { nome: "Extra", classe: "extra", sigla: "EX" },
     };
     const lojaDe = (o) => { const chave = typeof o === "string" ? o : o.loja; const l = LOJAS[chave]; return l ? { ...l, classe: l.classe || chave } : { nome: chave || "Loja", classe: chave || "", sigla: (chave || "L").slice(0, 2).toUpperCase() }; };
     const badgeLoja = (o) => { const l = lojaDe(o); const logo = (window.DROP_LOGOS_LOJAS || {})[l.classe]; const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc(l.sigla)}'">` : esc(l.sigla); return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`; };
@@ -301,6 +304,7 @@
       /* "sem"/"com" mudam o produto (fone sem fio != com fio): nunca comer */
       return palavras.filter((p) => !/^(para|e)$/i.test(p)).slice(0, 10).join(" ").replace(/,$/, "");
     }
+    const lomadeeDeep = (destino) => "https://lmdee.link/deep/" + encodeURIComponent(window.DROP_LOMADEE_CHANNEL || "drop-de-ofertas-kynos") + "?url=" + encodeURIComponent(destino);
     const BUSCA_LOJAS = [
       ["mercadolivre", (q) => "https://lista.mercadolivre.com.br/" + encodeURIComponent(q).replace(/%20/g, "-")],
       ["amazon", (q) => "https://www.amazon.com.br/s?k=" + encodeURIComponent(q)],
@@ -309,7 +313,10 @@
       ["terabyte", (q) => "https://www.terabyteshop.com.br/busca?str=" + encodeURIComponent(q)],
       ["magalu", (q) => "https://www.magazineluiza.com.br/busca/" + encodeURIComponent(q) + "/"],
       ["temu", (q) => "https://www.temu.com/search_result.html?search_key=" + encodeURIComponent(q)],
-      ["shein", (q) => "https://br.shein.com/pdsearch/" + encodeURIComponent(q) + "/"],
+      ["shein", (q) => lomadeeDeep("https://br.shein.com/pdsearch/" + encodeURIComponent(q) + "/")],
+      ["casasbahia", (q) => lomadeeDeep("https://www.casasbahia.com.br/busca/?q=" + encodeURIComponent(q))],
+      ["ponto", (q) => lomadeeDeep("https://www.ponto.com.br/busca/?q=" + encodeURIComponent(q))],
+      ["extra", (q) => lomadeeDeep("https://www.extra.com.br/busca/?q=" + encodeURIComponent(q))],
     ];
     /* Outras lojas via API oficial (Mercado Livre/Lomadee) atraves de proxy
        com a chave guardada no servidor (Supabase Edge Function).
@@ -345,14 +352,15 @@
         const alvo = document.querySelector("#outras-lojas-api");
         if (!alvo || !pacote) return;
         const hora = new Date(pacote.quando).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-        alvo.innerHTML = `<h2>Em outras lojas agora</h2>
+        const ordenados = [...pacote.itens].sort((a, b) => a.preco - b.preco);
+        alvo.innerHTML = `<h2>Em outras lojas agora — menor preço primeiro</h2>
           <p class="mini">Preço da fonte: ${esc(pacote.fonte)} · consultado às ${hora}. Preço a conferir na loja — preço e estoque podem mudar. Link de afiliado #publi.</p>
-          <div class="grid grid-resultados">${pacote.itens.map((i) => `
+          <div class="grid grid-resultados">${ordenados.map((i, idx) => `
             <article class="card">
               ${i.imagem ? `<a class="card-img" href="${esc(i.link)}" target="_blank" rel="noopener sponsored"><img src="${esc(i.imagem)}" alt="${esc(i.titulo)}" loading="lazy" decoding="async"></a>` : ""}
               <div class="card-corpo"><h3 class="card-titulo">${esc(i.titulo)}</h3>
               <p class="mini">${esc(i.loja || pacote.fonte)}</p>
-              <p class="preco">${moeda(i.preco)}</p><p><span class="selo-dado selo-conferir">preço a conferir</span></p>
+              <p class="preco">${moeda(i.preco)}</p>${idx === 0 ? `<p><span class="selo-menor">menor preço</span></p>` : ""}<p><span class="selo-dado selo-conferir">preço a conferir</span></p>
               <a class="btn btn-oferta" href="${esc(i.link)}" target="_blank" rel="noopener sponsored">Ver na loja</a></div>
             </article>`).join("")}</div>`;
       });
