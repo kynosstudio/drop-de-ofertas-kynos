@@ -199,7 +199,11 @@
     const mesmaCat = base.filter((x) => x.categoria === o.categoria)
       .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
-    return dedupe([...pontuados, ...mesmaCat, ...resto]).slice(0, 8); /* polimento103: mesma categoria primeiro; completa a grade sem buraco */
+    /* polimento104: linha 1 semelhantes de verdade, linha 2 ofertas
+       legais (sem titulo explicando). Celular rola cada linha sozinha. */
+    const linha1 = dedupe([...pontuados, ...mesmaCat]).slice(0, 8);
+    const linha2 = dedupe(resto).slice(0, 8);
+    return { linha1, linha2, lista: [...linha1, ...linha2] };
   }
 
   function cardSemelhante(x) {
@@ -207,13 +211,13 @@
     const favS = favoritos().includes(String(x.id));
     return `<a class="card-semelhante" href="${esc(urlCurta(x))}" data-oferta-id="${esc(x.id)}">
       <span class="fav-btn ${favS ? "ativo" : ""}" data-fav-sem="${esc(x.id)}" role="button" aria-label="${favS ? "Desfavoritar" : "Favoritar"}: ${esc(x.titulo)}">${icon(favS ? "heart-fill" : "heart")}</span>
-      <span class="foto"><img src="${esc(x.imagem)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" onerror="const c=this.closest('.card-semelhante'),g=c.parentNode;c.remove();if(!g.children.length)document.querySelector('#semelhantes').hidden=true">${d ? `<span class="off off-ml">${d}% OFF</span>` : ""}</span>
+      <span class="foto"><img src="${esc(x.imagem)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" onerror="const c=this.closest('.card-semelhante');c.remove();if(!document.querySelectorAll('.card-semelhante').length)document.querySelector('#semelhantes').hidden=true">${d ? `<span class="off off-ml">${d}% OFF</span>` : ""}</span>
       <span class="corpo">
         <h3>${esc(x.titulo)}</h3>
         <span class="slot-antigo">${x.precoAntigo && d ? `<span class="antigo"><s>${moeda(x.precoAntigo)}</s></span>` : ""}</span>
         <span class="preco">${moeda(x.preco)}</span>
         <span class="loja">${badgeLoja(x)} ${seloConferir(x)}</span>
-        ${x.ultimaVerificacao ? `<span class="card-frescor">${quandoConferido(x)}</span>` : ""}
+        <span class="card-frescor">${x.ultimaVerificacao ? (()=>{const dt=new Date(x.ultimaVerificacao);const tz={timeZone:"America/Sao_Paulo"};return dt.toLocaleDateString("pt-BR",{...tz,day:"2-digit",month:"2-digit"})+" "+dt.toLocaleTimeString("pt-BR",{...tz,hour:"2-digit",minute:"2-digit"})})() : ""}</span>
       </span>
     </a>`;
   }
@@ -336,7 +340,7 @@
       <section class="info-produto">
         <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="./">Início</a> <span aria-hidden="true">›</span> <a href="${origemProduto && origemProduto.categoria === o.categoria ? esc(origemProduto.url) : "./?cat=" + semAcento(o.categoria).replace(/[^a-z0-9]+/g, "-")}">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${seloConferir(o)}</div>
         <h1>${esc(o.titulo)}</h1>
-        ${o.avaliacao && Number(o.avaliacoes) ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")} <span>(${Number(o.avaliacoes).toLocaleString("pt-BR")} ${Number(o.avaliacoes) === 1 ? "avaliação" : "avaliações"} ${art(loja.nome, "no")} ${esc(loja.nome)})</span> <a class="ver-comentarios" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver comentários na loja</a></div>` : ""}
+        ${o.avaliacao ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")} <span>${Number(o.avaliacoes) ? "(" + Number(o.avaliacoes).toLocaleString("pt-BR") + " " + (Number(o.avaliacoes) === 1 ? "avaliação" : "avaliações") + " " + art(loja.nome, "no") + " " + esc(loja.nome) + ")" : "avaliação " + art(loja.nome, "no") + " " + esc(loja.nome)}</span> <a class="ver-comentarios" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver comentários na loja</a></div>` : ""}
         ${o.precoAntigo && d ? `<div class="preco-antigo-produto"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
         <div class="preco-linha-produto">
           <span class="preco-produto">${o.preco !== null ? moeda(o.preco) : "Ver preço na loja"}</span>
@@ -521,13 +525,17 @@
              : `<a href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver ${art(loja.nome, "no")} ${esc(loja.nome)}</a>`);
 
     /* semelhantes: mesma categoria primeiro, sem repetir (semelhantes()) */
-    const lista = semelhantes(o, ofertas);
-    if (lista.length) {
-      const mesmaCat = lista.filter((x) => x.categoria === o.categoria).length;
+    const sem = semelhantes(o, ofertas);
+    if (sem.lista.length) {
       document.querySelector("#semelhantes").hidden = false;
       document.querySelector("#semelhantes h2").textContent =
-        mesmaCat >= 2 ? "Produtos semelhantes" : "Mais ofertas pra você";
-      const gradeSem = document.querySelector("#grade-semelhantes"); gradeSem.dataset.qtd = lista.length; gradeSem.innerHTML = lista.map(cardSemelhante).join(""); ligarFavSemelhantes(gradeSem);
+        sem.linha1.length >= 2 ? "Produtos semelhantes" : "Mais ofertas pra você";
+      const g1 = document.querySelector("#grade-semelhantes");
+      const g2 = document.querySelector("#grade-semelhantes-2");
+      g1.dataset.qtd = sem.linha1.length;
+      g1.innerHTML = sem.linha1.map(cardSemelhante).join("");
+      if (g2) { g2.dataset.qtd = sem.linha2.length; g2.innerHTML = sem.linha2.map(cardSemelhante).join(""); g2.hidden = !sem.linha2.length; }
+      ligarFavSemelhantes(document.querySelector("#semelhantes"));
     }
   }
 

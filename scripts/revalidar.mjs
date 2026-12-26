@@ -66,7 +66,7 @@ async function main() {
       /* desconto sempre recalculado do preco real conferido */
       o.desconto = o.precoAntigo && o.preco < o.precoAntigo
         ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
-      if (o.precoAntigo && o.preco >= o.precoAntigo) {
+      if (!o.precoAntigo || o.preco >= o.precoAntigo) { /* sem diferenca real = sem promocao */
         /* subiu e acabou a promocao: sai do site ate voltar a baixar */
         if (o.status !== "expirada") relatorio.semDesconto.push(o.titulo);
         o.status = "expirada";

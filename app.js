@@ -176,6 +176,11 @@ function ofertaAtiva(o) {
   /* promocao de verdade: se o preco subiu e alcancou/passou o preco antigo,
      acabou o desconto e a oferta sai do site (revalidacao atualiza o preco) */
   if (o.preco != null && o.precoAntigo && Number(o.preco) >= Number(o.precoAntigo)) return false;
+  /* polimento104: site so com promocao de verdade (diferenca de preco
+     real). Sem preco antigo maior, nao e promocao e nao entra na
+     vitrine; a revalidacao automatica (6h) marca expirada quando o
+     preco conferido alcanca o antigo. Dado nao e apagado. */
+  if (!(Number(o.preco) > 0 && Number(o.precoAntigo) > Number(o.preco))) return false;
   return true;
 }
 function textoContagem(o, agora = Date.now()) {
@@ -522,10 +527,10 @@ function cardHTML(o) {
       ${o.preco !== null ? `<div class="preco-linha">${precoHTML(o.preco)}${d ? `<span class="off-ml">${d}% OFF</span>` : ""}</div>` : ""}
       <div class="slot-validade">${seloValidadeHTML(o)}</div>
       <div class="card-rodape">
-        ${badgeLoja(o)}${seloCupomHTML(o)}${selosDadosHTML(o)}
+        ${badgeLoja(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
       </div>
-      ${o.ultimaVerificacao ? (()=>{const dt=new Date(o.ultimaVerificacao);return `<div class="card-frescor">${dt.toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit"})} ${dt.toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})}</div>`})() : ""}
+      <div class="card-frescor">${o.ultimaVerificacao ? (()=>{const dt=new Date(o.ultimaVerificacao);return dt.toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit"})+" "+dt.toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})})() : ""}</div>
       <div class="card-acoes">
         <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto</a>
         <a class="btn-sec btn-comparar" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}" aria-label="Comparar ${esc(o.titulo)} em outras lojas">${icon("scale")} Comparar</a>
@@ -760,7 +765,7 @@ function blocoCardHTML(o) {
     <span class="bloco-antigo">${o.precoAntigo && d ? `<s>${moeda(o.precoAntigo)}</s>` : ""}</span>
     <span class="bloco-preco">${moeda(o.preco)}</span>
     <span class="slot-validade bloco-slot-validade">${seloValidadeHTML(o, "bloco-validade")}</span>
-    <span class="bloco-loja">${esc(lojaDe(o).nome)}${seloTamanho(o) ? " · Tam. " + esc(seloTamanho(o)) : ""} ${seloConferirHTML(o)}</span>
+    <span class="bloco-loja">${esc(lojaDe(o).nome)}</span>
   </a>`;
 }
 const CATS_PRESENTE = new Set(["Beleza", "Roupas", "Brinquedos", "Esporte", "Casa", "Casa Tech", "Áudio", "Periféricos", "Games", "Celulares", "Monitores"]);
@@ -976,7 +981,7 @@ function renderFeed() {
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
     .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
-  /* polimento103: cada oferta UMA vez na home, na secao mais forte */
+  /* polimento104: cada oferta UMA vez na home, na secao mais forte */
   const mostradas = new Set(terminaLogo.map((o) => o.id));
   const ofertasDoDia = comFoto.filter((o) => !mostradas.has(o.id) && destaqueCredivel(o)).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
   ofertasDoDia.forEach((o) => mostradas.add(o.id));
@@ -1563,7 +1568,7 @@ function renderCatnav() {
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const nav = $("#catnav");
-  /* polimento103: seta real que rola ate a ultima categoria inteira */
+  /* polimento104: seta real que rola ate a ultima categoria inteira */
   let setaCat = nav.parentElement.querySelector(".catnav-seta");
   if (!setaCat) { setaCat = document.createElement("button"); setaCat.type = "button"; setaCat.className = "catnav-seta"; setaCat.setAttribute("aria-label", "Ver mais categorias"); setaCat.innerHTML = icon("chevR"); nav.parentElement.appendChild(setaCat); }
   const atualizarSeta = () => { const temMais = nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4; setaCat.hidden = !temMais; nav.classList.toggle("tem-mais-cat", temMais); };
@@ -2008,7 +2013,7 @@ async function init() {
   flutuante.type = "button"; flutuante.id = "filtros-flutuante"; flutuante.className = "filtros-flutuante";
   flutuante.innerHTML = `${icon("filter")} Filtros`;
   document.body.appendChild(flutuante);
-  /* polimento103: filtro recolhe no rodape, sem cobrir cupom/rodapé */
+  /* polimento104: filtro recolhe no rodape, sem cobrir cupom/rodapé */
   const rodapesFlut = document.querySelectorAll("footer");
   if (rodapesFlut.length && "IntersectionObserver" in window) { const ioFlut = new IntersectionObserver((es) => es.forEach((e) => flutuante.classList.toggle("recolhe", e.isIntersecting)), { rootMargin: "0px 0px 140px 0px" }); rodapesFlut.forEach((f) => ioFlut.observe(f)); }
   const aplicar = document.createElement("button");
