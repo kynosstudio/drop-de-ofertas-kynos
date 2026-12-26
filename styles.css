@@ -4756,7 +4756,7 @@ html[data-tema="claro"] .search button,html[data-tema="claro"] .busca-lupa{color
  .aplicar-filtros{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 }
 
-/* ===== polimento90 acabamento PC (desktop; mobile intacto) ===== */
+/* ===== polimento91 acabamento PC (desktop; mobile intacto) ===== */
 @media(min-width:761px){
  /* 1 inputs de filtro utilizaveis */
  .sidebar .preco-inputs{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px}
@@ -4796,4 +4796,32 @@ html[data-tema="claro"] .search button,html[data-tema="claro"] .busca-lupa{color
  .sidebar{max-height:calc(100vh - 170px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px;scrollbar-width:thin}
  .sidebar .aplicar-filtros{bottom:0;margin-top:18px}
  .circulo-badge.mercadolivre{color:#2d3277!important;font-weight:950}
+}
+
+/* ===== polimento91 acabamento home PC (desktop; mobile intacto) ===== */
+@media(min-width:761px){
+ /* 1/2 secao pequena ocupa a largura: grade por quantidade 2-4,
+    sem metade vazia nem vao no meio; 1 item com teto */
+ .fileira.poucos{display:grid!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;gap:14px}
+ .fileira.poucos-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .fileira.poucos-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .fileira.poucos-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .fileira.poucos-1{grid-template-columns:minmax(0,420px)!important}
+ .fileira.poucos .card{max-width:none!important;width:100%!important;min-width:0!important}
+ .fileira.poucos-2 .card-img{height:230px}
+ .fileira.poucos-3 .card-img{height:210px}
+ /* 3 card sem vao morto: conteudo agrupado, acoes logo abaixo,
+    fileira/grade alinhadas pelo topo sem esticar card */
+ .fileira{align-items:flex-start}
+ .grid,.grid-resultados{align-items:start}
+ .card-body{flex:none}
+ .card-acoes{margin-top:8px!important}
+ .slot-avaliacao:empty{display:none!important;min-height:0!important}
+ .slot-antigo:empty{display:none!important;min-height:0!important}
+ .slot-validade:empty{display:none!important}
+ /* 4 filtros sem armadilha: cabecalho fixo com respiro, rotulo
+    nunca nasce metade coberto ao rolar a coluna */
+ .sidebar{scroll-padding-top:72px}
+ .sidebar .side-head{margin-bottom:12px;box-shadow:0 10px 14px -12px rgba(0,0,0,.55)}
+ .sidebar .filtro-grupo{scroll-margin-top:76px}
 }

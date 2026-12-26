@@ -6,8 +6,8 @@
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("drop:tema")==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Por orçamento: tem até R$ 200? Ache aqui — Drop de Ofertas Kynos</title>
   <meta name="description" content="Tem até R$ 200, R$ 500 ou R$ 1.000 pra gastar? Escolhe a faixa e vê as ofertas reais do Drop num clique.">
-  <link rel="icon" href="logo.jpg?v=20261225-polimento90">
-  <link rel="stylesheet" href="styles.css?v=20261225-polimento90">
+  <link rel="icon" href="logo.jpg?v=20261225-polimento91">
+  <link rel="stylesheet" href="styles.css?v=20261225-polimento91">
   <style>
     body{background:#17181c}
     .pagina{max-width:900px;margin:0 auto;padding:28px 16px 60px;line-height:1.65}
@@ -35,7 +35,7 @@
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento90" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="./"><img src="logo.jpg?v=20261225-polimento91" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
   </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link ativa" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="./#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina guia-visual">
@@ -54,9 +54,9 @@
     <div id="guia-ofertas"><div class="skeleton-grade" aria-hidden="true"><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div><div class="skeleton-card"><span class="sk-img"></span><span class="sk-linha larga"></span><span class="sk-linha curta"></span></div></div><p class="carregando-txt">Garimpando as ofertas…</p></div>
     <section class="anuncio" id="anuncio-topo" hidden></section>
   </main>
-  <script src="header-footer.js?v=20261225-polimento90"></script>
-  <script src="icons.js?v=20261225-polimento90"></script>
-  <script src="supabase-config.js?v=20261225-polimento90"></script>
+  <script src="header-footer.js?v=20261225-polimento91"></script>
+  <script src="icons.js?v=20261225-polimento91"></script>
+  <script src="supabase-config.js?v=20261225-polimento91"></script>
   <script>
     function limparTitulo(t){return window.dropLimparTitulo?window.dropLimparTitulo(t):String(t||"Oferta").trim();}
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -117,7 +117,7 @@
         const k = o.link && o.link !== "#" ? "l:" + o.link : "i:" + o.id;
         if (vistosGuia.has(k)) return false; vistosGuia.add(k);
         const val = o.validade || o.expira_em || o.expiraEm;
-        return o.preco != null && o.status !== "invalida" && o.status !== "expirada"
+        return o.preco != null && Number.isFinite(Number(o.preco)) && Number(o.preco) >= 0 && o.status !== "invalida" && o.status !== "expirada" && o.status !== "oculta"
           && !(val && new Date(val) <= new Date())
           && !(o.precoAntigo && Number(o.preco) >= Number(o.precoAntigo));
       });
@@ -204,6 +204,13 @@
           if (r.ok) {
             const links = new Set(ofertas.map((o) => o.link));
             ofertas = [...(await r.json()).filter((o) => !String(o.id || "").startsWith("__") && o.status !== "pendente" && o.status !== "erro" && o.status !== "oculta" && !links.has(o.link)).map((o) => ({ ...o, precoAntigo: o.preco_antigo })), ...ofertas];
+          }
+          const ro = await fetch(cfg.url + "/rest/v1/ofertas_ocultas?select=link", {
+            headers: { apikey: cfg.publishableKey, Authorization: "Bearer " + cfg.publishableKey },
+          });
+          if (ro.ok) {
+            const ocultos = new Set((await ro.json()).map((o) => o.link));
+            ofertas = ofertas.filter((o) => !ocultos.has(o.link));
           }
         }
       } catch {}

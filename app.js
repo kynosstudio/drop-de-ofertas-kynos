@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento90";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento91";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -645,7 +645,7 @@ function ativarArrastoFileiras(raiz) {
     if (cabeca && !cabeca.querySelector(".fileira-dica")) {
       dica = document.createElement("span");
       dica.className = "fileira-dica";
-      dica.textContent = "arrasta pra ver mais \u203a";
+      dica.textContent = "arrasta pro lado \u203a";
       cabeca.appendChild(dica);
     } else dica = cabeca?.querySelector(".fileira-dica");
     const atualizarDica = () => {
@@ -742,7 +742,7 @@ function secaoRelacionada(excluir){
     .slice(0,8);
   if(lista.length<2) return "";
   _relacionadaIds = new Set(lista.map(o=>o.id));
-  return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Você pesquisou por ${esc(termoTopo)}</h2><span class="secao-sub">relacionado à tua busca neste aparelho · mostrando ${lista.length} ofertas</span></div><div class="fileira">${lista.map(cardHTML).join("")}</div></section>`;
+  return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Você pesquisou por ${esc(termoTopo)}</h2><span class="secao-sub">relacionado à tua busca neste aparelho · ${lista.length} ofertas</span></div><div class="fileira${lista.length <= 4 ? " poucos poucos-" + lista.length : ""}">${lista.map(cardHTML).join("")}</div></section>`;
 }
 
 /* Blocos grandes estilo vitrine (Natal / Ofertas do dia): card inteiro
@@ -980,7 +980,7 @@ function renderFeed() {
   if (terminaLogo.length) {
     html += `<section class="secao secao-termina" aria-label="Ofertas que terminam logo">
       <div class="secao-head"><h2>${icon("bolt")} Termina logo</h2><span class="secao-sub">menos de 24h</span></div>
-      <div class="fileira${terminaLogo.length <= 2 ? " poucos poucos-" + terminaLogo.length : ""}">${terminaLogo.map(cardHTML).join("")}</div></section>`;
+      <div class="fileira${terminaLogo.length <= 4 ? " poucos poucos-" + terminaLogo.length : ""}">${terminaLogo.map(cardHTML).join("")}</div></section>`;
   }
   html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
   const jaDestaque = new Set([...terminaLogo, ...ofertasDoDia, ...ofertasNatal].map((o) => o.id));
@@ -989,7 +989,7 @@ function renderFeed() {
   if (ate50.length >= 2) {
     html += `<section class="secao" aria-label="Achados por até 50 reais">
       <div class="secao-head"><h2>${icon("wallet")} Achados por até R$ 50</h2><span class="secao-sub">${ate50.length} ofertas</span></div>
-      <div class="fileira${ate50.length <= 2 ? " poucos poucos-" + ate50.length : ""}">${ate50.map(cardHTML).join("")}</div></section>`;
+      <div class="fileira${ate50.length <= 4 ? " poucos poucos-" + ate50.length : ""}">${ate50.map(cardHTML).join("")}</div></section>`;
   }
   html += secaoRelacionada(new Set([...jaDestaque, ...ate50].map((o) => o.id)));
   html += `<p class="legenda-numero">Cada oferta tem um <strong>nº</strong> no card: busca pelo número (ex.: 12) pra achar ela de novo rapidinho.</p>`;
@@ -1013,15 +1013,17 @@ function renderFeed() {
   const catsPresentes = [...new Set(validas.map((o) => o.categoria))];
   const cats = [...CATEGORIAS_BASE.filter((c) => catsPresentes.includes(c)),
     ...catsPresentes.filter((c) => !CATEGORIAS_BASE.includes(c)).sort((a, b) => a.localeCompare(b, "pt-BR"))];
-  const jaMostradas = new Set([...jaDestaque, ...ate50.map((o) => o.id), ..._relacionadaIds]); /* polimento53: dedupe por tela */
+  /* polimento91: secao mostra TODAS da categoria (mesmo as dos
+     destaques) — contador = cards na fileira, rolagem indicada
+     do mesmo jeito em todas (dica + card cortado + Ver tudo). */
   for (const cat of cats) {
-    const totalCat = validas.filter((o) => o.categoria === cat).length;
-    const daCat = ordenarLista(validas.filter((o) => o.categoria === cat && !jaMostradas.has(o.id)));
+    const daCat = ordenarLista(validas.filter((o) => o.categoria === cat));
+    const totalCat = daCat.length;
     if (!daCat.length) continue;
     html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)} <span class="secao-qtd">${totalCat}</span></h2>
-      <span class="secao-sub">mostrando ${daCat.length} de ${totalCat}${daCat.length > 4 ? " · arrasta pra ver mais" : daCat.length < totalCat ? " · o restante está nos destaques acima" : ""}</span>
+      <span class="secao-sub">${totalCat} ${totalCat === 1 ? "oferta" : "ofertas"}</span>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
-      <div class="fileira${daCat.length <= 2 ? " poucos poucos-" + daCat.length : ""}">${daCat.map(cardHTML).join("")}</div></section>`;
+      <div class="fileira${daCat.length <= 4 ? " poucos poucos-" + daCat.length : ""}">${daCat.map(cardHTML).join("")}</div></section>`;
   }
   feed.innerHTML = html;
   window.__atualizarFavCount?.();
@@ -1161,6 +1163,9 @@ function renderFiltros() {
   };
   pm.addEventListener("change", aplicarPreco);
   pM.addEventListener("change", aplicarPreco);
+  /* polimento91: rolar o mouse sobre o campo focado nao muda o
+     valor — solta o foco e a coluna de filtros rola normal. */
+  [pm, pM].forEach((el) => el.addEventListener("wheel", () => { if (document.activeElement === el) el.blur(); }, { passive: true }));
   $("#filtros").querySelectorAll("input[name=desconto]").forEach((r) =>
     r.addEventListener("change", () => { estado.descontoMin = Number(r.value); render(); }));
   $("#filtros").querySelectorAll("input[name=periodo]").forEach((r) =>
