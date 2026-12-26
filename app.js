@@ -976,7 +976,7 @@ function renderFeed() {
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
     .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
-  /* polimento101: cada oferta UMA vez na home, na secao mais forte */
+  /* polimento102: cada oferta UMA vez na home, na secao mais forte */
   const mostradas = new Set(terminaLogo.map((o) => o.id));
   const ofertasDoDia = comFoto.filter((o) => !mostradas.has(o.id) && destaqueCredivel(o)).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
   ofertasDoDia.forEach((o) => mostradas.add(o.id));
@@ -1563,12 +1563,12 @@ function renderCatnav() {
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const nav = $("#catnav");
-  /* polimento101: seta real que rola ate a ultima categoria inteira */
+  /* polimento102: seta real que rola ate a ultima categoria inteira */
   let setaCat = nav.parentElement.querySelector(".catnav-seta");
   if (!setaCat) { setaCat = document.createElement("button"); setaCat.type = "button"; setaCat.className = "catnav-seta"; setaCat.setAttribute("aria-label", "Ver mais categorias"); setaCat.innerHTML = icon("chevR"); nav.parentElement.appendChild(setaCat); }
   const atualizarSeta = () => { const temMais = nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4; setaCat.hidden = !temMais; nav.classList.toggle("tem-mais-cat", temMais); };
   setaCat.onclick = () => nav.scrollBy({ left: Math.max(240, nav.clientWidth * 0.7), behavior: "smooth" });
-  nav.onscroll = atualizarSeta; requestAnimationFrame(atualizarSeta);
+  nav.onscroll = atualizarSeta; requestAnimationFrame(atualizarSeta); setTimeout(atualizarSeta, 600); addEventListener("resize", atualizarSeta);
   const ativa = nav.querySelector("button.ativa");
   if (ativa) { /* chip ativo inteiro visivel, sem cortar o primeiro (justify center + overflow cortava) */
     const ini = ativa.offsetLeft, fim = ini + ativa.clientWidth, visIni = nav.scrollLeft + 28, visFim = nav.scrollLeft + nav.clientWidth - 28;
@@ -2007,8 +2007,10 @@ async function init() {
   const flutuante = document.createElement("button");
   flutuante.type = "button"; flutuante.id = "filtros-flutuante"; flutuante.className = "filtros-flutuante";
   flutuante.innerHTML = `${icon("filter")} Filtros`;
-  /* polimento101: filtro sempre acessivel */
   document.body.appendChild(flutuante);
+  /* polimento102: filtro recolhe no rodape, sem cobrir cupom/rodapé */
+  const rodapesFlut = document.querySelectorAll("footer");
+  if (rodapesFlut.length && "IntersectionObserver" in window) { const ioFlut = new IntersectionObserver((es) => es.forEach((e) => flutuante.classList.toggle("recolhe", e.isIntersecting)), { rootMargin: "0px 0px -40px 0px" }); rodapesFlut.forEach((f) => ioFlut.observe(f)); }
   const aplicar = document.createElement("button");
   aplicar.type = "button"; aplicar.className = "btn btn-oferta aplicar-filtros"; aplicar.textContent = "Aplicar filtros";
   $("#sidebar").appendChild(aplicar);
@@ -2026,7 +2028,6 @@ async function init() {
   addEventListener("scroll", () => {
     const y = scrollY;
     if (Math.abs(y - ultimoYFlut) > 8) {
-      flutuante.classList.remove("recolhe");
       ultimoYFlut = y;
     }
   }, { passive: true });

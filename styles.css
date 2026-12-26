@@ -5534,3 +5534,89 @@ main>.anuncio-unidade:last-child{margin-bottom:0!important}
  .loja-opcao img,.loja-aguardando img{max-width:100%;height:36px;object-fit:contain}
  .rodape-in{grid-template-columns:1fr 1fr!important}
 }
+
+/* ===== polimento102 ===== */
+/* 1 hero outdoor limpo: pontinhos dentro do banner, sem faixa preta */
+.hero-carrossel{position:relative!important}
+.hero-dots{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;bottom:10px!important;margin:0!important;z-index:6;padding:2px 8px!important;background:rgba(10,10,12,.45)!important;border-radius:999px}
+.hero-slide .hero-in{box-sizing:border-box!important;height:100%}
+.hero-txt h1,.hero-titulo{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important}
+.hero-acoes .btn{white-space:nowrap}
+.hero-card{text-decoration:none;color:inherit}
+@media(min-width:761px){
+ .hero-slide{min-height:300px}
+ .hero-slide .hero-in{min-height:300px!important;padding:28px 24px 48px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:72px!important;width:min(1280px,100%)!important;margin:0 auto!important}
+ .hero-txt{flex:0 1 560px!important;min-width:0}
+ .hero-visual{flex:0 0 auto!important}
+ .hero-produto{width:300px!important}
+ .hero-produto img{width:100%!important;height:auto!important;max-height:240px;object-fit:contain}
+ .hero-cards{width:320px!important;display:grid;gap:10px}
+ .hero-logo{width:190px!important}
+ /* 4 categorias sem corte seco: fade + seta dentro da largura */
+ header.topbar>.catnav{position:relative!important}
+ .catnav .wrap{justify-content:flex-start!important;overflow-x:auto!important;padding-right:56px!important;mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)!important}
+ .catnav-seta{right:max(8px,calc((100vw - 1280px)/2 + 4px))!important;z-index:7}
+ /* 6 internas: 2a fileira preenchida na largura do conteudo */
+ body:not(.home-ml) header.topbar .mainnav-in{width:min(1280px,100%)!important;justify-content:space-between!important;margin:0 auto!important}
+}
+@media(max-width:760px){
+ .hero-carrossel{margin:10px 12px 0!important;border-radius:18px;overflow:hidden}
+ .hero-slide{min-height:216px}
+ .hero-slide .hero-in{min-height:216px!important;padding:16px 16px 42px!important;display:grid!important;grid-template-columns:minmax(0,1fr) 128px!important;align-items:center!important;gap:10px!important;width:100%!important}
+ .hero-txt{min-width:0}
+ .hero-txt h1,.hero-titulo{font-size:1.32rem!important;line-height:1.14!important}
+ .hero-tag{font-size:.66rem!important}
+ .hero-preco{font-size:1.18rem!important;margin:8px 0!important;white-space:nowrap}
+ .hero-acoes{margin-top:10px!important;display:flex;flex-wrap:wrap;gap:8px}
+ .hero-acoes .btn{padding:10px 14px!important;font-size:.92rem!important}
+ .hero-servicos .hero-acoes{display:none!important}
+ .hero-visual{width:128px!important;min-width:0}
+ .hero-produto{width:128px!important;padding:6px!important;box-sizing:border-box}
+ .hero-produto img{width:100%!important;max-height:150px;object-fit:contain}
+ .hero-cards{width:128px!important;display:grid;gap:7px}
+ .hero-card{padding:9px 10px!important;display:flex;align-items:center;gap:7px}
+ .hero-card strong{font-size:.84rem!important}
+ .hero-card small{display:none!important}
+ .hero-logo{width:104px!important;display:block!important;margin:0 auto}
+ .hero-selo{display:none!important}
+ .hero-dots{bottom:8px!important}
+}
+/* 2 achadinhos: logo padronizada colada no texto, bolinha sem sombra */
+.secao-head h2::before{background:#ffb81c!important;box-shadow:none!important;filter:none!important}
+.circulos-lojas{display:flex!important;justify-content:center!important;gap:28px!important;flex-wrap:wrap;padding:8px 2px!important}
+.circulo-loja{width:150px!important;max-width:150px!important;gap:5px!important;align-items:center!important}
+.circulos-lojas .circulo{width:auto!important;height:auto!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:block!important}
+.circulos-lojas .circulo-badge{width:140px!important;min-width:140px!important;height:56px!important;background:#fff!important;border-radius:12px!important;padding:7px 12px!important;display:grid!important;place-items:center;box-sizing:border-box;overflow:hidden!important}
+.circulos-lojas .circulo-badge img{width:auto!important;height:auto!important;max-width:112px!important;max-height:40px!important;object-fit:contain!important;background:#fff!important}
+.circulo-nome{margin-top:2px!important;line-height:1.2}
+.circulo-off{line-height:1.2}
+@media(max-width:760px){.circulos-lojas{gap:14px!important}.circulo-loja{width:148px!important;max-width:148px!important}}
+/* 3 flutuantes separados, recolhem no rodape, respiro inferior */
+.filtros-flutuante.recolhe,.btn-topo.recolhe{opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important}
+@media(max-width:760px){
+ body{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
+ .filtros-flutuante{left:12px!important;right:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;width:42px!important;height:42px!important;min-height:42px!important}
+ .btn-topo{right:12px!important;left:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important}
+ footer{margin-bottom:8px}
+}
+/* 5 card titulo 2 linhas, frescor curto */
+.card h3,.card-titulo h3,.bloco-titulo,.card-semelhante h3{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;line-height:1.3!important;min-height:2.6em!important}
+.card-frescor{white-space:nowrap!important}
+/* 6 comparar mobile + cupons coracao */
+.cupom-fav{width:40px!important;height:40px!important;min-width:40px!important;border-radius:50%!important;color:var(--laranja,#f25c05)!important}
+.cupom-fav svg,.cupom-fav .icon{width:20px!important;height:20px!important;visibility:visible!important;opacity:1!important}
+@media(max-width:760px){
+ .comp-card{width:100%!important;box-sizing:border-box}
+ .comp-foto{height:220px!important;width:100%!important;object-fit:contain!important}
+ .comp-titulo{display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical;overflow:hidden;word-break:normal!important;hyphens:none!important}
+ .comp-btn{width:100%!important;white-space:nowrap!important;box-sizing:border-box}
+ .cmp-ordenar,.atalhos-comp{overflow-x:auto!important;padding-right:40px!important;mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)!important}
+ .loja-opcao,.loja-aguardando{word-break:normal!important;hyphens:none!important;overflow-wrap:normal!important}
+ .loja-opcao img,.loja-aguardando img{object-fit:contain!important;max-width:100%!important}
+}
+/* polimento102b: seta categorias visivel, dots dentro do outdoor */
+.catnav-seta{background:#f25c05!important;color:#fff!important;opacity:1!important;box-shadow:0 2px 8px rgba(0,0,0,.4)!important}
+.hero-dots{bottom:14px!important}
+.hero-slides{align-items:stretch!important}
+@media(max-width:760px){.hero-dots{bottom:12px!important}.hero-carrossel{overflow:hidden!important}}
+@media(min-width:761px){.catnav-seta{right:6px!important;border-radius:50%!important}}
