@@ -199,7 +199,7 @@
     const mesmaCat = base.filter((x) => x.categoria === o.categoria)
       .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
-    return dedupe([...pontuados, ...mesmaCat]).slice(0, 8); /* polimento89: sem resto de outra categoria */
+    return dedupe([...pontuados, ...mesmaCat]).slice(0, 12); /* polimento89: sem resto de outra categoria */
   }
 
   function cardSemelhante(x) {
@@ -226,6 +226,38 @@
     if (botao) { const antes = botao.innerHTML; botao.textContent = rotulo; setTimeout(() => { botao.innerHTML = antes; }, 1800); }
   }
 
+
+  /* polimento92: historico honesto — so conferencia real com data.
+     Pontos do historicoPreco + conferencia atual (ultimaVerificacao);
+     preco antigo do anuncio e desconto, nunca entra aqui. */
+  function pontosHistorico(o) {
+    const pts = (Array.isArray(o.historicoPreco) ? o.historicoPreco : [])
+      .map((h) => ({ preco: Number(h?.preco ?? h?.valor), em: new Date(h?.em || h?.data || "") }))
+      .filter((h) => h.preco > 0 && Number.isFinite(h.em.getTime()));
+    const conf = o.ultimaVerificacao ? new Date(o.ultimaVerificacao) : null;
+    if (o.preco !== null && Number(o.preco) > 0 && conf && Number.isFinite(conf.getTime()))
+      pts.push({ preco: Number(o.preco), em: conf });
+    pts.sort((a, b) => a.em - b.em);
+    /* comprime repeticao seguida do mesmo preco (fica a 1a data) */
+    return pts.filter((h, i) => i === 0 || h.preco !== pts[i - 1].preco || h.em - pts[i - 1].em > 86400000);
+  }
+  function historicoHtml(o) {
+    const pts = pontosHistorico(o);
+    if (!pts.length) return "";
+    const fmtData = (dt) => dt.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "2-digit" });
+    if (pts.length === 1)
+      return `<div class="historico-produto"><h2>Histórico de preço no Drop</h2>
+        <p>Primeira conferência: <strong>${moeda(pts[0].preco)}</strong> em ${fmtData(pts[0].em)}. A gente registra cada conferência e mostra a evolução aqui, sem inventar ponto.</p></div>`;
+    const menor = Math.min(...pts.map((h) => h.preco));
+    const max = Math.max(...pts.map((h) => h.preco));
+    const barras = pts.map((h) => {
+      const alt = max === menor ? 60 : 22 + Math.round(((h.preco - menor) / (max - menor)) * 58);
+      return `<span class="hist-ponto${h.preco === menor ? " menor" : ""}" title="${moeda(h.preco)} em ${fmtData(h.em)}"><i style="height:${alt}px"></i><b>${moeda(h.preco)}</b><small>${fmtData(h.em)}</small></span>`;
+    }).join("");
+    return `<div class="historico-produto"><h2>Histórico de preço no Drop</h2>
+      <p>Preços que a gente mesmo conferiu, com data. Menor já conferido: <strong>${moeda(menor)}</strong>.</p>
+      <div class="hist-grafico" role="img" aria-label="Evolução do preço conferido: ${pts.map((h) => moeda(h.preco) + " em " + fmtData(h.em)).join(", ")}">${barras}</div></div>`;
+  }
   function render(o, ofertas) {
     const d = descontoConfiavel(o);
     const fim = encerrada(o);
@@ -247,7 +279,6 @@
     }
     /* polimento89: categoria/loja ja estao no topo */
     if (o.vendedor) specs.push(["Vendedor", o.vendedor]);
-    if (o.avaliacao && Number(o.avaliacoes)) specs.push(["Avaliação na loja", String(o.avaliacao).replace(".", ",") + " (" + Number(o.avaliacoes).toLocaleString("pt-BR") + " avaliações)"]);
     if (o.freteGratis) specs.push(["Frete", "Frete grátis no anúncio"]);
     if (o.parcelas) specs.push(["Parcelas", o.parcelas]);
         if (o.cupom && o.cupom.codigo) specs.push(["Cupom", o.cupom.codigo]);
@@ -291,7 +322,7 @@
       <section class="info-produto">
         <div class="info-topo">${badgeLoja(o)}<nav class="trilha-produto" aria-label="Você está aqui"><a href="./">Início</a> <span aria-hidden="true">›</span> <a href="${origemProduto && origemProduto.categoria === o.categoria ? esc(origemProduto.url) : "./?cat=" + semAcento(o.categoria).replace(/[^a-z0-9]+/g, "-")}">${esc(o.categoria)}</a></nav><span class="luzes-produto" aria-hidden="true"></span>${(() => { const m = ["Roupas","Esporte"].includes(o.categoria) && String(o.titulo||"").trim().match(/\s(PP|P|M|G|GG|XG|3[4-9]|4[0-5])$/i); return m ? `<span class="selo-dado selo-tamanho">Tamanho ${esc(m[1].toUpperCase())}</span>` : ""; })()}${/expans[aã]o/i.test(o.titulo||"") && /jogo|tabuleiro|heroquest/i.test(o.titulo||"") ? `<span class="selo-dado selo-expansao">Expansão: precisa do jogo base</span>` : ""}${seloConferir(o)}</div>
         <h1>${esc(o.titulo)}</h1>
-        ${o.avaliacao && Number(o.avaliacoes) ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")} <span>(${Number(o.avaliacoes).toLocaleString("pt-BR")} ${Number(o.avaliacoes) === 1 ? "avaliação" : "avaliações"} na loja)</span></div>` : ""}
+        ${o.avaliacao && Number(o.avaliacoes) ? `<div class="avaliacao-produto">${icon("star")} ${String(o.avaliacao).replace(".", ",")} <span>(${Number(o.avaliacoes).toLocaleString("pt-BR")} ${Number(o.avaliacoes) === 1 ? "avaliação" : "avaliações"} ${art(loja.nome, "no")} ${esc(loja.nome)})</span> <a class="ver-comentarios" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver comentários na loja</a></div>` : ""}
         ${o.precoAntigo && d ? `<div class="preco-antigo-produto"><s>${moeda(o.precoAntigo)}</s></div>` : ""}
         <div class="preco-linha-produto">
           <span class="preco-produto">${o.preco !== null ? moeda(o.preco) : "Ver preço na loja"}</span>
@@ -321,6 +352,7 @@
           <button class="acao-produto" id="btn-compartilhar" data-acao-share type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
           <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}">${icon("scale")} <span>Comparar</span></a>
         </div>
+        ${historicoHtml(o)}
         <p class="aviso-loja"><strong>Link de afiliado #publi</strong>, sem custo extra pra você. Preço e estoque podem mudar na loja.</p>
 
         ${outras.length ? `<div class="outras-lojas"><h2>Mesmo produto em outra loja</h2>
@@ -513,7 +545,7 @@
       const recentes = ofertas.filter((x) => !encerrada(x) && x.preco !== null && x.imagem)
         .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a))
         .filter((x) => { const k = x.link || x.id; if (vistosRec.has(k)) return false; vistosRec.add(k); return true; })
-        .slice(0, 8);
+        .slice(0, 12);
       if (recentes.length) {
         document.querySelector("#semelhantes").hidden = false;
         document.querySelector("#semelhantes h2").textContent = "Mais ofertas pra você";

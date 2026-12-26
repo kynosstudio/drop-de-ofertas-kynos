@@ -53,8 +53,13 @@ async function main() {
       o.status = "invalida";
       relatorio.invalidadas.push(o.titulo);
     } else if (r.status === "valida" && r.preco) {
+      /* polimento92: historico honesto — ponto e a conferencia de
+         agora com o preco conferido agora; sem ponto inventado. */
+      const hist = Array.isArray(o.historicoPreco) ? o.historicoPreco : [];
+      const ultimo = hist[hist.length - 1];
+      if (!ultimo || Math.abs(Number(ultimo.preco) - r.preco) > 0.01)
+        o.historicoPreco = [...hist, { preco: r.preco, em: agora.toISOString() }];
       if (o.preco && Math.abs(r.preco - o.preco) > 0.01) {
-        o.historicoPreco = [...(o.historicoPreco || []), { preco: o.preco, em: agora.toISOString() }];
         relatorio.precosMudaram.push(`${o.titulo}: ${o.preco} -> ${r.preco}`);
         o.preco = r.preco;
       }

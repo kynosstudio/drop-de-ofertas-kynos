@@ -4825,3 +4825,68 @@ html[data-tema="claro"] .search button,html[data-tema="claro"] .busca-lupa{color
  .sidebar .side-head{margin-bottom:12px;box-shadow:0 10px 14px -12px rgba(0,0,0,.55)}
  .sidebar .filtro-grupo{scroll-margin-top:76px}
 }
+
+/* ===== polimento92 mobile+produto ===== */
+/* 3 historico honesto + 5 avaliacao com fonte (todas as larguras) */
+.historico-produto{margin:18px 0;padding:14px 16px;border:1px solid rgba(255,184,28,.35);border-radius:16px}
+html[data-tema="claro"] .historico-produto{border-color:#e8d9bd;background:#fffdf8}
+.historico-produto h2{font-size:1rem;margin:0 0 6px}
+.historico-produto p{margin:0;font-size:.9rem;line-height:1.45}
+.hist-grafico{display:flex;align-items:flex-end;gap:14px;overflow-x:auto;padding:14px 2px 2px;scrollbar-width:thin}
+.hist-ponto{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;min-width:64px;text-align:center}
+.hist-ponto i{display:block;width:26px;border-radius:7px 7px 3px 3px;background:#8a8f98}
+.hist-ponto.menor i{background:#f25c05}
+.hist-ponto b{font-size:.82rem}
+.hist-ponto.menor b{color:#ff7a1a}
+html[data-tema="claro"] .hist-ponto.menor b{color:#c2410c}
+.hist-ponto small{font-size:.72rem;opacity:.75}
+.ver-comentarios{font-weight:800;color:#ffb81c;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+html[data-tema="claro"] .ver-comentarios{color:#9a3412}
+/* 4 semelhantes arrastando pro lado: 2 fileiras, corte obvio na borda */
+.grade-semelhantes{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(2,auto);
+ grid-auto-columns:minmax(200px,220px);overflow-x:auto;gap:14px;padding-bottom:10px;
+ scroll-snap-type:x proximity;scrollbar-width:thin;
+ mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
+ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.grade-semelhantes .card-semelhante{scroll-snap-align:start;width:auto!important;min-width:0!important;max-width:none!important}
+@media(max-width:760px){
+ /* 1 header dois estados limpos, sem meio do caminho */
+ .topbar .search{transition:none!important}
+ body.header-compacto .topbar-in,body.rolou .topbar-in{
+  grid-template-areas:"brand busca acoes"!important;grid-template-columns:auto 44px auto!important;
+  justify-content:space-between;padding:8px 16px!important}
+ body.header-compacto .search,body.rolou .search{
+  grid-area:busca;width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;border-radius:50%!important;
+  background:#f25c05!important;border:0!important;box-shadow:none!important;overflow:hidden;padding:0!important}
+ body.header-compacto .search input,body.rolou .search input{display:none!important}
+ body.header-compacto .search button,body.rolou .search button{
+  width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;
+  background:#f25c05!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center;padding:0!important}
+ body.header-compacto .search button svg,body.rolou .search button svg{width:21px!important;height:21px!important;color:#fff!important;stroke:#fff!important}
+ /* busca aberta pela lupa: inteira em linha propria */
+ body.busca-aberta .topbar-in{grid-template-areas:"brand . acoes" "busca busca busca"!important;
+  grid-template-columns:auto 1fr auto!important}
+ body.busca-aberta .search{width:100%!important;min-width:0!important;max-width:none!important;
+  height:48px!important;min-height:48px!important;border-radius:14px!important;overflow:visible}
+ body.busca-aberta .search input{display:block!important;flex:1;min-width:0}
+ body.busca-aberta .search button{width:48px!important;min-width:48px!important;height:48px!important;border-radius:0 14px 14px 0!important}
+ /* 2 navegacao unica embaixo, Inicio no centro destacado, Monte sofa */
+ .mainnav{display:none!important}
+ .nav-baixo-item{min-height:54px}
+ .nav-baixo-item.nav-centro{color:#fff!important}
+ .nav-baixo-item.nav-centro svg{width:30px;height:30px;padding:7px;box-sizing:content-box;
+  background:#f25c05;border-radius:50%;color:#fff;stroke:#fff;margin-top:-18px;
+  box-shadow:0 6px 16px rgba(242,92,5,.45);border:3px solid rgba(24,25,30,.94)}
+ html[data-tema="claro"] .nav-baixo-item.nav-centro{color:#c2410c!important}
+ html[data-tema="claro"] .nav-baixo-item.nav-centro svg{border-color:#fffdf8}
+ .nav-baixo-item.nav-centro span:last-child{font-weight:900}
+ /* 4 semelhantes mobile: 2 fileiras laterais, card enxuto cortado na borda */
+ .grade-semelhantes{grid-auto-columns:minmax(148px,42vw)!important;gap:12px!important}
+ .avaliacao-produto{flex-wrap:wrap;row-gap:4px}
+}
+@media(max-width:760px){
+ body.header-compacto .mainnav,body.rolou .mainnav,body.busca-aberta .mainnav{display:none!important}
+}
+.grade-semelhantes{grid-template-columns:none!important}
+@media(max-width:760px){.grade-semelhantes{grid-template-columns:none!important;grid-auto-columns:minmax(160px,44vw)!important}}
