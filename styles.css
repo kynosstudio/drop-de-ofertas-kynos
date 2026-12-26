@@ -4968,7 +4968,7 @@ footer .frescor,footer p{overflow:visible!important;text-overflow:clip!important
  html[data-tema="claro"] body .sidebar,html[data-tema="claro"] .home-ml .sidebar{background:#fffdf8!important}
 }
 
-/* ===== polimento94 correcao etapa4 (defeitos 1-7) ===== */
+/* ===== polimento95 correcao etapa4 (defeitos 1-7) ===== */
 /* 1/2: sem card horizontal cortado; poucos = grade completa sem buraco */
 .fileira.poucos-1{grid-template-columns:minmax(0,340px)!important}
 .fileira.poucos-1 .card{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;width:100%!important;max-width:340px!important;min-width:0!important;overflow:hidden}
@@ -5035,12 +5035,12 @@ html[data-tema="claro"] .card-frescor{color:#57534e}
  .catnav .wrap{padding-right:52px!important}
  .circulo{width:76px!important;height:76px!important}
 }
-/* polimento94 ajustes do print: blocos empilhados largura total, achadinhos compacto */
+/* polimento95 ajustes do print: blocos empilhados largura total, achadinhos compacto */
 .blocos-destaque{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px}
 .circulos-lojas{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:12px!important}
 .circulo-loja{flex:0 0 118px!important;width:118px!important;max-width:118px!important;background:none!important;border:0!important;padding:4px 0!important}
 @media(max-width:760px){.circulo-loja{flex-basis:104px!important;width:104px!important;max-width:104px!important}.hero-card,.hero-produto{margin-right:34px}}
-/* polimento94 print: semelhantes PC tamanho de card, logo achadinhos maior */
+/* polimento95 print: semelhantes PC tamanho de card, logo achadinhos maior */
 .grade-semelhantes{grid-auto-columns:minmax(220px,260px)!important}
 .card-semelhante .foto{height:200px!important;display:block;background:#fff;padding:10px;box-sizing:border-box;position:relative}
 .card-semelhante .foto img{width:100%;height:100%;object-fit:contain}
@@ -5049,3 +5049,71 @@ html[data-tema="claro"] .card-frescor{color:#57534e}
 @media(max-width:760px){.grade-semelhantes{grid-auto-columns:minmax(160px,44vw)!important}.card-semelhante .foto{height:150px!important}}
 .grade-semelhantes[data-qtd]{grid-template-columns:none!important;grid-auto-columns:260px!important}
 @media(max-width:760px){.grade-semelhantes[data-qtd]{grid-auto-columns:minmax(160px,44vw)!important}}
+
+/* ===== polimento95: headers + card unico + semelhantes + gavetas ===== */
+/* CARD PADRAO UNICO */
+.card,.bloco-card,.card-semelhante,.guia-big{display:flex!important;flex-direction:column;height:100%!important;overflow:hidden}
+.card .foto,.bloco-card .foto,.card-semelhante .foto,.guia-big .foto{height:180px!important;flex:none;display:grid;place-items:center;background:#fff}
+.card .foto img,.bloco-card .foto img,.card-semelhante .foto img,.guia-big .foto img{max-height:100%;width:100%;height:100%;object-fit:contain}
+.card .corpo,.bloco-card .corpo,.card-semelhante .corpo,.guia-big .corpo{display:flex;flex-direction:column;gap:3px;flex:1;padding:12px}
+.card h3,.bloco-card h3,.card-semelhante h3,.guia-big strong{min-height:2.6em!important;line-height:1.3!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.card .slot-antigo,.card-semelhante .slot-antigo{min-height:1.15em}
+.card .acoes,.bloco-card .acoes{margin-top:auto;padding-top:8px}
+.fileira{display:flex!important;gap:14px;overflow-x:auto;align-items:stretch;padding-bottom:6px}
+.fileira>.card,.fileira>.bloco-card{flex:0 0 260px;width:260px}
+.grid,.grid-resultados{grid-template-columns:repeat(auto-fill,260px)!important;justify-content:start;align-items:stretch}
+.grade-semelhantes{display:grid!important;grid-template-columns:repeat(auto-fill,260px)!important;grid-auto-flow:row!important;grid-template-rows:none!important;justify-content:start;align-items:stretch;gap:14px;overflow:visible}
+.grade-semelhantes .card-semelhante{width:260px!important;height:100%!important}
+/* GAVETAS ESPELHO */
+.drawer{right:0;left:auto;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html[data-tema="escuro"] .drawer{background:rgba(29,30,35,.72)!important}
+html[data-tema="claro"] .drawer{background:rgba(255,252,246,.72)!important}
+.drawer-bg{background:rgba(0,0,0,.45)!important}
+/* HEADER PC RESPIRANDO */
+@media(min-width:761px){
+ .topbar-in{display:grid!important;grid-template-columns:auto minmax(320px,620px) auto;align-items:center;gap:28px;padding:14px 0}
+ .brand img{width:56px!important;height:56px!important}
+ .brand-txt strong{font-size:1.18rem}
+ .search{width:100%;height:50px}
+ .top-actions{display:flex;gap:10px;align-items:center}
+ .mainnav{border-top:1px solid var(--borda,rgba(255,255,255,.12))}
+ .mainnav-in{display:flex;gap:6px;padding:6px 0}
+ .mainnav-link{padding:9px 16px;border-radius:10px}
+ body.rolou .topbar-in{padding:7px 0;grid-template-columns:auto minmax(280px,480px) auto}
+ body.rolou .brand img{width:40px!important;height:40px!important}
+ body.rolou .mainnav-in{padding:2px 0}
+ body.rolou .mainnav-link{padding:6px 14px}
+}
+/* HEADER MOBILE COMPLETO */
+@media(max-width:760px){
+ .topbar-in{display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"brand acoes" "busca busca";gap:8px;padding:10px 0}
+ .brand{grid-area:brand}.brand img{width:42px!important;height:42px!important}
+ .top-actions{grid-area:acoes;display:flex!important;gap:6px;justify-content:flex-end;align-items:center}
+ .top-actions .top-btn,.top-actions .btn-baixar-app{display:grid!important;place-items:center;width:40px;min-width:40px;height:40px;padding:0!important;flex:none}
+ .top-actions .top-btn>span:not([data-icon]):not(.rede-icone){display:none}
+ .btn-redes{display:grid!important;width:40px}
+ .btn-redes .rede-telegram,.btn-redes .rede-instagram{display:none!important}
+ body.rolou .btn-redes,body.rolou .btn-baixar-app,body.header-compacto .btn-redes,body.header-compacto .btn-baixar-app{display:grid!important}
+ .search{grid-area:busca;width:100%;height:48px}
+ .card .foto,.bloco-card .foto,.card-semelhante .foto,.guia-big .foto{height:150px!important}
+ .fileira>.card,.fileira>.bloco-card{flex-basis:calc(50vw - 22px);width:calc(50vw - 22px)}
+ .grid,.grid-resultados{grid-template-columns:repeat(2,1fr)!important}
+ .grade-semelhantes{grid-auto-flow:column!important;grid-template-rows:repeat(2,1fr)!important;grid-template-columns:none!important;grid-auto-columns:minmax(160px,44vw)!important;overflow-x:auto!important}
+ .grade-semelhantes .card-semelhante{width:auto!important}
+}
+@media(min-width:761px){.brand-txt{display:flex!important}}
+@media(min-width:761px){.fileira>.card,.fileira>.bloco-card{flex:0 0 260px!important;width:260px!important;max-width:260px!important}
+.grid>.card,.grid-resultados>.card{width:260px!important}}
+@media(max-width:760px){.fileira>.card,.fileira>.bloco-card{flex:0 0 calc(50vw - 22px)!important;width:calc(50vw - 22px)!important;max-width:none!important}}
+@media(min-width:761px){.card,.bloco-card,.card-semelhante,.guia-big{width:260px!important;max-width:260px!important}
+.grade-dia,.poucos,.cat-grade,.guia-grade{grid-template-columns:repeat(auto-fill,260px)!important;justify-content:start!important}}
+@media(min-width:761px){.bloco-grade,.grade-dia,.poucos{display:flex!important;flex-wrap:wrap;gap:14px;justify-content:flex-start!important}
+.bloco-grade>.card,.grade-dia>.card,.poucos>.card{flex:0 0 260px!important;min-width:0!important}
+.card,.bloco-card{min-width:0!important}
+.grade-semelhantes{grid-auto-rows:1fr!important}}
+@media(max-width:760px){.bloco-grade{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:12px}
+.bloco-grade>.card{width:auto!important;max-width:none!important}}
+@media(min-width:761px){.fileira.poucos>.card,.fileira[class*="poucos-"]>.card{flex:0 0 260px!important;width:260px!important;max-width:260px!important}}
+@media(max-width:760px){.bloco-grade{display:flex!important;flex-wrap:wrap;gap:12px}
+.bloco-grade>.card{flex:0 0 calc(50vw - 22px)!important;width:calc(50vw - 22px)!important}}
+@media(max-width:760px){.btn-redes .rede-icone:not(.rede-whatsapp){display:none!important}.btn-redes{overflow:hidden!important}}
