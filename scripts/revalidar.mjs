@@ -20,9 +20,8 @@ async function buscarPreco(url) {
     clearTimeout(timer);
     if (resp.status === 404 || resp.status === 410) return { status: "invalida" };
     const html = (await resp.text()).slice(0, 600000);
-    if (/anúncio (pausado|finalizado)|produto (não está|indisponível)|página não encontrada/i.test(html)) {
-      return { status: "invalida" };
-    }
+    /* frase solta na pagina (relacionados/rodape) nao derruba oferta:
+       invalida so 404/410 acima; sem preco confirmado = nao-verificada */
     let preco = null;
     for (const m of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
       try {
@@ -48,11 +47,12 @@ async function main() {
     if (!o.link) continue;
     const r = await buscarPreco(o.link);
     relatorio.verificadas++;
-    o.ultimaVerificacao = agora.toISOString();
+    /* frescor honesto: so marca conferido quando preco foi confirmado */
     if (r.status === "invalida" && o.status !== "invalida") {
       o.status = "invalida";
       relatorio.invalidadas.push(o.titulo);
     } else if (r.status === "valida" && r.preco) {
+      o.ultimaVerificacao = agora.toISOString();
       /* polimento92: historico honesto — ponto e a conferencia de
          agora com o preco conferido agora; sem ponto inventado. */
       const hist = Array.isArray(o.historicoPreco) ? o.historicoPreco : [];

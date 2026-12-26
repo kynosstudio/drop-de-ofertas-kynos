@@ -92,7 +92,7 @@
   function encerrada(o) {
     const t = validadeMs(o);
     return o.status === "invalida" || o.status === "expirada" || (t !== null && t <= Date.now())
-      || !(Number(o.preco) > 0 && Number(o.precoAntigo) > Number(o.preco)); /* polimento106: sem diferenca = encerrada */
+      || !(Number(o.preco) > 0 && Number(o.precoAntigo) > Number(o.preco)); /* polimento107: sem diferenca = encerrada */
   }
   function textoValidade(o) {
     const t = validadeMs(o);
@@ -196,10 +196,13 @@
       .filter(([p, x, comuns]) => p >= 70 && comuns >= 1 && (o.categoria === "Outros" ? comuns >= 3 : x.categoria === o.categoria))
       .sort((a, b) => b[0] - a[0] || descontoConfiavel(b[1]) - descontoConfiavel(a[1]))
       .map(([, x]) => x);
-    const mesmaCat = base.filter((x) => x.categoria === o.categoria)
-      .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
+    const mesmaCat = base.filter((x) => x.categoria === o.categoria && o.categoria !== "Outros")
+      .map((x) => { const px = new Set(semAcento(x.titulo).split(/[^a-z0-9]+/));
+        return [ [...palavras].filter((p) => px.has(p)).length + (tipoProduto && px.has(tipoProduto) ? 2 : 0), x ]; })
+      .filter(([n]) => n >= 2)
+      .sort((a, b) => b[0] - a[0] || desconto(b[1]) - desconto(a[1])).map(([, x]) => x);
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
-    /* polimento106: linha 1 semelhantes de verdade, linha 2 ofertas
+    /* polimento107: linha 1 semelhantes de verdade, linha 2 ofertas
        legais (sem titulo explicando). Celular rola cada linha sozinha. */
     const linha1 = dedupe([...pontuados, ...mesmaCat]).slice(0, 8);
     const linha2 = dedupe(resto).slice(0, 8);

@@ -162,7 +162,7 @@ function deoverlapRoom(room){
   });
  }
 }
-function ativa(o){const pa=o&&(o.precoAntigo??o.preco_antigo);return o&&o.preco>0&&pa>o.preco&&o.status!=="expirada"&&o.status!=="invalida"&&!(o.validade&&new Date(o.validade)<new Date())} /* polimento106 */
+function ativa(o){const pa=o&&(o.precoAntigo??o.preco_antigo);return o&&o.preco>0&&pa>o.preco&&o.status!=="expirada"&&o.status!=="invalida"&&!(o.validade&&new Date(o.validade)<new Date())} /* polimento107 */
 function matchSlot(tipo){
  const t=TIPOS[tipo];if(!t||!t.kw.length)return[];
  return ofertas.filter(o=>{const n=norm(o.titulo);
@@ -215,13 +215,14 @@ function openDrawer(side){
 function closeDrawers(){
  document.querySelectorAll(".panel.open").forEach(p=>p.classList.remove("open"));
  const b=$("#backdrop");if(b)b.classList.remove("show");
- if(isMobile()&&activeStep>2&&typeof setStep==="function")setStep(2);
+
 }
-$("#openLeft").onclick=()=>{setStep(4);openDrawer("left")};
-$("#openRight").onclick=()=>{setStep(3);openDrawer("right")};
-$("#barTotalBtn").onclick=()=>{setStep(4);openDrawer("left")};
+$("#openLeft").onclick=()=>{document.querySelector(".panel.left")?.classList.remove("fechado");setStep(4);openDrawer("left")};
+$("#openRight").onclick=()=>{document.querySelector(".panel.right")?.classList.remove("fechado");setStep(3);openDrawer("right")};
+$("#barTotalBtn").onclick=()=>{document.querySelector(".panel.left")?.classList.remove("fechado");setStep(4);openDrawer("left")};
 $("#backdrop").onclick=closeDrawers;
-document.querySelectorAll("[data-close-drawer]").forEach(b=>b.onclick=closeDrawers);
+document.querySelectorAll("[data-close-drawer]").forEach(b=>b.onclick=()=>{const p=b.closest(".panel");
+ if(isMobile())closeDrawers();else if(p){p.classList.add("fechado");toast("Painel fechado. Abra de novo em Produtos/Total ou recarregue.");}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawers()});
 window.addEventListener("resize",()=>{if(!isMobile())closeDrawers()});
 
@@ -245,10 +246,10 @@ function goStep(n){
 function renderRoomChips(){
  const el=$("#roomChips");if(!el)return;
  el.innerHTML=S.rooms.map(r=>{
-  const n=r.slots.filter(s=>s.ofertaId).length;
+  const n=r.slots.filter(s=>s.ofertaId&&byId[s.ofertaId]).length;
   return `<button class="roomChip ${r.id===S.selRoom?"on":""}" data-chip-room="${r.id}">${esc(r.nome)} <small>${n}/${r.slots.length}</small></button>`}).join("");
  el.querySelectorAll("[data-chip-room]").forEach(b=>b.onclick=()=>{
-  selectRoom(b.dataset.chipRoom);setStep(2);});
+  selectRoom(b.dataset.chipRoom);});
 }
 $("#toolsToggle").onclick=()=>{
  const c=document.querySelector(".center");
@@ -366,7 +367,7 @@ function selectRoom(id,keepSlot){
  S.selRoom=id;const r=selRoomObj();
  if(r&&!keepSlot&&!r.slots.some(s=>s.id===S.selSlot))S.selSlot=r.slots[0]?.id||null;
  markSelection();renderTree();renderCatalog();renderRoomChips();
- if(typeof setStep==="function")setStep(S.selSlot?3:2);
+ if(typeof setStep==="function")setStep(2);
 }
 function selectSlot(roomId,slotId){
  S.tab="todos";S.query="";const _cs=$("#catSearch");if(_cs)_cs.value="";const _ts=$("#topSearch");if(_ts)_ts.value="";
@@ -594,7 +595,7 @@ function renderTree(){
  S.rooms.map(r=>`
   <div>
    <button class="roomHead ${r.id===S.selRoom?"sel":""}" data-tree-room="${r.id}">
-    <span>${esc(r.nome)}</span><span class="muted">(${plural(r.slots.filter(s=>s.ofertaId).length,"item","itens")})</span>
+    <span>${esc(r.nome)}</span><span class="muted">(${plural(r.slots.filter(s=>s.ofertaId&&byId[s.ofertaId]).length,"item","itens")})</span>
     <span style="margin-left:auto;opacity:${r.visible?1:.35}" data-eye="${r.id}" title="Mostrar ou ocultar">${svg("eye","ic")}</span>
     <span data-lock="${r.id}" title="Travar ou destravar" style="opacity:${r.locked?1:.35}">${svg("lock","ic")}</span>
    </button>
@@ -643,10 +644,10 @@ function catalogItems(){
   const q=norm(S.query);
   items=matchSlot(slot.tipo).filter(o=>norm(o.titulo).includes(q));
   contexto=`Busca por <b>${esc(S.query)}</b> em <b>${esc(slotNome(slot))}</b>`;
- }else if(S.query){
-  const q=norm(S.query);
-  items=ofertas.filter(o=>norm(o.titulo).includes(q));
-  contexto=`Busca por <b>${esc(S.query)}</b>`;
+ }else if(S.query&&slot){
+  const q=norm(S.query), qs=norm(slotNome(slot));
+  items=ofertas.filter(o=>norm(o.titulo).includes(q)&&norm(o.titulo).includes(qs));
+  contexto=`Busca por <b>${esc(S.query)}</b> em <b>${esc(slotNome(slot))}</b>`;
  }else if(slot&&slot.tipo!=="novo"){
   items=matchSlot(slot.tipo);
   contexto=slot.ofertaId
@@ -655,7 +656,6 @@ function catalogItems(){
  }else if(slot){
   const q=norm(slotNome(slot));
   items=ofertas.filter(o=>norm(o.titulo).includes(q));
-  if(!items.length)items=[...ofertas];
   contexto=`Produtos para <b>${esc(slotNome(slot))}</b> em ${esc(room.nome)}`;
  }else{
   /* sem espaco selecionado: so itens dos espacos deste comodo, nunca a loja toda */

@@ -5764,3 +5764,48 @@ html[data-tema="escuro"] footer{background:#141519!important;color:#e7e2d9!impor
 /* nada abaixo do rodape: respiro fica dentro, sem faixa morta */
 body{padding-bottom:0!important}
 @media(max-width:760px){.rodape{margin-bottom:64px}}
+
+/* ===== polimento107 ===== */
+/* achadinhos sem vao: tiles ocupam a largura toda */
+.circulos-lojas{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important;gap:12px!important;width:100%!important}
+.circulo-loja{width:auto!important;max-width:none!important;min-width:0!important}
+.achadinhos-lojas .circulos-lojas .circulo .circulo-badge{width:100%!important;height:62px!important}
+@media(max-width:760px){.circulos-lojas{grid-template-columns:1fr 1fr!important}}
+/* hero oferta (sem natal) */
+.hero-oferta{background:linear-gradient(115deg,#1c1a17,#33200f 52%,#5c2d10)!important;border-bottom:2px solid rgba(255,184,28,.55)!important}
+.bloco-destaque{background:linear-gradient(150deg,#241a10,#3a2410 55%,#1b1b1f 115%)!important;border:1px solid rgba(255,184,28,.4)}
+.bloco-destaque .bloco-head h2 span{color:#ffb81c}
+/* voltar topo visivel com rotulo */
+.btn-topo{width:auto!important;padding:0 14px!important;gap:6px}
+.btn-topo svg{width:18px;height:18px;flex:none}
+/* tracker cards: grade largura total, altura/infos fixas */
+.tracker-main{max-width:1280px!important}
+.tracker-main .grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))!important;gap:14px!important;width:100%!important}
+.tracker-main .card{height:100%!important;min-height:0!important;max-height:none!important;display:flex;flex-direction:column}
+.tracker-main .card-body{display:flex;flex-direction:column;flex:1;gap:5px}
+.tracker-chip{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;height:26px;display:flex!important;align-items:center}
+.tracker-aviso{height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.74rem;font-weight:800;color:#b45309}
+html[data-tema="escuro"] .tracker-aviso{color:#fdba74}
+.tracker-main .card h3{min-height:2.6em!important;max-height:2.6em!important}
+.tracker-slot-antigo{height:18px;overflow:hidden}
+.tracker-slot-preco{height:32px;overflow:hidden;white-space:nowrap}
+.tracker-slot-cupom{height:24px;overflow:hidden}
+.tracker-main .gancho-campo textarea{width:100%;box-sizing:border-box;height:58px;resize:vertical;padding:9px 10px;border-radius:8px;border:1px solid var(--trk-borda,#333);background:var(--trk-input,#111);color:var(--trk-texto,#fff);font:inherit;font-size:.88rem;line-height:1.35}
+.tracker-main .card-acoes{margin-top:auto!important}
+.tracker-main .card-acoes .btn,.tracker-main .card-acoes .btn-sec{width:100%!important;min-height:44px!important;display:flex!important;align-items:center;justify-content:center;white-space:normal!important;text-align:center;box-sizing:border-box}
+.tracker-main .ordem-badge{width:auto!important;height:30px!important;border-radius:999px!important;padding:0 10px!important;font-size:.85rem;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.tracker-main .badge-off{top:10px!important;left:10px!important;right:auto!important}
+@media(max-width:760px){.tracker-main .grid{grid-template-columns:1fr 1fr!important;gap:10px!important}.tracker-main .card-img{height:120px!important}}
+@media(max-width:430px){.tracker-main .grid{grid-template-columns:1fr!important}}
+
+.faixa-rapida{display:block!important}
+.achadinhos-lojas{width:100%!important;box-sizing:border-box}
+.circulos-lojas{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+.circulo-loja{display:flex!important;flex-direction:column;align-items:stretch!important}
+.circulos-lojas .circulo{width:100%!important}
+
+.tracker-main .ordem-badge{position:absolute!important;top:10px!important;right:10px!important;z-index:3!important;display:grid!important;place-items:center!important}
+.tracker-main .gancho-campo textarea{height:74px!important}
+.faixa-rapida .circulos-lojas{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;justify-content:stretch!important}
+.faixa-rapida .circulo-loja{width:auto!important;max-width:none!important;flex:none!important}
+@media(max-width:760px){.faixa-rapida .circulos-lojas{grid-template-columns:1fr 1fr!important}}

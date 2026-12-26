@@ -495,18 +495,17 @@ function render() {
     const feita = postadaPor(o.id);
     const d = desconto(o);
     return `<article class="card ${enviada ? "postada" : ""}" style="animation-delay:${Math.min(i, 8) * 0.05}s">
-      ${enviada ? `<span class="postada-badge">Enviada por ${esc(feita.quem)}</span>` : `<span class="ordem-badge">${i + 1}</span>`}
-      ${modo === "site" ? `<span class="conferir-badge">No site · a conferir no canal</span>` : ""}
+      ${enviada ? `<span class="postada-badge">Enviada por ${esc(feita.quem)}</span>` : `<span class="ordem-badge" title="Ordem na fila">nº ${i + 1}</span>`}
       ${d ? `<span class="badge-off">-${d}%</span>` : ""}
       <div class="card-img">${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy">` : ""}</div>
       <div class="card-body">
-        <span class="loja-badge">${esc(o.categoria)}${o.loja ? " · " + esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}${modo === "site" && o.origem ? " · " + esc(o.origem) : ""}</span>
-        ${pendenciasDado(o).length ? `<span class="conferir-badge">Dado faltando: ${esc(pendenciasDado(o).join(" · "))}</span>` : ""}
+        <span class="loja-badge tracker-chip" title="${esc(o.categoria)}${o.loja ? " · " + esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}">${esc(o.categoria)}${o.loja ? " · " + esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}${modo === "site" && o.origem ? " · " + esc(o.origem) : ""}</span>
+        <span class="tracker-aviso">${modo === "site" ? "No site · a conferir no canal" : ""}${pendenciasDado(o).length ? (modo === "site" ? " · " : "") + "Dado faltando: " + esc(pendenciasDado(o).join(" · ")) : ""}</span>
         <h3 title="${esc(limparTitulo(o.titulo))}">${esc(limparTitulo(o.titulo))}</h3>
-        ${o.precoAntigo ? `<div class="preco-antigo">De: <s>${moeda(o.precoAntigo)}</s></div>` : ""}
-        ${o.preco != null ? `<div class="preco"><small>R$</small> ${moeda(o.preco).replace("R$", "").trim()}</div>` : ""}
-        ${o.cupom?.codigo ? `<div class="cupom-card">${icon("ticket")} Cupom ${esc(o.cupom.codigo)}</div>` : ""}
-        <label class="gancho-campo">Gancho da mensagem<input data-gancho="${esc(o.id)}" value="${esc((() => { try { return JSON.parse(localStorage.getItem("drop:ganchos-oferta")||"{}")[o.id] || ""; } catch { return ""; } })())}" placeholder="${esc(ganchoDe(o) || "Ex.: calor de El Niño...")}" title="${esc(ganchoDe(o))}"></label>
+        <div class="preco-antigo tracker-slot-antigo">${o.precoAntigo ? `De: <s>${moeda(o.precoAntigo)}</s>` : ""}</div>
+        <div class="preco tracker-slot-preco">${o.preco != null ? `<small>R$</small> ${moeda(o.preco).replace("R$", "").trim()}` : "Preço a conferir"}</div>
+        <div class="tracker-slot-cupom">${o.cupom?.codigo ? `<span class="cupom-card">${icon("ticket")} Cupom ${esc(o.cupom.codigo)}</span>` : ""}</div>
+        <label class="gancho-campo">Gancho da mensagem<textarea data-gancho="${esc(o.id)}" rows="2" title="Gancho inteiro, editável">${esc((() => { try { return JSON.parse(localStorage.getItem("drop:ganchos-oferta")||"{}")[o.id] || ganchoDe(o) || ""; } catch { return ganchoDe(o) || ""; } })())}</textarea></label>
         <div class="card-acoes">
           <button class="btn btn-laranja" data-foto="${esc(o.id)}" type="button">${icon("copy")} Copiar foto</button>
           <button class="btn-sec" data-legenda="${esc(o.id)}" type="button">${icon("copy")} Copiar legenda</button>

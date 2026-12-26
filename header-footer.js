@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261226-polimento106";
+  const VERSAO = "20261226-polimento107";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -39,7 +39,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261226-polimento106" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261226-polimento107" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -88,9 +88,9 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento106" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento107" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span>
       </a>
-      <form class="search busca-natal" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
+      <form class="search" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
       </form>
       <nav class="top-actions">
@@ -148,8 +148,9 @@
     bg.addEventListener("click", fechar);
   })();
 
-  /* polimento106: favoritos abre ali mesmo (gaveta), sem voltar home */
+  /* polimento107: favoritos abre ali mesmo (gaveta), sem voltar home */
   (function favoritosGaveta() {
+    if (document.querySelector("#drawer-favoritos")) return; /* home usa a gaveta do app.js, sem duplicar */
     const bg = document.createElement("div"); bg.className = "drawer-bg favoritos-bg"; bg.hidden = true;
     const painel = document.createElement("aside"); painel.className = "drawer favoritos-painel"; painel.hidden = true;
     painel.setAttribute("aria-label", "Meus favoritos");
@@ -169,12 +170,13 @@
       try {
         const dados = await (await fetch("ofertas.json?t=" + Date.now())).json();
         const mapa = new Map((dados.ofertas || []).map((o) => [String(o.id), o]));
-        const itens = ids.map((id) => mapa.get(id)).filter(Boolean);
+        const itens = ids.map((id) => mapa.get(id) || { id, saiu: true });
         lista.innerHTML = itens.length ? itens.map((o) => {
+          if (o.saiu) return `<div class="favorito-item"><span class="favorito-link"><span><strong>Esta oferta saiu do ar</strong><small>Continua contada até remover</small></span></span><button type="button" class="favorito-remover" data-fav-remover="${escF(o.id)}" aria-label="Remover dos favoritos">×</button></div>`;
           const d = o.precoAntigo && o.preco && o.precoAntigo > o.preco ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
           const href = window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id);
           return `<div class="favorito-item"><a class="favorito-link" href="${escF(href)}"><img src="${escF(o.imagem || "")}" alt="" loading="lazy" onerror="this.remove()"><span><strong>${escF(window.dropLimparTitulo ? window.dropLimparTitulo(o.titulo) : o.titulo)}</strong><small>${o.preco != null ? escF(window.dropMoeda ? window.dropMoeda(o.preco) : "R$ " + o.preco) : ""}${d ? " · " + d + "% OFF" : ""}</small></span></a><button type="button" class="favorito-remover" data-fav-remover="${escF(o.id)}" aria-label="Remover dos favoritos">×</button></div>`;
-        }).join("") : `<p class="favoritos-vazio">Essas ofertas saíram do ar.</p>`;
+        }).join("") : `<p class="favoritos-vazio">Nenhum favorito ainda.</p>`;
       } catch { lista.innerHTML = `<p class="favoritos-vazio">Não consegui carregar agora.</p>`; }
     };
     document.querySelector("#btn-favoritos")?.addEventListener("click", abrir);
@@ -337,7 +339,7 @@
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento106" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento107" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
         
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
@@ -349,7 +351,7 @@
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-versao">versão 20261226-polimento106</span></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-versao">versão 20261226-polimento107</span></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -721,7 +723,7 @@ if ("serviceWorker" in navigator) {
     recarregou = true; location.reload();
   });
   addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261226-polimento106"), { updateViaCache: "none" })
+    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261226-polimento107"), { updateViaCache: "none" })
       .then((reg) => reg.update()).catch(() => {});
   });
 }
@@ -730,14 +732,14 @@ if ("serviceWorker" in navigator) {
 (function topo(){
   const b=document.createElement("button");
   b.className="btn-topo";b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>';
-  b.setAttribute("aria-label","Voltar ao topo");
+  b.setAttribute("aria-label","Voltar ao topo");b.innerHTML += '<span class="btn-topo-rotulo">Topo</span>';
   b.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
   document.body.appendChild(b);
-  const on=()=>{const y=scrollY;b.classList.toggle("mostra",y>900);document.body.classList.toggle("rolou",y>240)};
+  const on=()=>{const y=scrollY;b.classList.toggle("mostra",y>400);document.body.classList.toggle("rolou",y>240)};
   addEventListener("scroll",on,{passive:true});on();
   /* polimento80: nao sobrepor Area da equipe no rodape */
   const rodape=document.querySelector("footer");
-  if(rodape&&"IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>b.classList.toggle("recolhe",e.isIntersecting)),{rootMargin:"0px 0px 140px 0px"}).observe(rodape);
+  if(rodape&&"IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>b.classList.toggle("recolhe",e.isIntersecting)),{rootMargin:"0px"}).observe(rodape);
 })();
 
 /* polimento48: entrada suave ao rolar, com rede de seguranca */
