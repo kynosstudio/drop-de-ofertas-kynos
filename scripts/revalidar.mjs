@@ -74,6 +74,12 @@ async function main() {
         o.status = "valida";
       }
     }
+    /* polimento105: sem diferenca real na base, sai sozinha mesmo
+       se a pagina nao confirmou preco nesta rodada. Nada manual. */
+    if (!(Number(o.preco) > 0 && Number(o.precoAntigo) > Number(o.preco))) {
+      if (o.status !== "expirada" && !relatorio.semDesconto.includes(o.titulo)) relatorio.semDesconto.push(o.titulo);
+      o.status = "expirada"; o.desconto = 0;
+    }
     /* oferta velha sem confirmação recente sai da vitrine principal */
     const idadeDias = (agora - new Date(o.criadoEm || agora)) / 86400000;
     if (idadeDias > 7 && o.status === "nao-verificada") o.status = "expirada";

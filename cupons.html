@@ -13,8 +13,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script>try{var _p=function(v){var m=/^(claro|escuro)(?:\|(\d+))?$/.exec(v||"");return m?{t:m[1],ts:+m[2]||0}:null};var _c=[_p(localStorage.getItem("drop:tema2"))];(document.cookie||"").split(";").forEach(function(x){var y=x.trim();if(y.indexOf("drop_tema2=")===0)_c.push(_p(decodeURIComponent(y.slice(11))))});_c=_c.filter(Boolean).sort(function(a,b){return b.ts-a.ts});var _t=_c.length?_c[0].t:(localStorage.getItem("drop:tema")||(document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/)||[])[1]);document.documentElement.dataset.tema=_t==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Cupons — Drop de Ofertas Kynos</title>
   <meta name="description" content="Cupons ativos do Drop de Ofertas: copia o código, ativa na loja e aproveita o desconto.">
-  <link rel="icon" href="logo.jpg?v=20261226-polimento104">
-  <link rel="stylesheet" href="styles.css?v=20261226-polimento104">
+  <link rel="icon" href="logo.jpg?v=20261226-polimento105">
+  <link rel="stylesheet" href="styles.css?v=20261226-polimento105">
   <style>
     body{background:#17181c}
     .pagina{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
@@ -47,7 +47,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="./"><img src="logo.jpg?v=20261226-polimento104" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="./"><img src="logo.jpg?v=20261226-polimento105" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
   </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link ativa" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="./#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina">
@@ -65,9 +65,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div data-anuncio="multiplex"></div>
     <p><a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p>
   </main>
-  <script src="header-footer.js?v=20261226-polimento104"></script>
-  <script src="icons.js?v=20261226-polimento104"></script>
-  <script src="supabase-config.js?v=20261226-polimento104"></script>
+  <script src="header-footer.js?v=20261226-polimento105"></script>
+  <script src="icons.js?v=20261226-polimento105"></script>
+  <script src="supabase-config.js?v=20261226-polimento105"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const LOJAS = { mercadolivre: ["Mercado Livre","ML"], amazon: ["Amazon","AM"], kabum: ["KaBuM","K!"], pichau: ["Pichau","PC"], terabyte: ["TerabyteShop","TB"], shopee: ["Shopee","SH"], magalu: ["Magalu","MG"], temu: ["Temu","TM"], shein: ["SHEIN","SN"] };
@@ -208,7 +208,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       const aConferir = (o) => { const d = o.precoAntigo && o.preco && o.precoAntigo > o.preco ? Math.round((1 - o.preco / o.precoAntigo) * 100) : 0;
         return !!(o.conferirPreco || o.revisao) || d >= 65 || (/organizador de cabos/i.test(o.titulo || "") && o.preco > 150); };
       const vistosRel = new Set();
-      const rel = ofertasRel.filter((o) => o.preco != null && o.imagem && o.status !== "expirada" && o.status !== "invalida")
+      const rel = ofertasRel.filter((o) => o.preco != null && Number(o.precoAntigo ?? o.preco_antigo) > Number(o.preco) && o.imagem && o.status !== "expirada" && o.status !== "invalida")
         .sort((a, b) => (lojasAtivas.has(b.loja) - lojasAtivas.has(a.loja)) || (descConf(b) - descConf(a)))
         .filter((o) => { const k = o.link || o.id; if (vistosRel.has(k)) return false; vistosRel.add(k); return true; })
         .slice(0, 4);
@@ -226,6 +226,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     carregar();
   </script>
-<script src="anuncios.js?v=20261226-polimento104"></script>
+<script src="anuncios.js?v=20261226-polimento105"></script>
 </body>
 </html>

@@ -162,7 +162,7 @@ function deoverlapRoom(room){
   });
  }
 }
-function ativa(o){return o&&o.preco>0&&o.status!=="expirada"&&!(o.validade&&new Date(o.validade)<new Date())}
+function ativa(o){const pa=o&&(o.precoAntigo??o.preco_antigo);return o&&o.preco>0&&pa>o.preco&&o.status!=="expirada"&&o.status!=="invalida"&&!(o.validade&&new Date(o.validade)<new Date())} /* polimento105 */
 function matchSlot(tipo){
  const t=TIPOS[tipo];if(!t||!t.kw.length)return[];
  return ofertas.filter(o=>{const n=norm(o.titulo);

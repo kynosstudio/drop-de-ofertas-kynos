@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261226-polimento104";
+  const VERSAO = "20261226-polimento105";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -39,7 +39,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261226-polimento104" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261226-polimento105" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -88,7 +88,7 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento104" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento105" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span>
       </a>
       <form class="search busca-natal" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
@@ -148,7 +148,7 @@
     bg.addEventListener("click", fechar);
   })();
 
-  /* polimento104: favoritos abre ali mesmo (gaveta), sem voltar home */
+  /* polimento105: favoritos abre ali mesmo (gaveta), sem voltar home */
   (function favoritosGaveta() {
     const bg = document.createElement("div"); bg.className = "drawer-bg favoritos-bg"; bg.hidden = true;
     const painel = document.createElement("aside"); painel.className = "drawer favoritos-painel"; painel.hidden = true;
@@ -327,7 +327,7 @@
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento104" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento105" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
         
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
@@ -339,7 +339,7 @@
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-versao">versão 20261226-polimento104</span></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-versao">versão 20261226-polimento105</span></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -559,7 +559,7 @@
       let ofertas = [], cupons = [], config = { produtoNovo: true, cupomNovo: true, personalizadas: [] };
       try {
         const dados = await (await fetch("ofertas.json?t=" + Date.now())).json();
-        ofertas = (Array.isArray(dados) ? dados : dados.ofertas || []).filter((o) => o.status !== "invalida" && o.status !== "expirada");
+        ofertas = (Array.isArray(dados) ? dados : dados.ofertas || []).filter((o) => o.status !== "invalida" && o.status !== "expirada" && Number(o.preco) > 0 && Number(o.precoAntigo ?? o.preco_antigo) > Number(o.preco));
         cupons = (dados.cupons || []).filter((c) => c.status !== "expirado" && c.status !== "invalido");
       } catch (e) {}
       try {
@@ -576,7 +576,7 @@
             /* NUNCA notificar fila do servidor nem linha de config: só oferta pronta */
             ofertas = [...brutas.filter((o) => !links.has(o.link) && !String(o.id || "").startsWith("__")
               && o.status !== "pendente" && o.status !== "erro" && o.status !== "oculta"
-              && o.status !== "invalida" && o.status !== "expirada"), ...ofertas];
+              && o.status !== "invalida" && o.status !== "expirada" && Number(o.preco) > 0 && Number(o.preco_antigo ?? o.precoAntigo) > Number(o.preco)), ...ofertas];
           }
         }
       } catch (e) {}
@@ -711,7 +711,7 @@ if ("serviceWorker" in navigator) {
     recarregou = true; location.reload();
   });
   addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261226-polimento104"), { updateViaCache: "none" })
+    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261226-polimento105"), { updateViaCache: "none" })
       .then((reg) => reg.update()).catch(() => {});
   });
 }

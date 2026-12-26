@@ -176,7 +176,7 @@ function ofertaAtiva(o) {
   /* promocao de verdade: se o preco subiu e alcancou/passou o preco antigo,
      acabou o desconto e a oferta sai do site (revalidacao atualiza o preco) */
   if (o.preco != null && o.precoAntigo && Number(o.preco) >= Number(o.precoAntigo)) return false;
-  /* polimento104: site so com promocao de verdade (diferenca de preco
+  /* polimento105: site so com promocao de verdade (diferenca de preco
      real). Sem preco antigo maior, nao e promocao e nao entra na
      vitrine; a revalidacao automatica (6h) marca expirada quando o
      preco conferido alcanca o antigo. Dado nao e apagado. */
@@ -512,7 +512,7 @@ function termoComparar(o){
   return [...new Set([palavras[0],o.marca,modelo?modelo[0]:palavras[1]].filter(Boolean))].join(" ");
 }
 function cardHTML(o) {
-  const d = descontoConfiavel(o);
+  const d = desconto(o); /* polimento105: diferenca real sempre na cara */
   const fav = favoritos().includes(o.id);
   /* Feed limpo: foto, titulo, preco, loja. Detalhe (cupom, parcelas,
      frete, historico, compartilhar, comparar) mora na pagina do produto. */
@@ -754,7 +754,7 @@ function secaoRelacionada(excluir){
 /* Blocos grandes estilo vitrine (Natal / Ofertas do dia): card inteiro
    clicavel, imagem grande, selo %OFF e preco na cara. So dado real. */
 function blocoCardHTML(o) {
-  const d = descontoConfiavel(o);
+  const d = desconto(o);
   const favB = favoritos().includes(o.id);
   return `<a class="bloco-card" href="${esc(urlProduto(o))}" aria-label="${esc(o.titulo)}">
     <span class="fav-btn bloco-fav ${favB ? "ativo" : ""}" data-fav="${esc(o.id)}" role="button" aria-label="${favB ? "Desfavoritar" : "Favoritar"}: ${esc(o.titulo)}">${icon(favB ? "heart-fill" : "heart")}</span>
@@ -850,8 +850,7 @@ function filtroQueZerou() {
     if (n > 0) culpados.push({ ...teste, n });
   }
   restaurar();
-  if (!culpados.length && !e.mostrarInvalidas) {
-    e.mostrarInvalidas = true;
+  if (false) {
     const n = ofertasDistintas().filter(passa).length;
     restaurar();
     if (n > 0) culpados.push({ rotulo: "a validade (só tem oferta expirada/inválida aqui)", n, tirar: () => { e.mostrarInvalidas = true; } });
@@ -981,7 +980,7 @@ function renderFeed() {
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
     .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
-  /* polimento104: cada oferta UMA vez na home, na secao mais forte */
+  /* polimento105: cada oferta UMA vez na home, na secao mais forte */
   const mostradas = new Set(terminaLogo.map((o) => o.id));
   const ofertasDoDia = comFoto.filter((o) => !mostradas.has(o.id) && destaqueCredivel(o)).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
   ofertasDoDia.forEach((o) => mostradas.add(o.id));
@@ -1140,7 +1139,6 @@ function renderFiltros() {
       ${[[null,"Qualquer época"],[3,"Últimas 3 horas"],[5,"Últimas 5 horas"],[24,"Último dia"],[168,"Última semana"]].map(([h,r]) => `<label><input type="radio" name="periodo" value="${h ?? ""}" ${estado.periodoHoras === h ? "checked" : ""}> ${r}</label>`).join("")}
     </div>
     <div class="filtro-grupo"><h3>Validade</h3>
-      <label><input type="checkbox" id="f-invalidas" ${estado.mostrarInvalidas ? "checked" : ""}> Mostrar expiradas/inválidas</label>
     </div>
     <div class="filtro-grupo"><h3>Extras</h3>
       <label><input type="checkbox" id="f-favoritos" ${estado.soFavoritos ? "checked" : ""}> Só favoritos</label>
@@ -1185,7 +1183,6 @@ function renderFiltros() {
     r.addEventListener("change", () => { estado.descontoMin = Number(r.value); render(); }));
   $("#filtros").querySelectorAll("input[name=periodo]").forEach((r) =>
     r.addEventListener("change", () => { estado.periodoHoras = r.value === "" ? null : Number(r.value); render(); }));
-  $("#f-invalidas").addEventListener("change", (e) => { estado.mostrarInvalidas = e.target.checked; render(); });
   $("#f-frete")?.addEventListener("change", (e) => { estado.freteGratis = e.target.checked; render(); });
   $("#f-favoritos").addEventListener("change", (e) => { estado.soFavoritos = e.target.checked; render(); });
 }
@@ -1568,7 +1565,7 @@ function renderCatnav() {
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const nav = $("#catnav");
-  /* polimento104: seta real que rola ate a ultima categoria inteira */
+  /* polimento105: seta real que rola ate a ultima categoria inteira */
   let setaCat = nav.parentElement.querySelector(".catnav-seta");
   if (!setaCat) { setaCat = document.createElement("button"); setaCat.type = "button"; setaCat.className = "catnav-seta"; setaCat.setAttribute("aria-label", "Ver mais categorias"); setaCat.innerHTML = icon("chevR"); nav.parentElement.appendChild(setaCat); }
   const atualizarSeta = () => { const temMais = nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4; setaCat.hidden = !temMais; nav.classList.toggle("tem-mais-cat", temMais); };
@@ -2013,7 +2010,7 @@ async function init() {
   flutuante.type = "button"; flutuante.id = "filtros-flutuante"; flutuante.className = "filtros-flutuante";
   flutuante.innerHTML = `${icon("filter")} Filtros`;
   document.body.appendChild(flutuante);
-  /* polimento104: filtro recolhe no rodape, sem cobrir cupom/rodapé */
+  /* polimento105: filtro recolhe no rodape, sem cobrir cupom/rodapé */
   const rodapesFlut = document.querySelectorAll("footer");
   if (rodapesFlut.length && "IntersectionObserver" in window) { const ioFlut = new IntersectionObserver((es) => es.forEach((e) => flutuante.classList.toggle("recolhe", e.isIntersecting)), { rootMargin: "0px 0px 140px 0px" }); rodapesFlut.forEach((f) => ioFlut.observe(f)); }
   const aplicar = document.createElement("button");
@@ -2029,13 +2026,9 @@ async function init() {
   flutuante.addEventListener("click", () => abrirFiltros(true));
   /* polimento81: flutuante nunca cobre preco nem o voltar ao topo:
      fica a esquerda e recolhe rolando pra baixo, volta pra cima */
-  let ultimoYFlut = scrollY;
-  addEventListener("scroll", () => {
-    const y = scrollY;
-    if (Math.abs(y - ultimoYFlut) > 8) {
-      ultimoYFlut = y;
-    }
-  }, { passive: true });
+  /* polimento105: flutuante so depois de rolar, nunca sobre o topo */
+  const flutScroll = () => flutuante.classList.toggle("mostra", scrollY > 520);
+  addEventListener("scroll", flutScroll, { passive: true }); flutScroll();
   $("#fechar-filtros")?.addEventListener("click", () => abrirFiltros(false));
   filtrosBg.addEventListener("click", () => abrirFiltros(false));
   aplicar.addEventListener("click", () => { abrirFiltros(false); irProsResultados(); });

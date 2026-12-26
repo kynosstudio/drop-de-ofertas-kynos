@@ -92,7 +92,7 @@
   function encerrada(o) {
     const t = validadeMs(o);
     return o.status === "invalida" || o.status === "expirada" || (t !== null && t <= Date.now())
-      || (o.preco != null && o.precoAntigo && Number(o.preco) >= Number(o.precoAntigo));
+      || !(Number(o.preco) > 0 && Number(o.precoAntigo) > Number(o.preco)); /* polimento105: sem diferenca = encerrada */
   }
   function textoValidade(o) {
     const t = validadeMs(o);
@@ -199,7 +199,7 @@
     const mesmaCat = base.filter((x) => x.categoria === o.categoria)
       .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
-    /* polimento104: linha 1 semelhantes de verdade, linha 2 ofertas
+    /* polimento105: linha 1 semelhantes de verdade, linha 2 ofertas
        legais (sem titulo explicando). Celular rola cada linha sozinha. */
     const linha1 = dedupe([...pontuados, ...mesmaCat]).slice(0, 8);
     const linha2 = dedupe(resto).slice(0, 8);
@@ -207,7 +207,7 @@
   }
 
   function cardSemelhante(x) {
-    const d = descontoConfiavel(x);
+    const d = desconto(x);
     const favS = favoritos().includes(String(x.id));
     return `<a class="card-semelhante" href="${esc(urlCurta(x))}" data-oferta-id="${esc(x.id)}">
       <span class="fav-btn ${favS ? "ativo" : ""}" data-fav-sem="${esc(x.id)}" role="button" aria-label="${favS ? "Desfavoritar" : "Favoritar"}: ${esc(x.titulo)}">${icon(favS ? "heart-fill" : "heart")}</span>
@@ -277,7 +277,7 @@
       <div class="hist-grafico" role="img" aria-label="Evolução do preço conferido: ${pts.map((h) => moeda(h.preco) + " em " + fmtData(h.em)).join(", ")}">${barras}</div></div>`;
   }
   function render(o, ofertas) {
-    const d = descontoConfiavel(o);
+    const d = desconto(o);
     const fim = encerrada(o);
     const loja = lojaDe(o);
     const fotos = o.imagens.slice(0, 8);

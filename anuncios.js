@@ -1,4 +1,4 @@
-/* polimento104: AdSense 4 formatos. Script principal fica 1x no head de
+/* polimento105: AdSense 4 formatos. Script principal fica 1x no head de
    cada pagina; aqui so criamos as unidades nos lugares marcados com
    data-anuncio e no feed. Unidade que nao preencher fica colapsada
    (hidden), sem buraco. Ninguem clica no proprio anuncio. */

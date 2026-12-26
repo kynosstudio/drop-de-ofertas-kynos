@@ -5703,3 +5703,50 @@ html[data-tema="escuro"] .cupom-fav{background:#26262b!important}
 @media(max-width:760px){.card.card{height:300px!important}}
 .card-semelhante .loja-badge{max-width:100%;font-size:.72rem;white-space:nowrap;overflow:hidden}
 .card-semelhante .loja-logo img{max-height:16px;width:auto}
+
+/* ===== polimento105 ===== */
+/* flutuantes: so apos rolar, sem cobrir topo/card/cupom */
+.filtros-flutuante{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.filtros-flutuante.mostra{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none}
+.filtros-flutuante.mostra.recolhe,.btn-topo.recolhe{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+/* achadinhos: logo limpa tamanho direito, sem vao */
+.circulos-lojas{display:flex!important;justify-content:center!important;gap:16px!important;flex-wrap:wrap!important}
+.circulo-loja{flex:0 1 200px!important;width:200px!important;max-width:200px!important}
+.achadinhos-lojas .circulos-lojas .circulo .circulo-badge{width:200px!important;max-width:100%!important;height:64px!important;margin:0 auto!important}
+.circulos-lojas .circulo-badge img{max-width:160px!important;max-height:44px!important}
+@media(max-width:760px){.circulo-loja{flex:1 1 0!important;width:auto!important;max-width:calc(50% - 8px)!important}.achadinhos-lojas .circulos-lojas .circulo .circulo-badge{width:100%!important;height:60px!important}.circulos-lojas .circulo-badge img{max-width:120px!important;max-height:40px!important}}
+/* categorias: fade termina antes da seta, nenhum chip sob ela */
+header.topbar .catnav .wrap,.catnav .wrap{padding-right:84px!important;scroll-padding-right:84px!important;mask-image:linear-gradient(90deg,#000 calc(100% - 96px),transparent calc(100% - 56px))!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 96px),transparent calc(100% - 56px))!important}
+@media(max-width:760px){header.topbar .catnav .wrap,.catnav .wrap{padding-right:72px!important;scroll-padding-right:72px!important;mask-image:linear-gradient(90deg,#000 calc(100% - 84px),transparent calc(100% - 48px))!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 84px),transparent calc(100% - 48px))!important}}
+/* hero PC sem vazio central */
+@media(min-width:761px){.hero-slide .hero-in{gap:40px!important;justify-content:space-between!important;padding-left:48px!important;padding-right:48px!important}.hero-txt{flex:1 1 620px!important}.hero-produto{width:340px!important}.hero-cards{width:380px!important}}
+/* cards: slots fixos, avaliacao/tamanho nao empurram */
+.slot-avaliacao{height:20px!important;min-height:20px!important;max-height:20px!important}
+.card .estrelas,.bloco-avaliacao{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.card-body{display:flex;flex-direction:column;height:100%}
+.card-acoes{margin-top:auto!important}
+.bloco-card{display:flex!important;flex-direction:column;height:100%}
+.bloco-avaliacao{height:20px;overflow:hidden;display:flex;align-items:center}
+.bloco-antigo{height:18px;overflow:hidden}
+.bloco-preco{height:30px;overflow:hidden}
+.bloco-loja{margin-top:auto}
+/* semelhantes: badge loja inteira sem cortar palavra */
+.card-semelhante .loja{display:flex!important;align-items:center;gap:6px;overflow:hidden}
+.card-semelhante .loja-badge{flex:0 1 auto;min-width:0}
+.card-semelhante .loja-badge .loja-logo{flex:none}
+@media(max-width:760px){.card-semelhante .loja-badge{font-size:.66rem!important;padding:3px 7px!important}}
+/* produto: moldura e base alinhadas */
+.foto-principal{display:flex;align-items:center;justify-content:center}
+.foto-principal img{max-height:100%;object-fit:contain}
+@media(min-width:761px){.produto-grid{align-items:stretch!important}.info-produto,.galeria-produto{height:100%}}
+/* rodape acompanha tema */
+html[data-tema="claro"] footer{background:#fff7ea!important;color:#292524!important}
+html[data-tema="claro"] footer a{color:#44403c!important}
+html[data-tema="claro"] footer h3,html[data-tema="claro"] footer strong{color:#1c1917!important}
+html[data-tema="escuro"] footer{background:#141519!important;color:#e7e2d9!important}
+/* internas sem metade vazia */
+@media(min-width:761px){body:not(.home-ml) header.topbar .mainnav-in{width:min(1280px,100%)!important;margin:0 auto!important;justify-content:space-between!important}}
+.achadinhos-lojas .circulos-lojas{justify-content:center!important}
+.card,.bloco-card,.card-semelhante{box-sizing:border-box!important}
+@media(max-width:760px){.card.card,.bloco-grade .card{height:300px!important;min-height:300px!important;max-height:300px!important}}
+@media(min-width:761px){.card.card,.bloco-grade .card{height:412px!important;min-height:412px!important;max-height:412px!important}}
