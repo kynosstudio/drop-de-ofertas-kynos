@@ -5809,3 +5809,5 @@ html[data-tema="escuro"] .tracker-aviso{color:#fdba74}
 .faixa-rapida .circulos-lojas{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;justify-content:stretch!important}
 .faixa-rapida .circulo-loja{width:auto!important;max-width:none!important;flex:none!important}
 @media(max-width:760px){.faixa-rapida .circulos-lojas{grid-template-columns:1fr 1fr!important}}
+.bloco-destaque .bloco-head h2,.bloco-dia .bloco-head h2{color:#fff!important}
+.bloco-destaque .bloco-head p,.bloco-dia .bloco-head p{color:#e7e2d9!important}
