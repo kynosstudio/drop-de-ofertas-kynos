@@ -4890,3 +4890,80 @@ html[data-tema="claro"] .ver-comentarios{color:#9a3412}
 }
 .grade-semelhantes{grid-template-columns:none!important}
 @media(max-width:760px){.grade-semelhantes{grid-template-columns:none!important;grid-auto-columns:minmax(160px,44vw)!important}}
+
+/* ===== polimento93 etapa4 home/cards + reprovados 92 ===== */
+/* A1/B3 secao pequena: 1 item card largo horizontal, sem 2/3 mortos */
+.fileira.poucos-1{grid-template-columns:minmax(0,1fr)!important}
+.fileira.poucos-1 .card{display:grid!important;grid-template-columns:minmax(220px,340px) 1fr;align-items:stretch}
+.fileira.poucos-1 .card-img{height:100%!important;min-height:210px}
+.fileira.poucos-1 .card-body{justify-content:center}
+.fileira.poucos-2 .card-img{height:200px!important}
+.fileira.poucos-3 .card-img,.fileira.poucos-4 .card-img{height:190px!important}
+/* A2 tira categorias: respiro no fim + seta indicando rolagem */
+.catnav{position:relative}
+.catnav .wrap{padding-right:52px!important;scroll-padding-right:52px}
+.catnav::after{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-50%);
+ width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;
+ background:#f25c05;color:#fff;pointer-events:none;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+/* A3 filtros: respiro topo/fim, Aplicar nunca sobre opcao */
+.sidebar{scroll-padding-top:64px;padding-bottom:96px!important}
+.sidebar .aplicar-filtros{bottom:12px!important;margin-top:22px!important;box-shadow:0 -14px 28px rgba(0,0,0,.28)}
+#filtros{padding-bottom:28px}
+.filtro-grupo:last-child{margin-bottom:18px}
+/* A5/B2 card compacto unico: titulo 2 linhas, sem vao, selo discreto */
+.card-titulo h3,.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-body{gap:5px!important}
+.slot-avaliacao:empty,.slot-antigo:empty,.slot-validade:empty{display:none!important}
+.card-rodape{flex-wrap:wrap;gap:6px!important;margin-top:2px}
+.selo-cupom,.card .cupom-selo{font-size:.72rem!important;padding:3px 8px!important}
+.card-acoes{margin-top:8px!important}
+/* A6 busca 1 resultado: tamanho normal, sem esticar */
+.grade .card{max-width:340px}
+.grade:has(> .card:only-child){grid-template-columns:minmax(0,340px)!important;justify-content:start}
+/* A7 logo inteira sem corte superior */
+.brand,.brand-logo-wrap{overflow:visible!important;padding-top:2px}
+.brand img,.brand-logo-wrap img{object-fit:contain!important;object-position:center!important}
+/* B1 achadinhos compacto, inativa cinza honesta */
+.achadinhos-lojas{padding:10px 12px!important}
+.loja-inativa,.achadinhos-lojas .inativa{filter:grayscale(1);opacity:.55}
+/* B4 cupom equilibrado, copiar verde */
+.cupom-banner{padding:12px 16px!important}
+.copiar-cupom.copiado,[data-cupom].copiado,[data-cupom-banner].copiado{background:#15803d!important;color:#fff!important;border-color:#15803d!important}
+/* B5 frescor inteiro, sem corte */
+.frescor{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4;max-width:100%}
+footer .frescor,footer p{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+@media(max-width:760px){
+ /* mobile: poucos em 2 colunas (1 item horizontal compacto) */
+ .fileira.poucos{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important}
+ .fileira.poucos-1{grid-template-columns:minmax(0,1fr)!important}
+ .fileira.poucos-1 .card{grid-template-columns:132px 1fr}
+ .fileira.poucos-1 .card-img{min-height:150px}
+ .fileira.poucos .card{width:100%!important;min-width:0!important;max-width:none!important;flex:none!important}
+ .fileira.poucos-2 .card-img,.fileira.poucos-3 .card-img,.fileira.poucos-4 .card-img{height:132px!important}
+ .grade .card{max-width:none}
+ .grade:has(> .card:only-child){grid-template-columns:minmax(0,1fr)!important}
+ .hero-txt p,.hero-sub{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+ .achadinhos-lojas{display:block!important}
+ .sidebar{padding-bottom:150px!important}
+}
+@media(max-width:760px){.hero-txt{padding-left:34px!important;padding-right:6px}.hero-sub{max-width:100%}}
+.topbar{overflow:visible!important}
+.topbar-in{padding-top:10px!important}
+.brand-logo-wrap{display:grid;place-items:center;overflow:visible!important}
+/* polimento93 correcoes vistas no print */
+.sidebar .aplicar-filtros{position:static!important;box-shadow:none!important}
+#feed .grade,#feed [class*="grade"]{ }
+#feed:has(.card:only-of-type) .card{max-width:340px!important}
+@media(max-width:760px){
+ .sidebar{background:#17181d!important;z-index:80!important;opacity:1!important}
+ html[data-tema="claro"] .sidebar{background:#fffdf8!important}
+ .sidebar input[type="number"]{width:100%!important;min-width:110px!important;height:48px!important}
+ #feed:has(.card:only-of-type) .card{max-width:none!important}
+}
+.grid-resultados:has(> .card:only-child){grid-template-columns:minmax(0,340px)!important;justify-content:start}
+.grid-resultados .card{max-width:340px}
+@media(max-width:760px){.grid-resultados:has(> .card:only-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}.grid-resultados .card{max-width:none}}
+@media(max-width:760px){
+ html[data-tema] body .sidebar,html[data-tema] .home-ml .sidebar{background:#17181d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ html[data-tema="claro"] body .sidebar,html[data-tema="claro"] .home-ml .sidebar{background:#fffdf8!important}
+}

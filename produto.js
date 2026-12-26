@@ -227,7 +227,7 @@
   }
 
 
-  /* polimento92: historico honesto — so conferencia real com data.
+  /* polimento93: historico honesto — so conferencia real com data.
      Pontos do historicoPreco + conferencia atual (ultimaVerificacao);
      preco antigo do anuncio e desconto, nunca entra aqui. */
   function pontosHistorico(o) {
