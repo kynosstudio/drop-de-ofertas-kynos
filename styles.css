@@ -4632,7 +4632,7 @@ html[data-tema="claro"] .btn-baixar-app{color:#292524!important;border-color:rgb
     background:#f25c05!important;color:#fff!important}
 }
 
-/* ===== polimento88 acabamento ===== */
+/* ===== polimento89 acabamento ===== */
 /* 1 grade sem buraco/apertado */
 .grid-resultados{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important;justify-content:stretch}
 .fileira.poucos,.fileira.poucos-1,.fileira.poucos-2{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important}
@@ -4678,7 +4678,7 @@ html{scroll-padding-top:150px}
 .achadinhos-lojas .loja-logo,.circulos-lojas .loja-logo{background:#fff!important;padding:3px;border-radius:8px}
 html[data-tema="claro"] .search button,html[data-tema="claro"] .busca-lupa{color:#9a3412!important;opacity:1!important}
 @media(max-width:760px){.hero-seta{width:34px;height:34px}.hero-prev{left:2px}.hero-next{right:2px}.hero-in{padding-left:42px!important;padding-right:42px!important}}
-/* polimento88 ajustes pos-print */
+/* polimento89 ajustes pos-print */
 .preco-inputs{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px}
 .preco-campo{min-width:0!important}
 .preco-campo input{min-width:0;padding:8px}
@@ -4686,4 +4686,72 @@ html[data-tema="claro"] .search button,html[data-tema="claro"] .busca-lupa{color
 @media(max-width:860px){
  .grid-resultados:has(>.card:only-child){grid-template-columns:minmax(0,1fr)!important}
  .fileira .card{flex:0 0 min(46vw,190px)!important;min-width:min(46vw,190px)!important;max-width:min(46vw,190px)!important}
+}
+
+/* ===== polimento89 redesenho mobile padrao app (ML/Magalu) ===== */
+.nav-baixo{display:none}
+@media(max-width:760px){
+ /* 1 navegacao embaixo fixa */
+ .nav-baixo{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
+  background:rgba(24,25,30,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,184,28,.28);box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+ html[data-tema="claro"] .nav-baixo{background:rgba(255,253,248,.95);border-top-color:#e8d9bd;box-shadow:0 -8px 24px rgba(90,60,10,.16)}
+ .nav-baixo-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;
+  color:#d8d5cc;text-decoration:none;font-size:.72rem;font-weight:700;border-radius:12px}
+ html[data-tema="claro"] .nav-baixo-item{color:#5b4a33}
+ .nav-baixo-item svg{width:23px;height:23px}
+ .nav-baixo-item.ativa{color:#ff7a1a}
+ html[data-tema="claro"] .nav-baixo-item.ativa{color:#c2410c}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+ body:has(#barra-compra:not([hidden])){padding-bottom:calc(164px + env(safe-area-inset-bottom,0px))!important}
+ #barra-compra{bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
+ .btn-topo{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+ body:has(#barra-compra:not([hidden])) .btn-topo{bottom:calc(156px + env(safe-area-inset-bottom,0px))!important}
+ /* 2 topo enxuto: logo+icones, busca grande abaixo, sem mainnav */
+ .mainnav{display:none!important}
+ .btn-redes,.btn-baixar-app{display:none!important}
+ .topbar-in{display:grid!important;grid-template-columns:auto 1fr auto;grid-template-areas:"brand . acoes" "busca busca busca";
+  align-items:center;column-gap:10px;row-gap:8px;padding:10px 16px 12px!important}
+ .topbar-in .brand{grid-area:brand}
+ .topbar-in .search{grid-area:busca;width:100%!important;height:48px!important;min-height:48px!important;border-radius:14px!important}
+ .topbar-in .search input{font-size:1rem!important;padding-left:16px!important}
+ .top-actions{grid-area:acoes;gap:6px!important}
+ #btn-favoritos span:not([data-icon]){display:none}
+ body.header-compacto .topbar-in,body.rolou .topbar-in{grid-template-areas:"brand busca acoes";padding-top:8px!important;padding-bottom:8px!important}
+ body.header-compacto .search,body.rolou .search{height:44px!important;min-height:44px!important}
+ body.header-compacto .search input,body.rolou .search input{display:block!important}
+ /* categorias: fileira unica de atalhos espacados, corte obvio */
+ .catnav .wrap{gap:18px!important;padding:10px 16px!important;overflow-x:auto}
+ .catnav button,.catnav a{flex:none;padding:6px 2px!important}
+ /* 4 margem e hierarquia */
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ main .wrap,section .wrap{padding-left:16px!important;padding-right:16px!important}
+ section{margin-top:22px}
+ /* 3 card enxuto 2 colunas em todo lugar */
+ .grid,.grid-resultados,.grade-dia,.guia-grade,.grade-semelhantes,.comp-grade{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important}
+ .card{border-radius:16px!important;overflow:hidden}
+ .card-img{height:150px!important;background:#fff!important;padding:10px!important;box-sizing:border-box}
+ .card-img img{object-fit:contain!important;width:100%;height:100%}
+ .card-body{padding:12px 12px 14px!important;gap:5px!important}
+ .card-titulo h3,.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:.9rem!important;line-height:1.4!important;min-height:2.8em}
+ .preco,.preco-ml{font-size:1.28rem!important}
+ .preco-antigo,.preco-antes{font-size:.78rem!important}
+ .loja-badge,.loja-nome{white-space:normal!important;overflow:visible!important;font-size:.74rem!important}
+ .selo-cupom,.cupom-selo,.selo-dado,.selo-tamanho{font-size:.66rem!important;padding:2px 7px!important;border-radius:999px!important}
+ .card-acoes .btn-oferta,.card .btn-comprar{display:none!important}
+ /* 5 hero banner com margem, setas com respiro */
+ .hero-carrossel{margin:14px 16px 0!important;border-radius:20px!important;overflow:hidden;min-height:230px!important}
+ .hero-in{padding:18px 46px 42px!important}
+ .hero-seta{width:36px!important;height:36px!important}
+ .hero-prev{left:6px!important}.hero-next{right:6px!important}
+ .faixa-cupom,.cupom-faixa{margin:12px 16px 0!important;border-radius:14px!important}
+ /* 6 produto limpo, barra acima da nav */
+ .produto-foto,.produto-galeria{margin:0 16px;border-radius:20px;overflow:hidden}
+ .semelhantes{padding-bottom:36px}
+ /* 7 gavetas acima da nav, respiro no fim */
+ .drawer,.sidebar{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+ .aplicar-filtros{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 }

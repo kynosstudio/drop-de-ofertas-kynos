@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento88";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento89";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -360,7 +360,7 @@ function relevanciaBusca(o) {
   const casados = termos.filter((t) => termoCasaTexto(t, alvo)).length;
   if (casados === termos.length) {
     const titulo = semAcento(o.titulo);
-    /* polimento88: termo no titulo = exato (cueca no titulo nao e parecido) */
+    /* polimento89: termo no titulo = exato (cueca no titulo nao e parecido) */
     const forte = termos.every((t) => termoCasaTexto(t, titulo)) || termos.some((t) => semAcento(o.categoria) === t);
     return forte || termos.length > 1 ? 2 : 1;
   }
@@ -393,7 +393,7 @@ function passa(o) {
 function ordenarLista(lista) {
   const l = [...lista];
   switch (estado.ordenar) {
-    case "menor-preco": return l.sort((a, b) => (precoAConferir(a)-precoAConferir(b)) || (a.preco ?? 1e12) - (b.preco ?? 1e12)); /* polimento88: a conferir no fim */
+    case "menor-preco": return l.sort((a, b) => (precoAConferir(a)-precoAConferir(b)) || (a.preco ?? 1e12) - (b.preco ?? 1e12)); /* polimento89: a conferir no fim */
     case "maior-preco": return l.sort((a, b) => (b.preco ?? -1) - (a.preco ?? -1));
     case "maior-desconto": return l.sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     case "recentes": return l.sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
@@ -866,7 +866,7 @@ function renderFeed() {
     estado.busca ? `Busca: “${estado.busca}”` : "",
     estado.soFavoritos ? "Meus favoritos" : "",
   ].filter(Boolean);
-  /* polimento88: titulo sempre diz a ordenacao ativa */
+  /* polimento89: titulo sempre diz a ordenacao ativa */
   const rotuloOrdem = estado.ordenar === "menor-preco" ? "Menor preço primeiro"
     : estado.ordenar === "maior-desconto" ? "Maior desconto primeiro"
     : estado.ordenar === "maior-preco" ? "Maior preço primeiro"

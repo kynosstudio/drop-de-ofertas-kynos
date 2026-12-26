@@ -701,7 +701,7 @@ function renderCatalog(){
 }
 function addToPlant(ofertaId){
  let slot=selSlotObj();const room=selRoomObj();
- /* polimento88: repetido avisa, nao move calado */
+ /* polimento89: repetido avisa, nao move calado */
  let jaOnde=null;S.rooms.forEach(r=>r.slots.forEach(sl=>{if(sl.ofertaId===ofertaId)jaOnde={r,sl}}));
  if(jaOnde&&slot&&jaOnde.sl===slot){toast("Esse item já está neste espaço da planta.");return}
  if(jaOnde&&!confirm("Esse item já está em "+slotNome(jaOnde.sl)+" ("+jaOnde.r.nome+"). Mover pra cá?")){toast("Mantido onde estava: "+slotNome(jaOnde.sl)+".");return}
@@ -720,7 +720,7 @@ function addToPlant(ofertaId){
 $("#catSearch").addEventListener("input",e=>{S.query=e.target.value;renderCatalog()});
 $("#sortPrice").onclick=()=>{S.sort="price";renderCatalog()};
 $("#sortOff").onclick=()=>{S.sort="off";renderCatalog()};
-/* polimento88: uma busca so, a do catalogo */
+/* polimento89: uma busca so, a do catalogo */
 
 /* ---------- Ações ---------- */
 $("#addRoomBtn").onclick=()=>chooseRoomType(t=>placeRoomFree(t));

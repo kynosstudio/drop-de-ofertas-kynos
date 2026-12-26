@@ -199,7 +199,7 @@
     const mesmaCat = base.filter((x) => x.categoria === o.categoria)
       .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
-    return dedupe([...pontuados, ...mesmaCat]).slice(0, 8); /* polimento88: sem resto de outra categoria */
+    return dedupe([...pontuados, ...mesmaCat]).slice(0, 8); /* polimento89: sem resto de outra categoria */
   }
 
   function cardSemelhante(x) {
@@ -245,7 +245,7 @@
       if (v === "" || v == null || (k === "marca" && o.marca)) continue;
       specs.push([nomeAtributo(k), k === "polegadas" ? v + '"' : String(v)]);
     }
-    /* polimento88: categoria/loja ja estao no topo */
+    /* polimento89: categoria/loja ja estao no topo */
     if (o.vendedor) specs.push(["Vendedor", o.vendedor]);
     if (o.avaliacao && Number(o.avaliacoes)) specs.push(["Avaliação na loja", String(o.avaliacao).replace(".", ",") + " (" + Number(o.avaliacoes).toLocaleString("pt-BR") + " avaliações)"]);
     if (o.freteGratis) specs.push(["Frete", "Frete grátis no anúncio"]);
