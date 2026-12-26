@@ -199,7 +199,7 @@
     const mesmaCat = base.filter((x) => x.categoria === o.categoria)
       .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
-    return dedupe([...pontuados, ...mesmaCat, ...resto]).slice(0, 8); /* polimento100: mesma categoria primeiro; completa a grade sem buraco */
+    return dedupe([...pontuados, ...mesmaCat, ...resto]).slice(0, 8); /* polimento101: mesma categoria primeiro; completa a grade sem buraco */
   }
 
   function cardSemelhante(x) {
@@ -213,7 +213,7 @@
         <span class="slot-antigo">${x.precoAntigo && d ? `<span class="antigo"><s>${moeda(x.precoAntigo)}</s></span>` : ""}</span>
         <span class="preco">${moeda(x.preco)}</span>
         <span class="loja">${badgeLoja(x)} ${seloConferir(x)}</span>
-        ${x.ultimaVerificacao ? `<span class="card-frescor">Conferido em ${quandoConferido(x)}</span>` : ""}
+        ${x.ultimaVerificacao ? `<span class="card-frescor">${quandoConferido(x)}</span>` : ""}
       </span>
     </a>`;
   }
@@ -269,7 +269,7 @@
       return `<span class="hist-ponto${h.preco === menor ? " menor" : ""}" title="${moeda(h.preco)} em ${fmtData(h.em)}"><i style="height:${alt}px"></i><b>${moeda(h.preco)}</b><small>${fmtData(h.em)}</small></span>`;
     }).join("");
     return `<div class="historico-produto"><h2>Histórico de preço no Drop</h2>
-      <p>Preços que a gente mesmo conferiu, com data. Menor já conferido: <strong>${moeda(menor)}</strong>.</p>
+      
       <div class="hist-grafico" role="img" aria-label="Evolução do preço conferido: ${pts.map((h) => moeda(h.preco) + " em " + fmtData(h.em)).join(", ")}">${barras}</div></div>`;
   }
   function render(o, ofertas) {
@@ -348,7 +348,7 @@
         ${o.freteGratis ? `<p class="detalhe-linha">${icon("truck")} <strong>Frete grátis</strong> <span>no anúncio</span></p>`
           : `<p class="detalhe-linha">${icon("truck")} <span>Frete: <strong>a confirmar na loja</strong> (varia pelo seu CEP)</span></p>`}
         ${!o.parcelas && o.preco !== null ? `<p class="detalhe-linha">${icon("wallet")} <span>Parcelas e formas de pagamento: <strong>confira na loja</strong></span></p>` : ""}
-        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>${quandoConferido(o) ? "Preço conferido em " + quandoConferido(o) + "." : "Preço conferido no garimpo do Drop."}</span></p>
+        
         ${o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span id="validade-texto">${esc(textoValidade(o))}</span></p>` : ""}
         ${fim && !o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span>Esta oferta saiu do ar. Veja os semelhantes abaixo.</span></p>` : ""}
         ${o.obs && !/^\s*(pix|no pix|à vista|a vista)\s*$/i.test(o.obs) ? `<p class="detalhe-linha"><span>${esc(o.obs)}</span></p>` : ""}
@@ -367,7 +367,7 @@
           <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}">${icon("scale")} <span>Comparar</span></a>
         </div>
         ${historicoHtml(o)}
-        <p class="aviso-loja"><strong>Link de afiliado #publi</strong>, sem custo extra pra você. Preço e estoque podem mudar na loja.</p>
+        <p class="aviso-loja">#publi · ${quandoConferido(o) ? "conferido " + quandoConferido(o) : "confira na loja"}</p>
 
         ${outras.length ? `<div class="outras-lojas"><h2>Mesmo produto em outra loja</h2>
           ${outras.map((x) => `<div class="outra-loja">${badgeLoja(x)}<strong>${x.preco !== null ? moeda(x.preco) : "ver na loja"}</strong> ${seloConferir(x)}<a href="${esc(x.link)}" target="_blank" rel="noopener sponsored">Ir pra loja</a></div>`).join("")}

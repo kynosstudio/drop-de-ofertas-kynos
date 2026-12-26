@@ -458,7 +458,7 @@ function abrirComparacao(id) {
         <span class="comparar-extra">${x.freteGratis ? "Frete grátis" : ""}${x.parcelas ? " · " + esc(x.parcelas) : ""} ${seloConferirHTML(x)}</span>
         <a class="btn btn-oferta" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">Ir pra loja</a>
       </div>`).join("")}
-      <p class="mini">Preço e estoque podem mudar na loja — confira antes de fechar. Link de afiliado. #publi</p>
+      <p class="mini">Preço pode mudar na loja. #publi</p>
     </div>`;
   modal.hidden = false;
   modal.querySelectorAll("[data-fechar-comparar]").forEach((b) => b.onclick = () => { modal.hidden = true; });
@@ -525,7 +525,7 @@ function cardHTML(o) {
         ${badgeLoja(o)}${seloCupomHTML(o)}${selosDadosHTML(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
       </div>
-      ${o.ultimaVerificacao ? (()=>{const dt=new Date(o.ultimaVerificacao);const velho=Date.now()-dt.getTime()>24*3600e3;return `<div class="card-frescor${velho?" frescor-velho":""}">${velho?"Preço de ":"Conferido em "}${dt.toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit"})} às ${dt.toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})}${velho?" — confira na loja":""}</div>`})() : ""}
+      ${o.ultimaVerificacao ? (()=>{const dt=new Date(o.ultimaVerificacao);return `<div class="card-frescor">${dt.toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit"})} ${dt.toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})}</div>`})() : ""}
       <div class="card-acoes">
         <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto</a>
         <a class="btn-sec btn-comparar" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}" aria-label="Comparar ${esc(o.titulo)} em outras lojas">${icon("scale")} Comparar</a>
@@ -976,7 +976,7 @@ function renderFeed() {
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
     .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
-  /* polimento100: cada oferta UMA vez na home, na secao mais forte */
+  /* polimento101: cada oferta UMA vez na home, na secao mais forte */
   const mostradas = new Set(terminaLogo.map((o) => o.id));
   const ofertasDoDia = comFoto.filter((o) => !mostradas.has(o.id) && destaqueCredivel(o)).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
   ofertasDoDia.forEach((o) => mostradas.add(o.id));
@@ -1484,19 +1484,23 @@ function ligarCarrossel() {
   if (!MOSTRAR_CARROSSEL) return;
   const trilho = $("#slides");
   if (!trilho) return;
-  const total = trilho.children.length;
+  let slidesVisiveis = () => [...trilho.children].filter((sl) => !sl.hidden);
+  let total = slidesVisiveis().length;
   let atual = 0, timer = null, arrastando = false, inicioX = 0, deltaX = 0, suprimirCliqueAte = 0;
-  $("#car-dots").innerHTML = Array.from({ length: total }, (_, i) =>
-    `<button type="button" data-dot="${i}" class="${i === 0 ? "ativo" : ""}" aria-label="Ir pro slide ${i + 1}"></button>`).join("");
-  const dots = [...$("#car-dots").querySelectorAll("[data-dot]")];
+  let dots = [];
+  const montarDots = () => { total = slidesVisiveis().length; $("#car-dots").innerHTML = Array.from({ length: total }, (_, i) =>
+    `<button type="button" data-dot="${i}" class="${i === atual ? "ativo" : ""}" aria-label="Ir pro slide ${i + 1}"></button>`).join("");
+    dots = [...$("#car-dots").querySelectorAll("[data-dot]")];
+    dots.forEach((d) => d.addEventListener("click", () => { ir(Number(d.dataset.dot)); d.blur(); })); };
+  montarDots();
+  addEventListener("drop:hero-anuncio", () => { montarDots(); pintar(); });
   const pintar = () => {
     trilho.style.transform = `translateX(calc(${-atual * 100}% + ${arrastando ? deltaX : 0}px))`;
     dots.forEach((d, j) => d.classList.toggle("ativo", atual === j));
-    [...trilho.children].forEach((sl, j) => sl.classList.toggle("slide-ativo", atual === j));
+    slidesVisiveis().forEach((sl, j) => sl.classList.toggle("slide-ativo", atual === j));
   };
   const ir = (i) => { atual = (i + total) % total; pintar(); reiniciar(); };
   const reiniciar = () => { clearInterval(timer); timer = setInterval(() => { const h=trilho.closest(".hero-carrossel"); if (!document.hidden && !arrastando && !h?.matches(":hover")) ir(atual + 1); }, 5000); };
-  dots.forEach((d) => d.addEventListener("click", () => { ir(Number(d.dataset.dot)); d.blur(); }));
   document.querySelectorAll("[data-hero-nav]").forEach((b) => b.addEventListener("click", () => { ir(atual + Number(b.dataset.heroNav)); b.blur(); }));
   trilho.addEventListener("pointerdown", (e) => {
     arrastando = true; inicioX = e.clientX; deltaX = 0;
@@ -1559,7 +1563,7 @@ function renderCatnav() {
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const nav = $("#catnav");
-  /* polimento100: seta real que rola ate a ultima categoria inteira */
+  /* polimento101: seta real que rola ate a ultima categoria inteira */
   let setaCat = nav.parentElement.querySelector(".catnav-seta");
   if (!setaCat) { setaCat = document.createElement("button"); setaCat.type = "button"; setaCat.className = "catnav-seta"; setaCat.setAttribute("aria-label", "Ver mais categorias"); setaCat.innerHTML = icon("chevR"); nav.parentElement.appendChild(setaCat); }
   const atualizarSeta = () => { const temMais = nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4; setaCat.hidden = !temMais; nav.classList.toggle("tem-mais-cat", temMais); };
@@ -1848,12 +1852,12 @@ function renderAchadinhos() {
   const porLoja = [...new Set(ofertas.map((o) => o.loja))].map((loja) => {
     const daLoja = ofertasValidasDistintas().filter((o) => o.loja === loja);
     return { loja, nome: lojaDe(daLoja[0] || { loja }).nome, maior: Math.max(0, ...daLoja.filter(destaqueCredivel).map(descontoConfiavel)), n: daLoja.length };
-  }).filter((x) => x.n > 0).sort((a, b) => b.maior - a.maior);
+  }).filter((x) => x.n > 0 && x.loja !== "shopee").sort((a, b) => b.maior - a.maior);
   if (!porLoja.length) { el.hidden = true; return; }
   el.innerHTML = `<div class="secao-head"><h2>Achadinhos por loja</h2></div>
     <div class="circulos-lojas">${porLoja.map((x) => `<button type="button" class="circulo-loja" data-loja-circ="${esc(x.loja)}">
       <span class="circulo loja-${esc(x.loja)}"><span class="circulo-badge ${esc((LOJAS[x.loja]||{}).classe || x.loja)}">${(window.DROP_LOGOS_LOJAS||{})[x.loja] ? `<img src="${(window.DROP_LOGOS_LOJAS||{})[x.loja]}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc((LOJAS[x.loja]||{}).sigla || "")}'">` : esc((LOJAS[x.loja]||{}).sigla || x.nome.slice(0,2).toUpperCase())}</span></span>
-      <span class="circulo-nome">${esc(x.nome)}</span><span class="circulo-off">${x.maior ? `até ${x.maior}% OFF` : `${x.n} ofertas`}</span></button>`).join("")}<button type="button" class="circulo-loja loja-inativa" disabled aria-disabled="true" title="Shopee temporariamente inativa"><span class="circulo loja-shopee"><span class="circulo-badge shopee">${(window.DROP_LOGOS_LOJAS||{}).shopee ? `<img src="${(window.DROP_LOGOS_LOJAS||{}).shopee}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='SH'">` : "SH"}</span></span><span class="circulo-nome">Shopee</span><span class="circulo-off">inativa</span></button></div>`;
+      <span class="circulo-nome">${esc(x.nome)}</span><span class="circulo-off">${x.maior ? `até ${x.maior}% OFF` : `${x.n} ofertas`}</span></button>`).join("")}</div>`;
   el.hidden = filtrando();
   el.querySelectorAll("[data-loja-circ]").forEach((b) => b.addEventListener("click", () => {
     estado.lojas = new Set([b.dataset.lojaCirc]); estado.modoBusca = true; render(); irProsResultados();
@@ -2003,7 +2007,7 @@ async function init() {
   const flutuante = document.createElement("button");
   flutuante.type = "button"; flutuante.id = "filtros-flutuante"; flutuante.className = "filtros-flutuante";
   flutuante.innerHTML = `${icon("filter")} Filtros`;
-  /* polimento100: filtro sempre acessivel */
+  /* polimento101: filtro sempre acessivel */
   document.body.appendChild(flutuante);
   const aplicar = document.createElement("button");
   aplicar.type = "button"; aplicar.className = "btn btn-oferta aplicar-filtros"; aplicar.textContent = "Aplicar filtros";

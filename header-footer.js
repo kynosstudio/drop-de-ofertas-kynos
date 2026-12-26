@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261226-polimento100";
+  const VERSAO = "20261226-polimento101";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -15,9 +15,9 @@
   /* tema claro/escuro: padrao escuro (grafite), escolha salva no aparelho */
   /* polimento89: tema persistente de verdade — localStorage + cookie
      (sobrevive a reload, navegacao, ancora e limpeza parcial) */
-  window.dropTemaSalvo = () => { try { return localStorage.getItem("drop:tema") || (document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/) || [])[1] || null; } catch (e) { return null; } };
-  window.dropTemaGravar = (t) => { if (t !== "claro" && t !== "escuro") return; try { localStorage.setItem("drop:tema", t); } catch (e) {} try { const dom = location.hostname.endsWith("kynoslabs.com.br") ? ";domain=.kynoslabs.com.br" : ""; document.cookie = "drop_tema=" + t + ";path=/;max-age=31536000;SameSite=Lax" + dom; } catch (e) {} };
-  { const _salvo = window.dropTemaSalvo(); document.documentElement.dataset.tema = _salvo === "claro" ? "claro" : "escuro"; if (_salvo === "claro" || _salvo === "escuro") window.dropTemaGravar(_salvo); }
+  window.dropTemaSalvo = () => { try { const parse=(v)=>{const m=/^(claro|escuro)(?:\|(\d+))?$/.exec(v||"");return m?{t:m[1],ts:+m[2]||0}:null}; const cand=[parse(localStorage.getItem("drop:tema2"))]; (document.cookie||"").split(";").forEach((x)=>{const y=x.trim(); if(y.startsWith("drop_tema2=")) cand.push(parse(decodeURIComponent(y.slice(11))));}); const v=cand.filter(Boolean).sort((a,b)=>b.ts-a.ts)[0]; if(v) return v.t; return localStorage.getItem("drop:tema") || (document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/) || [])[1] || null; } catch (e) { return null; } };
+  window.dropTemaGravar = (t) => { if (t !== "claro" && t !== "escuro") return; const v=t+"|"+Date.now(); try { localStorage.setItem("drop:tema2", v); localStorage.setItem("drop:tema", t); } catch (e) {} try { const dom = location.hostname.endsWith("kynoslabs.com.br") ? ";domain=.kynoslabs.com.br" : ""; document.cookie = "drop_tema=;path=/;max-age=0;SameSite=Lax"; if(dom) document.cookie = "drop_tema=;path=/;max-age=0;SameSite=Lax"+dom; document.cookie = "drop_tema2=" + encodeURIComponent(v) + ";path=/;max-age=31536000;SameSite=Lax" + dom; } catch (e) {} };
+  { const _salvo = window.dropTemaSalvo(); document.documentElement.dataset.tema = _salvo === "claro" ? "claro" : "escuro"; if ((_salvo === "claro" || _salvo === "escuro") && !localStorage.getItem("drop:tema2")) window.dropTemaGravar(_salvo); }
   /* logos reais das lojas: favicons oficiais dos dominios, otimizados e
      embutidos; Casas Bahia/Pontofrio/Extra via Wikimedia Commons
      (PD-textlogo, marca dos donos): File:Casas_Bahia_icon.svg,
@@ -39,7 +39,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261226-polimento100" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261226-polimento101" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -88,7 +88,7 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento100" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento101" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span>
       </a>
       <form class="search busca-natal" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
@@ -171,8 +171,7 @@
       if ((salvo === "claro" || salvo === "escuro") && atual !== salvo) aplicar(salvo);
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
     addEventListener("storage", (e) => {
-      if (e.key !== "drop:tema") return;
-      if (e.newValue === "claro" || e.newValue === "escuro") { window.dropTemaGravar(e.newValue); aplicar(e.newValue); }
+      if (e.key !== "drop:tema2") return; const salvo=window.dropTemaSalvo(); if (salvo) aplicar(salvo);
     });
     const reaplicar = () => { const salvo = window.dropTemaSalvo(); if ((salvo === "claro" || salvo === "escuro") && salvo !== document.documentElement.dataset.tema) aplicar(salvo); };
     addEventListener("pageshow", reaplicar);
@@ -290,21 +289,19 @@
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento100" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento101" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
-        <p>Preço baixo sem enrolação: garimpo diário, comparador e cupons.</p>
+        
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
       </div>
       <nav class="rodape-col" aria-label="Atalhos"><h3>Achar rápido</h3>
         <a href="./">Início</a><a href="${urlV("comparar.html")}">Comparar preços</a><a href="${urlV("cupons.html")}">Cupons</a>
         <a href="${urlV("guia.html")}">Por orçamento</a><a href="${urlV("monte.html")}">Monte sua casa</a><a href="./#favoritos">Favoritos</a></nav>
-      <nav class="rodape-col rodape-cats" aria-label="Categorias"><h3>Categorias</h3><span class="rodape-cats-lista"></span></nav>
-      <nav class="rodape-col rodape-cats" aria-label="Mais categorias"><h3>Mais categorias</h3><span class="rodape-cats-lista"></span></nav>
       <nav class="rodape-col" aria-label="Sobre"><h3>O Drop</h3>
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>${pagina === "produto.html" ? "Confira o preço final na loja antes de fechar." : "Preço pode mudar na loja — confira antes de fechar. Links de afiliado identificados. #publi"}</span><span class="rodape-versao">versão 20261226-polimento100</span><a href="${urlV("tracker.html")}">Área da equipe</a></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-versao" hidden>versão 20261226-polimento101</span></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -676,7 +673,7 @@ if ("serviceWorker" in navigator) {
     recarregou = true; location.reload();
   });
   addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261226-polimento100"), { updateViaCache: "none" })
+    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261226-polimento101"), { updateViaCache: "none" })
       .then((reg) => reg.update()).catch(() => {});
   });
 }

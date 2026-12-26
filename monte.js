@@ -330,7 +330,7 @@ function renderPlan(){
     return `<button class="slot ${o?"filled":""} ${o&&precoAConferir(o)?"conferir":""} ${s.id===S.selSlot?"sel":""}" data-slot="${s.id}" data-roomid="${r.id}"
       style="left:${s.x}%;top:${s.y}%" title="${esc(slotNome(s))}${o&&precoAConferir(o)?" — preço a conferir na loja":""}">
      ${o?`<img src="${esc(o.imagem||(o.imagens||[])[0]||"")}" alt="" loading="lazy" draggable="false"><div class="nm">${esc(slotNome(s))}</div><div class="pr">${BRL(o.preco)}</div>${precoAConferir(o)?`<div class="conf">preço a conferir</div>`:""}`
-        :`<div class="plus">+</div><div class="nm">${esc(slotNome(s))}</div><div class="hint">Clique para escolher</div>`}
+        :`<div class="plus">+</div><div class="nm">${esc(slotNome(s))}</div>`}
     </button>`}).join("")}
   </div>`).join("");
  document.querySelectorAll("#plan .slot").forEach(el=>{
@@ -600,7 +600,7 @@ function renderTree(){
    </button>
    ${r.slots.map(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;
     return `<div class="slotNodeWrap"><button class="slotNode ${s.id===S.selSlot?"sel":""}" data-tree-slot="${s.id}" data-tree-roomid="${r.id}">
-     <span class="${o?"chk":"muted"}">${o?"✓":"+"}</span><span>${esc(slotNome(s))}${o?"":" (vazio)"}${o&&precoAConferir(o)?` <span class="confTree">a conferir</span>`:""}</span>
+     <span class="${o?"chk":"muted"}">${o?"✓":"+"}</span><span>${esc(slotNome(s))}${o&&precoAConferir(o)?` <span class="confTree">a conferir</span>`:""}</span>
      ${o?`<span class="pr">${BRL(o.preco)}</span>`:""}</button>${o?`<button class="removeItem" data-remove-item="${s.id}" data-remove-room="${r.id}" aria-label="Remover ${esc(slotNome(s))} da planta" title="Remover item">×</button>`:""}</div>`}).join("")}
   </div>`).join("");
  document.querySelectorAll("[data-tree-room]").forEach(b=>b.onclick=e=>{

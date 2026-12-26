@@ -1,4 +1,4 @@
-/* polimento100: AdSense 4 formatos. Script principal fica 1x no head de
+/* polimento101: AdSense 4 formatos. Script principal fica 1x no head de
    cada pagina; aqui so criamos as unidades nos lugares marcados com
    data-anuncio e no feed. Unidade que nao preencher fica colapsada
    (hidden), sem buraco. Ninguem clica no proprio anuncio. */
@@ -18,7 +18,7 @@
     var sec = document.createElement("section");
     sec.className = "anuncio-unidade anuncio-" + tipo;
     sec.setAttribute("aria-label", "Publicidade");
-    sec.hidden = true;
+    sec.hidden = true; sec.style.display = "none";
     var rotulo = document.createElement("span");
     rotulo.className = "anuncio-rotulo";
     rotulo.textContent = "Publicidade";
@@ -39,14 +39,17 @@
     if (!ins) return;
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* sem anuncio: fica colapsado */ }
     var mostrar = function () {
-      if (ins.getAttribute("data-ad-status") === "filled" || ins.querySelector("iframe")) {
-        sec.hidden = false;
+      var iframe = ins.querySelector("iframe");
+      if (ins.getAttribute("data-ad-status") === "filled" && iframe && iframe.offsetHeight > 10) {
+        sec.hidden = false; sec.style.display = "";
         sec.classList.add("preenchido");
+        var slide = sec.closest(".hero-anuncio");
+        if (slide && slide.hidden) { slide.hidden = false; dispatchEvent(new Event("drop:hero-anuncio")); }
       }
     };
     new MutationObserver(mostrar).observe(ins, { attributes: true, childList: true, subtree: true });
     setTimeout(mostrar, 1500);
-    setTimeout(function(){ mostrar(); if (!sec.classList.contains("preenchido")) { sec.hidden = true; sec.style.display = "none"; sec.style.margin = "0"; sec.style.padding = "0"; } }, 6000);
+    setTimeout(function(){ mostrar(); if (!sec.classList.contains("preenchido")) { sec.hidden = true; sec.style.display = "none"; sec.style.display = "none"; sec.style.margin = "0"; sec.style.padding = "0"; } }, 6000);
   }
   function preencherMarcadores(raiz) {
     (raiz || document).querySelectorAll("[data-anuncio]:not([data-anuncio-pronto])").forEach(function (el) {

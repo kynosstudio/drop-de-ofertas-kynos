@@ -10,11 +10,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try{var _t=localStorage.getItem("drop:tema")||(document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/)||[])[1];document.documentElement.dataset.tema=_t==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
+  <script>try{var _p=function(v){var m=/^(claro|escuro)(?:\|(\d+))?$/.exec(v||"");return m?{t:m[1],ts:+m[2]||0}:null};var _c=[_p(localStorage.getItem("drop:tema2"))];(document.cookie||"").split(";").forEach(function(x){var y=x.trim();if(y.indexOf("drop_tema2=")===0)_c.push(_p(decodeURIComponent(y.slice(11))))});_c=_c.filter(Boolean).sort(function(a,b){return b.ts-a.ts});var _t=_c.length?_c[0].t:(localStorage.getItem("drop:tema")||(document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/)||[])[1]);document.documentElement.dataset.tema=_t==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço conferido no Drop e busca do mesmo produto nas outras lojas: compare sem enrolação e abra a loja em um clique.">
-  <link rel="icon" href="logo.jpg?v=20261226-polimento100">
-  <link rel="stylesheet" href="styles.css?v=20261226-polimento100">
+  <link rel="icon" href="logo.jpg?v=20261226-polimento101">
+  <link rel="stylesheet" href="styles.css?v=20261226-polimento101">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -73,7 +73,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body class="tema-natal home-ml pagina-comparar">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./"><img src="logo.jpg?v=20261226-polimento100" alt="Drop de Ofertas" width="52" height="52">
+      <a class="brand" href="./"><img src="logo.jpg?v=20261226-polimento101" alt="Drop de Ofertas" width="52" height="52">
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
       <nav class="top-actions">
         <a class="top-btn whats" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span> <span>Canal</span></a>
@@ -96,19 +96,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div id="melhores"></div>
 
     <div data-anuncio="multiplex"></div>
-    <p class="mini" style="margin-top:34px">Preço e estoque podem mudar na loja — confira antes de fechar. Links de afiliado identificados. #publi</p>
+    <p class="mini">Preço pode mudar na loja. #publi</p>
   </main>
 
   <footer>
     <div class="wrap foot">
-      <div class="brand"><img src="logo.jpg?v=20261226-polimento100" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
+      <div class="brand"><img src="logo.jpg?v=20261226-polimento101" alt="" width="44" height="44"><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></div>
       <span><a href="comparar.html">Comparar preços</a> · <a href="cupons.html">Cupons</a> · <a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></span>
     </div>
   </footer>
 
-  <script src="header-footer.js?v=20261226-polimento100"></script>
-  <script src="icons.js?v=20261226-polimento100"></script>
-  <script src="supabase-config.js?v=20261226-polimento100"></script>
+  <script src="header-footer.js?v=20261226-polimento101"></script>
+  <script src="icons.js?v=20261226-polimento101"></script>
+  <script src="supabase-config.js?v=20261226-polimento101"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -262,12 +262,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         if(vals.length<2)return "";
         return `<div class="ponto-linha"><strong>${esc(rot)}</strong><div class="ponto-barras">${vals.map(({o,v})=>`<div class="barra"><span>${esc(nome(o))}</span><i><b style="width:${Math.min(100,v)}%"></b></i><span>${v}</span></div>`).join("")}</div></div>`;
       }).join("");
-      return linhas?`<section class="pontos"><h3>Pontuação (0 a 100)</h3><p class="mini" style="color:#d6d3d1">Preço: o mais barato vale 100 e os outros são proporcionais. Avaliação: nota dividida por 5. Desconto: só o % OFF de preço antigo confiável (a conferir não pontua). Frete/cupom: pontos só quando o dado existe. Sem dado, sem ponto.</p>${linhas}</section>`:"";
+      return linhas?`<section class="pontos"><h3>Pontuação (0 a 100)</h3>${linhas}</section>`:"";
     }
     function versusHTML(lista){
       const itens=deduplicar(lista).sort((a,b)=>(precoAConferir(a)-precoAConferir(b))||((a.preco??1e12)-(b.preco??1e12))).slice(0,4);
       if(itens.length<2)return "";
-      return `<h2>Alternativas — produtos diferentes</h2><p class="mini">Não é o mesmo produto em lojas diferentes: são opções parecidas pra você escolher. Preço e estoque podem mudar na loja.</p><div class="versus">${itens.map((o)=>opcaoHTML(o,false)).join("")}</div>${pontosHTML(itens)}`;
+      return `<h2>Alternativas — produtos diferentes</h2><div class="versus">${itens.map((o)=>opcaoHTML(o,false)).join("")}</div>${pontosHTML(itens)}`;
     }
     function veredito(o) {
       const hist = menorPreco30d(o), d = descontoConfiavel(o);
@@ -385,7 +385,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       const outras = BUSCA_LOJAS.filter(([chave]) => !conferidas.has(lojaDe(chave).nome));
       /* polimento93: oficiais sem API = aviso pequeno honesto, sem
          produto copiado; produto real da API entra acima em card. */
-      el.innerHTML = `<div id="outras-lojas-api"></div><h2>Nas lojas oficiais</h2><div class="lojas-aguardando">${outras.map(([chave])=>avisoLoja(chave, termo)).join("")}</div>`;
+      el.innerHTML = `<div id="outras-lojas-api"></div><details class="outras-lojas-detalhe"><summary>Outras lojas</summary><div class="lojas-aguardando">${outras.map(([chave])=>avisoLoja(chave, termo)).join("")}</div></details>`;
       outrasLojasAPI(termo).then((pacote) => {
         const alvo = document.querySelector("#outras-lojas-api");
         if (!alvo || !pacote) return;
@@ -579,6 +579,6 @@ if (busca || cat) {
   </script>
 <script>document.addEventListener("click",(e)=>{const b=e.target.closest("[data-fav-comp]");if(!b)return;e.preventDefault();e.stopPropagation();let l=[];try{l=JSON.parse(localStorage.getItem("drop:favoritos")||"[]").map(String)}catch{}const id=String(b.dataset.favComp);const at=l.includes(id);l=at?l.filter(x=>x!==id):[...l,id];try{localStorage.setItem("drop:favoritos",JSON.stringify(l))}catch{}b.classList.toggle("ativo",!at);b.innerHTML=icon(!at?"heart-fill":"heart");if(window.__atualizarFavCount)window.__atualizarFavCount();});
 </script>
-<script src="anuncios.js?v=20261226-polimento100"></script>
+<script src="anuncios.js?v=20261226-polimento101"></script>
 </body>
 </html>
