@@ -169,10 +169,10 @@ function matchSlot(tipo){
   return t.kw.some(k=>n.includes(norm(k)))&&!t.block.some(b=>n.includes(norm(b)));})
   .sort((a,b)=>desconto(b)-desconto(a)||a.preco-b.preco||String(a.id).localeCompare(String(b.id)));
 }
-function prefill(){
+function prefill(soComodo){
  const used=new Set();
  S.rooms.forEach(r=>r.slots.forEach(s=>{if(s.ofertaId)used.add(s.ofertaId)}));
- S.rooms.forEach(r=>r.slots.forEach(s=>{
+ (soComodo?[soComodo]:S.rooms).forEach(r=>r.slots.forEach(s=>{
   if(s.ofertaId&&byId[s.ofertaId])return;
   s.ofertaId=null;
   const cand=matchSlot(s.tipo).find(o=>!used.has(o.id));
@@ -222,7 +222,7 @@ $("#openRight").onclick=()=>{document.querySelector(".panel.right")?.classList.r
 $("#barTotalBtn").onclick=()=>{document.querySelector(".panel.left")?.classList.remove("fechado");setStep(4);openDrawer("left")};
 $("#backdrop").onclick=closeDrawers;
 document.querySelectorAll("[data-close-drawer]").forEach(b=>b.onclick=()=>{const p=b.closest(".panel");
- if(isMobile())closeDrawers();else if(p){p.classList.add("fechado");toast("Painel fechado. Abra de novo em Produtos/Total ou recarregue.");}});
+ if(isMobile())closeDrawers();else if(p){p.classList.add("fechado");toast("Painel fechado. Abra de novo nos passos Produto/Total.");}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawers()});
 window.addEventListener("resize",()=>{if(!isMobile())closeDrawers()});
 
@@ -239,8 +239,8 @@ function renderSteps(){
 }
 function setStep(n){activeStep=n;renderSteps()}
 function goStep(n){
- if(n===3){setStep(3);openDrawer("right");return}
- if(n===4){setStep(4);openDrawer("left");return}
+ if(n===3){document.querySelector(".panel.right")?.classList.remove("fechado");setStep(3);openDrawer("right");return}
+ if(n===4){document.querySelector(".panel.left")?.classList.remove("fechado");setStep(4);openDrawer("left");return}
  closeDrawers();setStep(n);
 }
 function renderRoomChips(){
@@ -366,13 +366,13 @@ function selectRoom(id,keepSlot){
  S.tab="todos";S.query="";const _cs=$("#catSearch");if(_cs)_cs.value="";const _ts=$("#topSearch");if(_ts)_ts.value="";
  S.selRoom=id;const r=selRoomObj();
  if(r&&!keepSlot&&!r.slots.some(s=>s.id===S.selSlot))S.selSlot=r.slots[0]?.id||null;
- markSelection();renderTree();renderCatalog();renderRoomChips();
- if(typeof setStep==="function")setStep(2);
+ markSelection();renderTree();renderCatalog();renderRoomChips();save(true);
+ if(typeof setStep==="function")setStep(S.selSlot?3:2);
 }
 function selectSlot(roomId,slotId){
  S.tab="todos";S.query="";const _cs=$("#catSearch");if(_cs)_cs.value="";const _ts=$("#topSearch");if(_ts)_ts.value="";
  S.selRoom=roomId;S.selSlot=slotId;
- markSelection();renderTree();renderCatalog();renderRoomChips();
+ markSelection();renderTree();renderCatalog();renderRoomChips();save(true);
  if(typeof setStep==="function")setStep(3);
 }
 
@@ -523,7 +523,7 @@ function nomeUnico(tipo){
 function finishNewRoom(r){
  r.nome=nomeUnico(r.tipo);
  S.rooms.push(r);S.selRoom=r.id;S.selSlot=r.slots[0]?.id||null;
- prefill();render();save(true);
+ prefill(r);render();save(true);
  toast("Cômodo adicionado: "+r.nome+".");
 }
 function placeRoomFree(tipo){
@@ -793,8 +793,9 @@ fetch("ofertas.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   toast("Montagem carregada do link: "+plural(totals().itens,"item","itens")+", total "+BRL(totals().total)+".");}
 }).catch(()=>{render();toast("Não consegui carregar as ofertas agora.")});
 const guideBar=$("#guideBar");
+if(hadSaved||localStorage.getItem("monte-guia-fechada"))guideBar.style.display="none";
 
-$("#guideClose").onclick=()=>{guideBar.style.display="none"};
+$("#guideClose").onclick=()=>{guideBar.style.display="none";try{localStorage.setItem("monte-guia-fechada","1")}catch(e){}};
 $("#guideEmpty").onclick=()=>{const n=totals().itens;if(n&&!confirm("Esvaziar a planta? Saem "+n+" itens. Dá pra desfazer."))return;pushUndo();S.rooms.forEach(r=>r.slots.forEach(s=>s.ofertaId=null));render();save(true);toast("Planta vazia. Toque num espaço pra começar.",true)};
 $("#guideSuggest").onclick=()=>{pushUndo();prefill();render();save(true);toast("Sugestão aplicada: "+totals().itens+" itens. Troque o que quiser.",true)};
 render();

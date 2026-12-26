@@ -5844,3 +5844,6 @@ html[data-tema="claro"] .tracker-nav button{color:#44403c!important}
 html[data-tema="claro"] .tracker-nav button.ativa{color:#111827!important}
 html[data-tema="claro"] .tracker-secao-topo,html[data-tema="claro"] .tracker-grupo-topo{background:#fffdf8!important;color:#292524!important;border-color:#e7e0d2!important}
 html[data-tema="claro"] .tracker-secao-desc{color:#57534e!important}
+
+/* polimento109: voltar ao topo inteiro, icone e rotulo lado a lado */
+.btn-topo{display:inline-flex!important;align-items:center;justify-content:center;border-radius:999px!important;height:48px}

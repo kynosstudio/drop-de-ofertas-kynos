@@ -131,8 +131,9 @@ function selosDadosHTML(o) {
 /* Cupom aplicavel de verdade: cupom colado na oferta OU cupom ativo
    da mesma loja (fonte unica cuponsAtivos). Selo e filtro leem daqui. */
 function cupomAplicavel(o){
-  if(o.cupom?.codigo)return o.cupom;
-  try{return cuponsAtivosTodos().find(c=>c.loja===o.loja&&c.codigo)||null}catch{return null}
+  const valido=(c)=>c&&(c.codigo||c.link||c.linkAtivar)&&c.status!=="expirado"&&c.ativo!==false&&(!c.validade||new Date(c.validade)>=new Date());
+  if(valido(o.cupom))return o.cupom;
+  try{return cuponsAtivosTodos().find(c=>c.loja===o.loja&&(c.codigo||c.link||c.linkAtivar))||null}catch{return null}
 }
 function seloCupomHTML(o){const c=o.cupom?.codigo?o.cupom:null;return c?`<span class="selo-cupom-loja" title="Copie o codigo na secao de cupons">Cupom: ${esc(c.codigo)}</span>`:""}
 /* Numeracao do dia: ordem estavel por maior desconto (ofertas do dia = 1..4).
@@ -1019,7 +1020,7 @@ function renderFeed() {
       <div class="secao-head"><h2>${icon("wallet")} Achados por até R$ 50</h2><span class="secao-sub">${ate50.length} de ${validas.filter((o) => !precoAConferir(o) && o.preco !== null && o.preco <= 50).length} até R$ 50</span></div>
       <div class="fileira${ate50.length <= 4 ? " poucos poucos-" + ate50.length : ""}">${ate50.map(cardHTML).join("")}</div></section>`;
   }
-  ate50.forEach((o) => mostradas.add(o.id));
+  if (ate50.length >= 2) ate50.forEach((o) => mostradas.add(o.id));
   const relacionadaHTML = secaoRelacionada(new Set(mostradas));
   html += relacionadaHTML;
   /* registra ids da relacionada pra categoria nao repetir */

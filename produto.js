@@ -193,13 +193,13 @@
         if (o.marca && x.marca && semAcento(x.marca) === semAcento(o.marca)) pontos += 10;
         return [pontos, x, comuns];
       })
-      .filter(([p, x, comuns]) => p >= 70 && comuns >= 1 && (o.categoria === "Outros" ? comuns >= 3 : x.categoria === o.categoria))
+      .filter(([p, x, comuns]) => p >= 45 && comuns >= 1 && o.categoria !== "Outros" && x.categoria === o.categoria)
       .sort((a, b) => b[0] - a[0] || descontoConfiavel(b[1]) - descontoConfiavel(a[1]))
       .map(([, x]) => x);
     const mesmaCat = base.filter((x) => x.categoria === o.categoria && o.categoria !== "Outros")
       .map((x) => { const px = new Set(semAcento(x.titulo).split(/[^a-z0-9]+/));
         return [ [...palavras].filter((p) => px.has(p)).length + (tipoProduto && px.has(tipoProduto) ? 2 : 0), x ]; })
-      .filter(([n]) => n >= 2)
+      .filter(([n]) => n >= 0)
       .sort((a, b) => b[0] - a[0] || desconto(b[1]) - desconto(a[1])).map(([, x]) => x);
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     /* polimento107: linha 1 semelhantes de verdade, linha 2 ofertas
@@ -210,7 +210,7 @@
   }
 
   function cardSemelhante(x) {
-    const d = desconto(x);
+    const d = descontoConfiavel(x);
     const favS = favoritos().includes(String(x.id));
     return `<a class="card-semelhante" href="${esc(urlCurta(x))}" data-oferta-id="${esc(x.id)}">
       <span class="fav-btn ${favS ? "ativo" : ""}" data-fav-sem="${esc(x.id)}" role="button" aria-label="${favS ? "Desfavoritar" : "Favoritar"}: ${esc(x.titulo)}">${icon(favS ? "heart-fill" : "heart")}</span>
@@ -268,7 +268,7 @@
     const fmtData = (dt) => dt.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "2-digit" });
     if (pts.length === 1)
       return `<div class="historico-produto"><h2>Histórico de preço no Drop</h2>
-        <p>Primeira conferência: <strong>${moeda(pts[0].preco)}</strong> em ${fmtData(pts[0].em)}. A gente registra cada conferência e mostra a evolução aqui, sem inventar ponto.</p></div>`;
+        <p>Conferência registrada: <strong>${moeda(pts[0].preco)}</strong> em ${fmtData(pts[0].em)}. A gente registra cada conferência e mostra a evolução aqui, sem inventar ponto.</p></div>`;
     const menor = Math.min(...pts.map((h) => h.preco));
     const max = Math.max(...pts.map((h) => h.preco));
     const barras = pts.map((h) => {
