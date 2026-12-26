@@ -204,17 +204,31 @@
 
   function cardSemelhante(x) {
     const d = descontoConfiavel(x);
-    return `<a class="card-semelhante" href="${esc(urlCurta(x))}">
+    const favS = favoritos().includes(String(x.id));
+    return `<a class="card-semelhante" href="${esc(urlCurta(x))}" data-oferta-id="${esc(x.id)}">
+      <span class="fav-btn ${favS ? "ativo" : ""}" data-fav-sem="${esc(x.id)}" role="button" aria-label="${favS ? "Desfavoritar" : "Favoritar"}: ${esc(x.titulo)}">${icon(favS ? "heart-fill" : "heart")}</span>
       <span class="foto"><img src="${esc(x.imagem)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" onerror="const c=this.closest('.card-semelhante'),g=c.parentNode;c.remove();if(!g.children.length)document.querySelector('#semelhantes').hidden=true">${d ? `<span class="off off-ml">${d}% OFF</span>` : ""}</span>
       <span class="corpo">
         <h3>${esc(x.titulo)}</h3>
         <span class="slot-antigo">${x.precoAntigo && d ? `<span class="antigo"><s>${moeda(x.precoAntigo)}</s></span>` : ""}</span>
         <span class="preco">${moeda(x.preco)}</span>
-        <span class="loja">${esc(lojaDe(x).nome)} ${seloConferir(x)}</span>
+        <span class="loja">${badgeLoja(x)} ${seloConferir(x)}</span>
+        ${x.ultimaVerificacao ? `<span class="card-frescor">Conferido em ${quandoConferido(x)}</span>` : ""}
       </span>
     </a>`;
   }
 
+  function ligarFavSemelhantes(grade) {
+    grade.querySelectorAll("[data-fav-sem]").forEach((b) => b.addEventListener("click", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      let lista = favoritos(); const id = String(b.dataset.favSem);
+      const ativo = lista.includes(id);
+      lista = ativo ? lista.filter((x) => x !== id) : [...lista, id];
+      try { localStorage.setItem("drop:favoritos", JSON.stringify(lista)); } catch {}
+      b.classList.toggle("ativo", !ativo); b.innerHTML = icon(!ativo ? "heart-fill" : "heart");
+      window.__atualizarFavCount?.();
+    }));
+  }
   async function copiar(texto, botao, rotulo) {
     try { await navigator.clipboard.writeText(texto); }
     catch {
@@ -513,7 +527,7 @@
       document.querySelector("#semelhantes").hidden = false;
       document.querySelector("#semelhantes h2").textContent =
         mesmaCat >= 2 ? "Produtos semelhantes" : "Mais ofertas pra você";
-      const gradeSem = document.querySelector("#grade-semelhantes"); gradeSem.dataset.qtd = lista.length; gradeSem.innerHTML = lista.map(cardSemelhante).join("");
+      const gradeSem = document.querySelector("#grade-semelhantes"); gradeSem.dataset.qtd = lista.length; gradeSem.innerHTML = lista.map(cardSemelhante).join(""); ligarFavSemelhantes(gradeSem);
     }
   }
 
@@ -549,7 +563,7 @@
       if (recentes.length) {
         document.querySelector("#semelhantes").hidden = false;
         document.querySelector("#semelhantes h2").textContent = "Mais ofertas pra você";
-        const gradeRec = document.querySelector("#grade-semelhantes"); gradeRec.dataset.qtd = recentes.length; gradeRec.innerHTML = recentes.map(cardSemelhante).join("");
+        const gradeRec = document.querySelector("#grade-semelhantes"); gradeRec.dataset.qtd = recentes.length; gradeRec.innerHTML = recentes.map(cardSemelhante).join(""); ligarFavSemelhantes(gradeRec);
       }
       return;
     }

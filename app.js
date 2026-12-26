@@ -511,7 +511,7 @@ function cardHTML(o) {
   const fav = favoritos().includes(o.id);
   /* Feed limpo: foto, titulo, preco, loja. Detalhe (cupom, parcelas,
      frete, historico, compartilhar, comparar) mora na pagina do produto. */
-  return `<article class="card" data-categoria="${esc(o.categoria)}">
+  return `<article class="card" data-categoria="${esc(o.categoria)}" data-oferta-id="${esc(o.id)}">
     <button class="fav-btn ${fav ? "ativo" : ""}" data-fav="${esc(o.id)}" type="button" aria-label="${fav ? "Desfavoritar" : "Favoritar"}: ${esc(o.titulo)}" title="${fav ? "Desfavoritar" : "Favoritar"}">${icon(fav ? "heart-fill" : "heart")}</button>
     ${o.numero ? `<span class="selo-numero" title="Busque por este número">nº ${o.numero}</span>` : ""}
     ${galeriaHTML(o)}
@@ -525,6 +525,7 @@ function cardHTML(o) {
         ${badgeLoja(o)}${seloCupomHTML(o)}${selosDadosHTML(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
       </div>
+      ${o.ultimaVerificacao ? `<div class="card-frescor">Conferido em ${new Date(o.ultimaVerificacao).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit"})} às ${new Date(o.ultimaVerificacao).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})}</div>` : ""}
       <div class="card-acoes">
         <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto</a>
         <a class="btn-sec btn-comparar" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}" aria-label="Comparar ${esc(o.titulo)} em outras lojas">${icon("scale")} Comparar</a>
@@ -789,11 +790,11 @@ function blocosDestaqueHTML(natal, dia) {
     ${natal.length ? `<section class="bloco bloco-natal" aria-label="Ofertas de Natal pra você">
       <span class="bloco-luzes" aria-hidden="true"></span>
       <div class="bloco-head"><h2>${icon("sparkles")} Ofertas de Natal <span>pra você</span></h2><p>Preço conferido no garimpo</p></div>
-      <div class="bloco-grade">${natal.map(blocoCardHTML).join("")}</div>
+      <div class="bloco-grade">${natal.map(cardHTML).join("")}</div>
     </section>` : ""}
     ${dia.length ? `<section class="bloco bloco-dia" aria-label="Ofertas do dia">
       <div class="bloco-head"><h2>${icon("flame")} Ofertas do dia</h2><p>Maiores descontos de hoje</p></div>
-      <div class="bloco-grade">${dia.map(blocoCardHTML).join("")}</div>
+      <div class="bloco-grade">${dia.map(cardHTML).join("")}</div>
       <button class="bloco-mais" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>
     </section>` : ""}
   </div>`;
@@ -972,18 +973,22 @@ function renderFeed() {
   });
   const validas = distintos.filter((o) => ofertaAtiva(o));
   const comFoto = validas.filter((o) => o.imagem && o.preco !== null && o.link && o.link !== "#");
-  const ofertasDoDia = comFoto.filter(destaqueCredivel).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
-  const ofertasNatal = selecionarNatal(comFoto, new Set(ofertasDoDia.map((o) => o.id)));
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
-    .sort((a, b) => validadeMs(a) - validadeMs(b));
+    .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
+  /* polimento94: cada oferta UMA vez na home, na secao mais forte */
+  const mostradas = new Set(terminaLogo.map((o) => o.id));
+  const ofertasDoDia = comFoto.filter((o) => !mostradas.has(o.id) && destaqueCredivel(o)).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
+  ofertasDoDia.forEach((o) => mostradas.add(o.id));
+  const ofertasNatal = selecionarNatal(comFoto, mostradas);
+  ofertasNatal.forEach((o) => mostradas.add(o.id));
   if (terminaLogo.length) {
     html += `<section class="secao secao-termina" aria-label="Ofertas que terminam logo">
       <div class="secao-head"><h2>${icon("bolt")} Termina logo</h2><span class="secao-sub">menos de 24h</span></div>
       <div class="fileira${terminaLogo.length <= 4 ? " poucos poucos-" + terminaLogo.length : ""}">${terminaLogo.map(cardHTML).join("")}</div></section>`;
   }
   html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
-  const jaDestaque = new Set([...terminaLogo, ...ofertasDoDia, ...ofertasNatal].map((o) => o.id));
+  const jaDestaque = mostradas;
   const ate50 = validas.filter((o) => !jaDestaque.has(o.id) && !precoAConferir(o) && o.preco !== null && o.preco <= 50)
     .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || a.preco - b.preco).slice(0, 12);
   if (ate50.length >= 2) {
@@ -991,7 +996,11 @@ function renderFeed() {
       <div class="secao-head"><h2>${icon("wallet")} Achados por até R$ 50</h2><span class="secao-sub">${ate50.length} ofertas</span></div>
       <div class="fileira${ate50.length <= 4 ? " poucos poucos-" + ate50.length : ""}">${ate50.map(cardHTML).join("")}</div></section>`;
   }
-  html += secaoRelacionada(new Set([...jaDestaque, ...ate50].map((o) => o.id)));
+  ate50.forEach((o) => mostradas.add(o.id));
+  const relacionadaHTML = secaoRelacionada(new Set(mostradas));
+  html += relacionadaHTML;
+  /* registra ids da relacionada pra categoria nao repetir */
+  [...relacionadaHTML.matchAll(/data-oferta-id="([^"]+)"/g)].forEach((m) => mostradas.add(m[1]));
   html += `<p class="legenda-numero">Cada oferta tem um <strong>nº</strong> no card: busca pelo número (ex.: 12) pra achar ela de novo rapidinho.</p>`;
   html += `<section class="secao"><div class="secao-head"><h2>Categorias</h2></div>
     <div class="cat-tiles">${tilesCategorias()}</div></section>`;
@@ -1017,9 +1026,10 @@ function renderFeed() {
      destaques) — contador = cards na fileira, rolagem indicada
      do mesmo jeito em todas (dica + card cortado + Ver tudo). */
   for (const cat of cats) {
-    const daCat = ordenarLista(validas.filter((o) => o.categoria === cat));
+    const daCat = ordenarLista(validas.filter((o) => o.categoria === cat && !mostradas.has(o.id)));
     const totalCat = daCat.length;
-    if (!daCat.length) continue;
+    if (daCat.length < 3) continue; /* poucos itens: sem secao propria, tile/busca alcancam */
+    daCat.forEach((o) => mostradas.add(o.id));
     html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)} <span class="secao-qtd">${totalCat}</span></h2>
       <span class="secao-sub">${totalCat} ${totalCat === 1 ? "oferta" : "ofertas"}</span>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
@@ -1548,7 +1558,14 @@ function renderCatnav() {
   const todasAtiva = !estado.categorias.size && estado.modoBusca && !estado.busca && !estado.lojas.size;
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
-  const nav = $("#catnav"), ativa = nav.querySelector("button.ativa");
+  const nav = $("#catnav");
+  /* polimento94: seta real que rola ate a ultima categoria inteira */
+  let setaCat = nav.parentElement.querySelector(".catnav-seta");
+  if (!setaCat) { setaCat = document.createElement("button"); setaCat.type = "button"; setaCat.className = "catnav-seta"; setaCat.setAttribute("aria-label", "Ver mais categorias"); setaCat.innerHTML = icon("chevR"); nav.parentElement.appendChild(setaCat); }
+  const atualizarSeta = () => { const temMais = nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4; setaCat.hidden = !temMais; nav.classList.toggle("tem-mais-cat", temMais); };
+  setaCat.onclick = () => nav.scrollBy({ left: Math.max(240, nav.clientWidth * 0.7), behavior: "smooth" });
+  nav.onscroll = atualizarSeta; requestAnimationFrame(atualizarSeta);
+  const ativa = nav.querySelector("button.ativa");
   if (ativa) { /* chip ativo inteiro visivel, sem cortar o primeiro (justify center + overflow cortava) */
     const ini = ativa.offsetLeft, fim = ini + ativa.clientWidth, visIni = nav.scrollLeft + 28, visFim = nav.scrollLeft + nav.clientWidth - 28;
     if (ini < visIni) nav.scrollTo({ left: Math.max(0, ini - 28), behavior: "smooth" });
