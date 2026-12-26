@@ -5118,7 +5118,7 @@ html[data-tema="claro"] .drawer{background:rgba(255,252,246,.72)!important}
 .bloco-grade>.card{flex:0 0 calc(50vw - 22px)!important;width:calc(50vw - 22px)!important}}
 @media(max-width:760px){.btn-redes .rede-icone:not(.rede-whatsapp){display:none!important}.btn-redes{overflow:hidden!important}}
 
-/* ===== polimento96: header desktop (mobile intacto) ===== */
+/* ===== polimento97: header desktop (mobile intacto) ===== */
 @media(min-width:761px){
  /* 1: maximo 2 fileiras, bloco centralizado na largura do conteudo */
  header.topbar{display:grid!important;grid-template-columns:auto minmax(0,1fr);
@@ -5199,3 +5199,92 @@ html[data-tema="escuro"] .drawer::-webkit-scrollbar-thumb{background:#4b4f59;bor
  .catnav-seta{right:2px!important;width:32px!important;height:32px!important}
 }
 @media(min-width:761px){.circulos-lojas .circulo{background:transparent!important;box-shadow:none!important}}
+
+/* ===== polimento97: ultima leva, so corrigir erro ===== */
+.frescor-velho{opacity:.75;font-weight:600}
+.voltar,.voltar-comp,.voltar-monte{text-decoration:none!important;border-bottom:0!important}
+.trilha-produto .luzes-produto,.luzes-produto{display:none!important}
+.cupom-linha{position:relative}
+.cupom-fav{position:absolute;top:10px;right:10px;z-index:3}
+@media(min-width:761px){
+ /*1 bloco centralizado: nav+cats distribuidas na largura, sem metade vazia*/
+ header.topbar{grid-template-columns:minmax(0,1fr) auto}
+ .mainnav-in{justify-content:space-between!important;width:100%}
+ .catnav .wrap{justify-content:flex-end!important;overflow-x:auto;scrollbar-width:none;padding-right:38px!important}
+ .catnav .wrap::-webkit-scrollbar{display:none}
+ /*2 categorias sem corte seco, rotulos rolados inteiros*/
+ .catnav button{white-space:nowrap}
+ body.rolou .mainnav-in,body.header-compacto .mainnav-in{padding-bottom:10px!important;align-items:center}
+ body.rolou .mainnav-link,body.header-compacto .mainnav-link{line-height:1.25!important;overflow:visible!important}
+ /*3 achadinhos sem capsula vazia, semelhantes grade largura*/
+ .circulo{background:transparent!important;border:0!important;box-shadow:none!important;width:auto!important;min-height:0!important}
+ .circulo-badge{background:#fff;border-radius:50%}
+ .grade-semelhantes{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,260px))!important;justify-content:space-between!important;width:100%}
+ .grade-semelhantes .card-semelhante{width:100%!important;max-width:260px!important}
+ .card-semelhante h3,.card-semelhante .preco-linha{display:flex!important;visibility:visible!important}
+}
+@media(max-width:760px){
+ /*5 redes/favoritos sem empilhar, topo sem espremer*/
+ .topbar-in{grid-template-columns:auto 1fr!important;gap:6px!important}
+ .brand img{width:38px!important;height:38px!important}
+ .top-actions{gap:4px!important;justify-content:flex-end!important;min-width:0}
+ .top-actions .top-btn,.top-actions .btn-baixar-app{width:36px!important;min-width:36px!important;height:36px!important;position:relative}
+ .btn-redes{overflow:hidden!important;display:grid!important;place-items:center}
+ .btn-redes .rede-icone{display:none!important}
+ .btn-redes .rede-whatsapp{display:grid!important;place-items:center;width:24px;height:24px}
+ .btn-redes .rede-icone svg{width:22px!important;height:22px!important}
+ #btn-favoritos{overflow:visible!important}
+ #btn-favoritos [data-icon]{display:grid;place-items:center}
+ #fav-count{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;font-size:.62rem;line-height:16px;padding:0 4px;border-radius:999px;z-index:2}
+ /*6 hero sem corte/sobreposicao*/
+ .hero-in{padding:16px 48px 44px!important;box-sizing:border-box}
+ .hero-txt{padding:0!important;min-width:0}
+ .hero-txt h1,.hero-titulo{overflow-wrap:break-word}
+ .hero-acoes,.hero-botoes{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+ .hero-card,.hero-produto{margin-right:0!important}
+ .hero-seta{z-index:6}
+ /*7 cupom sem sobreposicao*/
+ .cupom-box,.cupom-linha{overflow:hidden}
+ .cupom-codigo,.btn-copiar-cupom{position:relative!important;display:flex!important;align-items:center;justify-content:center;gap:8px;white-space:normal!important;text-align:center;line-height:1.25;min-height:44px}
+ .cupom-codigo svg,.btn-copiar-cupom svg{position:static!important;flex:none}
+ .cupom-box *,.cupom-linha *{text-decoration:none}
+ /*8 nav baixo/filtro sem cobrir*/
+ body{padding-bottom:92px}
+ .bottom-nav,.nav-inferior{z-index:60}
+ .bottom-nav .ativo-centro,.nav-inferior .ativo-centro{transform:none!important;margin-top:0!important}
+ #btn-filtros-flutuante,.filtro-flutuante,.btn-filtro-flutuante{bottom:96px!important;z-index:55!important}
+ .secao-head{scroll-margin-bottom:100px}
+ /*9 cards largura, natal sem verde gigante*/
+ .fileira{width:100%;box-sizing:border-box}
+ .bloco-natal,.secao-natal,.natal-bloco{background:transparent!important}
+ .blocos-destaque .bloco{width:100%!important;max-width:100%!important;box-sizing:border-box}
+ .achadinhos-lojas .circulos-lojas{flex-wrap:nowrap!important;justify-content:space-between!important}
+ .circulo-loja{flex:1 1 0!important;width:auto!important;max-width:none!important}
+ .circulo{background:transparent!important;border:0!important;box-shadow:none!important}
+}
+@media(min-width:761px){
+ header.topbar{grid-template-columns:minmax(0,55%) minmax(0,45%)!important}
+ .mainnav-in{width:100%!important;justify-content:space-between!important}
+ .catnav .wrap{width:100%!important;justify-content:flex-end!important}
+ .circulo-nome,.circulo-off{position:static!important;transform:none!important}
+ .circulo-badge{margin:0 auto}
+}
+@media(max-width:760px){
+ header.topbar,.topbar-in,.top-actions{overflow:visible!important}
+ .btn-redes .rede-telegram,.btn-redes .rede-instagram{display:none!important;width:0!important;height:0!important}
+ .btn-redes{padding:0!important}
+ #fav-count{top:-6px!important}
+ .hero-in{padding-left:52px!important;padding-right:52px!important}
+ .hero-txt{max-width:calc(100% - 110px)}
+ .bloco-grade>.card,.fileira>.card{flex-basis:calc(50vw - 24px)!important;width:calc(50vw - 24px)!important}
+ .circulo-nome,.circulo-off{position:static!important;transform:none!important}
+}
+.circulos-lojas .circulo{height:auto!important;min-height:118px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:6px 2px!important}
+.circulos-lojas .circulo-badge{width:58px!important;height:58px!important;flex:none!important}
+.circulos-lojas .circulo-nome{margin-top:2px!important}
+@media(max-width:760px){
+ .hero-carrossel .hero-in,.hero-slide .hero-in{padding:16px 54px 46px!important}
+ .hero-carrossel .hero-txt{max-width:100%!important}
+ .hero-prev{left:4px!important}.hero-next{right:4px!important}
+ .voltar,.voltar-comp{text-decoration:none!important}
+}

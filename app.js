@@ -133,7 +133,7 @@ function cupomAplicavel(o){
   if(o.cupom?.codigo)return o.cupom;
   try{return cuponsAtivosTodos().find(c=>c.loja===o.loja&&c.codigo)||null}catch{return null}
 }
-function seloCupomHTML(o){const c=cupomAplicavel(o);return c?`<span class="selo-cupom-loja" title="Copie o codigo na secao de cupons">Cupom: ${esc(c.codigo)}</span>`:""}
+function seloCupomHTML(o){const c=o.cupom?.codigo?o.cupom:null;return c?`<span class="selo-cupom-loja" title="Copie o codigo na secao de cupons">Cupom: ${esc(c.codigo)}</span>`:""}
 /* Numeracao do dia: ordem estavel por maior desconto (ofertas do dia = 1..4).
    Busca aceita "12", "nº 12" ou "#12". */
 function numerarOfertas() {
@@ -525,7 +525,7 @@ function cardHTML(o) {
         ${badgeLoja(o)}${seloCupomHTML(o)}${selosDadosHTML(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
       </div>
-      ${o.ultimaVerificacao ? `<div class="card-frescor">Conferido em ${new Date(o.ultimaVerificacao).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit"})} às ${new Date(o.ultimaVerificacao).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})}</div>` : ""}
+      ${o.ultimaVerificacao ? (()=>{const dt=new Date(o.ultimaVerificacao);const velho=Date.now()-dt.getTime()>24*3600e3;return `<div class="card-frescor${velho?" frescor-velho":""}">${velho?"Preço de ":"Conferido em "}${dt.toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit"})} às ${dt.toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})}${velho?" — confira na loja":""}</div>`})() : ""}
       <div class="card-acoes">
         <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto</a>
         <a class="btn-sec btn-comparar" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}" aria-label="Comparar ${esc(o.titulo)} em outras lojas">${icon("scale")} Comparar</a>
@@ -976,7 +976,7 @@ function renderFeed() {
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
     .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
-  /* polimento96: cada oferta UMA vez na home, na secao mais forte */
+  /* polimento97: cada oferta UMA vez na home, na secao mais forte */
   const mostradas = new Set(terminaLogo.map((o) => o.id));
   const ofertasDoDia = comFoto.filter((o) => !mostradas.has(o.id) && destaqueCredivel(o)).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
   ofertasDoDia.forEach((o) => mostradas.add(o.id));
@@ -1559,7 +1559,7 @@ function renderCatnav() {
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const nav = $("#catnav");
-  /* polimento96: seta real que rola ate a ultima categoria inteira */
+  /* polimento97: seta real que rola ate a ultima categoria inteira */
   let setaCat = nav.parentElement.querySelector(".catnav-seta");
   if (!setaCat) { setaCat = document.createElement("button"); setaCat.type = "button"; setaCat.className = "catnav-seta"; setaCat.setAttribute("aria-label", "Ver mais categorias"); setaCat.innerHTML = icon("chevR"); nav.parentElement.appendChild(setaCat); }
   const atualizarSeta = () => { const temMais = nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4; setaCat.hidden = !temMais; nav.classList.toggle("tem-mais-cat", temMais); };
