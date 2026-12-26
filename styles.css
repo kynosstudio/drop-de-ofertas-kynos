@@ -5845,5 +5845,32 @@ html[data-tema="claro"] .tracker-nav button.ativa{color:#111827!important}
 html[data-tema="claro"] .tracker-secao-topo,html[data-tema="claro"] .tracker-grupo-topo{background:#fffdf8!important;color:#292524!important;border-color:#e7e0d2!important}
 html[data-tema="claro"] .tracker-secao-desc{color:#57534e!important}
 
-/* polimento109: voltar ao topo inteiro, icone e rotulo lado a lado */
+/* polimento110: voltar ao topo inteiro, icone e rotulo lado a lado */
 .btn-topo{display:inline-flex!important;align-items:center;justify-content:center;border-radius:999px!important;height:48px}
+
+/* polimento110: Ano Novo leve (so texto/CSS, facil voltar neutro) + alertas */
+.hero-ano{color:#fff;font-weight:800;font-size:clamp(1rem,2.4vw,1.35rem);margin:0 0 6px}
+.topbar{position:relative}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:repeating-linear-gradient(90deg,#ffb81c 0 10px,#fff 10px 14px,#f97316 14px 24px,transparent 24px 34px);opacity:.9;pointer-events:none}
+body.rolado .topbar::after{display:none}
+.hero-dots button::after{background:#8a6d1f}
+.hero-dots button.ativo::after{background:linear-gradient(90deg,#ffb81c,#f97316)}
+.selo-reveillon{display:inline-block;background:#ffb81c;color:#3a2403;font-weight:800;font-size:.72rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.rodape-feliz{color:#ffb81c;font-weight:800}
+#alertas-box{padding:0 16px 8px}
+#alertas-box label{display:block;font-size:.8rem;font-weight:700;margin:8px 0}
+#alertas-box input,#alertas-box select{width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--borda,#444);background:var(--fundo,#17181c);color:inherit;font:inherit}
+.alerta-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.alerta-exemplos{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.alerta-exemplos .chip{cursor:pointer}
+.alerta-item{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid rgba(128,128,128,.25)}
+.alerta-item.pausado{opacity:.55}
+.alerta-acoes{display:flex;gap:6px;margin-top:6px}
+.alerta-acoes button{padding:6px 10px;border-radius:8px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:.8rem}
+@media (prefers-reduced-motion:reduce){.hero-logo{animation:none}}
+
+.novidades-painel{overflow-y:auto!important}
+html[data-tema="escuro"] .novidades-painel{background:#1d1e23!important;backdrop-filter:none!important}
+html[data-tema="claro"] .novidades-painel{background:#fffdf8!important;backdrop-filter:none!important}
+.novidades-painel .novidades-rodape{position:static!important;margin-top:14px}
+#alertas-box .btn-oferta{color:#fff!important;background:#f25c05!important;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer}

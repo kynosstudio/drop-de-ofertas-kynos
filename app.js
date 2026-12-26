@@ -1900,7 +1900,7 @@ function renderAchadinhos() {
     return { loja, nome: lojaDe(daLoja[0] || { loja }).nome, maior: Math.max(0, ...daLoja.filter(destaqueCredivel).map(descontoConfiavel)), n: daLoja.length };
   }).filter((x) => x.n > 0 && x.loja !== "shopee").sort((a, b) => b.maior - a.maior);
   if (!porLoja.length) { el.hidden = true; return; }
-  el.innerHTML = `<div class="secao-head"><h2>Achadinhos por loja</h2></div>
+  el.innerHTML = `<div class="secao-head"><h2>Achadinhos pra virada</h2></div>
     <div class="circulos-lojas">${porLoja.map((x) => `<button type="button" class="circulo-loja" data-loja-circ="${esc(x.loja)}" aria-label="Ofertas ${esc(x.nome)}">
       <span class="circulo loja-${esc(x.loja)}"><span class="circulo-badge ${esc((LOJAS[x.loja]||{}).classe || x.loja)}">${(window.DROP_LOGOS_LOJAS||{})[x.loja] ? `<img src="${(window.DROP_LOGOS_LOJAS||{})[x.loja]}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc((LOJAS[x.loja]||{}).sigla || "")}'">` : esc((LOJAS[x.loja]||{}).sigla || x.nome.slice(0,2).toUpperCase())}</span></span>
       <span class="circulo-off">${x.maior ? `até ${x.maior}% OFF` : `${x.n} ofertas`}</span></button>`).join("")}</div>`;

@@ -24,7 +24,7 @@ const TIPOS={
  balanca:{nome:"Balança",kw:["balanca"],block:[]},
  escova:{nome:"Secador / Escova",kw:["escova secadora","secador"],block:[]},
  chuveiro:{nome:"Chuveiro / Espelho",kw:["chuveiro","espelho"],block:[]},
- churrasqueira:{nome:"Churrasqueira",kw:["churrasqueira"],block:[]},
+ churrasqueira:{nome:"Churrasqueira",kw:["churrasqueira"],block:["soprador","acender","isqueiro","carvao","carvão"]},
  lavadora:{nome:"Lavanderia",kw:["maquina de lavar","lavadora","tanquinho"],block:[]},
  novo:{nome:"Novo espaço",kw:[],block:[]}
 };

@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261226-polimento109";
+  const VERSAO = "20261226-polimento110";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -39,7 +39,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261226-polimento109" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261226-polimento110" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -88,7 +88,7 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento109" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento110" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span>
       </a>
       <form class="search" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
@@ -339,7 +339,7 @@
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento109" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261226-polimento110" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
         
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
@@ -351,7 +351,7 @@
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-versao">versão 20261226-polimento109</span></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-feliz">Feliz 2027</span><span class="rodape-versao">versão 20261226-polimento110</span></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -455,7 +455,7 @@
     painel.className = "drawer novidades-painel"; painel.hidden = true;
     painel.setAttribute("aria-label", "Ofertas novas do Drop");
     painel.setAttribute("role", "dialog"); painel.setAttribute("aria-modal", "true");
-    painel.innerHTML = `<div class="drawer-head"><h2>Ofertas novas</h2></div>
+    painel.innerHTML = `<div class="drawer-head"><h2>Meus alertas</h2><button type="button" class="drawer-fechar" id="fechar-novidades" aria-label="Fechar alertas">×</button></div><div id="alertas-box"></div><h3 class="novidades-ultimas-titulo">Ofertas novas</h3>
       <div id="lista-novidades"></div>
       <div class="novidades-rodape">
         <button type="button" class="btn btn-oferta" id="ativar-notificacao">Ativar notificações neste aparelho</button>
@@ -467,8 +467,7 @@
     const badge = () => document.querySelector("#novidades-count");
     function atualizarBadge() {
       const b = badge(); if (!b) return;
-      b.textContent = novas.length > 99 ? "99+" : String(novas.length);
-      b.hidden = !novas.length;
+      const totalBadge = novas.length + (window.__dropAlertasNaoVistos || 0); b.textContent = totalBadge > 99 ? "99+" : String(totalBadge); b.hidden = !totalBadge;
     }
     function marcarVistas() {
       if (!atuais) return;
@@ -485,7 +484,7 @@
       if (!("Notification" in window)) { btn.disabled = true; btn.textContent = "Notificações não suportadas neste navegador"; st.textContent = "O sino aqui no site continua funcionando."; return; }
       if (Notification.permission === "granted") { btn.disabled = true; btn.textContent = "Notificações ativadas neste aparelho"; st.textContent = "Ao abrir o Drop com novidade, a gente avisa. Sem push com o site fechado."; }
       else if (Notification.permission === "denied") { btn.disabled = true; btn.textContent = "Notificações bloqueadas no navegador"; st.textContent = "Libera nas permissões do navegador pra ativar. O sino aqui no site continua funcionando."; }
-      else { btn.disabled = false; btn.textContent = "Ativar notificações neste aparelho"; st.textContent = "Opcional: avisar neste aparelho quando tu abrir o Drop e tiver novidade. Sem push com o site fechado."; }
+      else { btn.disabled = false; btn.textContent = "Ativar notificações neste aparelho"; st.textContent = "Opcional: avisar neste aparelho quando bater teu alerta ou tiver novidade, com o Drop aberto/instalado. Push com site fechado depende do servidor de envio."; }
     }
     /* polimento53: novidade legivel — titulo limpo, quando chegou
        (relativo) e desconto confiavel junto do preco. */
@@ -544,8 +543,8 @@
         quemAbriuNov = null;
       }
     }
-    document.querySelector("#btn-novidades")?.addEventListener("click", (e) => abrirPainel(true, e.currentTarget));
-    bg.addEventListener("click", () => abrirPainel(false));
+    document.querySelector("#btn-novidades")?.addEventListener("click", (e) => abrirPainel(true, e.currentTarget)); window.__dropAtualizarBadge = atualizarBadge;
+    bg.addEventListener("click", () => abrirPainel(false)); painel.querySelector("#fechar-novidades")?.addEventListener("click", () => abrirPainel(false)); { const sc=document.createElement("script"); sc.src="alertas.js?v="+VERSAO; document.body.appendChild(sc); }
     painel.querySelector("#ativar-notificacao").addEventListener("click", async () => {
       try { await Notification.requestPermission(); } catch (e) {}
       desbloquearSom(); ding();
@@ -723,7 +722,7 @@ if ("serviceWorker" in navigator) {
     recarregou = true; location.reload();
   });
   addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261226-polimento109"), { updateViaCache: "none" })
+    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261226-polimento110"), { updateViaCache: "none" })
       .then((reg) => reg.update()).catch(() => {});
   });
 }
