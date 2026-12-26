@@ -183,7 +183,7 @@
       if (chaves.some((k) => k && vistos.has(k))) return false;
       chaves.forEach((k) => k && vistos.add(k)); return true;
     });
-    const base = ofertas.filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem);
+    const base = ofertas.filter((x) => x.id !== o.id && !encerrada(x) && x.preco !== null && x.imagem && Number(x.precoAntigo) > Number(x.preco)); /* polimento108: semelhante tambem so promocao */
     const pontuados = base.map((x) => {
         const palavrasX = new Set(semAcento(x.titulo).split(/[^a-z0-9]+/));
         const comuns = [...palavras].filter((p) => palavrasX.has(p)).length;
@@ -264,7 +264,7 @@
   }
   function historicoHtml(o) {
     const pts = pontosHistorico(o);
-    if (!pts.length) return "";
+    if (!pts.length) return `<div class="historico-produto"><h2>Histórico de preço no Drop</h2><p>Ainda sem conferência registrada deste preço. Quando a gente conferir na loja, o ponto entra aqui com data.</p></div>`;
     const fmtData = (dt) => dt.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "2-digit" });
     if (pts.length === 1)
       return `<div class="historico-produto"><h2>Histórico de preço no Drop</h2>

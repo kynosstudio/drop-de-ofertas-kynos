@@ -5811,3 +5811,36 @@ html[data-tema="escuro"] .tracker-aviso{color:#fdba74}
 @media(max-width:760px){.faixa-rapida .circulos-lojas{grid-template-columns:1fr 1fr!important}}
 .bloco-destaque .bloco-head h2,.bloco-dia .bloco-head h2{color:#fff!important}
 .bloco-destaque .bloco-head p,.bloco-dia .bloco-head p{color:#e7e2d9!important}
+
+/* ===== polimento108 ===== */
+/* toast nao cobre voltar ao topo: sobe acima dele */
+.toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;max-width:min(92vw,560px)}
+.toast-novidades{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:760px){.toast,.toast-novidades{bottom:calc(156px + env(safe-area-inset-bottom,0px))!important}}
+/* card imagem cheia, preco riscado legivel */
+.card-img img{padding:0!important;background:#fff}
+.preco-antigo,.bloco-antigo{font-size:.9rem!important}
+html[data-tema="claro"] .preco-antigo s{color:#b91c1c}
+html[data-tema="escuro"] .preco-antigo s{color:#fca5a5}
+.filtro-nota{display:block;font-size:.78rem;color:var(--muted,#8a8578);margin:2px 0 0 24px}
+/* tracker: grade largura total de verdade */
+.tracker-main .card{width:auto!important;max-width:none!important}
+.tracker-meta{display:block;height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.8rem;font-weight:700;color:var(--trk-texto2,#a1a1aa)}
+.tracker-chip{height:26px!important;min-height:26px!important;width:max-content;max-width:100%}
+.tracker-aviso{height:34px!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+.tracker-slot-antigo{height:22px!important}
+.tracker-slot-cupom{height:34px!important}
+.tracker-main .cupom-card{display:inline-flex!important;align-items:center}
+.tracker-main .gancho-campo textarea{resize:none!important;height:auto!important;min-height:58px;field-sizing:content;max-height:150px}
+.tracker-main .card-acoes{gap:8px!important}
+.tracker-main .card-acoes .btn,.tracker-main .card-acoes .btn-sec{height:auto!important}
+.tracker-main .card.postada .badge-off{top:52px!important}
+@media(max-width:640px) and (min-width:431px){.tracker-main .grid{grid-template-columns:1fr!important}}
+/* tracker tabs/secao legiveis claro e escuro, sem ficar atras do topo */
+.tracker-nav{top:70px!important;z-index:60!important;flex-wrap:nowrap!important}
+.tracker-nav button{flex:1 1 0!important;min-width:0}
+html[data-tema="claro"] .tracker-nav{background:rgba(255,253,248,.95)!important;border-color:#e7e0d2!important}
+html[data-tema="claro"] .tracker-nav button{color:#44403c!important}
+html[data-tema="claro"] .tracker-nav button.ativa{color:#111827!important}
+html[data-tema="claro"] .tracker-secao-topo,html[data-tema="claro"] .tracker-grupo-topo{background:#fffdf8!important;color:#292524!important;border-color:#e7e0d2!important}
+html[data-tema="claro"] .tracker-secao-desc{color:#57534e!important}

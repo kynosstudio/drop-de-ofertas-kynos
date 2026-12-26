@@ -190,6 +190,9 @@ async function iniciar() {
 const corrigirCategoria = (o) => window.dropClassificarCategoria
   ? window.dropClassificarCategoria(o.titulo, o.categoria) : (o.categoria || "Outros");
 const pendenciasDado = (o) => [
+  !o.imagem ? "sem foto" : "",
+  !(o.preco > 0) ? "sem preço" : "",
+  !o.link || o.link === "#" ? "sem link" : "",
   !(o.precoAntigo > o.preco) ? "sem preço antigo" : "",
   !o.avaliacao ? "sem avaliação" : "",
   o.categoria === "Outros" ? "categoria Outros" : "",
@@ -499,10 +502,11 @@ function render() {
       ${d ? `<span class="badge-off">-${d}%</span>` : ""}
       <div class="card-img">${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy">` : ""}</div>
       <div class="card-body">
-        <span class="loja-badge tracker-chip" title="${esc(o.categoria)}${o.loja ? " · " + esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}">${esc(o.categoria)}${o.loja ? " · " + esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}${modo === "site" && o.origem ? " · " + esc(o.origem) : ""}</span>
-        <span class="tracker-aviso">${modo === "site" ? "No site · a conferir no canal" : ""}${pendenciasDado(o).length ? (modo === "site" ? " · " : "") + "Dado faltando: " + esc(pendenciasDado(o).join(" · ")) : ""}</span>
+        <span class="loja-badge tracker-chip">${esc(o.categoria)}</span>
+        <span class="tracker-meta">${o.loja ? esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}${modo === "site" && o.origem ? " · " + esc(o.origem) : ""}</span>
+        <span class="tracker-aviso" title="${esc((modo === "site" ? "No site · a conferir no canal" : "") + (pendenciasDado(o).length ? (modo === "site" ? " · " : "") + "Dado faltando: " + pendenciasDado(o).join(" · ") : ""))}">${modo === "site" ? "No site · a conferir no canal" : ""}${pendenciasDado(o).length ? (modo === "site" ? " · " : "") + "Falta: " + esc(pendenciasDado(o).join(", ")) : ""}</span>
         <h3 title="${esc(limparTitulo(o.titulo))}">${esc(limparTitulo(o.titulo))}</h3>
-        <div class="preco-antigo tracker-slot-antigo">${o.precoAntigo ? `De: <s>${moeda(o.precoAntigo)}</s>` : ""}</div>
+        <div class="preco-antigo tracker-slot-antigo">${o.precoAntigo > o.preco ? `De: <s>${moeda(o.precoAntigo)}</s>` : ""}</div>
         <div class="preco tracker-slot-preco">${o.preco != null ? `<small>R$</small> ${moeda(o.preco).replace("R$", "").trim()}` : "Preço a conferir"}</div>
         <div class="tracker-slot-cupom">${o.cupom?.codigo ? `<span class="cupom-card">${icon("ticket")} Cupom ${esc(o.cupom.codigo)}</span>` : ""}</div>
         <label class="gancho-campo">Gancho da mensagem<textarea data-gancho="${esc(o.id)}" rows="2" title="Gancho inteiro, editável">${esc((() => { try { return JSON.parse(localStorage.getItem("drop:ganchos-oferta")||"{}")[o.id] || ganchoDe(o) || ""; } catch { return ganchoDe(o) || ""; } })())}</textarea></label>

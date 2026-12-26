@@ -795,11 +795,19 @@ function selecionarNatal(validas, excluir) {
   return escolhidas;
 }
 function frescorBloco(itens) {
-  const tempos = itens.map((o) => new Date(o.ultimaVerificacao || o.criadoEm || "").getTime()).filter(Number.isFinite);
-  if (!tempos.length) return "Confira na loja · preço pode mudar";
-  const d = new Date(Math.max(...tempos)), tz = { timeZone: "America/Sao_Paulo" };
-  const hoje = new Date().toLocaleDateString("pt-BR", tz) === d.toLocaleDateString("pt-BR", tz);
-  return hoje ? "Conferido hoje · confira na loja" : "Conferido em " + d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" }) + " · confira na loja";
+  /* polimento108: "conferido" so com verificacao real; criadoEm e
+     garimpo, nao conferencia de preco. Nada de frescor inventado. */
+  const tz = { timeZone: "America/Sao_Paulo" };
+  const conf = itens.map((o) => new Date(o.ultimaVerificacao || "").getTime()).filter(Number.isFinite);
+  if (conf.length) {
+    const d = new Date(Math.max(...conf));
+    const hoje = new Date().toLocaleDateString("pt-BR", tz) === d.toLocaleDateString("pt-BR", tz);
+    return hoje ? "Preço conferido hoje · confira na loja" : "Preço conferido em " + d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" }) + " · confira na loja";
+  }
+  const gar = itens.map((o) => new Date(o.criadoEm || "").getTime()).filter(Number.isFinite);
+  if (!gar.length) return "Confira na loja · preço pode mudar";
+  const d = new Date(Math.max(...gar));
+  return "Garimpo de " + d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" }) + " · confira na loja";
 }
 function blocosDestaqueHTML(destaque, dia) {
   if (!destaque.length && !dia.length) return "";
@@ -1008,7 +1016,7 @@ function renderFeed() {
     .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || a.preco - b.preco).slice(0, 12);
   if (ate50.length >= 2) {
     html += `<section class="secao" aria-label="Achados por até 50 reais">
-      <div class="secao-head"><h2>${icon("wallet")} Achados por até R$ 50</h2><span class="secao-sub">${ate50.length} ofertas</span></div>
+      <div class="secao-head"><h2>${icon("wallet")} Achados por até R$ 50</h2><span class="secao-sub">${ate50.length} de ${validas.filter((o) => !precoAConferir(o) && o.preco !== null && o.preco <= 50).length} até R$ 50</span></div>
       <div class="fileira${ate50.length <= 4 ? " poucos poucos-" + ate50.length : ""}">${ate50.map(cardHTML).join("")}</div></section>`;
   }
   ate50.forEach((o) => mostradas.add(o.id));
@@ -1046,7 +1054,7 @@ function renderFeed() {
     if (daCat.length < 3) continue; /* poucos itens: sem secao propria, tile/busca alcancam */
     daCat.forEach((o) => mostradas.add(o.id));
     html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)}</h2>
-      <span class="secao-sub">arrasta pro lado ›</span>
+      <span class="secao-sub">${daCat.length} de ${validas.filter((o) => o.categoria === cat).length} ofertas · arrasta pro lado ›</span>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
       <div class="fileira${daCat.length <= 4 ? " poucos poucos-" + daCat.length : ""}">${daCat.map(cardHTML).join("")}</div></section>`;
   }
@@ -1153,8 +1161,8 @@ function renderFiltros() {
       ${[["","Qualquer validade"],["24h","Termina em 24h"],["com","Com validade na loja"]].map(([v,r]) => `<label><input type="radio" name="validade" value="${v}" ${estado.validadeFiltro === v ? "checked" : ""}> ${r}</label>`).join("")}
     </div>
     <div class="filtro-grupo"><h3>Extras</h3>
-      <label title="O site só mostra oferta com diferença real de preço"><input type="checkbox" checked disabled> Só promoção</label>
-      <label><input type="checkbox" id="f-cupom" ${estado.comCupom ? "checked" : ""}> Com cupom</label>
+      <label><input type="checkbox" checked disabled> Só promoção <small class="filtro-nota">sempre ligado: só entra oferta com preço antigo maior que o atual</small></label>
+      <label><input type="checkbox" id="f-cupom" ${estado.comCupom ? "checked" : ""}> Com cupom <span class="qtd">${contagem((o) => !!cupomAplicavel(o))}</span></label>
       <label><input type="checkbox" id="f-favoritos" ${estado.soFavoritos ? "checked" : ""}> Só favoritos</label>
     </div></details>`;
 
@@ -1714,15 +1722,20 @@ function renderHeroOferta() {
 }
 function renderFrescor() {
   const el = $("#frescor"); if (!el) return;
-  const tempos = ofertas.flatMap((o) => [o.ultimaVerificacao, o.criadoEm])
-    .map((t) => new Date(t).getTime()).filter(Number.isFinite);
-  if (!tempos.length) { el.hidden = true; return; }
-  const d = new Date(Math.max(...tempos));
   const tz = { timeZone: "America/Sao_Paulo" };
-  const hoje = new Date().toLocaleDateString("pt-BR", tz) === d.toLocaleDateString("pt-BR", tz);
-  const hora = d.toLocaleTimeString("pt-BR", { ...tz, hour: "2-digit", minute: "2-digit" });
-  el.textContent = hoje ? `Preços conferidos hoje às ${hora} · podem mudar na loja`
-    : "Preços do garimpo · confira na loja, podem mudar";
+  const conf = ofertas.map((o) => new Date(o.ultimaVerificacao || "").getTime()).filter(Number.isFinite);
+  if (conf.length) {
+    const d = new Date(Math.max(...conf));
+    const hoje = new Date().toLocaleDateString("pt-BR", tz) === d.toLocaleDateString("pt-BR", tz);
+    const hora = d.toLocaleTimeString("pt-BR", { ...tz, hour: "2-digit", minute: "2-digit" });
+    el.textContent = hoje ? `Preços conferidos hoje às ${hora} · podem mudar na loja`
+      : "Preços conferidos em " + d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" }) + " · podem mudar na loja";
+    el.hidden = false; return;
+  }
+  const gar = ofertas.map((o) => new Date(o.criadoEm || "").getTime()).filter(Number.isFinite);
+  if (!gar.length) { el.hidden = true; return; }
+  const d = new Date(Math.max(...gar));
+  el.textContent = "Garimpo de " + d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" }) + " · confira na loja, preço pode mudar";
   el.hidden = false;
 }
 function renderDiferencial() {
