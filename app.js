@@ -12,7 +12,7 @@ const FAIXA_AVISO = {
   icone: "home", texto: "Novidade: Monte sua casa cômodo por cômodo",
   href: "monte.html",
 };
-const VERSAO = window.DROP_VERSAO || "20261225-polimento89";
+const VERSAO = window.DROP_VERSAO || "20261225-polimento90";
 const urlV = window.dropUrl || ((href) => href);
 /* Feed limpo: card abre a pagina do produto; loja so la dentro */
 const urlProduto = (o) => window.dropUrlProduto ? window.dropUrlProduto(o) : "produto.html?id=" + encodeURIComponent(o.id); /* polimento53: endereco curto legivel */
@@ -1019,7 +1019,7 @@ function renderFeed() {
     const daCat = ordenarLista(validas.filter((o) => o.categoria === cat && !jaMostradas.has(o.id)));
     if (!daCat.length) continue;
     html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)} <span class="secao-qtd">${totalCat}</span></h2>
-      <span class="secao-sub">mostrando ${daCat.length} de ${totalCat}${daCat.length > 4 ? " · arrasta pra ver mais" : ""}</span>
+      <span class="secao-sub">mostrando ${daCat.length} de ${totalCat}${daCat.length > 4 ? " · arrasta pra ver mais" : daCat.length < totalCat ? " · o restante está nos destaques acima" : ""}</span>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
       <div class="fileira${daCat.length <= 2 ? " poucos poucos-" + daCat.length : ""}">${daCat.map(cardHTML).join("")}</div></section>`;
   }
@@ -1108,7 +1108,7 @@ function renderFiltros() {
       <div class="preco-inputs" style="margin-top:8px">
         <label class="preco-campo">Mín. R$<input id="preco-min" type="number" min="0" inputmode="numeric" placeholder="0" value="${estado.precoMin ?? ""}"></label>
         <span>até</span>
-        <label class="preco-campo">Máx. R$<input id="preco-max" type="number" min="0" inputmode="numeric" placeholder="sem limite" value="${estado.precoMax ?? ""}"></label>
+        <label class="preco-campo">Máx. R$<input id="preco-max" type="number" min="0" inputmode="numeric" placeholder="livre" value="${estado.precoMax ?? ""}"></label>
       </div>
       <p class="preco-aviso" id="preco-aviso" role="status" ${avisoPrecoFaixa ? "" : "hidden"}>${esc(avisoPrecoFaixa)}</p>
     </div>

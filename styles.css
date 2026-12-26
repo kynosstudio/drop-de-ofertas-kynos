@@ -4755,3 +4755,45 @@ html[data-tema="claro"] .search button,html[data-tema="claro"] .busca-lupa{color
  .drawer,.sidebar{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
  .aplicar-filtros{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* ===== polimento90 acabamento PC (desktop; mobile intacto) ===== */
+@media(min-width:761px){
+ /* 1 inputs de filtro utilizaveis */
+ .sidebar .preco-inputs{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px}
+ .sidebar .filtro-grupo label.preco-campo{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px;min-height:0;padding:0}
+ .sidebar .preco-campo input{width:100%!important;min-width:0!important;box-sizing:border-box;padding:10px 8px;font-size:1rem;text-align:left}
+ .sidebar{padding-bottom:104px}
+ .sidebar .aplicar-filtros{bottom:12px;box-shadow:0 -10px 24px rgba(0,0,0,.35)}
+ /* 2 por orcamento usa a largura */
+ .pagina.guia-visual{max-width:1280px;padding-left:14px;padding-right:14px;box-sizing:border-box}
+ .guia-grade{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))!important}
+ /* 4 home sem corte mudo */
+ .catnav{position:relative}
+ .catnav .wrap{padding-right:44px!important;mask-image:linear-gradient(90deg,#000 calc(100% - 52px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 52px),transparent)}
+ .catnav::after{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:1.3rem;font-weight:900;color:#ffb81c;pointer-events:none;z-index:2}
+ html[data-tema="claro"] .catnav::after{color:#9a3412}
+ .fileira{mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+ .fileira.poucos,.fileira.poucos-1,.fileira.poucos-2{mask-image:none;-webkit-mask-image:none}
+ body.header-compacto .mainnav-in,body.rolou .mainnav-in{justify-content:space-between!important;overflow-x:visible!important;mask-image:none;-webkit-mask-image:none}
+ body.header-compacto .mainnav-link,body.rolou .mainnav-link{flex:1 1 auto!important;text-align:center;justify-content:center}
+ /* 5 logo legivel, card sem vao, grade sem buraco */
+ .circulo-badge.mercadolivre,.circulo.loja-mercadolivre .circulo-badge{background:#fff!important;border:2px solid #2d3277!important}
+ .circulo-badge.mercadolivre img{background:#fff!important}
+ .slot-avaliacao:empty,.bloco-avaliacao:empty{display:none!important;min-height:0!important}
+ .slot-antigo,.bloco-antigo{min-height:18px!important;line-height:18px!important}
+ .card-body{gap:3px!important}
+ .fileira.poucos .card{max-width:280px!important}
+ .grade-semelhantes{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))!important}
+ .grade-semelhantes[data-qtd="6"],.grade-semelhantes[data-qtd="5"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .grade-semelhantes[data-qtd="4"],.grade-semelhantes[data-qtd="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .grade-semelhantes[data-qtd="8"],.grade-semelhantes[data-qtd="7"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .grade-semelhantes[data-qtd="1"]{grid-template-columns:minmax(0,280px)!important}
+ .semelhantes[hidden]{display:none!important}
+ .semelhantes{padding-bottom:18px}
+ body:has(#barra-compra:not([hidden])){padding-bottom:72px}
+}
+@media(min-width:761px){
+ .sidebar{max-height:calc(100vh - 170px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px;scrollbar-width:thin}
+ .sidebar .aplicar-filtros{bottom:0;margin-top:18px}
+ .circulo-badge.mercadolivre{color:#2d3277!important;font-weight:950}
+}

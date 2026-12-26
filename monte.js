@@ -759,7 +759,7 @@ $("#shareBtn").onclick=async(e)=>{
    confirmar("Compartilhado ✓");toast("Compartilhado com o link da montagem.");return}catch(e){if(e&&e.name==="AbortError")return}}
  confirmar("Link copiado ✓");copyText(url+"\n\n"+txt,"Link da montagem copiado — quem abrir vê os mesmos itens e o total.");
 };
-$("#exportBtn").onclick=async(e)=>{await copyText(budgetText(),"Orçamento copiado, com o link da montagem.");const b=e.currentTarget,antes=b.textContent;b.textContent="Copiado ✓";b.classList.add("confirmado");const bm=$("#exportBtnM");if(bm){bm.textContent="Copiado ✓";bm.classList.add("confirmado")}setTimeout(()=>{b.textContent=antes;b.classList.remove("confirmado");if(bm){bm.textContent="Exportar";bm.classList.remove("confirmado")}},3500)};
+$("#exportBtn").onclick=async(e)=>{const b=e.currentTarget,antes=b.textContent;b.textContent="Copiado ✓";toast("Orçamento copiado, com o link da montagem.");await copyText(budgetText(),"Orçamento copiado, com o link da montagem.");b.classList.add("confirmado");const bm=$("#exportBtnM");if(bm){bm.textContent="Copiado ✓";bm.classList.add("confirmado")}setTimeout(()=>{b.textContent=antes;b.classList.remove("confirmado");if(bm){bm.textContent="Exportar";bm.classList.remove("confirmado")}},3500)};
 function openFinish(){
  const t=totals();const items=[];
  S.rooms.forEach(r=>r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;if(o)items.push([r,s,o])}));

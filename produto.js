@@ -205,7 +205,7 @@
   function cardSemelhante(x) {
     const d = descontoConfiavel(x);
     return `<a class="card-semelhante" href="${esc(urlCurta(x))}">
-      <span class="foto"><img src="${esc(x.imagem)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.card-semelhante').remove()">${d ? `<span class="off off-ml">${d}% OFF</span>` : ""}</span>
+      <span class="foto"><img src="${esc(x.imagem)}" alt="${esc(x.titulo)}" loading="lazy" decoding="async" onerror="const c=this.closest('.card-semelhante'),g=c.parentNode;c.remove();if(!g.children.length)document.querySelector('#semelhantes').hidden=true">${d ? `<span class="off off-ml">${d}% OFF</span>` : ""}</span>
       <span class="corpo">
         <h3>${esc(x.titulo)}</h3>
         <span class="slot-antigo">${x.precoAntigo && d ? `<span class="antigo"><s>${moeda(x.precoAntigo)}</s></span>` : ""}</span>
@@ -303,7 +303,7 @@
         ${o.freteGratis ? `<p class="detalhe-linha">${icon("truck")} <strong>Frete grátis</strong> <span>no anúncio</span></p>`
           : `<p class="detalhe-linha">${icon("truck")} <span>Frete: <strong>a confirmar na loja</strong> (varia pelo seu CEP)</span></p>`}
         ${!o.parcelas && o.preco !== null ? `<p class="detalhe-linha">${icon("wallet")} <span>Parcelas e formas de pagamento: <strong>confira na loja</strong></span></p>` : ""}
-        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>${quandoConferido(o) ? "Conferido em " + quandoConferido(o) + " · " : ""}preço e estoque podem mudar na loja.</span></p>
+        <p class="detalhe-linha confianca-produto">${icon("shield")} <span>${quandoConferido(o) ? "Preço conferido em " + quandoConferido(o) + "." : "Preço conferido no garimpo do Drop."}</span></p>
         ${o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span id="validade-texto">${esc(textoValidade(o))}</span></p>` : ""}
         ${fim && !o.validade ? `<p class="detalhe-linha validade-produto">${icon("clock")} <span>Esta oferta saiu do ar. Veja os semelhantes abaixo.</span></p>` : ""}
         ${o.obs && !/^\s*(pix|no pix|à vista|a vista)\s*$/i.test(o.obs) ? `<p class="detalhe-linha"><span>${esc(o.obs)}</span></p>` : ""}
@@ -481,7 +481,7 @@
       document.querySelector("#semelhantes").hidden = false;
       document.querySelector("#semelhantes h2").textContent =
         mesmaCat >= 2 ? "Produtos semelhantes" : "Mais ofertas pra você";
-      document.querySelector("#grade-semelhantes").innerHTML = lista.map(cardSemelhante).join("");
+      const gradeSem = document.querySelector("#grade-semelhantes"); gradeSem.dataset.qtd = lista.length; gradeSem.innerHTML = lista.map(cardSemelhante).join("");
     }
   }
 
@@ -517,7 +517,7 @@
       if (recentes.length) {
         document.querySelector("#semelhantes").hidden = false;
         document.querySelector("#semelhantes h2").textContent = "Mais ofertas pra você";
-        document.querySelector("#grade-semelhantes").innerHTML = recentes.map(cardSemelhante).join("");
+        const gradeRec = document.querySelector("#grade-semelhantes"); gradeRec.dataset.qtd = recentes.length; gradeRec.innerHTML = recentes.map(cardSemelhante).join("");
       }
       return;
     }
