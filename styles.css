@@ -5374,3 +5374,65 @@ html[data-tema="escuro"] .drawer::-webkit-scrollbar-thumb{background:#4b4f59;bor
 @media(min-width:761px){
  .catnav .wrap{justify-content:flex-start!important;gap:6px!important;padding-right:46px!important}
 }
+
+/* ===== polimento99: anuncios AdSense + correcoes PC/celular ===== */
+.anuncio-unidade{margin:18px auto;max-width:1280px;width:100%;overflow:hidden;box-sizing:border-box}
+.anuncio-unidade[hidden]{display:none!important}
+.anuncio-unidade .anuncio-rotulo{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:0 0 4px}
+.anuncio-unidade ins.adsbygoogle{width:100%;max-width:100%}
+.anuncio-inarticle{max-width:820px;text-align:center}
+.anuncio-multiplex{max-width:1280px}
+.anuncio-no-card{margin:0;max-width:none;align-self:stretch;min-width:0}
+.anuncio-no-card ins.adsbygoogle{height:100%}
+.pagina .anuncio-unidade,.pagina-produto .anuncio-unidade{width:100%}
+@media(min-width:761px){
+ /*5: nav no tamanho do conteudo, categorias rolaveis no resto, sem sobrepor*/
+ header.topbar{grid-template-columns:auto minmax(0,1fr)!important}
+ header.topbar>.mainnav{width:max-content;max-width:100%}
+ .mainnav-in{width:max-content!important;justify-content:flex-start!important;gap:2px!important;overflow:visible!important}
+ .mainnav-link{padding:8px 10px!important;white-space:nowrap!important}
+ header.topbar>.catnav{min-width:0;width:100%}
+ .catnav .wrap{justify-content:flex-start!important;overflow-x:auto!important;scrollbar-width:none;
+   padding-right:48px!important;mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)!important;
+   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)!important}
+ .catnav .wrap::-webkit-scrollbar{display:none}
+ .catnav button{white-space:nowrap;flex:none}
+ /*6: rolado 2 fileiras, logo inteira, busca sem cortar*/
+ body.rolou header.topbar,body.header-compacto header.topbar{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"topo" "nav"!important}
+ body.rolou header.topbar>.topbar-in,body.header-compacto header.topbar>.topbar-in{align-items:center!important;padding:8px 0 4px!important}
+ body.rolou .brand img,body.header-compacto .brand img{width:40px!important;height:40px!important}
+ body.rolou header.topbar .search,body.header-compacto header.topbar .search{height:44px!important;min-height:44px!important;align-self:center}
+ body.rolou .catnav,body.header-compacto .catnav{display:none!important}
+ /*7: internas mesma largura centralizada*/
+ .pagina,.pagina-produto{max-width:1280px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+ /*8: semelhantes grade largura, achadinhos sem faixa alta, chips fade*/
+ .grade-semelhantes{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;width:100%!important;gap:14px!important}
+ .circulos-lojas .circulo{min-height:0!important;padding:4px 2px!important}
+ .achadinhos-lojas{padding-top:6px!important;padding-bottom:6px!important}
+}
+@media(max-width:760px){
+ /*9: selo favoritos inteiro, topo com respiro*/
+ header.topbar{padding-top:12px!important;overflow:visible!important}
+ #fav-count{top:-2px!important;right:-2px!important}
+ /* filtro acessivel sem cobrir card/nav: pilula compacta */
+ .filtros-flutuante{min-width:0!important;height:40px!important;padding:0 14px!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+ /* chips/categorias fade na borda = rolagem obvia, sem corte seco */
+ .catnav .wrap{mask-image:linear-gradient(90deg,#000 calc(100% - 52px),transparent)!important;
+   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 52px),transparent)!important}
+ .anuncio-unidade{margin:14px auto}
+ .anuncio-no-card{margin:0}
+}
+/* polimento99: in-feed no ritmo do card, display com respiro no celular */
+.bloco-grade>.anuncio-no-card,.fileira>.anuncio-no-card{flex:0 0 260px;width:260px}
+.grid-resultados>.anuncio-no-card{width:auto}
+@media(max-width:760px){
+ .anuncio-unidade{width:calc(100% - 32px)}
+ .bloco-grade>.anuncio-no-card{flex:none;width:auto}
+ .fileira>.anuncio-no-card{flex:0 0 calc(50vw - 24px);width:calc(50vw - 24px)}
+}
+@media(max-width:760px){
+ header.topbar{padding-top:16px!important}
+ #fav-count{top:-2px!important}
+ .filtros-flutuante{left:14px!important;right:auto!important;width:auto!important;min-width:0!important;height:40px!important;min-height:40px!important;padding:0 14px!important;font-size:.9rem!important;bottom:calc(88px + env(safe-area-inset-bottom))!important}
+}
+.panel .anuncio-unidade{width:100%!important;max-width:100%!important}
