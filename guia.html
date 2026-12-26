@@ -13,8 +13,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script>try{var _p=function(v){var m=/^(claro|escuro)(?:\|(\d+))?$/.exec(v||"");return m?{t:m[1],ts:+m[2]||0}:null};var _c=[_p(localStorage.getItem("drop:tema2"))];(document.cookie||"").split(";").forEach(function(x){var y=x.trim();if(y.indexOf("drop_tema2=")===0)_c.push(_p(decodeURIComponent(y.slice(11))))});_c=_c.filter(Boolean).sort(function(a,b){return b.ts-a.ts});var _t=_c.length?_c[0].t:(localStorage.getItem("drop:tema")||(document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/)||[])[1]);document.documentElement.dataset.tema=_t==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Por orçamento: tem até R$ 200? Ache aqui — Drop de Ofertas Kynos</title>
   <meta name="description" content="Tem até R$ 200, R$ 500 ou R$ 1.000 pra gastar? Escolhe a faixa e vê as ofertas reais do Drop num clique.">
-  <link rel="icon" href="logo.jpg?v=20261226-polimento102">
-  <link rel="stylesheet" href="styles.css?v=20261226-polimento102">
+  <link rel="icon" href="logo.jpg?v=20261226-polimento103">
+  <link rel="stylesheet" href="styles.css?v=20261226-polimento103">
   <style>
     body{background:#17181c}
     .pagina{max-width:900px;margin:0 auto;padding:28px 16px 60px;line-height:1.65}
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body class="tema-natal">
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="./"><img src="logo.jpg?v=20261226-polimento102" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="./"><img src="logo.jpg?v=20261226-polimento103" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PROMOÇÕES TODO DIA</small></span></a>
   </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link ativa" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="./#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina guia-visual">
@@ -65,9 +65,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section class="anuncio" id="anuncio-topo" hidden></section>
     <div data-anuncio="multiplex"></div>
   </main>
-  <script src="header-footer.js?v=20261226-polimento102"></script>
-  <script src="icons.js?v=20261226-polimento102"></script>
-  <script src="supabase-config.js?v=20261226-polimento102"></script>
+  <script src="header-footer.js?v=20261226-polimento103"></script>
+  <script src="icons.js?v=20261226-polimento103"></script>
+  <script src="supabase-config.js?v=20261226-polimento103"></script>
   <script>
     function limparTitulo(t){return window.dropLimparTitulo?window.dropLimparTitulo(t):String(t||"Oferta").trim();}
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -268,6 +268,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     document.addEventListener("click",(e)=>{const b=e.target.closest("[data-fav-guia]");if(!b)return;e.preventDefault();e.stopPropagation();let l=[];try{l=JSON.parse(localStorage.getItem("drop:favoritos")||"[]").map(String)}catch{}const id=String(b.dataset.favGuia);const at=l.includes(id);l=at?l.filter(x=>x!==id):[...l,id];try{localStorage.setItem("drop:favoritos",JSON.stringify(l))}catch{}b.classList.toggle("ativo",!at);b.innerHTML=icon(!at?"heart-fill":"heart");});
     carregar();
   </script>
-<script src="anuncios.js?v=20261226-polimento102"></script>
+<script src="anuncios.js?v=20261226-polimento103"></script>
 </body>
 </html>
