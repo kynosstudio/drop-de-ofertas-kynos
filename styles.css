@@ -5117,3 +5117,85 @@ html[data-tema="claro"] .drawer{background:rgba(255,252,246,.72)!important}
 @media(max-width:760px){.bloco-grade{display:flex!important;flex-wrap:wrap;gap:12px}
 .bloco-grade>.card{flex:0 0 calc(50vw - 22px)!important;width:calc(50vw - 22px)!important}}
 @media(max-width:760px){.btn-redes .rede-icone:not(.rede-whatsapp){display:none!important}.btn-redes{overflow:hidden!important}}
+
+/* ===== polimento96: header desktop (mobile intacto) ===== */
+@media(min-width:761px){
+ /* 1: maximo 2 fileiras, bloco centralizado na largura do conteudo */
+ header.topbar{display:grid!important;grid-template-columns:auto minmax(0,1fr);
+   grid-template-areas:"topo topo" "nav cats";align-items:center;
+   padding:0 max(14px,calc((100% - 1280px)/2))!important;box-sizing:border-box}
+ header.topbar>.topbar-in{grid-area:topo;width:100%;max-width:none!important;margin:0!important;
+   display:grid!important;grid-template-columns:auto minmax(320px,1fr) auto;align-items:center;gap:24px;
+   padding:12px 0 8px!important;box-sizing:border-box}
+ header.topbar>.mainnav{grid-area:nav;background:transparent!important;border:0!important;min-width:0}
+ header.topbar>.catnav{grid-area:cats;background:transparent!important;min-width:0}
+ .brand-txt{display:none!important}
+ .brand img,.brand-logo-wrap img{width:52px!important;height:52px!important;border-radius:50%!important;object-fit:cover!important}
+ header.topbar .search{width:100%!important;max-width:640px;justify-self:center;height:48px!important;min-height:48px!important;overflow:visible}
+ header.topbar .search input{min-width:0}
+ .top-actions{display:flex!important;align-items:center;gap:8px!important;flex:none}
+ .top-actions .top-btn,.top-actions .btn-baixar-app{min-height:42px}
+ #btn-tema span:not([data-icon]),#btn-novidades span:not([data-icon]){display:none!important}
+ #btn-favoritos span:not([data-icon]){display:inline!important}
+ .btn-redes{display:inline-flex!important;align-items:center;gap:6px!important;width:auto!important;padding:8px 10px!important}
+ .btn-redes .rede-icone{display:inline-flex!important}
+ .btn-baixar-app{display:grid!important;place-items:center;width:42px;height:42px;padding:0!important}
+ .mainnav-in{width:auto!important;max-width:none!important;margin:0!important;padding:4px 0 10px!important;
+   display:flex!important;justify-content:flex-start!important;gap:4px!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important}
+ .mainnav-link{flex:none!important;white-space:nowrap;padding:8px 14px!important}
+ .catnav .wrap{width:auto!important;max-width:none!important;margin:0!important;padding:4px 52px 10px 18px!important;
+   display:flex!important;justify-content:flex-start!important;gap:2px!important;overflow-x:auto!important;
+   border-left:1px solid var(--borda,rgba(255,255,255,.14))}
+ .catnav button{flex:none!important;padding:6px 10px!important;font-size:.84rem!important;opacity:.92}
+ /* 2: rolado mesma largura, busca inteira, Favoritos escrito, Monte inteiro */
+ body.rolou header.topbar,body.header-compacto header.topbar{display:grid!important;
+   grid-template-areas:"topo topo" "nav nav";padding-top:0!important;padding-bottom:2px!important;min-height:0!important}
+ body.rolou header.topbar>.topbar-in,body.header-compacto header.topbar>.topbar-in{
+   grid-template-columns:auto minmax(320px,1fr) auto!important;gap:20px!important;padding:8px 0 4px!important}
+ body.rolou .brand,body.header-compacto .brand{margin-left:0!important}
+ body.rolou .brand img,body.header-compacto .brand img{width:42px!important;height:42px!important}
+ body.rolou header.topbar .search,body.header-compacto header.topbar .search{
+   flex:none!important;width:100%!important;max-width:560px!important;height:44px!important;min-height:44px!important}
+ body.rolou header.topbar .search input,body.header-compacto header.topbar .search input{display:block!important}
+ body.rolou .catnav,body.header-compacto .catnav{display:none!important}
+ body.rolou .mainnav-in,body.header-compacto .mainnav-in{padding:2px 0 8px!important;justify-content:flex-start!important;overflow:visible!important}
+ body.rolou .mainnav-link,body.header-compacto .mainnav-link{padding:6px 14px!important;min-height:34px}
+ body.rolou #btn-favoritos span:not([data-icon]),body.header-compacto #btn-favoritos span:not([data-icon]){display:inline!important}
+ body.rolou .btn-redes,body.header-compacto .btn-redes{display:inline-flex!important}
+ /* 3: sem enfeite vermelho cortado no topo */
+ .papai-noel,.brand .papai-noel{display:none!important}
+ body.home-ml.tema-natal .busca-natal::before,body.home-ml.tema-natal .busca-natal::after{content:none!important;display:none!important}
+ /* 4: Achadinhos distribuido, Amazon sem sobreposicao */
+ .circulos-lojas{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:12px!important;width:100%}
+ .circulo-loja{flex:1 1 0!important;width:auto!important;max-width:none!important;min-width:0}
+ .circulo{width:auto!important;height:auto!important;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px}
+ .circulo-badge{flex:none}
+ .circulo-badge img{object-fit:contain!important}
+ .circulo-nome{display:block!important;position:static!important;margin-top:2px;line-height:1.2}
+ .circulo-off{display:block!important;position:static!important}
+ .loja-amazon .circulo-badge{width:76px!important}
+ .loja-amazon .circulo-badge img{width:68px!important;height:48px!important}
+ /* 5: coracao no Comparar */
+ .comp-card{position:relative}
+ .comp-card .fav-btn{position:absolute;top:8px;right:8px;z-index:5}
+ /* 6: Monte mesmo header com busca; editor abaixo do header+toolbar */
+ body[data-pagina="monte.html"] .editor{height:calc(100vh - 215px)!important}
+ /* 8: produto sem semelhantes sem vao morto */
+ .pagina-produto:has(.semelhantes[hidden]){padding-bottom:28px!important}
+ .semelhantes[hidden]{display:none!important;margin:0!important;padding:0!important}
+}
+/* 7: scrollbar gaveta escuro sem trilha branca */
+html[data-tema="escuro"] .drawer{scrollbar-color:#4b4f59 #1d1e23}
+html[data-tema="escuro"] .drawer::-webkit-scrollbar{width:10px}
+html[data-tema="escuro"] .drawer::-webkit-scrollbar-track{background:#1d1e23}
+html[data-tema="escuro"] .drawer::-webkit-scrollbar-thumb{background:#4b4f59;border-radius:8px;border:2px solid #1d1e23}
+@media(max-width:760px){.comp-card .fav-comp{display:none!important}}
+@media(min-width:761px){
+ body.rolou .mainnav-link,body.header-compacto .mainnav-link{flex:none!important;width:auto!important}
+ body.rolou .mainnav-in,body.header-compacto .mainnav-in{justify-content:flex-start!important;gap:4px!important}
+ .circulo{width:96px!important;margin:0 auto!important;border-radius:16px!important}
+ .circulo-badge{border-radius:50%!important;overflow:hidden;display:grid;place-items:center}
+ .loja-amazon .circulo-badge{border-radius:12px!important}
+ .catnav-seta{right:2px!important;width:32px!important;height:32px!important}
+}
+@media(min-width:761px){.circulos-lojas .circulo{background:transparent!important;box-shadow:none!important}}
