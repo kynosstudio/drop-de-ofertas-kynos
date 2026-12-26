@@ -9,9 +9,9 @@ const LOJAS={mercadolivre:"Mercado Livre",shopee:"Shopee",amazon:"Amazon",magalu
 
 const TIPOS={
  sofa:{nome:"Sofá",kw:["sofa"],block:["poltrona","manta","capa","almofada"]},
- tv:{nome:"Smart TV",kw:["smart tv","tv "],block:["suporte","rack","painel"]},
+ tv:{nome:"Smart TV",kw:["smart tv","tv "],block:["suporte","rack","painel","poltrona","sofa"]},
  mesa:{nome:"Mesa de Jantar",kw:["mesa de jantar","mesa jantar"],block:["jogo de jantar","aparelho de jantar","prato","talher"]},
- poltrona:{nome:"Poltrona",kw:["poltrona"],block:["capa"]},
+ poltrona:{nome:"Poltrona",kw:["poltrona"],block:["capa","smart tv","tv "]},
  cama:{nome:"Cama Casal",kw:["cama casal","cama box","colchao"],block:["manta","lencol","jogo de cama","roupa de cama","cobertor"]},
  roupaCama:{nome:"Roupa de Cama",kw:["manta","cobertor","jogo de cama","lencol"],block:[]},
  guardaRoupa:{nome:"Guarda-roupa",kw:["guarda-roupa","guarda roupa","armario"],block:["organizador"]},
@@ -162,12 +162,12 @@ function deoverlapRoom(room){
   });
  }
 }
-function ativa(o){const pa=o&&(o.precoAntigo??o.preco_antigo);return o&&o.preco>0&&pa>o.preco&&o.status!=="expirada"&&o.status!=="invalida"&&!(o.validade&&new Date(o.validade)<new Date())} /* polimento105 */
+function ativa(o){const pa=o&&(o.precoAntigo??o.preco_antigo);return o&&o.preco>0&&pa>o.preco&&o.status!=="expirada"&&o.status!=="invalida"&&!(o.validade&&new Date(o.validade)<new Date())} /* polimento106 */
 function matchSlot(tipo){
  const t=TIPOS[tipo];if(!t||!t.kw.length)return[];
  return ofertas.filter(o=>{const n=norm(o.titulo);
   return t.kw.some(k=>n.includes(norm(k)))&&!t.block.some(b=>n.includes(norm(b)));})
-  .sort((a,b)=>desconto(b)-desconto(a));
+  .sort((a,b)=>desconto(b)-desconto(a)||a.preco-b.preco||String(a.id).localeCompare(String(b.id)));
 }
 function prefill(){
  const used=new Set();
@@ -184,9 +184,9 @@ function selSlotObj(){const r=selRoomObj();return r?r.slots.find(s=>s.id===S.sel
 function slotNome(s){return s.nome||(TIPOS[s.tipo]||TIPOS.novo).nome}
 function toast(msg,undo){
  const t=$("#toast");t.innerHTML=esc(msg)+(undo?' <button id="undoBtn">Desfazer</button>':"");
- t.style.display="block";clearTimeout(t._h);
- t._h=setTimeout(()=>t.style.display="none",undo?6000:5000);
- const b=$("#undoBtn");if(b)b.onclick=()=>{doUndo();t.style.display="none"};
+ t.style.display="block";t.classList.add("mostra");clearTimeout(t._h);
+ t._h=setTimeout(()=>{t.style.display="none";t.classList.remove("mostra")},undo?8000:5000);
+ const b=$("#undoBtn");if(b)b.onclick=()=>{doUndo();t.style.display="none";t.classList.remove("mostra")};
 }
 function pushUndo(){undoStack.push(JSON.stringify(S.rooms));if(undoStack.length>30)undoStack.shift()}
 function doUndo(){
@@ -576,7 +576,7 @@ function totals(){
  let total=0,eco=0,itens=0,conferir=0;const porComodo={};
  const contadas=new Set();
  S.rooms.forEach(r=>{porComodo[r.id]=0;r.slots.forEach(s=>{const o=s.ofertaId?byId[s.ofertaId]:null;
-  if(o&&!contadas.has(o.id)){contadas.add(o.id);total+=o.preco;porComodo[r.id]+=o.preco;itens++;
+  if(o){total+=o.preco;porComodo[r.id]+=o.preco;itens++;
    if(precoAConferir(o))conferir++;
    else if(o.precoAntigo>o.preco)eco+=o.precoAntigo-o.preco;}})});
  return{total,eco,itens,conferir,porComodo};
@@ -631,7 +631,7 @@ function removeItem(roomId,slotId){
 }
 
 /* ---------- Catálogo contextual ---------- */
-const TABS=[["todos","Para o cômodo"],["sofas","Sofás (fora do cômodo)"],["tvs","TVs (fora do cômodo)"],["eletros","Eletros (fora do cômodo)"],["quarto","Quarto (fora do cômodo)"],["cozinha","Cozinha (fora do cômodo)"]];
+const TABS=[["todos","Para este espaço"]];
 const TAB_KW={sofas:["sofa","poltrona"],tvs:["smart tv","tv "],
  eletros:["geladeira","air fryer","fritadeira","cafeteira","ventilador","ar condicionado","lavadora","maquina de lavar"],
  quarto:["cama","guarda-roupa","manta","colchao","ventilador"],
@@ -639,13 +639,14 @@ const TAB_KW={sofas:["sofa","poltrona"],tvs:["smart tv","tv "],
 const ROOM_TAB={sala:"sofas",quarto:"quarto",cozinha:"cozinha",banheiro:"todos",varanda:"eletros"};
 function catalogItems(){
  const slot=selSlotObj(),room=selRoomObj();let items,contexto;
- if(S.query){
+ if(S.query&&slot&&slot.tipo!=="novo"){
+  const q=norm(S.query);
+  items=matchSlot(slot.tipo).filter(o=>norm(o.titulo).includes(q));
+  contexto=`Busca por <b>${esc(S.query)}</b> em <b>${esc(slotNome(slot))}</b>`;
+ }else if(S.query){
   const q=norm(S.query);
   items=ofertas.filter(o=>norm(o.titulo).includes(q));
   contexto=`Busca por <b>${esc(S.query)}</b>`;
- }else if(S.tab!=="todos"){
-  items=ofertas.filter(o=>TAB_KW[S.tab].some(k=>norm(o.titulo).includes(norm(k))));
-  contexto=`Fora do cômodo: aba <b>${esc(((TABS.find(t=>t[0]===S.tab)||[])[1]||"").replace(" (fora do cômodo)",""))}</b> — toque em "Para o cômodo" pra voltar`;
  }else if(slot&&slot.tipo!=="novo"){
   items=matchSlot(slot.tipo);
   contexto=slot.ofertaId
@@ -787,14 +788,13 @@ fetch("ofertas.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
    if(!S.selRoom)S.selRoom=S.rooms[0]?.id;
    if(!S.selSlot)S.selSlot=selRoomObj()?.slots[0]?.id||null;
  }
- if(hadSaved&&!fromLink)prefill();
- render();if(hadSaved)save(true);
+ render();
  if(fromLink){const gb=$("#guideBar");if(gb)gb.style.display="none";
   toast("Montagem carregada do link: "+plural(totals().itens,"item","itens")+", total "+BRL(totals().total)+".");}
 }).catch(()=>{render();toast("Não consegui carregar as ofertas agora.")});
 const guideBar=$("#guideBar");
-try{if(localStorage.getItem("monte-guia-fechado"))guideBar.style.display="none"}catch(e){}
-$("#guideClose").onclick=()=>{guideBar.style.display="none";try{localStorage.setItem("monte-guia-fechado","1")}catch(e){}};
-$("#guideEmpty").onclick=()=>{pushUndo();S.rooms.forEach(r=>r.slots.forEach(s=>s.ofertaId=null));render();save(true);guideBar.style.display="none";toast("Planta vazia. Toque num espaço pra começar.")};
-$("#guideSuggest").onclick=()=>{prefill();render();save(true);guideBar.style.display="none";toast("Sugestão pronta aplicada. Troque o que quiser.")};
+
+$("#guideClose").onclick=()=>{guideBar.style.display="none"};
+$("#guideEmpty").onclick=()=>{const n=totals().itens;if(n&&!confirm("Esvaziar a planta? Saem "+n+" itens. Dá pra desfazer."))return;pushUndo();S.rooms.forEach(r=>r.slots.forEach(s=>s.ofertaId=null));render();save(true);toast("Planta vazia. Toque num espaço pra começar.",true)};
+$("#guideSuggest").onclick=()=>{pushUndo();prefill();render();save(true);toast("Sugestão aplicada: "+totals().itens+" itens. Troque o que quiser.",true)};
 render();

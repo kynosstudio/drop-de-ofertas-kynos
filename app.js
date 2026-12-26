@@ -176,7 +176,7 @@ function ofertaAtiva(o) {
   /* promocao de verdade: se o preco subiu e alcancou/passou o preco antigo,
      acabou o desconto e a oferta sai do site (revalidacao atualiza o preco) */
   if (o.preco != null && o.precoAntigo && Number(o.preco) >= Number(o.precoAntigo)) return false;
-  /* polimento105: site so com promocao de verdade (diferenca de preco
+  /* polimento106: site so com promocao de verdade (diferenca de preco
      real). Sem preco antigo maior, nao e promocao e nao entra na
      vitrine; a revalidacao automatica (6h) marca expirada quando o
      preco conferido alcanca o antigo. Dado nao e apagado. */
@@ -512,7 +512,7 @@ function termoComparar(o){
   return [...new Set([palavras[0],o.marca,modelo?modelo[0]:palavras[1]].filter(Boolean))].join(" ");
 }
 function cardHTML(o) {
-  const d = desconto(o); /* polimento105: diferenca real sempre na cara */
+  const d = desconto(o); /* polimento106: diferenca real sempre na cara */
   const fav = favoritos().includes(o.id);
   /* Feed limpo: foto, titulo, preco, loja. Detalhe (cupom, parcelas,
      frete, historico, compartilhar, comparar) mora na pagina do produto. */
@@ -792,13 +792,13 @@ function selecionarNatal(validas, excluir) {
 function blocosDestaqueHTML(natal, dia) {
   if (!natal.length && !dia.length) return "";
   return `<div class="blocos-destaque">
-    ${natal.length ? `<section class="bloco bloco-natal" aria-label="Ofertas de Natal pra você">
+    ${natal.length ? `<section class="bloco bloco-natal" aria-label="Ofertas em destaque">
       <span class="bloco-luzes" aria-hidden="true"></span>
-      <div class="bloco-head"><h2>${icon("sparkles")} Ofertas de Natal <span>pra você</span></h2><p>Preço conferido no garimpo</p></div>
+      <div class="bloco-head"><h2>${icon("sparkles")} Em destaque <span>pra você</span></h2><p>Preço conferido em 24/12 · confira na loja</p></div>
       <div class="bloco-grade">${natal.map(cardHTML).join("")}</div>
     </section>` : ""}
-    ${dia.length ? `<section class="bloco bloco-dia" aria-label="Ofertas do dia">
-      <div class="bloco-head"><h2>${icon("flame")} Ofertas do dia</h2><p>Maiores descontos de hoje</p></div>
+    ${dia.length ? `<section class="bloco bloco-dia" aria-label="Maiores descontos">
+      <div class="bloco-head"><h2>${icon("flame")} Maiores descontos</h2><p>Conferido em 24/12 · confira na loja</p></div>
       <div class="bloco-grade">${dia.map(cardHTML).join("")}</div>
       <button class="bloco-mais" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>
     </section>` : ""}
@@ -980,7 +980,7 @@ function renderFeed() {
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
     .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
-  /* polimento105: cada oferta UMA vez na home, na secao mais forte */
+  /* polimento106: cada oferta UMA vez na home, na secao mais forte */
   const mostradas = new Set(terminaLogo.map((o) => o.id));
   const ofertasDoDia = comFoto.filter((o) => !mostradas.has(o.id) && destaqueCredivel(o)).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
   ofertasDoDia.forEach((o) => mostradas.add(o.id));
@@ -1565,7 +1565,7 @@ function renderCatnav() {
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const nav = $("#catnav");
-  /* polimento105: seta real que rola ate a ultima categoria inteira */
+  /* polimento106: seta real que rola ate a ultima categoria inteira */
   let setaCat = nav.parentElement.querySelector(".catnav-seta");
   if (!setaCat) { setaCat = document.createElement("button"); setaCat.type = "button"; setaCat.className = "catnav-seta"; setaCat.setAttribute("aria-label", "Ver mais categorias"); setaCat.innerHTML = icon("chevR"); nav.parentElement.appendChild(setaCat); }
   const atualizarSeta = () => { const temMais = nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4; setaCat.hidden = !temMais; nav.classList.toggle("tem-mais-cat", temMais); };
@@ -1700,7 +1700,7 @@ function renderCupomBanner() {
   const ativos = cuponsAtivosTodos();
   const titulo = $("#hero-natal-titulo"), btn = $("#hero-natal-btn");
   if (titulo && btn && ativos.length) {
-    titulo.innerHTML = "Ofertas de Natal e cupons<br>pra você <span>pagando menos</span>";
+    titulo.innerHTML = "Ofertas e cupons<br>pra você <span>pagando menos</span>";
     btn.textContent = "Ver cupons"; btn.href = urlV("cupons.html");
   }
   if (!el) return;
@@ -2010,7 +2010,7 @@ async function init() {
   flutuante.type = "button"; flutuante.id = "filtros-flutuante"; flutuante.className = "filtros-flutuante";
   flutuante.innerHTML = `${icon("filter")} Filtros`;
   document.body.appendChild(flutuante);
-  /* polimento105: filtro recolhe no rodape, sem cobrir cupom/rodapé */
+  /* polimento106: filtro recolhe no rodape, sem cobrir cupom/rodapé */
   const rodapesFlut = document.querySelectorAll("footer");
   if (rodapesFlut.length && "IntersectionObserver" in window) { const ioFlut = new IntersectionObserver((es) => es.forEach((e) => flutuante.classList.toggle("recolhe", e.isIntersecting)), { rootMargin: "0px 0px 140px 0px" }); rodapesFlut.forEach((f) => ioFlut.observe(f)); }
   const aplicar = document.createElement("button");
@@ -2026,7 +2026,7 @@ async function init() {
   flutuante.addEventListener("click", () => abrirFiltros(true));
   /* polimento81: flutuante nunca cobre preco nem o voltar ao topo:
      fica a esquerda e recolhe rolando pra baixo, volta pra cima */
-  /* polimento105: flutuante so depois de rolar, nunca sobre o topo */
+  /* polimento106: flutuante so depois de rolar, nunca sobre o topo */
   const flutScroll = () => flutuante.classList.toggle("mostra", scrollY > 520);
   addEventListener("scroll", flutScroll, { passive: true }); flutScroll();
   $("#fechar-filtros")?.addEventListener("click", () => abrirFiltros(false));
