@@ -5118,7 +5118,7 @@ html[data-tema="claro"] .drawer{background:rgba(255,252,246,.72)!important}
 .bloco-grade>.card{flex:0 0 calc(50vw - 22px)!important;width:calc(50vw - 22px)!important}}
 @media(max-width:760px){.btn-redes .rede-icone:not(.rede-whatsapp){display:none!important}.btn-redes{overflow:hidden!important}}
 
-/* ===== polimento97: header desktop (mobile intacto) ===== */
+/* ===== polimento98: header desktop (mobile intacto) ===== */
 @media(min-width:761px){
  /* 1: maximo 2 fileiras, bloco centralizado na largura do conteudo */
  header.topbar{display:grid!important;grid-template-columns:auto minmax(0,1fr);
@@ -5200,7 +5200,7 @@ html[data-tema="escuro"] .drawer::-webkit-scrollbar-thumb{background:#4b4f59;bor
 }
 @media(min-width:761px){.circulos-lojas .circulo{background:transparent!important;box-shadow:none!important}}
 
-/* ===== polimento97: ultima leva, so corrigir erro ===== */
+/* ===== polimento98: ultima leva, so corrigir erro ===== */
 .frescor-velho{opacity:.75;font-weight:600}
 .voltar,.voltar-comp,.voltar-monte{text-decoration:none!important;border-bottom:0!important}
 .trilha-produto .luzes-produto,.luzes-produto{display:none!important}
@@ -5287,4 +5287,90 @@ html[data-tema="escuro"] .drawer::-webkit-scrollbar-thumb{background:#4b4f59;bor
  .hero-carrossel .hero-txt{max-width:100%!important}
  .hero-prev{left:4px!important}.hero-next{right:4px!important}
  .voltar,.voltar-comp{text-decoration:none!important}
+}
+
+/* ===== polimento98: correcao polimento97 + anuncio display ===== */
+/* anuncio: colapsado ate preencher, sem vao morto */
+.anuncio-display[hidden]{display:none!important}
+.anuncio-display{margin:14px auto;max-width:1280px;overflow:hidden}
+.anuncio-display .anuncio-rotulo{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:0 0 4px}
+.anuncio-display ins.adsbygoogle{width:100%;max-width:100%}
+@media(max-width:760px){
+ /*1 blocos Dia/Natal largura toda, 2 colunas*/
+ .blocos-destaque,.bloco,.bloco-grade{width:100%!important;max-width:100%!important;box-sizing:border-box}
+ .bloco-grade{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .bloco-grade>.card{flex:none!important;width:auto!important;max-width:none!important;min-width:0!important}
+ .bloco-head h2{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+ html[data-tema="claro"] .bloco-natal .bloco-head h2{color:#7c2d12!important}
+ /*2 redes igual PC: 3 principais visiveis, gaveta completa*/
+ .top-actions .btn-redes{display:inline-flex!important;align-items:center;gap:5px;width:auto!important;min-width:0!important;padding:0 8px!important;overflow:visible!important}
+ .btn-redes .rede-icone{display:inline-flex!important;width:22px!important;height:22px!important;flex:none}
+ .btn-redes .rede-icone svg{width:20px!important;height:20px!important}
+ /*3 favoritos padrao dos outros botoes, selo inteiro*/
+ #btn-favoritos{display:grid!important;place-items:center;position:relative;overflow:visible!important}
+ #btn-favoritos [data-icon]{display:grid;place-items:center;line-height:0}
+ #btn-favoritos [data-icon] svg{width:21px;height:21px}
+ #fav-count{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;font-size:.64rem;line-height:17px;text-align:center;z-index:3}
+ /* topo sem espremer: botoes menores, redes com respiro */
+ .top-actions{gap:4px!important}
+ .top-actions .top-btn,.top-actions .btn-baixar-app{width:36px;min-width:36px;height:38px}
+ .brand img{width:36px!important;height:36px!important}
+ /*4 busca visivel normal ao rolar, sem circulo laranja*/
+ body.rolou .topbar-in,body.header-compacto .topbar-in{grid-template-areas:"brand acoes" "busca busca"!important}
+ body.rolou .search,body.header-compacto .search{grid-area:busca!important;flex:none!important;width:100%!important;height:46px!important;min-height:46px!important;border-radius:14px!important;background:var(--surface,#fff)!important;border:1px solid var(--borda,rgba(0,0,0,.15))!important}
+ body.rolou .search input,body.header-compacto .search input{display:block!important;min-width:0}
+ body.rolou .search button,body.header-compacto .search button{width:46px!important;height:100%!important;border-radius:0 14px 14px 0!important}
+ /*5 filtro sempre acessivel, acima da nav, sem cobrir card/preco no fluxo*/
+ .filtros-flutuante{position:fixed!important;left:14px!important;right:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;z-index:58!important;opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}
+ .filtros-flutuante.recolhe{opacity:1!important;transform:none!important;pointer-events:auto!important}
+ /*6 chips/categorias sem corte seco, Inicio livre, frescor destacado*/
+ .catnav .wrap{overflow-x:auto!important;scrollbar-width:none;padding-right:44px!important}
+ .catnav .wrap::-webkit-scrollbar{display:none}
+ .catnav button{white-space:nowrap;flex:none}
+ .nav-baixo{padding-bottom:env(safe-area-inset-bottom)}
+ .nav-baixo-item{position:relative;z-index:1}
+ .nav-centro{transform:none!important;margin-top:0!important}
+ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+ .card-frescor{font-weight:700}
+ .frescor-velho{color:#b45309!important;opacity:1}
+ html[data-tema="escuro"] .frescor-velho{color:#fbbf24!important}
+}
+@media(min-width:761px){
+ /*7 2a fileira preenchida, bloco centralizado todas paginas*/
+ header.topbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .mainnav,.catnav{min-width:0;width:100%}
+ .mainnav-in{justify-content:space-between!important;width:100%!important}
+ .catnav .wrap{justify-content:space-between!important;width:100%!important;overflow-x:auto;scrollbar-width:none}
+ .catnav .wrap::-webkit-scrollbar{display:none}
+ /*8 Monte sua casa inteiro sem colar*/
+ .mainnav-link{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+ /*9 semelhantes grade largura, titulo/preco visiveis*/
+ .grade-semelhantes{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;justify-content:stretch!important;width:100%!important;overflow:visible!important}
+ .grade-semelhantes .card-semelhante{width:100%!important;max-width:none!important;min-width:0}
+ .card-semelhante .foto{position:relative;overflow:hidden}
+ .card-semelhante h3,.card-semelhante .preco-linha,.card-semelhante .preco{visibility:visible!important;display:flex!important}
+ .card-semelhante h3{display:-webkit-box!important}
+}
+/*10 cupons coracao visivel, voltar consistente*/
+.cupom-fav{display:grid!important;place-items:center;visibility:visible!important;opacity:1!important}
+.voltar,.voltar-comp,.voltar-monte,a.voltar{text-decoration:none!important;border-bottom:0!important;box-shadow:none!important}
+@media(max-width:760px){
+ .top-actions .top-btn.btn-redes{width:auto!important;min-width:88px!important;height:38px!important;border-radius:999px!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:0 9px!important;overflow:visible!important}
+ .top-actions .btn-redes .rede-telegram,.top-actions .btn-redes .rede-instagram,.top-actions .btn-redes .rede-whatsapp{display:inline-flex!important;width:22px!important;height:22px!important;visibility:visible!important}
+ body.rolou header.topbar .topbar-in,body.header-compacto header.topbar .topbar-in{display:grid!important;grid-template-columns:auto 1fr!important;grid-template-areas:"brand acoes" "busca busca"!important;align-items:center!important}
+ body.rolou header.topbar .search,body.header-compacto header.topbar .search{grid-area:busca!important;grid-column:1/-1!important;width:100%!important;max-width:none!important}
+ .filtros-flutuante{left:auto!important;right:14px!important;width:auto!important;height:44px!important;padding:0 16px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:7px}
+}
+@media(min-width:761px){
+ header.topbar .catnav{display:block!important;visibility:visible!important}
+ header.topbar .catnav .wrap{display:flex!important;visibility:visible!important}
+}
+@media(max-width:760px){
+ header.topbar{padding-top:8px!important;overflow:visible!important}
+ #fav-count{top:-3px!important;right:-3px!important}
+ .filtros-flutuante{min-width:112px!important;justify-content:center!important;color:#fff!important;font-weight:800}
+ .filtros-flutuante svg{flex:none}
+}
+@media(min-width:761px){
+ .catnav .wrap{justify-content:flex-start!important;gap:6px!important;padding-right:46px!important}
 }
