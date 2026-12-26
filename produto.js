@@ -199,7 +199,7 @@
     const mesmaCat = base.filter((x) => x.categoria === o.categoria)
       .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
-    return dedupe([...pontuados, ...mesmaCat]).slice(0, 12); /* polimento89: sem resto de outra categoria */
+    return dedupe([...pontuados, ...mesmaCat, ...resto]).slice(0, 8); /* polimento100: mesma categoria primeiro; completa a grade sem buraco */
   }
 
   function cardSemelhante(x) {

@@ -1,4 +1,4 @@
-/* polimento99: AdSense 4 formatos. Script principal fica 1x no head de
+/* polimento100: AdSense 4 formatos. Script principal fica 1x no head de
    cada pagina; aqui so criamos as unidades nos lugares marcados com
    data-anuncio e no feed. Unidade que nao preencher fica colapsada
    (hidden), sem buraco. Ninguem clica no proprio anuncio. */
@@ -46,7 +46,7 @@
     };
     new MutationObserver(mostrar).observe(ins, { attributes: true, childList: true, subtree: true });
     setTimeout(mostrar, 1500);
-    setTimeout(mostrar, 5000);
+    setTimeout(function(){ mostrar(); if (!sec.classList.contains("preenchido")) { sec.hidden = true; sec.style.display = "none"; sec.style.margin = "0"; sec.style.padding = "0"; } }, 6000);
   }
   function preencherMarcadores(raiz) {
     (raiz || document).querySelectorAll("[data-anuncio]:not([data-anuncio-pronto])").forEach(function (el) {

@@ -976,7 +976,7 @@ function renderFeed() {
   const terminaLogo = validas
     .filter((o) => { const t = validadeMs(o); return t !== null && t - Date.now() < 24 * 3600000; })
     .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
-  /* polimento99: cada oferta UMA vez na home, na secao mais forte */
+  /* polimento100: cada oferta UMA vez na home, na secao mais forte */
   const mostradas = new Set(terminaLogo.map((o) => o.id));
   const ofertasDoDia = comFoto.filter((o) => !mostradas.has(o.id) && destaqueCredivel(o)).sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4);
   ofertasDoDia.forEach((o) => mostradas.add(o.id));
@@ -1559,7 +1559,7 @@ function renderCatnav() {
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const nav = $("#catnav");
-  /* polimento99: seta real que rola ate a ultima categoria inteira */
+  /* polimento100: seta real que rola ate a ultima categoria inteira */
   let setaCat = nav.parentElement.querySelector(".catnav-seta");
   if (!setaCat) { setaCat = document.createElement("button"); setaCat.type = "button"; setaCat.className = "catnav-seta"; setaCat.setAttribute("aria-label", "Ver mais categorias"); setaCat.innerHTML = icon("chevR"); nav.parentElement.appendChild(setaCat); }
   const atualizarSeta = () => { const temMais = nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4; setaCat.hidden = !temMais; nav.classList.toggle("tem-mais-cat", temMais); };
@@ -2003,7 +2003,7 @@ async function init() {
   const flutuante = document.createElement("button");
   flutuante.type = "button"; flutuante.id = "filtros-flutuante"; flutuante.className = "filtros-flutuante";
   flutuante.innerHTML = `${icon("filter")} Filtros`;
-  /* polimento99: filtro sempre acessivel */
+  /* polimento100: filtro sempre acessivel */
   document.body.appendChild(flutuante);
   const aplicar = document.createElement("button");
   aplicar.type = "button"; aplicar.className = "btn btn-oferta aplicar-filtros"; aplicar.textContent = "Aplicar filtros";

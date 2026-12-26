@@ -5375,7 +5375,7 @@ html[data-tema="escuro"] .drawer::-webkit-scrollbar-thumb{background:#4b4f59;bor
  .catnav .wrap{justify-content:flex-start!important;gap:6px!important;padding-right:46px!important}
 }
 
-/* ===== polimento99: anuncios AdSense + correcoes PC/celular ===== */
+/* ===== polimento100: anuncios AdSense + correcoes PC/celular ===== */
 .anuncio-unidade{margin:18px auto;max-width:1280px;width:100%;overflow:hidden;box-sizing:border-box}
 .anuncio-unidade[hidden]{display:none!important}
 .anuncio-unidade .anuncio-rotulo{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:0 0 4px}
@@ -5422,7 +5422,7 @@ html[data-tema="escuro"] .drawer::-webkit-scrollbar-thumb{background:#4b4f59;bor
  .anuncio-unidade{margin:14px auto}
  .anuncio-no-card{margin:0}
 }
-/* polimento99: in-feed no ritmo do card, display com respiro no celular */
+/* polimento100: in-feed no ritmo do card, display com respiro no celular */
 .bloco-grade>.anuncio-no-card,.fileira>.anuncio-no-card{flex:0 0 260px;width:260px}
 .grid-resultados>.anuncio-no-card{width:auto}
 @media(max-width:760px){
@@ -5436,3 +5436,44 @@ html[data-tema="escuro"] .drawer::-webkit-scrollbar-thumb{background:#4b4f59;bor
  .filtros-flutuante{left:14px!important;right:auto!important;width:auto!important;min-width:0!important;height:40px!important;min-height:40px!important;padding:0 14px!important;font-size:.9rem!important;bottom:calc(88px + env(safe-area-inset-bottom))!important}
 }
 .panel .anuncio-unidade{width:100%!important;max-width:100%!important}
+
+/* ===== polimento100: correcoes finais + AdSense pronto ===== */
+@media(min-width:761px){
+ main.pagina,main.pagina.pagina-comp,main.pagina-produto,main.pagina.guia-visual{width:min(1280px,calc(100vw - 32px))!important;max-width:min(1280px,calc(100vw - 32px))!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+ header.topbar .mainnav-in,header.topbar .catnav .wrap{width:min(1280px,100%)!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+ header.topbar .catnav .wrap{mask-image:none!important;-webkit-mask-image:none!important;padding-right:52px!important;scroll-padding-right:52px}
+ .grade-semelhantes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+ .grade-semelhantes .card-semelhante{max-width:none!important}
+ .achadinhos-lojas .circulos-lojas{display:flex!important;justify-content:space-around!important;gap:16px!important}
+ .cupom-fav{position:relative!important;z-index:2;flex:none}
+}
+@media(max-width:760px){
+ header.topbar{padding-top:14px!important}
+ #btn-favoritos{position:relative!important;overflow:visible!important}
+ #fav-count{top:0!important;right:0!important;transform:translate(35%,-35%)!important;z-index:3!important}
+ .catnav .wrap{mask-image:none!important;-webkit-mask-image:none!important;padding-right:54px!important;scroll-padding-right:54px}
+ .bloco-grade,.grade-dia{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important}
+ .bloco-grade>.card,.grade-dia>.card{width:auto!important;max-width:none!important;min-width:0!important}
+ .filtros-flutuante{left:auto!important;right:12px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;width:auto!important;min-width:0!important;height:38px!important;min-height:38px!important;padding:0 13px!important;font-size:.86rem!important;opacity:.96!important}
+ .grade-semelhantes{grid-auto-columns:minmax(160px,44vw)!important}
+ .anuncio-no-card{min-width:0!important}
+}
+.anuncio-unidade[hidden]{display:none!important;margin:0!important;padding:0!important}
+main>.anuncio-unidade:last-child{margin-bottom:0!important}
+@media(min-width:761px){
+ .grade-semelhantes{grid-auto-flow:row!important;grid-template-rows:none!important;grid-auto-columns:auto!important;overflow:visible!important}
+}
+@media(max-width:760px){
+ #fav-count{top:1px!important;right:1px!important;transform:none!important}
+ .filtros-flutuante{width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;border-radius:50%!important;font-size:0!important;justify-content:center!important}
+ .filtros-flutuante .icon,.filtros-flutuante svg{width:20px!important;height:20px!important}
+ .catnav{position:relative}
+ .catnav .wrap{margin-right:46px!important;padding-right:8px!important}
+ .catnav-seta{right:4px!important}
+}
+@media(min-width:761px){
+ .grade-semelhantes[data-qtd]{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;grid-auto-flow:row!important;grid-template-rows:none!important;grid-auto-columns:auto!important;overflow:visible!important}
+}
+@media(max-width:760px){
+ #fav-count{margin:0!important;top:2px!important;right:2px!important}
+}
