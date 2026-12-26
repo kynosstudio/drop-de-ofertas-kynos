@@ -5,7 +5,7 @@
    envio (VAPID) ainda nao ativado: nada aqui finge isso. O service
    worker ja trata evento push quando o servidor existir. */
 (function () {
-  const box = document.querySelector("#alertas-box");
+  const box = document.querySelector("#alertas-box") || window.__contaAlertasSlot?.querySelector("#alertas-box");
   if (!box) return;
   const K_ALERTAS = "drop:alertas", K_BATIDAS = "drop:alertas-batidas", K_ULTIMO_AVISO = "drop:alertas-ultimo-aviso";
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -22,7 +22,7 @@
   ];
   const desconto = (o) => (o.precoAntigo > o.preco ? Math.round(100 * (1 - o.preco / o.precoAntigo)) : 0);
   function bate(alerta, o) {
-    if (alerta.pausado) return false;
+    if (alerta.pausado || ler("drop:alertas-config", {}).pausarTudo) return false;
     if (!(o.preco > 0 && o.precoAntigo > o.preco)) return false; /* so promocao de verdade */
     if (o.status === "invalida" || o.status === "expirada") return false;
     if (o.validade && Date.parse(o.validade) < Date.now()) return false;
@@ -43,7 +43,8 @@
   async function avisar(novas) {
     if (!novas.length || !("Notification" in window) || Notification.permission !== "granted") return;
     const ultimo = Number(localStorage.getItem(K_ULTIMO_AVISO) || 0);
-    if (Date.now() - ultimo < 30 * 60 * 1000) return; /* anti-spam: 1 aviso agrupado a cada 30 min */
+    const cfgA = ler("drop:alertas-config", {}); if (cfgA.pausarTudo) return;
+    if (Date.now() - ultimo < (Number(cfgA.frequenciaMin) || 30) * 60 * 1000) return; /* anti-spam configuravel */
     try { localStorage.setItem(K_ULTIMO_AVISO, String(Date.now())); } catch (e) {}
     const n = novas[0];
     const titulo = novas.length === 1 ? "Bateu teu alerta no Drop" : novas.length + " ofertas bateram teus alertas";
@@ -78,7 +79,7 @@
     const cats = [...new Set(ofertas.map((o) => o.categoria).filter(Boolean))].sort();
     const lojas = [...new Set(ofertas.map((o) => o.loja).filter(Boolean))].sort();
     box.innerHTML = `
-      <p class="mini">Cria um alerta e o sino avisa quando bater oferta em promoção. Fica salvo neste aparelho, sem cadastro.</p>
+      <p class="mini">Cria um alerta e o sino avisa quando bater oferta em promoção. Com conta, sincroniza entre aparelhos. Sem conta, fica neste aparelho.</p>
       <div class="alerta-exemplos">${["placa de vídeo", "SSD", "peças PC", "air fryer"].map((e) => `<button type="button" class="chip" data-exemplo="${esc(e)}">${esc(e)}</button>`).join("")}</div>
       <form id="alerta-form">
         <label>Produto ou palavra<input name="termo" placeholder="Ex.: placa de vídeo" autocomplete="off"></label>
@@ -101,9 +102,12 @@
             <button type="button" data-acao="apagar" data-id="${a.id}">Apagar</button>
           </span>
         </div>`).join("") : `<p class="mini">Nenhum alerta ainda.</p>`}</div>
-      ${batidas.length ? `<h3 class="novidades-ultimas-titulo">Bateram teus alertas</h3>` + batidas.slice(0, 10).map((b) => `
-        <a class="novidade-item" href="${esc(b.url)}"><span><strong>${esc(b.titulo)}</strong><small>${moeda(b.preco)} · ${b.desconto}% OFF · ${esc(b.loja)}</small></span></a>`).join("") : ""}
-      <p class="mini">Com permissão, aviso neste aparelho com o Drop aberto ou instalado. Push com o site fechado ainda depende de ativar o servidor de envio.</p>`;
+      <p class="mini">Alertas recebidos aparecem no sino. Com permissão, aviso neste aparelho com o Drop aberto ou instalado. Push com o site fechado ainda depende de ativar o servidor de envio.</p>`;
+    const recebidos = document.querySelector("#alertas-recebidos");
+    if (recebidos) recebidos.innerHTML = batidas.length
+      ? `<h3 class="novidades-ultimas-titulo">Alertas recebidos</h3>` + batidas.slice(0, 10).map((b) => `
+        <a class="novidade-item" href="${esc(b.url)}"><span><strong>${esc(b.titulo)}</strong><small>${moeda(b.preco)} · ${b.desconto}% OFF · ${esc(b.loja)}</small></span></a>`).join("")
+      : `<p class="mini">Nenhum alerta recebido ainda. Configura em Conta → Alertas.</p>`;
     box.querySelectorAll("[data-exemplo]").forEach((b) => b.addEventListener("click", () => { box.querySelector("[name=termo]").value = b.dataset.exemplo; box.querySelector("[name=termo]").focus(); }));
     box.querySelector("#alerta-cancelar")?.addEventListener("click", () => { editando = null; render(); });
     box.querySelector("#alerta-form").addEventListener("submit", (e) => {
@@ -135,5 +139,6 @@
   render(); atualizarBadge(); carregar(false);
   setInterval(() => { if (!document.hidden) carregar(true); }, 5 * 60 * 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar(true); });
+  document.addEventListener("drop:conta-sync", () => { alertas = ler(K_ALERTAS, []); batidas = ler(K_BATIDAS, []); atualizarBadge(); render(); });
   window.__dropAlertas = { conferir, carregar, get alertas() { return alertas; }, get batidas() { return batidas; } };
 })();

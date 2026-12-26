@@ -5874,3 +5874,35 @@ html[data-tema="escuro"] .novidades-painel{background:#1d1e23!important;backdrop
 html[data-tema="claro"] .novidades-painel{background:#fffdf8!important;backdrop-filter:none!important}
 .novidades-painel .novidades-rodape{position:static!important;margin-top:14px}
 #alertas-box .btn-oferta{color:#fff!important;background:#f25c05!important;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer}
+
+/* polimento111: conta */
+.conta-btn{gap:6px}.conta-avatar{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#f25c05;color:#fff;font-weight:800;font-size:13px;flex:none}
+.conta-avatar.grande{width:44px;height:44px;font-size:19px}
+.conta-painel{z-index:120}.conta-bg{z-index:119}
+.conta-abas{display:flex;gap:6px;padding:10px 14px 0}
+.conta-abas button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--linha,#333);background:transparent;color:inherit;font-weight:700;cursor:pointer}
+.conta-abas button.ativa{background:#f25c05;border-color:#f25c05;color:#fff}
+.conta-corpo{padding:14px;overflow-y:auto}
+.conta-corpo label{display:block;margin:0 0 10px;font-size:13px;font-weight:600}
+.conta-corpo input,.conta-corpo select{display:block;width:100%;margin-top:5px;padding:11px;border-radius:10px;border:1px solid var(--linha,#444);background:var(--campo,transparent);color:inherit;font-size:15px;box-sizing:border-box}
+.conta-full{width:100%;margin:6px 0}
+.conta-msg{margin:8px 14px 0;font-size:13px;min-height:0}.conta-msg.erro{color:#e5484d}.conta-msg.ok{color:#2e9e5b}
+.conta-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.conta-links button{background:none;border:0;color:#f25c05;font-weight:700;cursor:pointer;padding:4px 0}
+.conta-perfil{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.conta-perfil small{display:block;opacity:.75}
+.conta-apagar{display:block;margin:14px auto 0;background:none;border:0;color:#e5484d;font-weight:700;cursor:pointer}
+.conta-check{display:flex!important;align-items:center;gap:9px}.conta-check input{width:auto!important;margin:0!important}
+.conta-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--linha,#333)}
+.conta-item small{display:block;opacity:.75}.conta-item.atual strong{color:#f25c05}
+.conta-acoes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.conta-acoes button{padding:7px 10px;border-radius:8px;border:1px solid var(--linha,#444);background:transparent;color:inherit;font-weight:600;cursor:pointer}
+.conta-projetos-monte{position:fixed;left:14px;bottom:86px;z-index:60;padding:11px 16px;border-radius:999px;border:0;background:#f25c05;color:#fff;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
+@media(max-width:760px){.conta-btn-txt{display:none}.conta-painel{width:min(94vw,420px)}}
+
+html[data-tema="escuro"] .conta-painel{background:#1f2126!important;color:#f5f1e8!important}
+html[data-tema="claro"] .conta-painel{background:#fffdf8!important;color:#292524!important}
+.conta-painel{backdrop-filter:none!important}
+.top-btn.conta-btn{width:auto!important;min-width:42px;padding:0 12px}
+@media(max-width:760px){.top-btn.conta-btn{padding:0 8px}}
+@media(min-width:861px){.top-actions .top-btn.conta-btn>span.conta-btn-txt{display:inline!important}}

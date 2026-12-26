@@ -1,0 +1,381 @@
+/* Conta do Drop (polimento111): Supabase Auth (e-mail/senha).
+   Visitante usa normal. Ao criar conta/entrar 1a vez neste aparelho,
+   favoritos/alertas/Monte locais migram (uniao) pra conta e depois
+   sincronizam entre aparelhos via metadados do usuario no Supabase
+   (user_metadata.drop) — sem tabela nova e sem segredo no cliente.
+   Senha nunca e guardada aqui: quem guarda e o Supabase Auth (hash).
+   Google: botao so aparece se o provedor estiver ligado no Supabase.
+   Push com site fechado continua dependendo de servidor VAPID. */
+(function () {
+  const CFG = window.DROP_SUPABASE || { url: "https://iuraqddrkjqoifdzikqu.supabase.co", publishableKey: "sb_publishable_orMCeK0F1yHCGT5nAB2prg_vaib_iHV" };
+  const K_SESSAO = "drop:conta-sessao", K_PROJETOS = "drop:projetos", K_ATUAL = "drop:projeto-atual", K_CONFIG = "drop:alertas-config";
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ler = (k, p) => { try { return JSON.parse(localStorage.getItem(k)) ?? p; } catch { return p; } };
+  const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  let sessao = ler(K_SESSAO, null), modo = "entrar", aba = "conta", googleLigado = false, sincronizando = false, ultimoSnapshot = "";
+
+  /* ---------- drawer + botao no header ---------- */
+  const bg = document.createElement("div"); bg.className = "drawer-bg conta-bg"; bg.hidden = true;
+  const painel = document.createElement("aside"); painel.className = "drawer conta-painel"; painel.hidden = true;
+  painel.setAttribute("aria-label", "Minha conta"); painel.setAttribute("role", "dialog"); painel.setAttribute("aria-modal", "true");
+  document.body.append(bg, painel);
+  const acoes = document.querySelector(".top-actions");
+  const btnConta = document.createElement("button");
+  btnConta.type = "button"; btnConta.className = "top-btn conta-btn"; btnConta.id = "btn-conta";
+  if (acoes) acoes.insertBefore(btnConta, acoes.querySelector("#btn-redes") || null);
+  function rotuloBotao() {
+    const nome = sessao?.user?.user_metadata?.nome || sessao?.user?.email || "";
+    btnConta.innerHTML = sessao ? `<span class="conta-avatar">${esc(nome.trim().charAt(0).toUpperCase() || "D")}</span><span class="conta-btn-txt">Conta</span>`
+      : `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span class="conta-btn-txt">Entrar</span>`;
+    btnConta.title = sessao ? "Minha conta: " + nome : "Entrar ou criar conta";
+    if (window.dropIcones) window.dropIcones(btnConta);
+  }
+  let quemAbriu = null;
+  function abrir(qual) {
+    if (qual) aba = qual;
+    painel.hidden = false; bg.hidden = false; document.body.classList.add("gaveta-aberta");
+    quemAbriu = document.activeElement; render();
+    painel.querySelector("input,button")?.focus?.();
+  }
+  function fechar() { painel.hidden = true; bg.hidden = true; document.body.classList.remove("gaveta-aberta"); quemAbriu?.focus?.(); }
+  btnConta.addEventListener("click", () => abrir("conta"));
+  bg.addEventListener("click", fechar);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !painel.hidden) fechar(); });
+
+  /* sino = so recebidos: configuracao de alertas mora na conta */
+  const sinoPainel = document.querySelector(".novidades-painel");
+  if (sinoPainel) {
+    const titulo = sinoPainel.querySelector(".drawer-head h2"); if (titulo) titulo.textContent = "Notificações";
+    const box = sinoPainel.querySelector("#alertas-box");
+    if (box) {
+      const recebidos = document.createElement("div"); recebidos.id = "alertas-recebidos";
+      box.replaceWith(recebidos);
+      const slot = document.createElement("div"); slot.id = "conta-alertas-slot"; slot.appendChild(box);
+      painel.dataset.alertasSlot = "1"; window.__contaAlertasSlot = slot; slot.hidden = true; painel.appendChild(slot);
+    }
+    const btnSino = document.querySelector("#btn-novidades");
+    if (btnSino) { btnSino.title = "Notificações e alertas recebidos"; btnSino.setAttribute("aria-label", "Notificações"); }
+  }
+
+  /* ---------- auth REST ---------- */
+  async function authReq(path, { method = "POST", body, token } = {}) {
+    const r = await fetch(CFG.url + "/auth/v1/" + path, {
+      method, headers: { apikey: CFG.publishableKey, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const dados = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const bruto = dados.msg || dados.message || dados.error_description || dados.error || "";
+      if (/invalid login/i.test(bruto)) throw new Error("E-mail ou senha incorretos.");
+      if (/already registered|already exists/i.test(bruto)) throw new Error("Esse e-mail já tem conta. Entra com ele.");
+      if (/password should|at least/i.test(bruto)) throw new Error("Senha curta: usa pelo menos 8 caracteres.");
+      if (/rate limit|too many/i.test(bruto)) throw new Error("Muitas tentativas. Espera um pouco e tenta de novo.");
+      throw new Error(bruto || "Não deu agora. Tenta de novo.");
+    }
+    return dados;
+  }
+  async function renovar() {
+    if (!sessao?.refresh_token) return false;
+    try {
+      const nova = await authReq("token?grant_type=refresh_token", { body: { refresh_token: sessao.refresh_token } });
+      if (!nova.access_token) return false;
+      sessao = { ...sessao, ...nova, user: nova.user || sessao.user }; gravar(K_SESSAO, sessao); return true;
+    } catch { return false; }
+  }
+  async function comToken(fn) {
+    if (sessao?.expires_at && sessao.expires_at * 1000 - Date.now() < 60000) await renovar();
+    try { return await fn(sessao.access_token); }
+    catch (e) { if (/jwt|token|401/i.test(e.message) && await renovar()) return fn(sessao.access_token); throw e; }
+  }
+  fetch(CFG.url + "/auth/v1/settings", { headers: { apikey: CFG.publishableKey } })
+    .then((r) => r.json()).then((s) => { googleLigado = !!(s.external && s.external.google); if (!painel.hidden) render(); }).catch(() => {});
+
+  /* ---------- dados locais <-> conta ---------- */
+  const projetosLocais = () => { const p = ler(K_PROJETOS, []); return Array.isArray(p) ? p : []; };
+  const monteLocal = () => ler("monte-unity-v2", null);
+  function itensProjeto(p) {
+    try { return (p.estado?.rooms || []).reduce((n, r) => n + (r.slots || []).filter((s) => s.ofertaId).length, 0); } catch { return 0; }
+  }
+  function snapshotLocal() {
+    return {
+      favoritos: window.dropFavoritosIds ? window.dropFavoritosIds() : ler("drop:favoritos", []),
+      alertas: ler("drop:alertas", []), batidas: ler("drop:alertas-batidas", []).slice(0, 30),
+      projetos: projetosLocais(), projetoAtual: localStorage.getItem(K_ATUAL) || null,
+      config: ler(K_CONFIG, { pausarTudo: false, frequenciaMin: 30, push: false }),
+    };
+  }
+  function aplicarLocal(d) {
+    if (!d) return;
+    gravar("drop:favoritos", [...new Set((d.favoritos || []).map(String))]);
+    gravar("drop:alertas", d.alertas || []); gravar("drop:alertas-batidas", d.batidas || []);
+    gravar(K_PROJETOS, d.projetos || []); gravar(K_CONFIG, d.config || { pausarTudo: false, frequenciaMin: 30, push: false });
+    if (d.projetoAtual) localStorage.setItem(K_ATUAL, d.projetoAtual);
+    const atual = (d.projetos || []).find((p) => p.id === d.projetoAtual);
+    if (atual?.estado) gravar("monte-unity-v2", atual.estado);
+    window.__atualizarFavCount?.();
+    document.dispatchEvent(new CustomEvent("drop:conta-sync"));
+    ultimoSnapshot = JSON.stringify(snapshotLocal());
+  }
+  function mesclar(local, remoto) {
+    const fav = [...new Set([...(remoto?.favoritos || []), ...(local.favoritos || [])].map(String))];
+    const porId = (a, b) => { const m = new Map(); [...(a || []), ...(b || [])].forEach((x) => { if (x && x.id) m.set(x.id, x); }); return [...m.values()]; };
+    let projetos = porId(remoto?.projetos, local.projetos);
+    const monte = monteLocal();
+    if (monte?.rooms?.length && !projetos.some((p) => JSON.stringify(p.estado) === JSON.stringify(monte))) {
+      projetos.unshift({ id: "p" + Date.now().toString(36), nome: "Minha casa", atualizadoEm: Date.now(), estado: monte });
+    }
+    return { favoritos: fav, alertas: porId(remoto?.alertas, local.alertas), batidas: local.batidas?.length ? local.batidas : (remoto?.batidas || []),
+      projetos: projetos.slice(0, 10), projetoAtual: local.projetoAtual || projetos[0]?.id || null,
+      config: { ...(remoto?.config || {}), ...(local.config || {}) } };
+  }
+  async function enviarConta() {
+    if (!sessao?.user || sincronizando) return;
+    sincronizando = true;
+    try {
+      const dados = snapshotLocal();
+      const user = await comToken((t) => authReq("user", { method: "PUT", token: t, body: { data: { ...(sessao.user.user_metadata || {}), drop: { v: 1, atualizadoEm: Date.now(), ...dados } } } }));
+      sessao.user = user; gravar(K_SESSAO, sessao); ultimoSnapshot = JSON.stringify(dados);
+    } catch (e) { console.warn("conta: sincronizar falhou", e.message); }
+    finally { sincronizando = false; }
+  }
+  let timerSync = null;
+  function agendarSync() { if (!sessao) return; clearTimeout(timerSync); timerSync = setTimeout(enviarConta, 1200); }
+  async function aoEntrar() {
+    const remoto = sessao.user?.user_metadata?.drop || null;
+    const chaveMig = "drop:conta-migrado-" + sessao.user.id;
+    if (!localStorage.getItem(chaveMig)) {
+      aplicarLocal(mesclar(snapshotLocal(), remoto));
+      localStorage.setItem(chaveMig, "1");
+      await enviarConta();
+    } else if (remoto) aplicarLocal(remoto);
+    rotuloBotao();
+  }
+  /* observa mudancas locais (favorito/alerta/Monte) e sincroniza */
+  setInterval(() => {
+    if (!sessao || document.hidden) return;
+    const atual = JSON.stringify(snapshotLocal());
+    if (ultimoSnapshot && atual !== ultimoSnapshot) { ultimoSnapshot = atual; agendarSync(); }
+    else if (!ultimoSnapshot) ultimoSnapshot = atual;
+  }, 2500);
+  document.addEventListener("visibilitychange", () => { if (document.hidden && sessao) enviarConta(); });
+
+  /* link de recuperar senha: #access_token=...&type=recovery */
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+  if (hash.get("type") === "recovery" && hash.get("access_token")) {
+    sessao = { access_token: hash.get("access_token"), refresh_token: hash.get("refresh_token") || "", user: null };
+    history.replaceState(null, "", location.pathname + location.search);
+    comToken((t) => authReq("user", { method: "GET", token: t })).then((u) => {
+      sessao.user = u; gravar(K_SESSAO, sessao); modo = "nova-senha"; abrir("conta");
+    }).catch(() => { sessao = null; });
+  } else if (hash.get("access_token") && hash.get("type") !== "recovery") {
+    /* retorno OAuth (Google, quando ligado) */
+    sessao = { access_token: hash.get("access_token"), refresh_token: hash.get("refresh_token") || "", expires_at: Math.floor(Date.now() / 1000) + Number(hash.get("expires_in") || 3600), user: null };
+    history.replaceState(null, "", location.pathname + location.search);
+    comToken((t) => authReq("user", { method: "GET", token: t })).then(async (u) => { sessao.user = u; gravar(K_SESSAO, sessao); await aoEntrar(); }).catch(() => { sessao = null; rotuloBotao(); });
+  }
+
+  /* ---------- render ---------- */
+  function msg(texto, erro) { const el = painel.querySelector("#conta-msg"); if (el) { el.textContent = texto; el.className = "conta-msg" + (erro ? " erro" : " ok"); } }
+  function abaConta() {
+    if (modo === "nova-senha") return `<h3>Nova senha</h3>
+      <form id="conta-form"><label>Nova senha<input name="senha" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="btn btn-oferta conta-full">Salvar nova senha</button></form>`;
+    if (!sessao?.user) return `
+      <p class="mini">Conta guarda favoritos, alertas e projetos do Monte em todos os aparelhos. Sem conta, tudo continua neste aparelho.</p>
+      <form id="conta-form">
+        ${modo === "cadastrar" ? `<label>Teu nome<input name="nome" autocomplete="name" required placeholder="Como te chamamos"></label>` : ""}
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        ${modo !== "recuperar" ? `<label>Senha<input name="senha" type="password" autocomplete="${modo === "cadastrar" ? "new-password" : "current-password"}" minlength="8" required></label>` : ""}
+        <button class="btn btn-oferta conta-full">${modo === "cadastrar" ? "Criar conta e migrar meus dados" : modo === "recuperar" ? "Enviar link de recuperação" : "Entrar"}</button>
+      </form>
+      ${googleLigado ? `<button type="button" class="btn btn-sec conta-full" id="conta-google">Continuar com Google</button>` : `<p class="mini">Entrar com Google ainda não está ativado aqui — usa e-mail e senha.</p>`}
+      <div class="conta-links">
+        ${modo !== "cadastrar" ? `<button type="button" data-modo="cadastrar">Criar conta</button>` : `<button type="button" data-modo="entrar">Já tenho conta</button>`}
+        ${modo !== "recuperar" ? `<button type="button" data-modo="recuperar">Esqueci minha senha</button>` : `<button type="button" data-modo="entrar">Voltar pra entrar</button>`}
+      </div>`;
+    const u = sessao.user, nome = u.user_metadata?.nome || "";
+    return `<div class="conta-perfil"><span class="conta-avatar grande">${esc((nome || u.email || "D").charAt(0).toUpperCase())}</span>
+      <span><strong>${esc(nome || "Minha conta")}</strong><small>${esc(u.email || "")}</small></span></div>
+      <p class="mini">Favoritos, alertas e projetos sincronizados nesta conta.</p>
+      <form id="conta-perfil-form"><label>Nome<input name="nome" value="${esc(nome)}" autocomplete="name"></label>
+      <button class="btn btn-sec conta-full">Salvar nome</button></form>
+      <form id="conta-senha-form"><label>Trocar senha<input name="senha" type="password" autocomplete="new-password" minlength="8" placeholder="Nova senha (8+)"></label>
+      <button class="btn btn-sec conta-full">Trocar senha</button></form>
+      <button type="button" class="btn btn-oferta conta-full" id="conta-sair">Sair da conta</button>
+      <button type="button" class="conta-apagar" id="conta-apagar">Apagar minha conta e meus dados</button>`;
+  }
+  function abaAlertas() {
+    const c = ler(K_CONFIG, { pausarTudo: false, frequenciaMin: 30, push: false });
+    return `<div id="conta-alertas-aqui"></div>
+      <h3>Como avisar</h3>
+      <label class="conta-check"><input type="checkbox" id="cfg-pausar" ${c.pausarTudo ? "checked" : ""}> Pausar todos os alertas</label>
+      <label>Frequência máxima<select id="cfg-freq">
+        <option value="30" ${c.frequenciaMin == 30 ? "selected" : ""}>1 aviso a cada 30 min</option>
+        <option value="120" ${c.frequenciaMin == 120 ? "selected" : ""}>1 aviso a cada 2 horas</option>
+        <option value="1440" ${c.frequenciaMin == 1440 ? "selected" : ""}>1 aviso por dia</option></select></label>
+      <button type="button" class="btn btn-sec conta-full" id="cfg-push">${"Notification" in window && Notification.permission === "granted" ? "Notificações ativadas neste aparelho" : "Ativar notificações neste aparelho"}</button>
+      <p class="mini">Aviso neste aparelho com o Drop aberto/instalado (Android Chrome; iPhone com o app na tela de início). Push com o site fechado ainda depende de ativar o servidor de envio — sem spam e sem WhatsApp automático.</p>`;
+  }
+  function abaProjetos() {
+    const projetos = projetosLocais(), atual = localStorage.getItem(K_ATUAL);
+    return `<p class="mini">${sessao ? "Projetos salvos na tua conta, em todos os aparelhos." : "Sem conta, projetos ficam neste aparelho. Cria conta pra sincronizar."}</p>
+      <form id="projeto-novo"><label>Salvar Monte atual como<input name="nome" placeholder="Ex.: Casa da praia" required maxlength="60"></label>
+      <button class="btn btn-oferta conta-full">Salvar projeto</button></form>
+      <div class="conta-lista">${projetos.length ? projetos.map((p) => `
+        <div class="conta-item${p.id === atual ? " atual" : ""}"><span><strong>${esc(p.nome)}</strong>
+        <small>${itensProjeto(p)} itens${p.id === atual ? " · aberto agora" : ""}</small></span>
+        <span class="conta-acoes">
+          <button type="button" data-proj="abrir" data-id="${p.id}">Abrir</button>
+          <button type="button" data-proj="renomear" data-id="${p.id}">Renomear</button>
+          <button type="button" data-proj="duplicar" data-id="${p.id}">Duplicar</button>
+          <button type="button" data-proj="apagar" data-id="${p.id}">Apagar</button>
+        </span></div>`).join("") : `<p class="mini">Nenhum projeto salvo ainda.</p>`}</div>`;
+  }
+  function render() {
+    painel.innerHTML = `<div class="drawer-head"><h2>${sessao?.user ? "Minha conta" : "Entrar no Drop"}</h2>
+      <button type="button" class="drawer-fechar" id="conta-fechar" aria-label="Fechar conta">×</button></div>
+      <div class="conta-abas" role="tablist">
+        ${[["conta", "Conta"], ["alertas", "Alertas"], ["projetos", "Projetos"]].map(([id, t]) =>
+          `<button type="button" role="tab" aria-selected="${aba === id}" class="${aba === id ? "ativa" : ""}" data-aba="${id}">${t}</button>`).join("")}
+      </div>
+      <p id="conta-msg" class="conta-msg" role="status"></p>
+      <div class="conta-corpo">${aba === "alertas" ? abaAlertas() : aba === "projetos" ? abaProjetos() : abaConta()}</div>`;
+    painel.querySelector("#conta-fechar").onclick = fechar;
+    painel.querySelectorAll("[data-aba]").forEach((b) => b.onclick = () => { aba = b.dataset.aba; render(); });
+    if (aba === "alertas" && window.__contaAlertasSlot) { const slot = window.__contaAlertasSlot; slot.hidden = false; painel.querySelector("#conta-alertas-aqui")?.appendChild(slot); }
+    ligar();
+  }
+  function ligar() {
+    painel.querySelectorAll("[data-modo]").forEach((b) => b.onclick = () => { modo = b.dataset.modo; render(); });
+    painel.querySelector("#conta-google")?.addEventListener("click", () => {
+      location.href = CFG.url + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
+    });
+    painel.querySelector("#conta-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault(); const f = new FormData(e.target);
+      const email = String(f.get("email") || "").trim(), senha = String(f.get("senha") || "");
+      try {
+        if (modo === "recuperar") {
+          await authReq("recover", { body: { email, redirect_to: location.origin + "/" } });
+          msg("Se esse e-mail tiver conta, o link de redefinir senha foi enviado."); return;
+        }
+        if (modo === "nova-senha") {
+          await comToken((t) => authReq("user", { method: "PUT", token: t, body: { password: senha } }));
+          modo = "entrar"; msg("Senha trocada. Já tá dentro da conta."); await aoEntrar(); render(); return;
+        }
+        if (modo === "cadastrar") {
+          const nome = String(f.get("nome") || "").trim();
+          const r = await authReq("signup", { body: { email, password: senha, data: { nome } } });
+          if (!r.access_token) { modo = "entrar"; render(); msg("Conta criada! Confirma o e-mail e entra."); return; }
+          sessao = r;
+        } else sessao = await authReq("token?grant_type=password", { body: { email, password: senha } });
+        gravar(K_SESSAO, sessao); await aoEntrar(); render();
+        msg("Dentro! Favoritos, alertas e projetos sincronizados.");
+      } catch (err) { msg(err.message, true); }
+    });
+    painel.querySelector("#conta-perfil-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault(); const nome = String(new FormData(e.target).get("nome") || "").trim();
+      try {
+        sessao.user = await comToken((t) => authReq("user", { method: "PUT", token: t, body: { data: { ...(sessao.user.user_metadata || {}), nome } } }));
+        gravar(K_SESSAO, sessao); rotuloBotao(); render(); msg("Nome salvo.");
+      } catch (err) { msg(err.message, true); }
+    });
+    painel.querySelector("#conta-senha-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault(); const senha = String(new FormData(e.target).get("senha") || "");
+      if (senha.length < 8) return msg("Senha curta: pelo menos 8 caracteres.", true);
+      try { await comToken((t) => authReq("user", { method: "PUT", token: t, body: { password: senha } })); e.target.reset(); msg("Senha trocada."); }
+      catch (err) { msg(err.message, true); }
+    });
+    painel.querySelector("#conta-sair")?.addEventListener("click", async () => {
+      try { await comToken((t) => authReq("logout", { token: t })); } catch {}
+      modo = "entrar"; sessao = null; localStorage.removeItem(K_SESSAO); rotuloBotao(); render();
+      msg("Saiu. Teus dados locais continuam neste aparelho.");
+    });
+    painel.querySelector("#conta-apagar")?.addEventListener("click", async () => {
+      if (!confirm("Apagar tua conta e todos os dados dela (favoritos, alertas e projetos sincronizados)? Isso não volta.")) return;
+      try {
+        /* apaga os dados sincronizados e tenta apagar o usuario via RPC
+           (supabase/schema-contas.sql). Sem a RPC aplicada, o login em si
+           precisa ser removido pelo admin — avisamos sem fingir. */
+        await comToken((t) => authReq("user", { method: "PUT", token: t, body: { data: { nome: "", drop: null } } }));
+        let apagouLogin = false;
+        try {
+          const r = await fetch(CFG.url + "/rest/v1/rpc/apagar_minha_conta", { method: "POST",
+            headers: { apikey: CFG.publishableKey, Authorization: "Bearer " + sessao.access_token, "Content-Type": "application/json" }, body: "{}" });
+          apagouLogin = r.ok;
+        } catch {}
+        ["drop:favoritos", "drop:alertas", "drop:alertas-batidas", K_PROJETOS, K_ATUAL, K_CONFIG].forEach((k) => localStorage.removeItem(k));
+        localStorage.removeItem("drop:conta-migrado-" + sessao.user.id);
+        sessao = null; localStorage.removeItem(K_SESSAO); rotuloBotao(); window.__atualizarFavCount?.();
+        document.dispatchEvent(new CustomEvent("drop:conta-sync")); render();
+        msg(apagouLogin ? "Conta e dados apagados." : "Teus dados foram apagados. O login em si ainda precisa ser removido pelo suporte — chama a gente que apaga na hora.");
+      } catch (err) { msg(err.message, true); }
+    });
+    const cfgSalvar = () => {
+      const c = { pausarTudo: painel.querySelector("#cfg-pausar")?.checked || false,
+        frequenciaMin: Number(painel.querySelector("#cfg-freq")?.value || 30),
+        push: "Notification" in window && Notification.permission === "granted" };
+      gravar(K_CONFIG, c); agendarSync(); document.dispatchEvent(new CustomEvent("drop:conta-sync"));
+    };
+    painel.querySelector("#cfg-pausar")?.addEventListener("change", cfgSalvar);
+    painel.querySelector("#cfg-freq")?.addEventListener("change", cfgSalvar);
+    painel.querySelector("#cfg-push")?.addEventListener("click", async () => {
+      if (!("Notification" in window)) return msg("Este navegador não suporta notificação. O sino continua funcionando.", true);
+      try { await Notification.requestPermission(); } catch {}
+      cfgSalvar(); render();
+      msg(Notification.permission === "granted" ? "Notificações ativadas neste aparelho." : "Permissão não concedida. O sino continua funcionando.");
+    });
+    painel.querySelector("#projeto-novo")?.addEventListener("submit", (e) => {
+      e.preventDefault(); const nome = String(new FormData(e.target).get("nome") || "").trim(); if (!nome) return;
+      const estado = monteLocal();
+      if (!estado?.rooms) return msg("Abre o Monte sua casa e monta algo primeiro.", true);
+      const projetos = projetosLocais();
+      if (projetos.length >= 10) return msg("Limite de 10 projetos. Apaga um pra salvar outro.", true);
+      const p = { id: "p" + Date.now().toString(36), nome, atualizadoEm: Date.now(), estado };
+      projetos.unshift(p); gravar(K_PROJETOS, projetos); localStorage.setItem(K_ATUAL, p.id);
+      agendarSync(); render(); msg("Projeto salvo" + (sessao ? " na conta." : " neste aparelho."));
+    });
+    painel.querySelectorAll("[data-proj]").forEach((b) => b.addEventListener("click", () => {
+      let projetos = projetosLocais(); const p = projetos.find((x) => x.id === b.dataset.id); if (!p) return;
+      if (b.dataset.proj === "abrir") {
+        gravar("monte-unity-v2", p.estado); localStorage.setItem(K_ATUAL, p.id); agendarSync();
+        if (/monte\.html/.test(location.pathname)) location.reload(); else location.href = "monte.html";
+        return;
+      }
+      if (b.dataset.proj === "renomear") { const nome = prompt("Nome do projeto:", p.nome); if (nome?.trim()) p.nome = nome.trim().slice(0, 60); }
+      if (b.dataset.proj === "duplicar") {
+        if (projetos.length >= 10) return msg("Limite de 10 projetos.", true);
+        projetos.unshift({ ...JSON.parse(JSON.stringify(p)), id: "p" + Date.now().toString(36), nome: p.nome + " (cópia)", atualizadoEm: Date.now() });
+      }
+      if (b.dataset.proj === "apagar") {
+        if (!confirm("Apagar o projeto " + p.nome + "?")) return;
+        projetos = projetos.filter((x) => x.id !== p.id);
+        if (localStorage.getItem(K_ATUAL) === p.id) localStorage.removeItem(K_ATUAL);
+      }
+      p.atualizadoEm = Date.now(); gravar(K_PROJETOS, projetos); agendarSync(); render();
+    }));
+  }
+
+  /* Monte: botao de projetos + salvar alteracoes no projeto aberto */
+  if (/monte\.html/.test(location.pathname)) {
+    const bar = document.createElement("button");
+    bar.type = "button"; bar.className = "conta-projetos-monte"; bar.textContent = "Meus projetos";
+    bar.addEventListener("click", () => abrir("projetos"));
+    document.body.appendChild(bar);
+    setInterval(() => {
+      const atualId = localStorage.getItem(K_ATUAL); if (!atualId) return;
+      const estado = monteLocal(); if (!estado) return;
+      const projetos = projetosLocais(); const p = projetos.find((x) => x.id === atualId);
+      if (p && JSON.stringify(p.estado) !== JSON.stringify(estado)) {
+        p.estado = estado; p.atualizadoEm = Date.now(); gravar(K_PROJETOS, projetos);
+      }
+    }, 3000);
+  }
+
+  rotuloBotao();
+  if (sessao?.access_token && !sessao.user) {
+    comToken((t) => authReq("user", { method: "GET", token: t }))
+      .then(async (u) => { sessao.user = u; gravar(K_SESSAO, sessao); await aoEntrar(); })
+      .catch(() => { sessao = null; localStorage.removeItem(K_SESSAO); rotuloBotao(); });
+  } else if (sessao?.user) { ultimoSnapshot = JSON.stringify(snapshotLocal()); }
+  window.__dropConta = { abrir, get sessao() { return sessao; }, sincronizar: enviarConta };
+})();
