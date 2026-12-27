@@ -6657,3 +6657,11 @@ body.tema-claro .catnav .wrap,body.tema-claro .mainnav-in{flex-wrap:nowrap!impor
 .toast,.drop-toast{max-width:min(340px,86vw)!important;font-size:.88rem!important;padding:10px 14px!important}
 .rodape-versao,.versao-site{display:none!important}
 button[disabled]{opacity:.45!important;pointer-events:none!important}
+
+/* polimento130: contraste e limpeza */
+.comparar-pagina .loja,.comparar-pagina [class*=loja]{color:var(--texto,#f5f0e8)!important}
+#alertas-box select option{color:#111}
+.card{overflow:hidden}
+.card .card-corpo,.card .card-info{display:flex;flex-direction:column}
+.card .btn-oferta{margin-top:auto!important}
+.hero .tracejado,header.topbar{border-bottom:1px solid var(--borda,#2c2f38)!important}
