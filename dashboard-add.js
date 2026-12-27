@@ -170,7 +170,7 @@
   }
   function montar() {
     if (document.querySelector("#quick-add")) return;
-    const topo = document.querySelector(".dash-top");
+    const topo = document.querySelector(".dash-top, .missao");
     if (!topo) return;
     const sec = document.createElement("section");
     sec.className = "panel";
@@ -340,7 +340,8 @@
         });
       } catch { /* sem banco agora: tenta no próximo ciclo */ }
     }
-    setInterval(atualizarFila, 20000);
+    window.__qaAtualizarFila = atualizarFila;
+    if (!window.__qaFilaTimer) window.__qaFilaTimer = setInterval(() => { if (document.querySelector("#quick-add")) window.__qaAtualizarFila(); }, 20000);
 
     async function processar() {
       const texto = input.value.trim();
@@ -434,7 +435,7 @@
         input.focus();
       } catch (e) { status.textContent = "Deu erro: " + e.message; }
     };
-    input.focus();
+    if (document.querySelector(".dash-top")) input.focus();
     desenharLote();
     atualizarCategorias();
     atualizarFila();

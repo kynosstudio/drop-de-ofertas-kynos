@@ -6,8 +6,8 @@
   <script>try{var _p=function(v){var m=/^(claro|escuro)(?:\|(\d+))?$/.exec(v||"");return m?{t:m[1],ts:+m[2]||0}:null};var _c=[_p(localStorage.getItem("drop:tema2"))];(document.cookie||"").split(";").forEach(function(x){var y=x.trim();if(y.indexOf("drop_tema2=")===0)_c.push(_p(decodeURIComponent(y.slice(11))))});_c=_c.filter(Boolean).sort(function(a,b){return b.ts-a.ts});var _t=_c.length?_c[0].t:(localStorage.getItem("drop:tema")||(document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/)||[])[1]);document.documentElement.dataset.tema=_t==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <meta name="robots" content="noindex">
   <title>Tracker — Drop de Ofertas</title>
-  <link rel="icon" href="logo.jpg?v=20261226-polimento111">
-  <link rel="stylesheet" href="styles.css?v=20261226-polimento111">
+  <link rel="icon" href="logo.jpg?v=20261227-polimento112">
+  <link rel="stylesheet" href="styles.css?v=20261227-polimento112">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4039651654349639" crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-4039651654349639">
   <style>
@@ -61,6 +61,12 @@
     .tracker-secao-topo{border-radius:10px}
     .tracker-grupo-topo{border-radius:10px}
     .toolbar{border-radius:10px}
+    .panel{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:20px;margin:16px 0;color:#e5e7eb;animation:fadeUp .55s ease both}
+    .panel h2{margin:0 0 14px;color:#fff;font-size:1.12rem}
+    .muted{color:#9ca3af}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
+    .field select{width:100%;padding:12px;border-radius:10px;border:1px solid #374151;background:#0b1220;color:#fff;font-size:1rem}
+    @media(max-width:640px){.panel{padding:16px}#quick-add textarea{min-width:0!important;width:100%}#quick-add .qa-row{flex-direction:column}#quick-add #qa-enviar{width:100%!important}}
   </style>
   <meta property="og:title" content="Drop de Ofertas Kynos">
   <meta property="og:description" content="Promoções garimpadas todo dia, comparador de preços, cupons e por orçamento.">
@@ -80,9 +86,11 @@
   <div data-anuncio="display"></div>
   <div data-anuncio="multiplex"></div>
   <div id="toast" class="toast" hidden></div>
-  <script src="icons.js?v=20261226-polimento111"></script>
-  <script src="supabase-config.js?v=20261226-polimento111"></script>
-  <script src="tracker.js?v=20261226-polimento111"></script>
-<script src="anuncios.js?v=20261226-polimento111"></script>
+  <script src="icons.js?v=20261227-polimento112"></script>
+  <script src="supabase-config.js?v=20261227-polimento112"></script>
+  <script src="tracker.js?v=20261227-polimento112"></script>
+  <script src="dashboard-duplicatas.js?v=20261227-polimento112"></script>
+  <script src="dashboard-add.js?v=20261227-polimento112"></script>
+<script src="anuncios.js?v=20261227-polimento112"></script>
 </body>
 </html>
