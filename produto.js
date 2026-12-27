@@ -149,9 +149,11 @@
         const r = await fetch(cfg.url + "/rest/v1/ofertas_site?select=*&order=criado_em.desc&limit=500", { headers });
         if (r.ok) {
           const brutas = await r.json();
+          const mortas = new Set(brutas.filter((o) => ["expirada","invalida","oculta"].includes(o.status)).map((o) => o.link));
+          ofertas = ofertas.filter((o) => !mortas.has(o.link));
           const doBanco = brutas.filter((o) => !String(o.id || "").startsWith("__") && o.status !== "pendente" && o.status !== "erro" && o.status !== "expirada" && o.status !== "invalida" && o.status !== "oculta").map(normalizar);
-          const links = new Set(ofertas.map((o) => o.link));
-          ofertas = [...doBanco.filter((o) => !links.has(o.link)), ...ofertas];
+          const porLink = new Map(ofertas.map((o) => [o.link, o]));
+          for (const b of doBanco) { const e = porLink.get(b.link); if (e) { e.preco = b.preco; e.precoAntigo = b.precoAntigo ?? e.precoAntigo; e.status = b.status; if (b.ultimaVerificacao) e.ultimaVerificacao = b.ultimaVerificacao; if (!e.imagem && b.imagem) e.imagem = b.imagem; } else { ofertas.unshift(b); porLink.set(b.link, b); } }
           try {
             const mapa = await (await fetch("avaliacoes.json?t=" + Date.now())).json();
             for (const o of ofertas) { const a = mapa[o.link]; if (a && !o.avaliacao) { o.avaliacao = a.avaliacao; o.avaliacoes = a.avaliacoes; } }
@@ -499,7 +501,7 @@
         });
         if (window.__atualizarFavCount) window.__atualizarFavCount(); };
       pintar(!tinha);
-      /* polimento122: sem barra/toast ao favoritar ou desfavoritar */
+      /* polimento123: sem barra/toast ao favoritar ou desfavoritar */
     }));
 
     /* compartilhar a pagina do produto */
@@ -520,7 +522,7 @@
       });
     });
 
-    /* polimento122: copiar o link real da oferta (afiliado), sempre visivel */
+    /* polimento123: copiar o link real da oferta (afiliado), sempre visivel */
     document.querySelector("#btn-copiar-link")?.addEventListener("click", async (e) => {
       if (!o.link) return;
       const feito = await copiar(o.link, e.currentTarget, "Copiado");
