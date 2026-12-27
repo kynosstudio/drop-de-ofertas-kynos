@@ -6405,7 +6405,7 @@ input[type="checkbox"],input[type="radio"]{
 .btn-oferta:hover{background:#9a3412!important;color:#fff!important}
 .card .btn-oferta,.bloco-card .btn-oferta{background:#c2410c!important;color:#fff!important}
 
-/* ================= polimento120: limpo, dinamico, bonito ================= */
+/* ================= polimento121: limpo, dinamico, bonito ================= */
 :root{--p118-laranja:#f25c05;--p118-laranja2:#c2410c;--p118-dourado:#ffb81c}
 html[data-tema="escuro"]{--p118-bg:#121317;--p118-superficie:#1b1c21;--p118-borda:#34363f;--p118-texto:#f5f1e8;--p118-texto2:#b9b3a4;--p118-busca:#1e1f25;--p118-busca-borda:#4a4d59}
 html[data-tema="claro"]{--p118-bg:#faf7f1;--p118-superficie:#ffffff;--p118-borda:#e6ddcb;--p118-texto:#211a12;--p118-texto2:#6d6252;--p118-busca:#ffffff;--p118-busca-borda:#d9c39a}
@@ -6484,7 +6484,7 @@ html[data-tema="escuro"] .hero-slide{background:linear-gradient(120deg,#1d1a16,#
 @keyframes p118-sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 main{animation:p118-sobe .35s ease both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-/* polimento120 ajustes de tela */
+/* polimento121 ajustes de tela */
 .btn-baixar-app{flex-direction:row!important;white-space:nowrap}
 html[data-tema="claro"] .hero-preco,html[data-tema="claro"] .hero-preco strong,html[data-tema="claro"] .hero-conf{color:#211a12!important}
 html[data-tema="claro"] .hero-preco s{color:#8a7a63!important}
@@ -6527,7 +6527,7 @@ html[data-tema] .drawer{background:var(--p118-superficie)!important;opacity:1!im
 @media(max-width:760px){.bloco-grade{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .btn-copiar-cupom{border:1.5px dashed var(--p118-laranja)!important}
 
-/* ================= polimento120: correcoes da re-revisao ================= */
+/* ================= polimento121: correcoes da re-revisao ================= */
 /* grades ocupam a largura inteira, sem vazio gigante com 2/3/4 cards */
 @media(min-width:761px){
   .grid,.grid-resultados,.bloco-grade,.grade-dia,.cat-grade,.guia-grade{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;justify-content:stretch!important;width:100%!important}
@@ -6564,5 +6564,28 @@ header.topbar .catnav .wrap,.catnav .wrap{mask-image:none!important;-webkit-mask
 .drop-toast,.toast,.toast-novidades{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;max-width:min(92vw,420px)!important}
 @media(max-width:760px){.drop-toast,.toast,.toast-novidades{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
 
-/* polimento120: seta do select vence o background shorthand antigo */
+/* polimento121: seta do select vence o background shorthand antigo */
 html[data-tema] select,html[data-tema] .ordenar select,html[data-tema] .pagina-comp .cmp-ordenar select{appearance:none!important;-webkit-appearance:none!important;padding-right:42px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23f25c05' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:18px!important}
+
+/* polimento121: animacoes visiveis tambem no PC */
+@keyframes p121-entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes p121-gaveta{from{transform:translateX(105%)}to{transform:none}}
+@keyframes p121-fundo{from{opacity:0}to{opacity:1}}
+main{animation:p121-entra .45s ease backwards!important}
+.card,.bloco-card,.cupom-box,.cat-tile{animation:p121-entra .5s ease backwards!important}
+.reveal,.revelar,[data-reveal]{opacity:1!important;transform:none!important}
+.reveal.visivel,.revelar.visivel,[data-reveal].visivel{animation:p121-entra .55s ease backwards!important}
+html.reveal-ready .secao,html.reveal-ready .how,html.reveal-ready .blocos-destaque{opacity:1!important;transform:none!important}
+html.reveal-ready .secao.visivel,html.reveal-ready .how.visivel,html.reveal-ready .blocos-destaque.visivel{animation:p121-entra .55s ease backwards!important}
+@media(hover:hover){
+  .card,.bloco-card{transition:transform .22s ease,box-shadow .22s ease!important}
+  .card:hover,.bloco-card:hover{transform:translateY(-4px)!important;box-shadow:0 16px 34px rgba(0,0,0,.32)!important}
+  .card:hover .card-img img,.bloco-card:hover .bloco-img img{transform:scale(1.045)!important}
+}
+.drawer:not([hidden]){animation:p121-gaveta .32s ease backwards!important}
+.drawer-bg:not([hidden]){animation:p121-fundo .25s ease backwards!important}
+.fav-btn.ativo .icon{animation:pop .4s ease!important}
+@media(prefers-reduced-motion:reduce){
+  main,.card,.bloco-card,.cupom-box,.cat-tile,.reveal.visivel,html.reveal-ready .secao.visivel,.drawer:not([hidden]),.drawer-bg:not([hidden]),.fav-btn.ativo .icon{animation:none!important}
+  .card:hover,.bloco-card:hover{transform:none!important}
+}
