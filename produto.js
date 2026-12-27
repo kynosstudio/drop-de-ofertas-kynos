@@ -238,14 +238,16 @@
     }));
   }
   async function copiar(texto, botao, rotulo) {
-    try { await navigator.clipboard.writeText(texto); }
+    let feito = false;
+    try { await navigator.clipboard.writeText(texto); feito = true; }
     catch {
       const ta = document.createElement("textarea");
       ta.value = texto; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch {}
+      try { feito = document.execCommand("copy"); } catch {}
       ta.remove();
     }
-    if (botao) { const antes = botao.innerHTML; botao.textContent = rotulo; setTimeout(() => { botao.innerHTML = antes; }, 1800); }
+    if (botao && feito) { const antes = botao.innerHTML; botao.textContent = rotulo; setTimeout(() => { botao.innerHTML = antes; }, 1800); }
+    return feito;
   }
 
 
@@ -371,9 +373,10 @@
 `} 
         <div class="acoes-produto">
           <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" data-acao-fav type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
-          <button class="acao-produto" id="btn-compartilhar" data-acao-share type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
+          <button class="acao-produto" id="btn-compartilhar" data-acao-share type="button">${icon("share")} <span>Compartilhar</span></button>
           <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}">${icon("scale")} <span>Comparar</span></a>
           <button class="acao-produto" id="btn-card-status" type="button">${icon("share")} <span>Criar card status</span></button>
+          <button class="acao-produto" id="btn-copiar-link" type="button">${icon("copy")} <span>Copiar link</span></button>
         </div>
         ${historicoHtml(o)}
         <p class="aviso-loja">#publi · ${quandoConferido(o) ? "conferido " + quandoConferido(o) : "confira na loja"}</p>
@@ -526,8 +529,15 @@
     document.querySelector("#btn-card-status")?.addEventListener("click", () => {
       if (window.DropCardStatus) window.DropCardStatus.abrir({
         titulo: o.titulo, preco: o.preco, precoAntigo: o.precoAntigo,
-        imagem: fotos[0] || o.imagem, conferir: precoAConferir(o)
+        imagem: fotos[0] || o.imagem, conferir: precoAConferir(o), link: o.link
       });
+    });
+
+    /* polimento117: copiar o link real da oferta (afiliado), sempre visivel */
+    document.querySelector("#btn-copiar-link")?.addEventListener("click", async (e) => {
+      if (!o.link) return;
+      const feito = await copiar(o.link, e.currentTarget, "Copiado");
+      if (!feito) window.prompt("O navegador bloqueou a cópia automática. Copie o link da oferta:", o.link);
     });
 
     /* barra de compra no celular */

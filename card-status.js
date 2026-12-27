@@ -1,17 +1,20 @@
-/* polimento115: card de status 1080x1920 na pagina do produto.
-   Mesmo desenho do bot v0.16: foto oficial sem cortar (contain, fundo
-   desfocado da propria foto), gradiente suave, nome curto sem reticencia,
-   preco gigante, antigo riscado, selo % OFF, logo discreta, link abaixo
-   so com dominio real, #publi discreto, tema claro/escuro, preview
-   editavel. CORS: tenta crossOrigin; se bloquear, avisa honesto e nao
-   gera foto falsa. Trava precoAConferir: sem desconto afirmado. */
+/* polimento117: card de status/story 1080x1920 na pagina do produto.
+   Desenho elevado, replicavel no bot (medidas no relatorio da leva):
+   margens de seguranca de story (topo 150, base util 1600, laterais 72),
+   cabecalho logo+marca, foto oficial sem cortar num cartao branco
+   arredondado sobre fundo desfocado da propria foto, gradiente suave,
+   nome curto -> antigo riscado -> preco gigante -> link abaixo com
+   dominio real, #publi discreto, temas claro/escuro, preview editavel
+   com Copiar link do link real da oferta. CORS: se bloquear, avisa
+   honesto e nao gera foto falsa. Trava precoAConferir respeitada. */
 (function () {
   "use strict";
   var W = 1080, H = 1920, DOMINIO = "ofertas.kynoslabs.com.br";
   var TEMAS = {
-    escuro: { fundo: "#14161b", texto: "#f2f0ea", muted: "#b9bdc8", preco: "#ff9a3d", selo: "#ff7a1a", seloTexto: "#1c1005", linha: "#e8b64c" },
-    claro: { fundo: "#faf7f1", texto: "#1d1a15", muted: "#6b6455", preco: "#e85d04", selo: "#ff7a1a", seloTexto: "#1c1005", linha: "#c9922e" }
+    escuro: { fundo: "#121317", fundo2: "#1d1a16", texto: "#f7f2e8", muted: "#b9b2a4", preco: "#ff9a3d", selo: "#ff7a1a", seloTexto: "#241100", linha: "#e8b64c", cartao: "#ffffff", sombra: "rgba(0,0,0,.55)" },
+    claro: { fundo: "#faf6ee", fundo2: "#f3e9d7", texto: "#201a12", muted: "#6f6455", preco: "#e85d04", selo: "#ff7a1a", seloTexto: "#241100", linha: "#c9922e", cartao: "#ffffff", sombra: "rgba(90,60,20,.25)" }
   };
+  var FONTE = "'Avenir Next','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif";
   function brl(v) { return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
   function nomeCurto(t) {
     t = String(t || "").replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim().split(/\s+\|\s+/)[0];
@@ -37,62 +40,91 @@
     var t = TEMAS[dados.tema] || TEMAS.escuro;
     var ctx = canvas.getContext("2d");
     canvas.width = W; canvas.height = H;
-    ctx.fillStyle = t.fundo; ctx.fillRect(0, 0, W, H);
-    var fotoH = 960;
+    /* fundo: gradiente suave do tema + foto desfocada no topo */
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, t.fundo2); bg.addColorStop(.55, t.fundo); bg.addColorStop(1, t.fundo);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     if (img) {
-      /* fundo desfocado da propria foto + foto inteira contain, sem cortar */
-      ctx.save(); ctx.filter = "blur(60px) brightness(.75)";
-      var s = Math.max(W / img.naturalWidth, fotoH / img.naturalHeight) * 1.2;
-      ctx.drawImage(img, (W - img.naturalWidth * s) / 2, (fotoH - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
+      ctx.save(); ctx.globalAlpha = dados.tema === "claro" ? .32 : .26;
+      ctx.filter = "blur(70px) brightness(" + (dados.tema === "claro" ? "1.05" : ".5") + ")";
+      var sb = Math.max(W / img.naturalWidth, 1560 / img.naturalHeight) * 1.25;
+      ctx.drawImage(img, (W - img.naturalWidth * sb) / 2, -80, img.naturalWidth * sb, img.naturalHeight * sb);
       ctx.restore();
-      var sc = Math.min((W - 96) / img.naturalWidth, (fotoH - 96) / img.naturalHeight);
-      var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
-      ctx.drawImage(img, (W - dw) / 2, (fotoH - dh) / 2, dw, dh);
+      var fade = ctx.createLinearGradient(0, 640, 0, 1480);
+      fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, t.fundo);
+      ctx.fillStyle = fade; ctx.fillRect(0, 640, W, H - 640);
     }
-    var g = ctx.createLinearGradient(0, fotoH - 260, 0, fotoH + 180);
-    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, t.fundo);
-    ctx.fillStyle = g; ctx.fillRect(0, fotoH - 260, W, 440);
+    /* cabecalho dentro da margem de seguranca (topo 150) */
+    if (logo) {
+      ctx.save(); ctx.beginPath(); ctx.arc(120, 198, 48, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(logo, 72, 150, 96, 96); ctx.restore();
+      ctx.strokeStyle = t.linha; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(120, 198, 48, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.textAlign = "left"; ctx.fillStyle = t.texto;
+    try { ctx.letterSpacing = "3px"; } catch (e) {}
+    ctx.font = "800 43px " + FONTE;
+    ctx.fillText("DROP DE OFERTAS", 192, 196);
+    ctx.fillStyle = t.muted; ctx.font = "700 29px " + FONTE;
+    ctx.fillText("KYNOS · PREÇO NA CARA", 194, 240);
+    try { ctx.letterSpacing = "0px"; } catch (e) {}
+    /* cartao da foto: x64 y292 952x772 raio 40, foto contain pad 34 */
+    var cx = 64, cy = 292, cw = 952, ch = 772;
+    ctx.save();
+    ctx.shadowColor = t.sombra; ctx.shadowBlur = 60; ctx.shadowOffsetY = 24;
+    ctx.fillStyle = t.cartao;
+    ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 40); ctx.fill();
+    ctx.restore();
+    if (img) {
+      var sc = Math.min((cw - 68) / img.naturalWidth, (ch - 68) / img.naturalHeight);
+      var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+      ctx.drawImage(img, cx + (cw - dw) / 2, cy + (ch - dh) / 2, dw, dh);
+    } else {
+      ctx.fillStyle = "#a8a29e"; ctx.textAlign = "center";
+      ctx.font = "600 44px " + FONTE;
+      ctx.fillText("Foto do anúncio", W / 2, cy + ch / 2);
+    }
     ctx.textAlign = "center";
     var d = dados.conferir ? 0 : desconto(dados.preco, dados.precoAntigo);
-    var y = fotoH + 130;
     if (d) {
-      ctx.font = "900 54px Georgia, 'Times New Roman', serif";
-      var rotulo = d + "% OFF", lw = ctx.measureText(rotulo).width + 64;
+      ctx.font = "900 52px " + FONTE;
+      var rotulo = d + "% OFF", lw = ctx.measureText(rotulo).width + 72;
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
       ctx.fillStyle = t.selo;
-      ctx.beginPath(); ctx.roundRect((W - lw) / 2, y - 64, lw, 84, 42); ctx.fill();
-      ctx.fillStyle = t.seloTexto; ctx.fillText(rotulo, W / 2, y);
-      y += 70;
+      ctx.beginPath(); ctx.roundRect(W - 64 - lw, cy + ch - 42, lw, 84, 42); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = t.seloTexto; ctx.fillText(rotulo, W - 64 - lw / 2, cy + ch + 16);
     }
-    ctx.fillStyle = t.texto;
-    ctx.font = "600 62px Georgia, 'Times New Roman', serif";
-    quebrar(ctx, dados.nome, W - 160, 2).forEach(function (l) { y += 76; ctx.fillText(l, W / 2, y); });
+    /* nome curto (ate 2 linhas) */
+    var y = 1168;
+    ctx.fillStyle = t.texto; ctx.font = "650 63px " + FONTE;
+    quebrar(ctx, dados.nome, W - 168, 2).forEach(function (l) { ctx.fillText(l, W / 2, y); y += 74; });
     if (!dados.conferir && Number(dados.precoAntigo) > Number(dados.preco)) {
-      y += 92; ctx.fillStyle = t.muted; ctx.font = "500 58px Georgia, serif";
-      var antigo = brl(dados.precoAntigo), aw = ctx.measureText(antigo).width;
+      y += 26; ctx.fillStyle = t.muted; ctx.font = "550 56px " + FONTE;
+      var antigo = "de " + brl(dados.precoAntigo), aw = ctx.measureText(antigo).width;
       ctx.fillText(antigo, W / 2, y);
-      ctx.strokeStyle = t.muted; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo((W - aw) / 2 - 8, y - 20); ctx.lineTo((W + aw) / 2 + 8, y - 20); ctx.stroke();
+      ctx.strokeStyle = t.muted; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo((W - aw) / 2 - 6, y - 19); ctx.lineTo((W + aw) / 2 + 6, y - 19); ctx.stroke();
+      y += 24;
     }
-    y += 175; ctx.fillStyle = t.preco;
-    ctx.font = "900 150px Georgia, 'Times New Roman', serif";
+    /* preco gigante */
+    y += 148; ctx.fillStyle = t.preco;
     var precoTxt = dados.conferir ? "Confira na loja" : brl(dados.preco);
-    while (ctx.measureText(precoTxt).width > W - 120) {
-      var tam = parseInt(ctx.font.match(/(\d+)px/)[1], 10) - 10;
-      ctx.font = "900 " + tam + "px Georgia, 'Times New Roman', serif";
+    var tam = 158;
+    ctx.font = "900 " + tam + "px " + FONTE;
+    while (ctx.measureText(precoTxt).width > W - 144 && tam > 72) {
+      tam -= 8; ctx.font = "900 " + tam + "px " + FONTE;
     }
     ctx.fillText(precoTxt, W / 2, y);
+    /* linha dourada + link abaixo (tudo acima de y=1600) */
     ctx.strokeStyle = t.linha; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(W / 2 - 120, y + 56); ctx.lineTo(W / 2 + 120, y + 56); ctx.stroke();
-    ctx.fillStyle = t.texto; ctx.font = "700 52px Georgia, serif";
-    ctx.fillText("Link abaixo", W / 2, H - 210);
-    ctx.fillStyle = t.muted; ctx.font = "500 44px Georgia, serif";
-    ctx.fillText(DOMINIO, W / 2, H - 140);
-    ctx.font = "500 36px Georgia, serif";
-    ctx.fillText("#publi", W / 2, H - 70);
-    if (logo) {
-      ctx.save(); ctx.beginPath(); ctx.arc(96, 96, 58, 0, Math.PI * 2); ctx.clip();
-      ctx.drawImage(logo, 38, 38, 116, 116); ctx.restore();
-    }
+    ctx.beginPath(); ctx.moveTo(W / 2 - 110, y + 44); ctx.lineTo(W / 2 + 110, y + 44); ctx.stroke();
+    ctx.fillStyle = t.texto; ctx.font = "800 50px " + FONTE;
+    ctx.fillText("Link abaixo", W / 2, y + 122);
+    ctx.fillStyle = t.muted; ctx.font = "600 42px " + FONTE;
+    ctx.fillText(DOMINIO, W / 2, y + 182);
+    ctx.font = "500 34px " + FONTE;
+    ctx.fillText("#publi", W / 2, H - 96);
     return canvas;
   }
   function carregarImg(src, cors) {
@@ -109,7 +141,7 @@
       var dados = {
         nome: nomeCurto(oferta.titulo), preco: oferta.preco,
         precoAntigo: oferta.precoAntigo, tema: "escuro",
-        conferir: !!oferta.conferir
+        conferir: !!oferta.conferir, link: oferta.link || ""
       };
       var fundo = document.createElement("div");
       fundo.className = "card-status-fundo";
@@ -124,8 +156,9 @@
         '<label>Preço antigo (R$)<input class="cs-antigo" type="number" step="0.01" min="0"></label></div>' +
         '<div class="card-status-linha"><button type="button" class="cs-tema" data-tema="escuro">Tema escuro</button>' +
         '<button type="button" class="cs-tema" data-tema="claro">Tema claro</button></div>' +
-        '<div class="card-status-linha"><button type="button" class="cs-baixar">Baixar PNG</button>' +
-        '<button type="button" class="cs-compartilhar">Compartilhar</button></div></div>';
+        '<div class="card-status-acoes"><button type="button" class="cs-baixar">Baixar PNG</button>' +
+        '<button type="button" class="cs-compartilhar">Compartilhar</button>' +
+        '<button type="button" class="cs-copiar-link">Copiar link</button></div></div>';
       document.body.appendChild(fundo);
       var canvas = fundo.querySelector("canvas");
       var aviso = fundo.querySelector(".card-status-aviso");
@@ -133,6 +166,7 @@
       fundo.querySelector(".cs-nome").value = dados.nome;
       fundo.querySelector(".cs-preco").value = dados.preco != null ? dados.preco : "";
       fundo.querySelector(".cs-antigo").value = dados.precoAntigo != null ? dados.precoAntigo : "";
+      fundo.querySelector('.cs-tema[data-tema="escuro"]').classList.add("ativa");
       function redesenhar() { desenhar(canvas, dados, fotoOk ? img : null, logo); }
       function fechar() { fundo.remove(); document.removeEventListener("keydown", esc); }
       function esc(e) { if (e.key === "Escape") fechar(); }
@@ -143,7 +177,9 @@
       fundo.querySelector(".cs-preco").oninput = function (e) { dados.preco = parseFloat(e.target.value) || 0; redesenhar(); };
       fundo.querySelector(".cs-antigo").oninput = function (e) { dados.precoAntigo = parseFloat(e.target.value) || 0; redesenhar(); };
       fundo.querySelectorAll(".cs-tema").forEach(function (b) {
-        b.onclick = function () { dados.tema = b.dataset.tema; redesenhar(); };
+        b.onclick = function () { dados.tema = b.dataset.tema;
+          fundo.querySelectorAll(".cs-tema").forEach(function (x) { x.classList.toggle("ativa", x === b); });
+          redesenhar(); };
       });
       function blob() {
         return new Promise(function (res, rej) {
@@ -169,6 +205,28 @@
           }
           fundo.querySelector(".cs-baixar").click();
         }).catch(function () { /* cancelado ou bloqueado: baixar continua disponivel */ });
+      };
+      fundo.querySelector(".cs-copiar-link").onclick = function (e) {
+        var btn = e.currentTarget, antes = btn.textContent;
+        if (!dados.link) {
+          aviso.hidden = false;
+          aviso.textContent = "Esta oferta não tem link cadastrado pra copiar.";
+          return;
+        }
+        function ok() { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = antes; }, 2000); }
+        function falhou() {
+          aviso.hidden = false;
+          aviso.textContent = "O navegador bloqueou a cópia automática. Copie manualmente: " + dados.link;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(dados.link).then(ok).catch(function () {
+            var ta = document.createElement("textarea");
+            ta.value = dados.link; document.body.appendChild(ta); ta.select();
+            var feito = false;
+            try { feito = document.execCommand("copy"); } catch (err) {}
+            ta.remove(); feito ? ok() : falhou();
+          });
+        } else falhou();
       };
       redesenhar();
       carregarImg("logo.jpg", false).then(function (l) { logo = l; redesenhar(); }).catch(function () {});
