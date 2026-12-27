@@ -1387,7 +1387,7 @@ function alternarFavorito(id, origem) {
   if (tinha) delete precos[id];
   else if (oferta && oferta.preco !== null) precos[id] = oferta.preco;
   localStorage.setItem("drop:fav-precos", JSON.stringify(precos));
-  /* polimento121: favoritar/desfavoritar sem toast/barra na tela;
+  /* polimento122: favoritar/desfavoritar sem toast/barra na tela;
      o coração e o contador já mostram o que aconteceu. */
   if (!tinha) coracoesAoFavoritar(origem);
   /* polimento82: sem re-render que pisca/desloca a grade; so o
@@ -1987,7 +1987,7 @@ async function init() {
         try { const lista = JSON.parse(cfgCupons?.titulo || "[]"); if (Array.isArray(lista)) cupons = [...lista.filter((c) => c && c.codigo && c.ativo !== false), ...cupons]; } catch {}
         const cfgCats = brutas.find((o) => o.id === "__categorias__");
         try { const extras = JSON.parse(cfgCats?.titulo || "[]"); if (Array.isArray(extras)) CATEGORIAS_BASE = [...new Set([...CATEGORIAS_BASE, ...extras.filter((c) => typeof c === "string" && c.trim() && c !== "Outros")])]; } catch {}
-        const doBanco = brutas.filter((o) => !String(o.id || "").startsWith("__") && o.status !== "pendente" && o.status !== "erro").map(normalizar);
+        const doBanco = brutas.filter((o) => !String(o.id || "").startsWith("__") && o.status !== "pendente" && o.status !== "erro" && o.status !== "expirada" && o.status !== "invalida" && o.status !== "oculta").map(normalizar);
         const links = new Set(ofertas.map((o) => o.link));
         ofertas = [...doBanco.filter((o) => !links.has(o.link)), ...ofertas];
         try { const mapa = await (await fetch("avaliacoes.json?t=" + Date.now())).json();

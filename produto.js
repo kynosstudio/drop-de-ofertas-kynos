@@ -149,7 +149,7 @@
         const r = await fetch(cfg.url + "/rest/v1/ofertas_site?select=*&order=criado_em.desc&limit=500", { headers });
         if (r.ok) {
           const brutas = await r.json();
-          const doBanco = brutas.filter((o) => !String(o.id || "").startsWith("__") && o.status !== "pendente" && o.status !== "erro").map(normalizar);
+          const doBanco = brutas.filter((o) => !String(o.id || "").startsWith("__") && o.status !== "pendente" && o.status !== "erro" && o.status !== "expirada" && o.status !== "invalida" && o.status !== "oculta").map(normalizar);
           const links = new Set(ofertas.map((o) => o.link));
           ofertas = [...doBanco.filter((o) => !links.has(o.link)), ...ofertas];
           try {
@@ -499,7 +499,7 @@
         });
         if (window.__atualizarFavCount) window.__atualizarFavCount(); };
       pintar(!tinha);
-      /* polimento121: sem barra/toast ao favoritar ou desfavoritar */
+      /* polimento122: sem barra/toast ao favoritar ou desfavoritar */
     }));
 
     /* compartilhar a pagina do produto */
@@ -520,7 +520,7 @@
       });
     });
 
-    /* polimento121: copiar o link real da oferta (afiliado), sempre visivel */
+    /* polimento122: copiar o link real da oferta (afiliado), sempre visivel */
     document.querySelector("#btn-copiar-link")?.addEventListener("click", async (e) => {
       if (!o.link) return;
       const feito = await copiar(o.link, e.currentTarget, "Copiado");
