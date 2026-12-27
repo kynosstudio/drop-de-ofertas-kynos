@@ -6665,3 +6665,11 @@ button[disabled]{opacity:.45!important;pointer-events:none!important}
 .card .card-corpo,.card .card-info{display:flex;flex-direction:column}
 .card .btn-oferta{margin-top:auto!important}
 .hero .tracejado,header.topbar{border-bottom:1px solid var(--borda,#2c2f38)!important}
+
+/* polimento131: sem seta categoria + badges alinhados */
+.catnav-seta{display:none!important}
+header.topbar .icon-btn,header.topbar .fav-btn,header.topbar .sino-btn{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+header.topbar .badge,header.topbar .fav-badge,header.topbar .sino-badge,#fav-badge,#sino-badge{position:absolute!important;top:-6px!important;right:-6px!important;min-width:18px!important;height:18px!important;padding:0 5px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:.68rem!important;line-height:1!important;border-radius:999px!important;transform:none!important;margin:0!important}
+header.topbar .top-btn{position:relative!important}
+#fav-count,#novidades-count{position:absolute!important;top:-7px!important;right:-7px!important;min-width:19px!important;height:19px!important;padding:0 5px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:.7rem!important;line-height:1!important;border-radius:999px!important;transform:none!important;margin:0!important}
+#fav-count[hidden],#novidades-count[hidden]{display:none!important}
