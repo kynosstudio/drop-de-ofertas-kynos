@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261227-polimento127";
+  const VERSAO = "20261227-polimento128";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -12,7 +12,7 @@
     return semHash + sep + "v=" + VERSAO + (hash ? "#" + hash : "");
   };
   window.DROP_VERSAO = VERSAO;
-  /* polimento127: captura o prompt de instalação o quanto antes;
+  /* polimento128: captura o prompt de instalação o quanto antes;
      se ele chegar antes do botão existir, fica guardado aqui. */
   if (!window.__dropPromptInstalar) {
     window.__dropPromptInstalar = null;
@@ -46,7 +46,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261227-polimento127" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261227-polimento128" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -95,7 +95,7 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento127" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento128" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span>
       </a>
       <form class="search" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
@@ -339,7 +339,7 @@
   })();
 
 
-  /* polimento127: toast unico pequeno e discreto em todas as paginas */
+  /* polimento128: toast unico pequeno e discreto em todas as paginas */
   window.dropToast = (msg, rotuloAcao, acao) => {
     document.querySelector(".drop-toast")?.remove();
     const t = document.createElement("div"); t.className = "drop-toast"; t.setAttribute("role","status");
@@ -356,7 +356,7 @@
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento127" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento128" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span></a>
         
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
@@ -368,7 +368,7 @@
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-feliz">Feliz 2027</span><span class="rodape-versao">versão 20261227-polimento127</span></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-feliz">Feliz 2027</span><span class="rodape-versao">versão 20261227-polimento128</span></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -465,7 +465,7 @@
     document.addEventListener("keydown", desbloquearSom);
     window.dropSomNovidade = ding;
     let novas = [], atuais = null, ultimasOfertas = [];
-    /* polimento127: notificacao fica 24h ou ate apagar na mao */
+    /* polimento128: notificacao fica 24h ou ate apagar na mao */
     const CHAVE_NOTIF = "drop-notificacoes-v1";
     const idNotif = (n) => n.id || (n.tipo + "|" + n.link + "|" + n.titulo);
     function lerNotificacoes() {
@@ -503,7 +503,7 @@
       if (!atuais) return;
       try { localStorage.setItem(CHAVE, JSON.stringify({ ...atuais, quando: new Date().toISOString() })); } catch (e) {}
     }
-    function statusNotificacao() { /* polimento127: aba so mostra notificacoes; config em Conta */ }
+    function statusNotificacao() { /* polimento128: aba so mostra notificacoes; config em Conta */ }
     /* polimento53: novidade legivel — titulo limpo, quando chegou
        (relativo) e desconto confiavel junto do preco. */
     const tituloNovidade = (t) => window.dropLimparTitulo ? window.dropLimparTitulo(t)
@@ -641,7 +641,7 @@
         ...(config.cupomNovo === false ? [] : cupons).filter((c) => !vC.has((c.codigo || "") + "|" + (c.link || ""))).map((c) => ({ id: "cupom:" + (c.codigo || "") + "|" + (c.link || ""), tipo: "cupom", titulo: (c.codigo ? c.codigo + " — " : "") + (c.descricao || "Cupom novo"), quando: c.criadoEm || c.criado_em || "", preco: null, imagem: "", link: urlV("cupons.html") })),
         ...personalizadas.filter((p) => !vP.has(p.id)).map((p) => ({ id: "personalizada:" + p.id, tipo: "personalizada", titulo: p.titulo, texto: p.texto || "", preco: null, imagem: "", link: p.link || urlV("index.html") })),
       ];
-      juntarNotificacoes(incoming.filter((n) => !n.quando || Date.now() - new Date(n.quando).getTime() < 86400000)); /* polimento127: nada velho entra */
+      juntarNotificacoes(incoming.filter((n) => !n.quando || Date.now() - new Date(n.quando).getTime() < 86400000)); /* polimento128: nada velho entra */
       atualizarBadge();
       /* Alerta (toast/som/Notification) só UMA vez por novidade: recarregar
          a página sem abrir o sino não pode disparar alerta de novo.
@@ -741,7 +741,7 @@ if ("serviceWorker" in navigator) {
     if (!tinhaControlador || recarregou) return;
     recarregou = true; location.reload();
   });
-  navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261227-polimento127"), { updateViaCache: "none" })
+  navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261227-polimento128"), { updateViaCache: "none" })
     .then((reg) => reg.update()).catch(() => {});
 }
 

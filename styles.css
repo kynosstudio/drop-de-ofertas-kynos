@@ -6628,3 +6628,16 @@ main{animation:p124-entra .55s cubic-bezier(.22,.9,.28,1) backwards!important}
 .notif-linha .novidade-item{padding-right:44px!important}
 .notif-apagar{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid var(--borda,#3a3d46);background:rgba(0,0,0,.25);color:inherit;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
 @media(max-width:760px){.mainnav::after,.catnav::after{content:none!important;display:none!important}}
+
+/* polimento128: header fino no PC */
+@media(min-width:761px){
+  header.topbar .topbar-in,header.topbar .wrap{padding-top:8px!important;padding-bottom:8px!important}
+  header.topbar .search{height:42px!important;min-height:42px!important}
+  header.topbar .logo img,header.topbar .logo{max-height:44px!important}
+  .mainnav-in{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;padding-top:5px!important;padding-bottom:5px!important;scrollbar-width:none!important}
+  .mainnav-in::-webkit-scrollbar{display:none!important}
+  .mainnav-link{min-height:34px!important;padding:6px 11px!important;font-size:.86rem!important;white-space:nowrap!important;flex:none!important}
+  header.topbar .catnav .wrap,.catnav .wrap{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;padding-top:5px!important;padding-bottom:7px!important;scrollbar-width:none!important;mask-image:linear-gradient(90deg,#000 92%,transparent)!important;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)!important}
+  .catnav .wrap::-webkit-scrollbar{display:none!important}
+  .catnav button{min-height:32px!important;padding:5px 11px!important;font-size:.82rem!important;white-space:nowrap!important;flex:none!important}
+}
