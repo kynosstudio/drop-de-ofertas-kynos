@@ -6641,3 +6641,19 @@ main{animation:p124-entra .55s cubic-bezier(.22,.9,.28,1) backwards!important}
   .catnav .wrap::-webkit-scrollbar{display:none!important}
   .catnav button{min-height:32px!important;padding:5px 11px!important;font-size:.82rem!important;white-space:nowrap!important;flex:none!important}
 }
+
+/* polimento129: sem barra/botao laranja rolando categorias */
+.catnav,.catnav .wrap,.mainnav,.mainnav-in{scrollbar-width:none!important;-ms-overflow-style:none!important}
+.catnav::-webkit-scrollbar,.catnav .wrap::-webkit-scrollbar,.mainnav::-webkit-scrollbar,.mainnav-in::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.catnav .wrap{mask-image:none!important;-webkit-mask-image:none!important}
+#btn-topo,.btn-topo,.voltar-topo{display:none!important}
+
+/* polimento129: limpeza geral */
+body.tema-claro .catnav .wrap,body.tema-claro .mainnav-in{flex-wrap:nowrap!important;overflow-x:auto!important}
+.grade-busca .card,.resultados .card{height:auto!important;min-height:0!important}
+.card .btn-oferta,.card .ver-produto{flex:none!important}
+.comparar-loja,.loja-nome{color:var(--texto,#f5f0e8)!important}
+.alerta-exemplos .chip,#alertas-box .chip{color:var(--texto,#f5f0e8)!important;border-color:var(--borda,#3a3d46)!important}
+.toast,.drop-toast{max-width:min(340px,86vw)!important;font-size:.88rem!important;padding:10px 14px!important}
+.rodape-versao,.versao-site{display:none!important}
+button[disabled]{opacity:.45!important;pointer-events:none!important}

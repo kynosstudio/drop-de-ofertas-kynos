@@ -418,7 +418,7 @@ function passa(o) {
 function ordenarLista(lista) {
   const l = [...lista];
   switch (estado.ordenar) {
-    case "menor-preco": return l.sort((a, b) => (precoAConferir(a)-precoAConferir(b)) || (a.preco ?? 1e12) - (b.preco ?? 1e12)); /* polimento89: a conferir no fim */
+    case "menor-preco": return l.sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12)); /* polimento129: menor preco e menor preco */
     case "maior-preco": return l.sort((a, b) => (b.preco ?? -1) - (a.preco ?? -1));
     case "maior-desconto": return l.sort((a, b) => desconto(b) - desconto(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12));
     case "recentes": return l.sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
@@ -1050,7 +1050,7 @@ function renderFeed() {
         ${c.loja ? badgeLoja(c.loja) : ""}
         ${c.descricao ? `<p>${esc(c.descricao)}</p>` : ""}
         ${cupomContextoHTML(c)}
-        ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}" aria-label="Copiar código do cupom">${icon('copy')} Copiar código</button>` : ""}
+        ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}" aria-label="Copiar código do cupom">${icon('copy')} ${esc(c.codigo)} · copiar</button>` : ""}
         ${(c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
         ${c.loja ? `<p class="cupom-loja-info">${validas.filter((o) => o.loja === c.loja).length} ofertas do ${esc(lojaDe(c.loja).nome)} no Drop agora${validas.some((o) => o.loja === c.loja && destaqueCredivel(o)) ? ", até " + Math.max(...validas.filter((o) => o.loja === c.loja && destaqueCredivel(o)).map(descontoConfiavel)) + "% OFF conferido" : ""}. <button type="button" class="link-btn" data-loja-circ="${esc(c.loja)}">Ver ofertas da loja</button></p>` : ""}
       </div>`).join("")}</div></section>`;
@@ -1387,7 +1387,7 @@ function alternarFavorito(id, origem) {
   if (tinha) delete precos[id];
   else if (oferta && oferta.preco !== null) precos[id] = oferta.preco;
   localStorage.setItem("drop:fav-precos", JSON.stringify(precos));
-  /* polimento128: favoritar/desfavoritar sem toast/barra na tela;
+  /* polimento129: favoritar/desfavoritar sem toast/barra na tela;
      o coração e o contador já mostram o que aconteceu. */
   if (!tinha) coracoesAoFavoritar(origem);
   /* polimento82: sem re-render que pisca/desloca a grade; so o
@@ -1755,7 +1755,7 @@ function renderCupomBanner() {
   const valorCupom = c.desconto || c.valor || "";
   el.innerHTML = `<div class="cupom-banner-in">${icon("ticket")}
     <span><strong>${ativos.length} ${ativos.length === 1 ? "cupom cadastrado" : "cupons cadastrados"}:</strong> ${esc([valorCupom, lojaCupom, c.descricao].filter(Boolean).join(" — ") || "desconto na loja")}<small class="cupom-banner-ctx">${esc([c.validade && Number.isFinite(new Date(c.validade).getTime()) ? "válido até " + new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "", (c.minimo || c.compraMinima || c.valorMinimo) ? "compra mínima: " + (c.minimo || c.compraMinima || c.valorMinimo) : "", (c.condicoes || c.condicao || c.regras) || ""].filter(Boolean).join(" · ") || "validade, mínimo e condições a conferir na loja")}</small></span>
-    ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}" aria-label="Copiar código do cupom">${icon('copy')} Copiar código</button>`
+    ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}" aria-label="Copiar código do cupom">${icon('copy')} ${esc(c.codigo)} · copiar</button>`
       : (c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
     <a class="cupom-ver-todos" href="${urlV("cupons.html")}">Ver todos os cupons ›</a></div>`;
   el.hidden = false;
@@ -1987,7 +1987,7 @@ async function init() {
         try { const lista = JSON.parse(cfgCupons?.titulo || "[]"); if (Array.isArray(lista)) cupons = [...lista.filter((c) => c && c.codigo && c.ativo !== false), ...cupons]; } catch {}
         const cfgCats = brutas.find((o) => o.id === "__categorias__");
         try { const extras = JSON.parse(cfgCats?.titulo || "[]"); if (Array.isArray(extras)) CATEGORIAS_BASE = [...new Set([...CATEGORIAS_BASE, ...extras.filter((c) => typeof c === "string" && c.trim() && c !== "Outros")])]; } catch {}
-        /* polimento128: banco e a fonte que o bot atualiza. Expirada no
+        /* polimento129: banco e a fonte que o bot atualiza. Expirada no
            banco derruba ate a copia do ofertas.json; preco do banco
            vence o preco velho do JSON no mesmo link. */
         const mortas = new Set(brutas.filter((o) => ["expirada","invalida","oculta"].includes(o.status)).map((o) => o.link));
