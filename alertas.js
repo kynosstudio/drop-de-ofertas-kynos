@@ -14,7 +14,7 @@
   const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch (e) { return padrao; } };
   const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   let alertas = ler(K_ALERTAS, []), ofertas = [], editando = null;
-  /* polimento126: notificacao recebida fica 24h ou ate apagar */
+  /* polimento127: notificacao recebida fica 24h ou ate apagar */
   let batidas = ler(K_BATIDAS, []).filter((b) => b && Date.now() - new Date(b.quando || b.criadoEm || b.recebidaEm || 0).getTime() < 86400000);
   const SINONIMOS = [
     [/placa de video|gpu/, ["placa de video", "gpu", "rtx", "radeon", "geforce", "gtx", "rx "]],
