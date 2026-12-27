@@ -1387,7 +1387,7 @@ function alternarFavorito(id, origem) {
   if (tinha) delete precos[id];
   else if (oferta && oferta.preco !== null) precos[id] = oferta.preco;
   localStorage.setItem("drop:fav-precos", JSON.stringify(precos));
-  /* polimento119: favoritar/desfavoritar sem toast/barra na tela;
+  /* polimento120: favoritar/desfavoritar sem toast/barra na tela;
      o coração e o contador já mostram o que aconteceu. */
   if (!tinha) coracoesAoFavoritar(origem);
   /* polimento82: sem re-render que pisca/desloca a grade; so o
