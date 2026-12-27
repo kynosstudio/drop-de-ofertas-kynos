@@ -373,6 +373,7 @@
           <button class="acao-produto ${fav ? "ativo" : ""}" id="btn-fav" data-acao-fav type="button">${icon(fav ? "heart-fill" : "heart")} <span>${fav ? "Favoritado" : "Favoritar"}</span></button>
           <button class="acao-produto" id="btn-compartilhar" data-acao-share type="button">${icon("share")} <span>${navigator.share ? "Compartilhar" : "Copiar link"}</span></button>
           <a class="acao-produto" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}">${icon("scale")} <span>Comparar</span></a>
+          <button class="acao-produto" id="btn-card-status" type="button">${icon("share")} <span>Criar card status</span></button>
         </div>
         ${historicoHtml(o)}
         <p class="aviso-loja">#publi · ${quandoConferido(o) ? "conferido " + quandoConferido(o) : "confira na loja"}</p>
@@ -436,7 +437,7 @@
       z.innerHTML = `<button type="button" class="zoom-fechar" aria-label="Fechar foto ampliada">×</button>
         ${fotos.length > 1 ? `<button type="button" class="zoom-nav zoom-ant" aria-label="Foto anterior">‹</button><button type="button" class="zoom-nav zoom-prox" aria-label="Próxima foto">›</button>` : ""}
         <img src="${esc(fotos[atual])}" alt="${esc(o.titulo)}">
-        <span class="zoom-conta">${atual + 1}/${fotos.length} · toque pra fechar</span>`;
+        <span class="zoom-legenda">${esc(o.titulo)}${o.preco !== null ? " · " + moeda(o.preco) : ""}</span><span class="zoom-conta">${atual + 1}/${fotos.length} · toque pra fechar</span>`;
       const imgZ = z.querySelector("img");
       const sincronizar = () => { imgZ.src = fotos[atual]; z.querySelector(".zoom-conta").textContent = (atual + 1) + "/" + fotos.length + " · toque pra fechar"; };
       z.addEventListener("click", (e) => {
@@ -520,6 +521,14 @@
       }
       await copiar(urlProduto, e.currentTarget, "Link copiado!"); /* sem navigator.share: botao ja nasce "Copiar link" */
     }));
+
+    /* polimento115: card de status 1080x1920 (mesmo desenho do bot) */
+    document.querySelector("#btn-card-status")?.addEventListener("click", () => {
+      if (window.DropCardStatus) window.DropCardStatus.abrir({
+        titulo: o.titulo, preco: o.preco, precoAntigo: o.precoAntigo,
+        imagem: fotos[0] || o.imagem, conferir: precoAConferir(o)
+      });
+    });
 
     /* barra de compra no celular */
     const barra = document.querySelector("#barra-compra");
