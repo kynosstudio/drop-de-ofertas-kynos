@@ -1,4 +1,4 @@
-/* polimento117: card de status/story 1080x1920 na pagina do produto.
+/* polimento118: card de status/story 1080x1920 na pagina do produto.
    Desenho elevado, replicavel no bot (medidas no relatorio da leva):
    margens de seguranca de story (topo 150, base util 1600, laterais 72),
    cabecalho logo+marca, foto oficial sem cortar num cartao branco

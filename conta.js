@@ -18,11 +18,14 @@
   const bg = document.createElement("div"); bg.className = "drawer-bg conta-bg"; bg.hidden = true;
   const painel = document.createElement("aside"); painel.className = "drawer conta-painel"; painel.hidden = true;
   painel.setAttribute("aria-label", "Minha conta"); painel.setAttribute("role", "dialog"); painel.setAttribute("aria-modal", "true");
-  document.body.append(bg, painel);
-  const acoes = document.querySelector(".top-actions");
-  const btnConta = document.createElement("button");
-  btnConta.type = "button"; btnConta.className = "top-btn conta-btn"; btnConta.id = "btn-conta";
-  if (acoes) acoes.insertBefore(btnConta, acoes.querySelector("#btn-redes") || null);
+  const ehPagina = /conta\.html/.test(location.pathname);
+  const destinoPagina = document.querySelector("#conta-pagina");
+  if (ehPagina && destinoPagina) { painel.className = "conta-painel conta-pagina-painel"; painel.removeAttribute("role"); painel.removeAttribute("aria-modal"); destinoPagina.appendChild(painel); }
+  else document.body.append(bg, painel);
+  const btnConta = document.createElement("a");
+  btnConta.className = "top-btn conta-btn"; btnConta.id = "btn-conta"; btnConta.href = "conta.html";
+  const slotConta = document.querySelector("#conta-slot");
+  if (slotConta) slotConta.replaceWith(btnConta); else document.querySelector(".top-actions")?.prepend(btnConta);
   function rotuloBotao() {
     const nome = sessao?.user?.user_metadata?.nome || sessao?.user?.email || "";
     btnConta.innerHTML = sessao ? `<span class="conta-avatar">${esc(nome.trim().charAt(0).toUpperCase() || "D")}</span><span class="conta-btn-txt">Conta</span>`
@@ -32,13 +35,12 @@
   }
   let quemAbriu = null;
   function abrir(qual) {
-    if (qual) aba = qual === "conta" ? "perfil" : qual;
-    painel.hidden = false; bg.hidden = false; document.body.classList.add("gaveta-aberta");
-    quemAbriu = document.activeElement; render();
-    painel.querySelector("input,button")?.focus?.();
+    const alvo = qual === "conta" ? "perfil" : (qual || "perfil");
+    if (!ehPagina) { location.href = "conta.html#" + alvo; return; }
+    aba = alvo; painel.hidden = false; render();
+    history.replaceState(null, "", "#" + aba);
   }
-  function fechar() { painel.hidden = true; bg.hidden = true; document.body.classList.remove("gaveta-aberta"); quemAbriu?.focus?.(); }
-  btnConta.addEventListener("click", () => abrir("perfil"));
+  function fechar() { if (ehPagina) { location.href = "./"; return; } painel.hidden = true; bg.hidden = true; document.body.classList.remove("gaveta-aberta"); quemAbriu?.focus?.(); }
   bg.addEventListener("click", fechar);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !painel.hidden) fechar(); });
 
@@ -235,8 +237,19 @@
     const favs = ler("drop:favoritos", []);
     const n = Array.isArray(favs) ? new Set(favs.map(String)).size : 0;
     return `<p class="mini">${n ? n + (n === 1 ? " oferta favoritada" : " ofertas favoritadas") + (sessao ? ", sincronizadas na conta." : " neste aparelho.") : "Nenhum favorito ainda. Toca no coração de uma oferta."}</p>
-      <button type="button" class="btn btn-oferta conta-full" id="conta-ver-favoritos">Ver meus favoritos</button>
+      <div class="conta-lista" id="conta-favoritos-lista">${n ? `<p class="mini">Carregando favoritos...</p>` : ""}</div>
       <a class="btn btn-sec conta-full" href="./#favoritos">Abrir favoritos na vitrine</a>`;
+  }
+  function abaNotificacoes() {
+    return `<p class="mini">Alertas recebidos e ofertas novas desde tua última visita ficam no sino, no topo. Aqui tu configura como quer ser avisado.</p>
+      <button type="button" class="btn btn-oferta conta-full" id="conta-abrir-sino">Ver notificações</button>
+      <button type="button" class="btn btn-sec conta-full" data-ir-aba="alertas">Configurar alertas</button>`;
+  }
+  function abaRedes() {
+    const redes = window.DROP_REDES || [];
+    return `<p class="mini">Oferta boa cai primeiro nos canais. Entra nos teus favoritos:</p>
+      <div class="conta-redes">${redes.map(([icone, nome, desc, url]) =>
+        `<a class="rede-item" href="${url}" target="_blank" rel="noopener"><span class="rede-icone" data-icon="${icone}"></span><span><strong>${nome}</strong><small>${desc}</small></span></a>`).join("")}</div>`;
   }
   function abaConfig() {
     const tema = document.documentElement.dataset.tema === "claro" ? "claro" : "escuro";
@@ -255,17 +268,31 @@
     painel.innerHTML = `<div class="drawer-head"><h2>${sessao?.user ? "Minha conta" : "Entrar no Drop"}</h2>
       <button type="button" class="drawer-fechar" id="conta-fechar" aria-label="Fechar conta">×</button></div>
       <nav class="conta-menu" aria-label="Seções da conta">
-        ${[["perfil", "Perfil"], ["alertas", "Alertas"], ["favoritos", "Favoritos"], ["projetos", "Projetos Monte"], ["config", "Configurações"]].map(([id, t]) =>
+        ${[["notificacoes", "Notificações"], ["perfil", "Conta e senha"], ["alertas", "Alertas"], ["favoritos", "Favoritos"], ["projetos", "Projetos Monte"], ["config", "Tema e atalhos"], ["redes", "Redes do Drop"]].map(([id, t]) =>
           `<button type="button" aria-current="${aba === id ? "page" : "false"}" class="${aba === id ? "ativa" : ""}" data-aba="${id}">${t}${id === "favoritos" ? ` <b>${new Set((ler("drop:favoritos", []) || []).map(String)).size}</b>` : ""}</button>`).join("")}
-        ${sessao?.user ? `<button type="button" id="conta-sair">Sair</button>
-        <button type="button" class="conta-apagar" id="conta-apagar">Apagar conta</button>` : ""}
+        ${sessao?.user ? `<button type="button" id="conta-sair">Sair</button>` : ""}
       </nav>
       <p id="conta-msg" class="conta-msg" role="status"></p>
-      <div class="conta-corpo">${aba === "alertas" ? abaAlertas() : aba === "projetos" ? abaProjetos() : aba === "favoritos" ? abaFavoritos() : aba === "config" ? abaConfig() : abaConta()}</div>`;
+      <div class="conta-corpo">${aba === "alertas" ? abaAlertas() : aba === "projetos" ? abaProjetos() : aba === "favoritos" ? abaFavoritos() : aba === "config" ? abaConfig() : aba === "notificacoes" ? abaNotificacoes() : aba === "redes" ? abaRedes() : abaConta()}
+      ${sessao?.user ? `<div class="conta-zona-menor"><button type="button" class="conta-apagar" id="conta-apagar">Apagar minha conta e dados</button></div>` : ""}</div>`;
     painel.querySelector("#conta-fechar").onclick = fechar;
-    painel.querySelectorAll("[data-aba]").forEach((b) => b.onclick = () => { aba = b.dataset.aba; render(); });
+    painel.querySelectorAll("[data-aba]").forEach((b) => b.onclick = () => { aba = b.dataset.aba; if (ehPagina) history.replaceState(null, "", "#" + aba); render(); }); if (window.dropIcones) window.dropIcones(painel);
+    if (aba === "favoritos") carregarFavoritosConta();
     if (aba === "alertas" && window.__contaAlertasSlot) { const slot = window.__contaAlertasSlot; slot.hidden = false; painel.querySelector("#conta-alertas-aqui")?.appendChild(slot); }
     ligar();
+  }
+  async function carregarFavoritosConta() {
+    const caixa = painel.querySelector("#conta-favoritos-lista"); if (!caixa) return;
+    const ids = [...new Set((ler("drop:favoritos", []) || []).map(String))];
+    if (!ids.length) { caixa.innerHTML = `<div class="vazio-conta"><strong>Nenhum favorito ainda</strong><p>Toca no coração de uma oferta pra guardar aqui.</p><a class="btn btn-oferta" href="./">Explorar ofertas</a></div>`; return; }
+    try {
+      const dados = await (await fetch("ofertas.json?t=" + Date.now())).json();
+      const mapa = new Map((dados.ofertas || []).map((o) => [String(o.id), o]));
+      caixa.innerHTML = ids.map((id) => { const o = mapa.get(id);
+        if (!o) return `<div class="conta-item"><span><strong>Oferta saiu do ar</strong></span></div>`;
+        const preco = Number(o.preco || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        return `<a class="conta-item conta-fav-item" href="produto.html?id=${encodeURIComponent(o.id)}"><span><strong>${esc(o.titulo)}</strong><small>${preco}</small></span><span aria-hidden="true">›</span></a>`; }).join("");
+    } catch { caixa.innerHTML = `<p class="mini">Não deu pra carregar agora. Abre a vitrine de favoritos.</p>`; }
   }
   function ligar() {
     painel.querySelectorAll("[data-modo]").forEach((b) => b.onclick = () => { modo = b.dataset.modo; render(); });
@@ -346,8 +373,10 @@
       } else msg("Som testado. Pra notificação na tela, ativa o aparelho aqui em Alertas.", true);
     });
     painel.querySelector("#conta-ver-favoritos")?.addEventListener("click", () => {
-      fechar(); document.querySelector("#btn-favoritos")?.click();
+      document.querySelector("#btn-favoritos")?.click();
     });
+    painel.querySelector("#conta-abrir-sino")?.addEventListener("click", () => document.querySelector("#btn-novidades")?.click());
+    painel.querySelectorAll("[data-ir-aba]").forEach((b) => b.onclick = () => { aba = b.dataset.irAba; render(); });
     painel.querySelectorAll("[data-tema-conta]").forEach((b) => b.addEventListener("click", () => {
       const tema = b.dataset.temaConta;
       document.documentElement.dataset.tema = tema;
@@ -417,6 +446,7 @@
   }
 
   rotuloBotao();
+  if (ehPagina) { const h = location.hash.replace("#", ""); if (["perfil","alertas","favoritos","projetos","config","notificacoes","redes"].includes(h)) aba = h; painel.hidden = false; render(); }
   if (sessao?.access_token && !sessao.user) {
     comToken((t) => authReq("user", { method: "GET", token: t }))
       .then(async (u) => { sessao.user = u; gravar(K_SESSAO, sessao); await aoEntrar(); })

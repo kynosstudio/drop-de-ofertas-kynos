@@ -688,7 +688,7 @@ function renderCatalog(){
    <div class="cardBody"><b><a class="cardLink" href="${window.dropUrlProduto?window.dropUrlProduto(o):"produto.html?id="+encodeURIComponent(o.id)}">${esc(window.dropLimparTitulo?window.dropLimparTitulo(o.titulo):o.titulo.replace(/\s*-\s*R\$.*$/,""))}</a></b>
     <span class="old">${o.precoAntigo>o.preco&&desconto(o)?BRL(o.precoAntigo):""}</span>
     <span class="price">${BRL(o.preco)}</span> ${desconto(o)?`<span class="off">${desconto(o)}% OFF</span>`:""} ${precoAConferir(o)?`<span class="off conferirSelo">preço a conferir</span>`:""}
-    <div class="store">Anúncio ${window.dropArtigoLoja?window.dropArtigoLoja(LOJAS[o.loja]||o.loja||"loja","no"):"na"} ${esc(LOJAS[o.loja]||o.loja||"loja")}${o.vendedor?" · vendedor "+esc(o.vendedor):""} · link de afiliado #publi${o.ultimaVerificacao&&Number.isFinite(new Date(o.ultimaVerificacao).getTime())?`<br>Preço conferido em ${new Date(o.ultimaVerificacao).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"})} às ${new Date(o.ultimaVerificacao).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})} · pode mudar na loja`:""}</div>
+    <div class="store">Anúncio ${window.dropArtigoLoja?window.dropArtigoLoja(LOJAS[o.loja]||o.loja||"loja","no"):"na"} ${esc(LOJAS[o.loja]||o.loja||"loja")}${o.vendedor?" · vendedor "+esc(o.vendedor):""} · link de afiliado #publi</div>
     <button class="addBtn" data-add="${o.id}">${slot&&slot.ofertaId?"Trocar na Planta":"Adicionar à Planta"}</button>
     <div style="clear:both"></div>
    </div></article>`).join("")

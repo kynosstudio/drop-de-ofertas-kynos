@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261227-polimento117";
+  const VERSAO = "20261227-polimento118";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -39,7 +39,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261227-polimento117" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261227-polimento118" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -78,7 +78,7 @@
   /* fonte unica do selo de favoritos em todas as paginas: ids unicos */
   window.dropFavoritosIds = () => { try { const f = JSON.parse(localStorage.getItem("drop:favoritos") || "[]"); return [...new Set((Array.isArray(f) ? f : []).map(String).filter(Boolean))]; } catch { return []; } };
   const favs = window.dropFavoritosIds().length;
-  window.__atualizarFavCount = () => { const el = document.querySelector("#fav-count"); if (el) el.textContent = window.dropFavoritosIds().length; };
+  window.__atualizarFavCount = () => { const el = document.querySelector("#fav-count"); if (el) { const n = window.dropFavoritosIds().length; el.textContent = n; el.hidden = !n; } };
   window.addEventListener("storage", (e) => { if (e.key === "drop:favoritos") window.__atualizarFavCount(); });
   /* polimento52: texto da busca igual em todas as paginas */
   const placeholders = {};
@@ -88,17 +88,17 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento117" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento118" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span>
       </a>
       <form class="search" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
       </form>
       <nav class="top-actions">
+        <span id="conta-slot"></span>
+        <a class="top-btn" id="btn-favoritos" href="./#favoritos" aria-label="Favoritos"><span data-icon="heart"></span> <span class="top-btn-txt">Favoritos</span> <b id="fav-count" ${favs?"":"hidden"}>${favs}</b></a>
+        <button class="top-btn sino" id="btn-novidades" type="button" title="Notificações" aria-label="Notificações" aria-haspopup="true"><span data-icon="bell"></span> <b id="novidades-count" hidden>0</b></button>
         <button class="top-btn tema-btn" id="btn-tema" type="button" title="Tema claro ou escuro" aria-label="Usar tema claro"><span data-icon="sun"></span> </button>
-        <button class="top-btn sino" id="btn-novidades" type="button" title="Ofertas e cupons novos desde sua última visita" aria-label="Ofertas novas" aria-haspopup="true"><span data-icon="bell"></span> <b id="novidades-count" hidden>0</b></button>
-        <a class="top-btn" id="btn-favoritos" href="./#favoritos"><span data-icon="heart"></span> <span>Favoritos</span> <b id="fav-count">${favs}</b></a>
-        <button class="top-btn btn-redes" id="btn-redes" type="button" title="Redes do Drop" aria-label="Abrir redes do Drop" aria-haspopup="true"><span class="rede-icone rede-whatsapp" data-icon="whatsapp" title="WhatsApp"></span><span class="rede-icone rede-telegram" data-icon="telegram" title="Telegram"></span><span class="rede-icone rede-instagram" data-icon="instagram" title="Instagram"></span></button>
-        <button class="btn-baixar-app" id="btn-baixar-app" type="button" aria-label="Baixar o aplicativo Ofertas Kynos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></button>
+        <button class="btn-baixar-app" id="btn-baixar-app" type="button" aria-label="Baixar o aplicativo Ofertas Kynos"><span class="baixar-txt">Baixar app</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></button>
       </nav>
     </div>
     <nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in">
@@ -127,22 +127,22 @@
   (function redes() {
     const REDES = [
       ["whatsapp", "WhatsApp", "Canal de ofertas", canal],
-      ["telegram", "Telegram", "Canal do Drop", "https://t.me/+F8m-jSI2leg1NjVh"],
+      ["telegram", "Telegram", "Canal do Drop", "https://t.me/promoskynos"],
       ["instagram", "Instagram", "@promoskynos", "https://www.instagram.com/promoskynos/"],
       ["facebook", "Facebook", "Drop de Ofertas Kynos", "https://www.facebook.com/profile.php?id=61597875546289"],
       ["youtube", "YouTube", "@promoskynos", youtube],
       ["tiktok", "TikTok", "@kynos680", tiktok],
       ["discord", "Discord", "Comunidade do Drop", "https://discord.gg/K2crkxEwvp"],
     ];
-    const bg = document.createElement("div"); bg.className = "drawer-bg redes-bg"; bg.hidden = true;
+    window.DROP_REDES = REDES; const bg = document.createElement("div"); bg.className = "drawer-bg redes-bg"; bg.hidden = true;
     const painel = document.createElement("aside"); painel.className = "drawer redes-painel"; painel.hidden = true;
     painel.setAttribute("aria-label", "Redes do Drop de Ofertas Kynos");
-    painel.innerHTML = `<div class="drawer-head"><h2>Redes do Drop</h2></div>
+    painel.innerHTML = `<div class="drawer-head"><h2>Redes do Drop</h2><button type="button" class="drawer-fechar" aria-label="Fechar redes">×</button></div>
       <nav class="redes-lista">${REDES.map(([ic, nome, sub, href]) => `<a class="rede-item" href="${href}" target="_blank" rel="noopener"><span class="rede-icone rede-${ic}" data-icon="${ic}"></span><span><strong>${nome}</strong><small>${sub}</small></span></a>`).join("")}</nav>`;
     document.body.append(bg, painel);
     painel.querySelectorAll("[data-icon]").forEach((el) => { if (window.icon) el.innerHTML = window.icon(el.dataset.icon); });
     let soltarFoco = null;
-    const fechar = () => { bg.hidden = true; painel.hidden = true; if (soltarFoco) soltarFoco(); document.querySelector("#btn-redes")?.focus(); };
+    const fechar = () => { bg.hidden = true; painel.hidden = true; if (soltarFoco) soltarFoco(); }; window.dropAbrirRedes = () => abrir(); painel.querySelector(".drawer-fechar")?.addEventListener("click", fechar); bg.addEventListener("click", fechar);
     const abrir = () => { bg.hidden = false; painel.hidden = false; if (window.dropPrenderFoco) soltarFoco = window.dropPrenderFoco(painel, fechar); painel.querySelector(".rede-item")?.focus(); };
     header.querySelector("#btn-redes")?.addEventListener("click", abrir); document.querySelectorAll("[data-abrir-redes]").forEach((b)=>b.addEventListener("click",abrir));
     bg.addEventListener("click", fechar);
@@ -334,12 +334,25 @@
     });
   })();
 
+
+  /* polimento118: toast unico pequeno e discreto em todas as paginas */
+  window.dropToast = (msg, rotuloAcao, acao) => {
+    document.querySelector(".drop-toast")?.remove();
+    const t = document.createElement("div"); t.className = "drop-toast"; t.setAttribute("role","status");
+    const span = document.createElement("span"); span.textContent = msg; t.appendChild(span);
+    if (rotuloAcao && acao) { const b=document.createElement("button"); b.type="button"; b.textContent=rotuloAcao;
+      b.addEventListener("click",()=>{t.remove();acao();}); t.appendChild(b); }
+    document.body.appendChild(t);
+    requestAnimationFrame(()=>t.classList.add("on"));
+    setTimeout(()=>{t.classList.remove("on"); setTimeout(()=>t.remove(),300);}, rotuloAcao?6500:2600);
+  };
+  window.toast = window.dropToast;
   const footer = document.createElement("footer");
   footer.className = "rodape";
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento117" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento118" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span></a>
         
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
@@ -351,7 +364,7 @@
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-feliz">Feliz 2027</span><span class="rodape-versao">versão 20261227-polimento117</span></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-feliz">Feliz 2027</span><span class="rodape-versao">versão 20261227-polimento118</span></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -562,15 +575,7 @@
       statusNotificacao();
     });
 
-    function toastNovidades() {
-      const t = document.createElement("button");
-      t.type = "button"; t.className = "toast-novidades";
-      t.textContent = novas.length === 1 ? "1 novidade desde tua última visita — clique pra ver" : novas.length + " novidades desde tua última visita — clique pra ver";
-      t.addEventListener("click", () => { t.remove(); abrirPainel(true); });
-      document.body.appendChild(t);
-      requestAnimationFrame(() => t.classList.add("mostra"));
-      setTimeout(() => { t.classList.remove("mostra"); setTimeout(() => t.remove(), 350); }, 7000);
-    }
+    function toastNovidades() { window.dropToast(novas.length === 1 ? "1 novidade desde tua última visita" : novas.length + " novidades desde tua última visita", "Ver", () => abrirPainel(true)); }
 
     (async () => {
       let ofertas = [], cupons = [], config = { produtoNovo: true, cupomNovo: true, personalizadas: [] };
@@ -728,7 +733,7 @@ if ("serviceWorker" in navigator) {
     recarregou = true; location.reload();
   });
   addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261227-polimento117"), { updateViaCache: "none" })
+    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261227-polimento118"), { updateViaCache: "none" })
       .then((reg) => reg.update()).catch(() => {});
   });
 }

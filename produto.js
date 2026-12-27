@@ -221,7 +221,6 @@
         <span class="slot-antigo">${x.precoAntigo && d ? `<span class="antigo"><s>${moeda(x.precoAntigo)}</s></span>` : ""}</span>
         <span class="preco">${moeda(x.preco)}</span>
         <span class="loja">${badgeLoja(x)} ${seloConferir(x)}</span>
-        <span class="card-frescor">${x.ultimaVerificacao ? (()=>{const dt=new Date(x.ultimaVerificacao);const tz={timeZone:"America/Sao_Paulo"};return dt.toLocaleDateString("pt-BR",{...tz,day:"2-digit",month:"2-digit"})+" "+dt.toLocaleTimeString("pt-BR",{...tz,hour:"2-digit",minute:"2-digit"})})() : ""}</span>
       </span>
     </a>`;
   }
@@ -533,7 +532,7 @@
       });
     });
 
-    /* polimento117: copiar o link real da oferta (afiliado), sempre visivel */
+    /* polimento118: copiar o link real da oferta (afiliado), sempre visivel */
     document.querySelector("#btn-copiar-link")?.addEventListener("click", async (e) => {
       if (!o.link) return;
       const feito = await copiar(o.link, e.currentTarget, "Copiado");

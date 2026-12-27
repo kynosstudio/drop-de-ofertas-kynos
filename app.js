@@ -550,7 +550,6 @@ function cardHTML(o, posicao) {
         ${badgeLoja(o)}
         ${o.status === "invalida" || o.status === "expirada" ? `<span class="loja-badge" style="background:#fee2e2;color:#991b1b">${o.status}</span>` : ""}
       </div>
-      <div class="card-frescor">${o.ultimaVerificacao ? (()=>{const dt=new Date(o.ultimaVerificacao);return dt.toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit"})+" "+dt.toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})})() : ""}</div>
       <div class="card-acoes">
         <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto</a>
         <a class="btn-sec btn-comparar" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}" aria-label="Comparar ${esc(o.titulo)} em outras lojas">${icon("scale")} Comparar</a>
@@ -828,11 +827,11 @@ function blocosDestaqueHTML(destaque, dia) {
   if (!destaque.length && !dia.length) return "";
   return `<div class="blocos-destaque">
     ${destaque.length ? `<section class="bloco bloco-destaque" aria-label="Ofertas em destaque">
-      <div class="bloco-head"><h2>${icon("sparkles")} Em destaque <span>pra você</span></h2><p>${frescorBloco(destaque)}</p></div>
+      <div class="bloco-head"><h2>${icon("sparkles")} Em destaque <span>pra você</span></h2></div>
       <div class="bloco-grade">${destaque.map((o,i)=>cardHTML(o,i+1)).join("")}</div>
     </section>` : ""}
     ${dia.length ? `<section class="bloco bloco-dia" aria-label="Maiores descontos">
-      <div class="bloco-head"><h2>${icon("flame")} Maiores descontos</h2><p>${frescorBloco(dia)}</p></div>
+      <div class="bloco-head"><h2>${icon("flame")} Maiores descontos</h2></div>
       <div class="bloco-grade">${dia.map((o,i)=>cardHTML(o,i+1)).join("")}</div>
       <button class="bloco-mais mostrar-todas" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>
     </section>` : ""}
@@ -1745,24 +1744,7 @@ function renderHeroOferta() {
   if (visual) visual.setAttribute("aria-label", "Ver oferta de " + top.titulo);
   const off = slide.querySelector(".hero-off"); if (off) off.textContent = "-" + desconto(top) + "%";
 }
-function renderFrescor() {
-  const el = $("#frescor"); if (!el) return;
-  const tz = { timeZone: "America/Sao_Paulo" };
-  const conf = ofertas.map((o) => new Date(o.ultimaVerificacao || "").getTime()).filter(Number.isFinite);
-  if (conf.length) {
-    const d = new Date(Math.max(...conf));
-    const hoje = new Date().toLocaleDateString("pt-BR", tz) === d.toLocaleDateString("pt-BR", tz);
-    const hora = d.toLocaleTimeString("pt-BR", { ...tz, hour: "2-digit", minute: "2-digit" });
-    el.textContent = hoje ? `Preços conferidos hoje às ${hora} · podem mudar na loja`
-      : "Preços conferidos em " + d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" }) + " · podem mudar na loja";
-    el.hidden = false; return;
-  }
-  const gar = ofertas.map((o) => new Date(o.criadoEm || "").getTime()).filter(Number.isFinite);
-  if (!gar.length) { el.hidden = true; return; }
-  const d = new Date(Math.max(...gar));
-  el.textContent = "Garimpo de " + d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" }) + " · confira na loja, preço pode mudar";
-  el.hidden = false;
-}
+function renderFrescor() { const el = $("#frescor"); if (el) { el.hidden = true; el.textContent = ""; } }
 function renderDiferencial() {
   const ativos = cuponsAtivosTodos();
   const badge = $("#nav-cupons-count");
