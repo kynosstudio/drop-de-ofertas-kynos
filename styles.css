@@ -5906,3 +5906,38 @@ html[data-tema="claro"] .conta-painel{background:#fffdf8!important;color:#292524
 .top-btn.conta-btn{width:auto!important;min-width:42px;padding:0 12px}
 @media(max-width:760px){.top-btn.conta-btn{padding:0 8px}}
 @media(min-width:861px){.top-actions .top-btn.conta-btn>span.conta-btn-txt{display:inline!important}}
+
+/* polimento113: usuario com pressa + tracker pra trabalhar */
+.hero-carrossel{min-height:340px}
+.hero-conf{color:#e7e5e4;font-weight:700;margin:6px 0 0}
+.hero-card{position:relative}
+.hero-card-seta{position:absolute;right:14px;bottom:10px;font-weight:900;color:var(--laranja2,#ffb81c)}
+button.hero-divulgue-visual{background:none;border:0;cursor:pointer;font:inherit;color:inherit}
+.search{border-radius:999px!important;overflow:hidden}
+.search input{border-radius:999px 0 0 999px!important}
+.search button{border-radius:0 999px 999px 0!important;margin:0!important;align-self:stretch}
+html[data-tema="escuro"] .search,html[data-tema="escuro"] .search input{background:#17181c!important;color:#f5f1e8!important}
+.btn-topo{width:40px!important;height:40px!important;padding:0!important}
+.btn-topo-rotulo{display:none!important}
+.catnav .wrap{mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.catnav{position:relative}
+.catnav-seta{position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid var(--borda,#444);background:var(--superficie,#26282f);color:inherit;display:grid;place-items:center;cursor:pointer}
+.card-img{padding:0!important}
+.card-img img{width:100%!important;height:100%!important;object-fit:contain}
+.fav-btn{width:32px!important;height:32px!important;opacity:.92}
+.badge-off{font-size:.72rem!important;padding:2px 7px!important}
+.preco-antigo s{text-decoration-thickness:2px;opacity:.85}
+.card{display:flex;flex-direction:column}
+.card-body{display:flex;flex-direction:column;flex:1}
+.card-acoes{margin-top:auto}
+.mostrar-todas,.btn-mostrar-todas{background:#c2410c!important;color:#fff!important;font-weight:900}
+.achadinhos-lojas button,.achadinhos-lojas a{min-height:64px}
+.achadinhos-lojas img{height:34px!important;width:auto!important;max-width:82%!important;object-fit:contain}
+html[data-tema="escuro"] .achadinhos-lojas img{background:#fff;border-radius:6px;padding:3px}
+.fav-item{position:relative}
+.fav-item .fav-x{position:absolute;top:8px;right:0;width:32px;height:32px;border-radius:50%}
+.novidades-painel{overflow-y:auto!important;overscroll-behavior:contain}
+.reveal{transition-duration:.35s}
+@media(max-width:760px){.hero-carrossel{min-height:430px}}
+html[data-tema="escuro"] body.home-ml .search,html[data-tema="escuro"] body.home-ml .search input{background:#17181c!important;color:#f5f1e8!important}
+html[data-tema="escuro"] .search input::placeholder{color:#a8a29e}

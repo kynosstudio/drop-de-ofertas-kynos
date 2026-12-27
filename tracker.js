@@ -16,6 +16,11 @@ let limiteFila = LOTE, limiteEnviadas = LOTE, limiteSite = LOTE;
 let postagensOk = true;
 let filtrosAbertos = false;
 let secaoAtual = "fila";
+let modoFoco = false, focoIdx = 0, densidade = localStorage.getItem("drop:tracker-densidade") || "cards";
+let navRecolhida = localStorage.getItem("drop:tracker-nav") === "recolhida";
+const ordemManual = () => { try { return JSON.parse(localStorage.getItem("drop:tracker-ordem") || "[]"); } catch { return []; } };
+const scoreNata = (o) => { const idadeH = o.criadoEm ? (Date.now() - new Date(o.criadoEm)) / 3600e3 : 72;
+  return Math.round(desconto(o) + Math.max(0, 30 - idadeH / 2)); };
 const gruposFechados = new Set();
 /* secoes do tracker recolhiveis: fila abre, enviados/mensagens comecam
    fechados pra pagina nao ficar gigante; escolha salva no aparelho */
@@ -170,7 +175,7 @@ async function iniciar() {
     render();
   });
   document.querySelectorAll("[data-ir]").forEach((b) => b.onclick = () => {
-    secaoAtual=b.dataset.ir; secoesFechadas.delete(b.dataset.ir);
+    secaoAtual=b.dataset.ir; if (b.dataset.ir !== "fila") modoFoco = false; secoesFechadas.delete(b.dataset.ir);
     try { localStorage.setItem("drop:tracker-secoes", JSON.stringify([...secoesFechadas])); } catch {}
     render();
     document.querySelector("#sec-" + b.dataset.ir)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -204,6 +209,15 @@ async function carregar() {
   TODAS_CATEGORIAS = window.dropCarregarCategorias ? await window.dropCarregarCategorias() : [];
   await carregarMensagensProntas();
   await carregarGanchos();
+document.addEventListener("keydown", (e) => {
+  if (!modoFoco || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+  const filaAtual = listaFiltrada().filter((o) => !postadaPor(o.id));
+  const o = filaAtual[Math.min(focoIdx, filaAtual.length - 1)]; if (!o) return;
+  const k = e.key.toLowerCase();
+  if (k === "f") copiarFoto(o); else if (k === "l") copiarTexto(o);
+  else if (k === "c") confirmarEnviado(o);
+  else if (k === "n") { focoIdx = Math.min(filaAtual.length - 1, focoIdx + 1); render(); }
+});
   const [dados, posts] = await Promise.all([
     fetch("ofertas.json?t=" + Date.now()).then((r) => r.json()),
     api("postagens?select=*&order=quando.desc&limit=1000").catch(() => { postagensOk = false; return []; }),
@@ -246,7 +260,11 @@ function listaFiltrada(ignorarMissao = false) {
   if (filtros.ordem === "menor") lista.sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12));
   else if (filtros.ordem === "maior") lista.sort((a, b) => (b.preco ?? 0) - (a.preco ?? 0));
   else if (filtros.ordem === "desconto") lista.sort((a, b) => desconto(b) - desconto(a));
+  else if (filtros.ordem === "nata") lista.sort((a, b) => scoreNata(b) - scoreNata(a));
   else lista.sort((a, b) => new Date(a.criadoEm || 0) - new Date(b.criadoEm || 0));
+  const manual = ordemManual();
+  if (manual.length) lista.sort((a, b) => { const ia = manual.indexOf(a.id), ib = manual.indexOf(b.id);
+    return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib); });
   return lista;
 }
 
@@ -438,6 +456,12 @@ async function copiarImagemPromo(m) {
   } catch { toast("Não consegui copiar a imagem. Tenta de novo."); }
 }
 
+async function desfazerEnvio(o) {
+  const p = postadaPor(o.id); if (!p) return;
+  try { if (p.id) await api("postagens?id=eq." + p.id, { method: "DELETE" }); } catch {}
+  postagens = postagens.filter((x) => x !== p);
+  toast("Envio desfeito: voltou pra fila."); render();
+}
 async function confirmarEnviado(o) {
   try {
     await registrar(o, "postou");
@@ -497,14 +521,19 @@ function render() {
     const enviada = modo === "enviado";
     const feita = postadaPor(o.id);
     const d = desconto(o);
-    return `<article class="card ${enviada ? "postada" : ""}" style="animation-delay:${Math.min(i, 8) * 0.05}s">
+    const idadeH = o.criadoEm ? (Date.now() - new Date(o.criadoEm)) / 3600e3 : 0;
+    const duplicada = ofertas.filter((x) => x.id !== o.id && (x.link === o.link || x.titulo === o.titulo)).length > 0;
+    const alertas = [...(idadeH > 48 ? ["preço velho (" + Math.floor(idadeH / 24) + "d)"] : []),
+      ...(duplicada ? ["possível duplicada"] : []), ...pendenciasDado(o)];
+    return `<article class="card ${enviada ? "postada" : ""}" draggable="${modo === "fila"}" data-arrastar="${esc(o.id)}" style="animation-delay:${Math.min(i, 8) * 0.05}s">
       ${enviada ? `<span class="postada-badge">Enviada por ${esc(feita.quem)}</span>` : `<span class="ordem-badge" title="Ordem na fila">nº ${i + 1}</span>`}
       ${d ? `<span class="badge-off">-${d}%</span>` : ""}
       <div class="card-img">${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy">` : ""}</div>
       <div class="card-body">
         <span class="loja-badge tracker-chip">${esc(o.categoria)}</span>
         <span class="tracker-meta">${o.loja ? esc(LOJAS_NOME[o.loja] || o.loja) : ""}${o.responsavel ? " · " + esc(o.responsavel) : ""}${modo === "site" && o.origem ? " · " + esc(o.origem) : ""}</span>
-        <span class="tracker-aviso" title="${esc((modo === "site" ? "No site · a conferir no canal" : "") + (pendenciasDado(o).length ? (modo === "site" ? " · " : "") + "Dado faltando: " + pendenciasDado(o).join(" · ") : ""))}">${modo === "site" ? "No site · a conferir no canal" : ""}${pendenciasDado(o).length ? (modo === "site" ? " · " : "") + "Falta: " + esc(pendenciasDado(o).join(", ")) : ""}</span>
+        <span class="tracker-chip-linha"><span class="tracker-score" title="Score nata: desconto + frescor">nata ${scoreNata(o)}</span>${modo === "site" ? '<span class="tracker-aviso">No site · conferir no canal</span>' : ""}${alertas.length ? `<span class="tracker-alerta">${esc(alertas.join(" · "))}</span>` : ""}</span>
+        ${enviada && feita ? `<span class="tracker-historico">${esc(feita.quem || "")} · ${esc(feita.canal || "whatsapp")} · ${feita.quando ? new Date(feita.quando).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : ""}</span>` : ""}
         <h3 title="${esc(limparTitulo(o.titulo))}">${esc(limparTitulo(o.titulo))}</h3>
         <div class="preco-antigo tracker-slot-antigo">${o.precoAntigo > o.preco ? `De: <s>${moeda(o.precoAntigo)}</s>` : ""}</div>
         <div class="preco tracker-slot-preco">${o.preco != null ? `<small>R$</small> ${moeda(o.preco).replace("R$", "").trim()}` : "Preço a conferir"}</div>
@@ -514,9 +543,12 @@ function render() {
           <button class="btn btn-laranja" data-foto="${esc(o.id)}" type="button">${icon("copy")} Copiar foto</button>
           <button class="btn-sec" data-legenda="${esc(o.id)}" type="button">${icon("copy")} Copiar legenda</button>
           <button class="btn-sec" data-insta="${esc(o.id)}" type="button">${icon("copy")} Legenda Insta</button>
-          ${enviada ? "" : `<button class="btn btn-whats" data-confirmar="${esc(o.id)}" type="button">${icon("check")} Confirmado, já enviei</button>`}
+          ${enviada ? `<button class="btn-sec" data-desfazer="${esc(o.id)}" type="button">Desfazer envio</button>` : `<button class="btn btn-whats" data-confirmar="${esc(o.id)}" type="button">${icon("check")} Confirmado, já enviei</button>`}
           <a class="btn-sec" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver na loja</a>
         </div>
+        <details class="tracker-preview"><summary>Preview da mensagem</summary>
+          <strong>WhatsApp/Telegram</strong><pre>${esc(textoWhats(o))}</pre>
+          <strong>Instagram</strong><pre>${esc(textoInsta(o))}</pre></details>
       </div>
     </article>`;
   };
@@ -532,6 +564,12 @@ function render() {
     </section>`;
   };
 
+  const titulosSecao = { fila: "Fila", site: "No site, sem canal", enviados: "Enviados", mensagens: "Mensagens" };
+  const porCategoria = {}; minhaFila.forEach((o) => { const c = o.categoria || "Outros";
+    porCategoria[c] = porCategoria[c] || { total: 0, feitas: 0 }; porCategoria[c].total++;
+    if (postadaPor(o.id)) porCategoria[c].feitas++; });
+  const porPessoa = {}; postagens.filter((p) => p.acao === "postou").forEach((p) => { porPessoa[p.quem] = (porPessoa[p.quem] || 0) + 1; });
+  const itemNav = (id, icone, nome, conta) => `<button type="button" data-ir="${id}" class="tracker-side-item ${secaoAtual === id ? "ativa" : ""}" aria-current="${secaoAtual === id}">${icon(icone)}<span>${nome}</span>${conta !== null ? `<b>${conta}</b>` : ""}</button>`;
   app.innerHTML = `
     <header class="topbar"><div class="wrap topbar-in">
       <a class="brand" href="index.html"><img src="logo.jpg?v=20261224-polimento36" alt="" width="52" height="52">
@@ -541,7 +579,25 @@ function render() {
       <button class="chip-filtro" id="sair" type="button">Sair</button>
     </div></header>
 
-    <main class="wrap tracker-main">
+    <div class="tracker-shell ${navRecolhida ? "nav-recolhida" : ""} densidade-${densidade}">
+    <aside class="tracker-side" aria-label="Área da equipe">
+      <button type="button" class="tracker-side-item tracker-side-toggle" id="nav-toggle" aria-label="Recolher ou abrir menu">${icon("menu")}<span>Menu</span></button>
+      ${itemNav("fila", "flame", "Fila", fila.length)}
+      ${itemNav("site", "tag", "No site sem canal", siteSemCanal.length)}
+      ${itemNav("enviados", "check", "Enviados", enviadas.length)}
+      ${itemNav("mensagens", "chat", "Mensagens", MENSAGENS_PRONTAS.length)}
+      <button type="button" class="tracker-side-item" id="nav-cadastro">${icon("sparkles")}<span>Colar oferta nova</span></button>
+      <button type="button" class="tracker-side-item" id="nav-missao">${icon("star")}<span>Categorias / missão</span><b>${cats.length || "todas"}</b></button>
+      <button type="button" class="tracker-side-item" id="nav-busca">${icon("search")}<span>Busca / filtros</span></button>
+      <div class="tracker-side-config">
+        <button type="button" class="chip-filtro" id="toggle-foco">${modoFoco ? "Sair do foco" : "Modo postagem focado"}</button>
+        <button type="button" class="chip-filtro" id="toggle-densidade">${densidade === "cards" ? "Ver em lista" : "Ver em cards"}</button>
+        <p class="tracker-atalhos">Atalhos no foco: F foto · L legenda · C confirmar · N próximo</p>
+        <p class="tracker-progresso-mini">${Object.entries(porCategoria).map(([c, v]) => esc(c) + " " + v.feitas + "/" + v.total).join(" · ")}</p>
+        <p class="tracker-progresso-mini">${Object.entries(porPessoa).map(([n, v]) => esc(n) + ": " + v + " envios").join(" · ")}</p>
+      </div>
+    </aside>
+    <main class="tracker-main">
       <section class="missao missao-compacta">
         <div style="flex:1;min-width:220px">
           <h2>Tua missão: ${cats.length ? esc(cats.join(" · ")) : "todas as categorias"}</h2>
@@ -577,31 +633,33 @@ function render() {
           </select>
           <button class="chip-filtro ${filtros.agrupar ? "ativo" : ""}" id="agrupar" type="button">Agrupar por categoria</button>
           <select id="ordem">
-            ${[["fila","Ordem da fila"],["menor","Menor preço"],["maior","Maior preço"],["desconto","Maior desconto"]]
+            ${[["fila","Ordem da fila"],["nata","Prioridade nata"],["menor","Menor preço"],["maior","Maior preço"],["desconto","Maior desconto"]]
               .map(([v, r]) => `<option value="${v}" ${filtros.ordem === v ? "selected" : ""}>${r}</option>`).join("")}
           </select>
           </span>
         </div>
       </section>
 
-      ${secaoTracker("fila", "flame", "Na fila pra enviar", fila.length,
+      <h1 class="tracker-titulo-secao">${titulosSecao[secaoAtual] || "Tracker"}</h1>
+      ${modoFoco && fila.length ? (() => { const o = fila[Math.min(focoIdx, fila.length - 1)];
+        return `<section class="tracker-foco"><p class="tracker-foco-pos">Item ${Math.min(focoIdx, fila.length - 1) + 1} de ${fila.length} · nata ${scoreNata(o)}</p>
+          <div class="grid grid-foco">${card(o, Math.min(focoIdx, fila.length - 1), "fila")}</div>
+          <div class="tracker-foco-nav"><button class="chip-filtro" id="foco-ant" type="button">Anterior</button>
+          <button class="chip-filtro" id="foco-prox" type="button">Próximo</button></div></section>`; })()
+      : secaoAtual === "fila" ? secaoTracker("fila", "flame", "Na fila pra enviar", fila.length,
         fila.length ? secaoCards(fila, limiteFila, "fila", "fila")
           : `<div class="vazio vazio-compacto"><strong>Fila zerada</strong><br>Nada esperando envio nessa missão. Boa!</div>`,
-        "Tua missão: ofertas das tuas categorias esperando envio pro canal, na ordem da fila.")}
-
-      ${secaoTracker("site", "flame", "No site, ainda não no canal", siteSemCanal.length,
+        "Ordem da fila (arrasta o card pra reordenar) ou score nata pelo filtro de ordem.")
+      : secaoAtual === "site" ? secaoTracker("site", "tag", "No site, ainda não no canal", siteSemCanal.length,
         siteSemCanal.length ? secaoCards(siteSemCanal, limiteSite, "site", "site")
-          : `<div class="vazio vazio-compacto"><strong>Tudo que está no site já tem envio registrado</strong><br>Nada pendente de controle por aqui.</div>`,
-        postagensOk
-          ? "Controle geral, de todas as categorias: ofertas que estão no site e ainda não têm envio registrado no tracker. Postagem feita fora do tracker não aparece como enviada, então confere no canal antes de postar pra não repetir. Copia foto e legenda, posta e confirma o envio."
-          : "Não consegui ler os registros de envio agora, então esta lista está a conferir: pode incluir oferta que já foi pro canal. Confere antes de postar.")}
-
-      ${secaoTracker("enviados", "check", "Já enviados", enviadas.length,
+          : `<div class="vazio vazio-compacto"><strong>Tudo que está no site já tem envio registrado</strong></div>`,
+        postagensOk ? "Controle geral: confere no canal antes de postar pra não repetir."
+          : "Não consegui ler os registros de envio agora: lista a conferir.")
+      : secaoAtual === "enviados" ? secaoTracker("enviados", "check", "Já enviados", enviadas.length,
         enviadas.length ? secaoCards(enviadas, limiteEnviadas, "enviado", "enviadas")
-          : `<div class="vazio vazio-compacto"><strong>Nada enviado ainda</strong><br>Quando confirmar um envio, o produto aparece aqui.</div>`,
-        "Envios já confirmados no tracker, do mais recente pro mais antigo.")}
-
-      ${secaoTracker("mensagens", "flame", "Mensagens prontas pro canal", MENSAGENS_PRONTAS.length, `
+          : `<div class="vazio vazio-compacto"><strong>Nada enviado ainda</strong></div>`,
+        "Histórico: quem enviou, canal e quando. Dá pra desfazer.")
+      : secaoTracker("mensagens", "chat", "Mensagens prontas pro canal", MENSAGENS_PRONTAS.length, `
         <div class="grid">
           ${MENSAGENS_PRONTAS.map((m) => `<article class="card msg-card"><div class="card-body">
             <strong>${esc(m.titulo)}</strong>
@@ -611,7 +669,7 @@ function render() {
               <button class="chip-filtro" data-msg-texto="${m.id}" type="button">Copiar legenda</button>
             </div></div></article>`).join("")}
         </div>`)}
-    </main>`;
+    </main></div>`;
 
   document.querySelector("#sair").onclick = sair;
   document.querySelectorAll("[data-secao]").forEach((b) => b.onclick = () => {
@@ -620,7 +678,7 @@ function render() {
     render();
   });
   document.querySelectorAll("[data-ir]").forEach((b) => b.onclick = () => {
-    secaoAtual=b.dataset.ir; secoesFechadas.delete(b.dataset.ir);
+    secaoAtual=b.dataset.ir; if (b.dataset.ir !== "fila") modoFoco = false; secoesFechadas.delete(b.dataset.ir);
     try { localStorage.setItem("drop:tracker-secoes", JSON.stringify([...secoesFechadas])); } catch {}
     render();
     document.querySelector("#sec-" + b.dataset.ir)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -652,6 +710,36 @@ function render() {
   document.querySelectorAll("[data-legenda]").forEach((b) => b.onclick = () => copiarTexto(ofertas.find((o) => o.id === b.dataset.legenda)));
   document.querySelectorAll("[data-insta]").forEach((b) => b.onclick = () => copiarLegendaInsta(ofertas.find((o) => o.id === b.dataset.insta)));
   document.querySelectorAll("[data-confirmar]").forEach((b) => b.onclick = () => confirmarEnviado(ofertas.find((o) => o.id === b.dataset.confirmar)));
+  document.querySelectorAll("[data-desfazer]").forEach((b) => b.onclick = () => desfazerEnvio(ofertas.find((o) => o.id === b.dataset.desfazer)));
+  const navToggle = document.querySelector("#nav-toggle");
+  if (navToggle) navToggle.onclick = () => { navRecolhida = !navRecolhida;
+    localStorage.setItem("drop:tracker-nav", navRecolhida ? "recolhida" : "aberta"); render(); };
+  const irCadastro = document.querySelector("#nav-cadastro");
+  if (irCadastro) irCadastro.onclick = () => document.querySelector("#quick-add")?.scrollIntoView({ behavior: "smooth" });
+  const irMissao = document.querySelector("#nav-missao");
+  if (irMissao) irMissao.onclick = () => document.querySelector(".missao")?.scrollIntoView({ behavior: "smooth" });
+  const irBusca = document.querySelector("#nav-busca");
+  if (irBusca) irBusca.onclick = () => { filtrosAbertos = true; render();
+    document.querySelector("#busca")?.focus(); };
+  const tFoco = document.querySelector("#toggle-foco");
+  if (tFoco) tFoco.onclick = () => { modoFoco = !modoFoco; focoIdx = 0; secaoAtual = "fila"; render(); };
+  const tDens = document.querySelector("#toggle-densidade");
+  if (tDens) tDens.onclick = () => { densidade = densidade === "cards" ? "lista" : "cards";
+    localStorage.setItem("drop:tracker-densidade", densidade); render(); };
+  const fAnt = document.querySelector("#foco-ant"), fProx = document.querySelector("#foco-prox");
+  if (fAnt) fAnt.onclick = () => { focoIdx = Math.max(0, focoIdx - 1); render(); };
+  if (fProx) fProx.onclick = () => { focoIdx = Math.min(fila.length - 1, focoIdx + 1); render(); };
+  document.querySelectorAll("[data-arrastar]").forEach((el) => {
+    el.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", el.dataset.arrastar));
+    el.addEventListener("dragover", (e) => e.preventDefault());
+    el.addEventListener("drop", (e) => { e.preventDefault();
+      const arrastado = e.dataTransfer.getData("text/plain"), alvo = el.dataset.arrastar;
+      if (!arrastado || arrastado === alvo) return;
+      const ids = fila.map((o) => String(o.id));
+      ids.splice(ids.indexOf(String(arrastado)), 1);
+      ids.splice(ids.indexOf(String(alvo)), 0, String(arrastado));
+      localStorage.setItem("drop:tracker-ordem", JSON.stringify(ids)); render(); });
+  });
 }
 
 iniciar();

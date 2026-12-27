@@ -1528,21 +1528,23 @@ function ligarCarrossel() {
   addEventListener("drop:hero-anuncio", () => { montarDots(); pintar(); });
   const pintar = () => {
     trilho.style.transform = `translateX(calc(${-atual * 100}% + ${arrastando ? deltaX : 0}px))`;
-    dots.forEach((d, j) => d.classList.toggle("ativo", atual === j));
-    slidesVisiveis().forEach((sl, j) => sl.classList.toggle("slide-ativo", atual === j));
+    dots.forEach((d, j) => { d.classList.toggle("ativo", atual === j); if (atual === j) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    slidesVisiveis().forEach((sl, j) => { const ativo = atual === j; sl.classList.toggle("slide-ativo", ativo);
+      sl.setAttribute("aria-hidden", String(!ativo)); if ("inert" in sl) sl.inert = !ativo; });
   };
   const ir = (i) => { atual = (i + total) % total; pintar(); reiniciar(); };
   const reiniciar = () => { clearInterval(timer); timer = setInterval(() => { const h=trilho.closest(".hero-carrossel"); if (!document.hidden && !arrastando && !h?.matches(":hover")) ir(atual + 1); }, 5000); };
   document.querySelectorAll("[data-hero-nav]").forEach((b) => b.addEventListener("click", () => { ir(atual + Number(b.dataset.heroNav)); b.blur(); }));
   trilho.addEventListener("pointerdown", (e) => {
     arrastando = true; inicioX = e.clientX; deltaX = 0;
-    trilho.classList.add("arrastando"); trilho.setPointerCapture(e.pointerId);
   });
-  trilho.addEventListener("pointermove", (e) => { if (arrastando) { deltaX = e.clientX - inicioX; pintar(); } });
+  trilho.addEventListener("pointermove", (e) => { if (!arrastando) return; deltaX = e.clientX - inicioX;
+    if (Math.abs(deltaX) > 8 && !trilho.classList.contains("arrastando")) { trilho.classList.add("arrastando"); try { trilho.setPointerCapture(e.pointerId); } catch {} }
+    if (trilho.classList.contains("arrastando")) pintar(); });
   const soltar = () => {
     if (!arrastando) return;
     arrastando = false; trilho.classList.remove("arrastando");
-    if (Math.abs(deltaX) > 8) suprimirCliqueAte = Date.now() + 350;
+    if (Math.abs(deltaX) > 8) suprimirCliqueAte = Date.now() + 350; else deltaX = 0;
     if (Math.abs(deltaX) > Math.min(90, trilho.clientWidth * .14)) atual = (atual + (deltaX < 0 ? 1 : -1) + total) % total;
     deltaX = 0; pintar(); reiniciar();
   };
@@ -1609,7 +1611,7 @@ function renderCatnav() {
   }
   $("#catnav").querySelectorAll("[data-navcat]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.navcat === "Todas") { estado.categorias = new Set(); estado.modoBusca = true; }
-    else { estado.categoriaInvalida = ""; estado.categorias = new Set([b.dataset.navcat]); registrarEvento("categoria", { categoria: b.dataset.navcat }); }
+    else { estado.categoriaInvalida = ""; estado.categorias = new Set([b.dataset.navcat]); estado.busca = ""; const inp = $("#busca"); if (inp) inp.value = ""; registrarEvento("categoria", { categoria: b.dataset.navcat }); }
     render();
     irTopoCategoria();
   }));
@@ -1649,7 +1651,9 @@ function ligarReveal() {
 function ligarRevealInterno() {
   const io = new IntersectionObserver((entradas) => {
     entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
+  }, { threshold: 0, rootMargin: "240px 0px" });
+  setTimeout(() => document.querySelectorAll(".reveal:not(.visivel)").forEach((el) => {
+    const r = el.getBoundingClientRect(); if (r.top < innerHeight + 400) el.classList.add("visivel"); }), 900);
   document.querySelectorAll(".secao,.cat-tile,.cupom-box,.anuncio-card").forEach((el) => {
     el.classList.add("reveal"); io.observe(el);
   });
@@ -1709,16 +1713,23 @@ function proximaDataForte(hoje = new Date()) {
 }
 function renderHeroOferta() {
   const slide = document.querySelector(".hero-oferta"); if (!slide) return;
-  const top = ofertas.filter((o) => ofertaAtiva(o) && o.imagem && desconto(o) > 0)
+  const virada = /churrasqueira|air fryer|fritadeira|caixa de som|som|cooler|geladeira|fogão|forno|panela|taça|copo|festa|ilumina|led|ventilador|ar-condicionado/i;
+  const faxina = /esfreg|mop|aspirador|limpeza|vassoura/i;
+  const top = ofertas.filter((o) => ofertaAtiva(o) && o.imagem && desconto(o) > 0 && o.loja !== "shopee"
+      && !faxina.test(o.titulo || "") && virada.test(o.titulo || ""))
     .sort((a, b) => desconto(b) - desconto(a) || a.preco - b.preco)[0];
   if (!top) return;
+  const linkAtual = slide.querySelector(".hero-produto")?.getAttribute("href") || "";
+  if (linkAtual && urlProduto(top).includes(linkAtual.replace("https://", ""))) return;
   const titulo = $("#hero-oferta-titulo"), preco = slide.querySelector(".hero-preco");
-  const nome = (window.dropLimparTitulo ? window.dropLimparTitulo(top.titulo) : top.titulo).split(/\s[-–,]\s/)[0].split(/\s+/).slice(0, 4).join(" ");
+  const nome = (window.dropLimparTitulo ? window.dropLimparTitulo(top.titulo) : top.titulo).split(/\s[-–,]\s/)[0].split(/\s+(?:Sem|Com|Para|Pra)\s+/i)[0].split(/\s+/).slice(0, 3).join(" ");
   if (titulo) titulo.innerHTML = esc(nome) + "<br><span>" + desconto(top) + "% OFF</span>";
   if (preco) preco.innerHTML = (top.precoAntigo ? "<s>" + moeda(top.precoAntigo) + "</s> " : "") + "<strong>" + moeda(top.preco) + "</strong>";
   slide.querySelectorAll("a[href]").forEach((a) => { a.href = urlProduto(top); });
   const img = slide.querySelector(".hero-produto img");
   if (img) { img.src = top.imagem; img.alt = top.titulo; }
+  const visual = slide.querySelector(".hero-produto");
+  if (visual) visual.setAttribute("aria-label", "Ver oferta de " + top.titulo);
   const off = slide.querySelector(".hero-off"); if (off) off.textContent = "-" + desconto(top) + "%";
 }
 function renderFrescor() {
