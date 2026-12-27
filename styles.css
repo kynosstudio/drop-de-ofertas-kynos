@@ -6522,3 +6522,7 @@ html[data-tema] .drawer{background:var(--p118-superficie)!important;opacity:1!im
 .loja-badge.loja-mercadolivre{width:max-content!important}
 #fechar-favoritos,.drawer-head .drawer-fechar{display:grid!important}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bloco-grade{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px}
+.bloco-grade>.card,.grid>.card{width:auto!important;max-width:none!important;min-height:0!important}
+@media(max-width:760px){.bloco-grade{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.btn-copiar-cupom{border:1.5px dashed var(--p118-laranja)!important}

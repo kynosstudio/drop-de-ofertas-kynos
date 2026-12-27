@@ -134,14 +134,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="cupom-linha"><button class="fav-btn cupom-fav" type="button" aria-label="Favoritar cupom" title="Favoritar cupom">${icon("heart")}</button>
           <div style="flex:1;min-width:220px">
             <span class="codigo">${esc(String(c.desconto || c.valor || "Cupom").replace(/R\$\s*(\d)/g, "R$ $1").replace(/(\d)%\s*OFF/gi, "$1% OFF").replace(/(\d)\s*OFF/gi, "$1 OFF"))}</span>
-            ${c.codigo ? `<div class="codigo-visivel">Código: <strong>${esc(c.codigo)}</strong></div>` : ""}
+            
             ${badgeLoja(c.loja)}
             ${c.descricao ? `<p>${esc(c.descricao)}</p>` : ""}
             ${(c.minimo || c.compraMinima || c.valorMinimo) ? `<p>Compra mínima: ${esc(c.minimo || c.compraMinima || c.valorMinimo)}</p>` : ""}
             ${(c.condicoes || c.condicao || c.regras || c.categoria) ? `<p>${esc(c.condicoes || c.condicao || c.regras || c.categoria)}</p>` : ""}
             ${c.validade && Number.isFinite(new Date(c.validade).getTime()) ? `<span class="validade">Válido até ${new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })} às ${new Date(c.validade).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" })}</span>` : ""}
           </div>
-          ${c.codigo ? `<button class="btn btn-oferta btn-copiar-cupom" data-copiar="${esc(c.codigo)}" type="button">Copiar código: ${esc(c.codigo)}</button>` : ""}
+          ${c.codigo ? `<button class="btn btn-oferta btn-copiar-cupom" data-copiar="${esc(c.codigo)}" type="button">Copiar código</button>` : ""}
           ${(c.linkAtivar || c.link) ? `<a class="btn-sec" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja</a>` : ""}
         </div>`).join("") + `</div>`
         : (buscaCupomAtual || lojaFiltro)

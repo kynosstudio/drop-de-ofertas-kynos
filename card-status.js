@@ -139,7 +139,7 @@
   window.DropCardStatus = {
     abrir: function (oferta) {
       var dados = {
-        nome: nomeCurto(oferta.titulo), preco: oferta.preco,
+        nome: oferta.titulo, preco: oferta.preco,
         precoAntigo: oferta.precoAntigo, tema: "escuro",
         conferir: !!oferta.conferir, link: oferta.link || ""
       };
@@ -151,7 +151,7 @@
         '<button type="button" class="card-status-fechar" aria-label="Fechar">×</button></div>' +
         '<canvas class="card-status-preview" width="1080" height="1920"></canvas>' +
         '<p class="card-status-aviso" hidden></p>' +
-        '<label>Nome<input class="cs-nome" type="text" maxlength="90"></label>' +
+        '<label>Nome<input class="cs-nome" type="text" maxlength="160"></label>' +
         '<div class="card-status-linha"><label>Preço (R$)<input class="cs-preco" type="number" step="0.01" min="0"></label>' +
         '<label>Preço antigo (R$)<input class="cs-antigo" type="number" step="0.01" min="0"></label></div>' +
         '<div class="card-status-linha"><button type="button" class="cs-tema" data-tema="escuro">Tema escuro</button>' +

@@ -1229,7 +1229,7 @@ function renderFiltros() {
 function renderChips() {
   const chips = [];
   if (estado.busca) chips.push({ rotulo: `“${estado.busca}”`, limpar: () => { estado.busca = ""; $("#busca").value = ""; } });
-  estado.categorias.forEach((c) => chips.push({ rotulo: "Limpar categoria", limpar: () => estado.categorias.delete(c) }));
+  estado.categorias.forEach((c) => chips.push({ rotulo: c, limpar: () => estado.categorias.delete(c) }));
   estado.lojas.forEach((l) => chips.push({ rotulo: (LOJAS[l] || {}).nome || l, limpar: () => estado.lojas.delete(l) }));
   Object.entries(estado.atributos).forEach(([chave, valores]) =>
     valores.forEach((v) => chips.push({ rotulo: `${nomeAtributo(chave)}: ${rotuloAtributo(chave, v)}`, limpar: () => valores.delete(v) })));
