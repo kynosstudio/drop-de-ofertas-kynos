@@ -5941,3 +5941,65 @@ html[data-tema="escuro"] .achadinhos-lojas img{background:#fff;border-radius:6px
 @media(max-width:760px){.hero-carrossel{min-height:430px}}
 html[data-tema="escuro"] body.home-ml .search,html[data-tema="escuro"] body.home-ml .search input{background:#17181c!important;color:#f5f1e8!important}
 html[data-tema="escuro"] .search input::placeholder{color:#a8a29e}
+
+/* ===== polimento114 ===== */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* destaque/maiores descontos: painel na altura do conteudo, sem sobra */
+.blocos-destaque{align-items:start!important}
+.bloco{height:auto!important;min-height:0!important;align-self:start}
+.bloco-grade{align-items:start!important}
+.bloco .card{height:auto!important;min-height:0!important;max-height:none!important}
+.bloco-mais.mostrar-todas{display:block;width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:12px;background:#c2410c!important;color:#fff!important;font-weight:900;font-size:1rem;cursor:pointer;text-align:center}
+.bloco-mais.mostrar-todas:hover{background:#9a3412!important}
+html[data-tema="claro"] .bloco-mais.mostrar-todas{background:#c2410c!important;color:#fff!important}
+/* card: imagem largura toda sem faixa branca sobrando */
+.card-img{background:transparent!important}
+.card-img img,.gal-slide img{width:100%!important;height:100%!important;object-fit:cover!important;background:transparent!important;padding:0!important}
+.preco-antigo s{white-space:nowrap;text-decoration-thickness:2px;opacity:.9}
+/* header compacto fixo rolando: logo busca favoritos conta */
+header.topbar{position:sticky!important;top:0;z-index:80}
+body.header-compacto .mainnav,body.header-compacto .catnav,body.rolou .mainnav,body.rolou .catnav{display:none!important}
+body.header-compacto .topbar-in,body.rolou .topbar-in{padding-top:6px!important;padding-bottom:6px!important}
+body.header-compacto .brand img,body.rolou .brand img{width:36px!important;height:36px!important}
+body.header-compacto .brand-txt small,body.rolou .brand-txt small{display:none!important}
+.btn-topo{width:40px!important;height:40px!important;opacity:.92}
+/* chip loja sem duplicar; logo sem branco ao carregar */
+.loja-badge .loja-logo{background:transparent!important}
+.loja-badge .loja-logo img{background:transparent!important}
+html[data-tema="escuro"] .loja-badge .loja-logo{background:#fff!important;border-radius:6px;padding:2px 4px}
+.achadinhos-lojas img{background:transparent!important}
+html[data-tema="escuro"] .achadinhos-lojas img{background:#fff!important}
+/* conta menu/secoes */
+.conta-menu{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.conta-menu button{border:1px solid var(--borda,#3a3d47);background:transparent;color:inherit;border-radius:999px;padding:8px 13px;font:inherit;font-weight:700;cursor:pointer}
+.conta-menu button.ativa{background:#c2410c;border-color:#c2410c;color:#fff}
+.conta-menu button b{background:rgba(255,255,255,.25);border-radius:999px;padding:0 7px}
+.conta-menu .conta-apagar{color:#f87171}
+.conta-corpo .btn{margin-top:8px}
+.conta-corpo a.btn{display:block;text-align:center;text-decoration:none}
+.conta-tema{display:flex;gap:8px}
+.conta-tema .btn{flex:1}
+/* anunciar */
+.form-anunciar{display:grid;gap:12px;margin:16px 0}
+.form-anunciar label{display:grid;gap:5px;font-weight:700}
+.form-anunciar input,.form-anunciar textarea{padding:12px 14px;border-radius:10px;border:1px solid var(--borda,#3a3d47);background:transparent;color:inherit;font:inherit}
+.form-anunciar .btn{padding:14px;font-size:1rem}
+/* comparar: titulo sem corte */
+.comp-titulo{display:block;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:none!important;max-height:none!important}
+.outras-lojas-detalhe{margin-top:14px}
+.outras-lojas-detalhe summary{cursor:pointer;font-weight:900;padding:10px 2px}
+@media(max-width:760px){
+  body.header-compacto .top-actions .top-btn span:not(.conta-avatar){display:none}
+  .conta-menu button{padding:7px 10px;font-size:.9rem}
+}
+/* 114 ajustes pos-print */
+.gal-slide,.gal-trilho,.sem-img{background:var(--superficie,#26282f)!important}
+html[data-tema="claro"] .gal-slide,html[data-tema="claro"] .gal-trilho{background:#f5f0e8!important}
+html[data-tema="escuro"] .preco-antigo s{color:#fecaca!important;opacity:1}
+html[data-tema="claro"] .preco-antigo s{color:#991b1b!important;opacity:1}
+.loja-logo img,.achadinhos-lojas img,.circulo-badge img{opacity:0;transition:opacity .2s}
+.loja-logo img.ok,.achadinhos-lojas img.ok,.circulo-badge img.ok{opacity:1}
+.loja-badge .loja-logo{width:auto!important;min-width:0!important}
+.circulo,.circulo-badge{background:transparent!important}
+html[data-tema="escuro"] .circulo-badge img.ok{background:#fff;border-radius:6px;padding:3px}
+.circulo-badge{font-weight:900}

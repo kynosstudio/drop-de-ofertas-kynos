@@ -131,9 +131,22 @@ function selosDadosHTML(o) {
 /* Cupom aplicavel de verdade: cupom colado na oferta OU cupom ativo
    da mesma loja (fonte unica cuponsAtivos). Selo e filtro leem daqui. */
 function cupomAplicavel(o){
-  const valido=(c)=>c&&(c.codigo||c.link||c.linkAtivar)&&c.status!=="expirado"&&c.ativo!==false&&(!c.validade||new Date(c.validade)>=new Date());
+  /* polimento114: so sugere cupom que o item realmente pode usar:
+     validade viva, compra minima alcancada pelo preco e categoria
+     elegivel quando a loja informou. Sem dado, nao inventa. */
+  const numero=(v)=>{const n=Number(String(v??"").replace(/[^\d,.-]/g,"").replace(".","").replace(",","."));return Number.isFinite(n)&&n>0?n:null};
+  const valido=(c)=>{
+    if(!c||!(c.codigo||c.link||c.linkAtivar)||c.status==="expirado"||c.ativo===false)return false;
+    if(c.validade&&!(new Date(c.validade)>=new Date()))return false;
+    const minimo=numero(c.minimo||c.compraMinima||c.valorMinimo);
+    if(minimo&&!(o.preco>=minimo))return false;
+    const cat=String(c.categoria||c.categorias||"").trim();
+    if(cat&&!/todas|geral|qualquer/i.test(cat)&&o.categoria&&
+       cat.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")!==String(o.categoria).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""))return false;
+    return true;
+  };
   if(valido(o.cupom))return o.cupom;
-  try{return cuponsAtivosTodos().find(c=>c.loja===o.loja&&(c.codigo||c.link||c.linkAtivar))||null}catch{return null}
+  try{return cuponsAtivosTodos().find(c=>c.loja===o.loja&&valido(c))||null}catch{return null}
 }
 function seloCupomHTML(o){const c=o.cupom?.codigo?o.cupom:null;return c?`<span class="selo-cupom-loja" title="Copie o codigo na secao de cupons">Cupom: ${esc(c.codigo)}</span>`:""}
 /* Numeracao do dia: ordem estavel por maior desconto (ofertas do dia = 1..4).
@@ -239,8 +252,9 @@ function badgeLoja(o) {
   const l = lojaDe(o);
   const logo = (window.DROP_LOGOS_LOJAS || {})[l.classe];
   const sigla = esc(l.sigla || l.nome.slice(0, 2).toUpperCase());
-  const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${sigla}'">` : sigla;
-  return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`;
+  /* polimento114: chip sem duplicar — logo (wordmark) OU sigla+nome */
+  if (logo) return `<span class="loja-badge loja-${esc(l.classe)}" title="${esc(l.nome)}"><i class="loja-logo" aria-hidden="true"><img src="${logo}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.closest('.loja-badge').textContent='${esc(l.nome)}'"></i><span class="sr-only">${esc(l.nome)}</span></span>`;
+  return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${sigla}</i>${esc(l.nome)}</span>`;
 }
 function limparTitulo(t){return window.dropLimparTitulo ? window.dropLimparTitulo(t) : String(t||"Oferta").trim()||"Oferta";}
 function normalizar(o) {
@@ -517,14 +531,14 @@ function termoComparar(o){
   const palavras=t.split(/\s+/).filter(p=>p.length>2&&!/^(com|para|sem|novo|nova)$/i.test(p));
   return [...new Set([palavras[0],o.marca,modelo?modelo[0]:palavras[1]].filter(Boolean))].join(" ");
 }
-function cardHTML(o) {
+function cardHTML(o, posicao) {
   const d = desconto(o); /* polimento107: diferenca real sempre na cara */
   const fav = favoritos().includes(o.id);
   /* Feed limpo: foto, titulo, preco, loja. Detalhe (cupom, parcelas,
      frete, historico, compartilhar, comparar) mora na pagina do produto. */
   return `<article class="card" data-categoria="${esc(o.categoria)}" data-oferta-id="${esc(o.id)}">
     <button class="fav-btn ${fav ? "ativo" : ""}" data-fav="${esc(o.id)}" type="button" aria-label="${fav ? "Desfavoritar" : "Favoritar"}: ${esc(o.titulo)}" title="${fav ? "Desfavoritar" : "Favoritar"}">${icon(fav ? "heart-fill" : "heart")}</button>
-    ${o.numero ? `<span class="selo-numero" title="Busque por este número">nº ${o.numero}</span>` : ""}
+    ${(posicao ?? o.numero) ? `<span class="selo-numero" title="Posição nesta lista">nº ${posicao ?? o.numero}</span>` : ""}
     ${galeriaHTML(o)}
     <div class="card-body">
       <a class="card-titulo" href="${esc(urlProduto(o))}"><h3>${esc(o.titulo)}</h3></a>
@@ -815,12 +829,12 @@ function blocosDestaqueHTML(destaque, dia) {
   return `<div class="blocos-destaque">
     ${destaque.length ? `<section class="bloco bloco-destaque" aria-label="Ofertas em destaque">
       <div class="bloco-head"><h2>${icon("sparkles")} Em destaque <span>pra você</span></h2><p>${frescorBloco(destaque)}</p></div>
-      <div class="bloco-grade">${destaque.map(cardHTML).join("")}</div>
+      <div class="bloco-grade">${destaque.map((o,i)=>cardHTML(o,i+1)).join("")}</div>
     </section>` : ""}
     ${dia.length ? `<section class="bloco bloco-dia" aria-label="Maiores descontos">
       <div class="bloco-head"><h2>${icon("flame")} Maiores descontos</h2><p>${frescorBloco(dia)}</p></div>
-      <div class="bloco-grade">${dia.map(cardHTML).join("")}</div>
-      <button class="bloco-mais" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>
+      <div class="bloco-grade">${dia.map((o,i)=>cardHTML(o,i+1)).join("")}</div>
+      <button class="bloco-mais mostrar-todas" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>
     </section>` : ""}
   </div>`;
 }
@@ -904,15 +918,15 @@ function renderFeed() {
     : nomesLojas.length ? `${nomesLojas.join(" + ")} — Drop de Ofertas Kynos`
     : estado.categorias.size ? `${[...estado.categorias].join(" + ")} — Drop de Ofertas Kynos`
     : estado.modoBusca ? "Todas as ofertas — Drop de Ofertas Kynos"
-    : "Drop de Ofertas Kynos — promoções todo dia";
+    : "Drop de Ofertas Kynos — preço na cara";
   /* previa social acompanha categoria/busca (HTML inicial ja traz a home) */
   (() => {
     const cats = [...estado.categorias];
     const desc = cats.length
-      ? `Ofertas de ${cats.join(" + ")} garimpadas todo dia no Drop de Ofertas Kynos, com link direto pra loja.`
+      ? `Ofertas de ${cats.join(" + ")} garimpadas no Drop de Ofertas Kynos, com link direto pra loja.`
       : estado.busca
         ? `Resultados pra "${estado.busca}" no Drop de Ofertas Kynos, com link direto pra loja.`
-        : "Drop de Ofertas: promoções de tech, casa e muito mais garimpadas todo dia, com busca, filtros e link direto pra loja. Entre no canal do WhatsApp e receba primeiro.";
+        : "Drop de Ofertas: promoções de tech, casa e muito mais, com busca, filtros e link direto pra loja. Entre no canal do WhatsApp e receba primeiro.";
     const canon = "https://ofertas.kynoslabs.com.br/" + (cats.length ? "?cat=" + cats.map(slugCategoria).join(",") : "");
     const por = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
     por('meta[name="description"]', "content", desc);
@@ -1913,7 +1927,7 @@ function renderAchadinhos() {
   if (!porLoja.length) { el.hidden = true; return; }
   el.innerHTML = `<div class="secao-head"><h2>Achadinhos pra virada</h2></div>
     <div class="circulos-lojas">${porLoja.map((x) => `<button type="button" class="circulo-loja" data-loja-circ="${esc(x.loja)}" aria-label="Ofertas ${esc(x.nome)}">
-      <span class="circulo loja-${esc(x.loja)}"><span class="circulo-badge ${esc((LOJAS[x.loja]||{}).classe || x.loja)}">${(window.DROP_LOGOS_LOJAS||{})[x.loja] ? `<img src="${(window.DROP_LOGOS_LOJAS||{})[x.loja]}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${esc((LOJAS[x.loja]||{}).sigla || "")}'">` : esc((LOJAS[x.loja]||{}).sigla || x.nome.slice(0,2).toUpperCase())}</span></span>
+      <span class="circulo loja-${esc(x.loja)}"><span class="circulo-badge ${esc((LOJAS[x.loja]||{}).classe || x.loja)}">${(window.DROP_LOGOS_LOJAS||{})[x.loja] ? `<img src="${(window.DROP_LOGOS_LOJAS||{})[x.loja]}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.parentNode.textContent='${esc((LOJAS[x.loja]||{}).sigla || "")}'">` : esc((LOJAS[x.loja]||{}).sigla || x.nome.slice(0,2).toUpperCase())}</span></span>
       <span class="circulo-off">${x.maior ? `até ${x.maior}% OFF` : `${x.n} ofertas`}</span></button>`).join("")}</div>`;
   el.hidden = filtrando();
   el.querySelectorAll("[data-loja-circ]").forEach((b) => b.addEventListener("click", () => {

@@ -12,7 +12,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ler = (k, p) => { try { return JSON.parse(localStorage.getItem(k)) ?? p; } catch { return p; } };
   const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  let sessao = ler(K_SESSAO, null), modo = "entrar", aba = "conta", googleLigado = false, sincronizando = false, ultimoSnapshot = "";
+  let sessao = ler(K_SESSAO, null), modo = "entrar", aba = "perfil", googleLigado = false, sincronizando = false, ultimoSnapshot = "";
 
   /* ---------- drawer + botao no header ---------- */
   const bg = document.createElement("div"); bg.className = "drawer-bg conta-bg"; bg.hidden = true;
@@ -32,13 +32,13 @@
   }
   let quemAbriu = null;
   function abrir(qual) {
-    if (qual) aba = qual;
+    if (qual) aba = qual === "conta" ? "perfil" : qual;
     painel.hidden = false; bg.hidden = false; document.body.classList.add("gaveta-aberta");
     quemAbriu = document.activeElement; render();
     painel.querySelector("input,button")?.focus?.();
   }
   function fechar() { painel.hidden = true; bg.hidden = true; document.body.classList.remove("gaveta-aberta"); quemAbriu?.focus?.(); }
-  btnConta.addEventListener("click", () => abrir("conta"));
+  btnConta.addEventListener("click", () => abrir("perfil"));
   bg.addEventListener("click", fechar);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !painel.hidden) fechar(); });
 
@@ -165,7 +165,7 @@
     sessao = { access_token: hash.get("access_token"), refresh_token: hash.get("refresh_token") || "", user: null };
     history.replaceState(null, "", location.pathname + location.search);
     comToken((t) => authReq("user", { method: "GET", token: t })).then((u) => {
-      sessao.user = u; gravar(K_SESSAO, sessao); modo = "nova-senha"; abrir("conta");
+      sessao.user = u; gravar(K_SESSAO, sessao); modo = "nova-senha"; abrir("perfil");
     }).catch(() => { sessao = null; });
   } else if (hash.get("access_token") && hash.get("type") !== "recovery") {
     /* retorno OAuth (Google, quando ligado) */
@@ -200,9 +200,7 @@
       <form id="conta-perfil-form"><label>Nome<input name="nome" value="${esc(nome)}" autocomplete="name"></label>
       <button class="btn btn-sec conta-full">Salvar nome</button></form>
       <form id="conta-senha-form"><label>Trocar senha<input name="senha" type="password" autocomplete="new-password" minlength="8" placeholder="Nova senha (8+)"></label>
-      <button class="btn btn-sec conta-full">Trocar senha</button></form>
-      <button type="button" class="btn btn-oferta conta-full" id="conta-sair">Sair da conta</button>
-      <button type="button" class="conta-apagar" id="conta-apagar">Apagar minha conta e meus dados</button>`;
+      <button class="btn btn-sec conta-full">Trocar senha</button></form>`;
   }
   function abaAlertas() {
     const c = ler(K_CONFIG, { pausarTudo: false, frequenciaMin: 30, push: false });
@@ -214,6 +212,8 @@
         <option value="120" ${c.frequenciaMin == 120 ? "selected" : ""}>1 aviso a cada 2 horas</option>
         <option value="1440" ${c.frequenciaMin == 1440 ? "selected" : ""}>1 aviso por dia</option></select></label>
       <button type="button" class="btn btn-sec conta-full" id="cfg-push">${"Notification" in window && Notification.permission === "granted" ? "Notificações ativadas neste aparelho" : "Ativar notificações neste aparelho"}</button>
+      <button type="button" class="btn btn-sec conta-full" id="cfg-som">Som das notificações: ${window.__dropSom?.ligado() ? "ligado" : "desligado"}</button>
+      <button type="button" class="btn btn-sec conta-full" id="cfg-teste">Testar notificação neste aparelho</button>
       <p class="mini">Aviso neste aparelho com o Drop aberto/instalado (Android Chrome; iPhone com o app na tela de início). Push com o site fechado ainda depende de ativar o servidor de envio — sem spam e sem WhatsApp automático.</p>`;
   }
   function abaProjetos() {
@@ -231,15 +231,37 @@
           <button type="button" data-proj="apagar" data-id="${p.id}">Apagar</button>
         </span></div>`).join("") : `<p class="mini">Nenhum projeto salvo ainda.</p>`}</div>`;
   }
+  function abaFavoritos() {
+    const favs = ler("drop:favoritos", []);
+    const n = Array.isArray(favs) ? new Set(favs.map(String)).size : 0;
+    return `<p class="mini">${n ? n + (n === 1 ? " oferta favoritada" : " ofertas favoritadas") + (sessao ? ", sincronizadas na conta." : " neste aparelho.") : "Nenhum favorito ainda. Toca no coração de uma oferta."}</p>
+      <button type="button" class="btn btn-oferta conta-full" id="conta-ver-favoritos">Ver meus favoritos</button>
+      <a class="btn btn-sec conta-full" href="./#favoritos">Abrir favoritos na vitrine</a>`;
+  }
+  function abaConfig() {
+    const tema = document.documentElement.dataset.tema === "claro" ? "claro" : "escuro";
+    return `<h3>Tema</h3>
+      <div class="conta-tema" role="group" aria-label="Tema do site">
+        <button type="button" class="btn ${tema === "claro" ? "btn-oferta" : "btn-sec"}" data-tema-conta="claro">Claro</button>
+        <button type="button" class="btn ${tema === "escuro" ? "btn-oferta" : "btn-sec"}" data-tema-conta="escuro">Escuro</button>
+      </div>
+      <p class="mini">Tema vale em todas as páginas neste aparelho.</p>
+      <h3>Atalhos</h3>
+      <a class="btn btn-sec conta-full" href="monte.html">Monte sua casa</a>
+      <a class="btn btn-sec conta-full" href="cupons.html">Cupons</a>
+      <a class="btn btn-sec conta-full" href="anunciar.html">Anunciar no Drop</a>`;
+  }
   function render() {
     painel.innerHTML = `<div class="drawer-head"><h2>${sessao?.user ? "Minha conta" : "Entrar no Drop"}</h2>
       <button type="button" class="drawer-fechar" id="conta-fechar" aria-label="Fechar conta">×</button></div>
-      <div class="conta-abas" role="tablist">
-        ${[["conta", "Conta"], ["alertas", "Alertas"], ["projetos", "Projetos"]].map(([id, t]) =>
-          `<button type="button" role="tab" aria-selected="${aba === id}" class="${aba === id ? "ativa" : ""}" data-aba="${id}">${t}</button>`).join("")}
-      </div>
+      <nav class="conta-menu" aria-label="Seções da conta">
+        ${[["perfil", "Perfil"], ["alertas", "Alertas"], ["favoritos", "Favoritos"], ["projetos", "Projetos Monte"], ["config", "Configurações"]].map(([id, t]) =>
+          `<button type="button" aria-current="${aba === id ? "page" : "false"}" class="${aba === id ? "ativa" : ""}" data-aba="${id}">${t}${id === "favoritos" ? ` <b>${new Set((ler("drop:favoritos", []) || []).map(String)).size}</b>` : ""}</button>`).join("")}
+        ${sessao?.user ? `<button type="button" id="conta-sair">Sair</button>
+        <button type="button" class="conta-apagar" id="conta-apagar">Apagar conta</button>` : ""}
+      </nav>
       <p id="conta-msg" class="conta-msg" role="status"></p>
-      <div class="conta-corpo">${aba === "alertas" ? abaAlertas() : aba === "projetos" ? abaProjetos() : abaConta()}</div>`;
+      <div class="conta-corpo">${aba === "alertas" ? abaAlertas() : aba === "projetos" ? abaProjetos() : aba === "favoritos" ? abaFavoritos() : aba === "config" ? abaConfig() : abaConta()}</div>`;
     painel.querySelector("#conta-fechar").onclick = fechar;
     painel.querySelectorAll("[data-aba]").forEach((b) => b.onclick = () => { aba = b.dataset.aba; render(); });
     if (aba === "alertas" && window.__contaAlertasSlot) { const slot = window.__contaAlertasSlot; slot.hidden = false; painel.querySelector("#conta-alertas-aqui")?.appendChild(slot); }
@@ -310,6 +332,29 @@
         msg(apagouLogin ? "Conta e dados apagados." : "Teus dados foram apagados. O login em si ainda precisa ser removido pelo suporte — chama a gente que apaga na hora.");
       } catch (err) { msg(err.message, true); }
     });
+    painel.querySelector("#cfg-som")?.addEventListener("click", () => {
+      const ligado = window.__dropSom ? window.__dropSom.alternar() : false;
+      render(); msg(ligado ? "Som ligado — tocou o teste." : "Som desligado.");
+    });
+    painel.querySelector("#cfg-teste")?.addEventListener("click", async () => {
+      window.__dropSom?.testar();
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { const reg = await navigator.serviceWorker.ready;
+          await reg.showNotification("Teste do Drop", { body: "Notificação funcionando neste aparelho.", icon: "logo.jpg", tag: "drop-teste" });
+        } catch { try { new Notification("Teste do Drop", { body: "Notificação funcionando neste aparelho.", icon: "logo.jpg" }); } catch {} }
+        msg("Teste enviado neste aparelho.");
+      } else msg("Som testado. Pra notificação na tela, ativa o aparelho aqui em Alertas.", true);
+    });
+    painel.querySelector("#conta-ver-favoritos")?.addEventListener("click", () => {
+      fechar(); document.querySelector("#btn-favoritos")?.click();
+    });
+    painel.querySelectorAll("[data-tema-conta]").forEach((b) => b.addEventListener("click", () => {
+      const tema = b.dataset.temaConta;
+      document.documentElement.dataset.tema = tema;
+      try { localStorage.setItem("drop:tema2", tema + "|" + Date.now());
+        document.cookie = "drop_tema2=" + encodeURIComponent(tema + "|" + Date.now()) + ";path=/;domain=.kynoslabs.com.br;max-age=31536000;SameSite=Lax"; } catch {}
+      render(); msg("Tema " + tema + " aplicado.");
+    }));
     const cfgSalvar = () => {
       const c = { pausarTudo: painel.querySelector("#cfg-pausar")?.checked || false,
         frequenciaMin: Number(painel.querySelector("#cfg-freq")?.value || 30),
