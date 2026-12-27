@@ -119,18 +119,13 @@ async function main() {
       if (o.status !== "expirada" && !relatorio.semDesconto.includes(o.titulo)) relatorio.semDesconto.push(o.titulo);
       o.status = "expirada"; o.desconto = 0;
     }
-    /* Sem preco confirmado nesta rodada: conta a falha. Promocao
-       que ninguem consegue confirmar ha mais de 48h sai da vitrine
-       ate voltar a ser confirmada (nao fica preco velho no ar). */
+    /* Sem preco confirmado nesta rodada NAO derruba a oferta:
+       ML/Amazon bloqueiam a leitura do servidor, entao "nao
+       confirmou" nao prova que a promocao acabou. So sai quem
+       teve preco confirmado sem desconto ou pagina invalida.
+       A confirmacao fina fica pro bot local, que le da rede dele. */
     if (r.status === "nao-verificada") {
       o.falhasVerificacao = (Number(o.falhasVerificacao) || 0) + 1;
-      const ultima = o.ultimaVerificacao ? new Date(o.ultimaVerificacao) : null;
-      const horasSemConfirmar = ultima && Number.isFinite(ultima.getTime())
-        ? (agora - ultima) / 3600000 : Infinity;
-      if (horasSemConfirmar > 48 && o.status !== "expirada") {
-        o.status = "expirada";
-        if (!relatorio.semDesconto.includes(o.titulo)) relatorio.semDesconto.push(o.titulo + " (sem confirmação há +48h)");
-      }
     } else if (r.status === "valida") {
       o.falhasVerificacao = 0;
     }
