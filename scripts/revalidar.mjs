@@ -8,6 +8,43 @@ import { fileURLToPath } from "node:url";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OFERTAS = join(RAIZ, "ofertas.json");
+const SUPA = process.env.SUPABASE_URL || "https://iuraqddrkjqoifdzikqu.supabase.co";
+const KEY = process.env.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_orMCeK0F1yHCGT5nAB2prg_vaib_iHV";
+
+/* polimento121: o site mistura ofertas.json + Supabase, mas a
+   revalidacao so olhava o JSON. Oferta so no banco (ex.: perfume
+   Ilia) nunca era conferida e ficava com preco velho pra sempre.
+   Agora o banco entra na mesma lista antes de conferir; o site ja
+   da prioridade ao JSON quando o link existe nos dois, entao o
+   preco/status conferido aqui vence o registro velho do banco. */
+async function sincronizarBanco(dados) {
+  try {
+    const r = await fetch(SUPA + "/rest/v1/ofertas_site?select=*&order=criado_em.desc&limit=500", {
+      headers: { apikey: KEY, Authorization: "Bearer " + KEY },
+    });
+    if (!r.ok) return 0;
+    const brutas = await r.json();
+    const links = new Set((dados.ofertas || []).map((o) => o.link));
+    let novas = 0;
+    for (const b of brutas) {
+      if (!b.link || String(b.id || "").startsWith("__") || b.status === "pendente" || b.status === "erro" || links.has(b.link)) continue;
+      dados.ofertas.push({
+        id: String(b.id), titulo: b.titulo, categoria: b.categoria, loja: b.loja,
+        preco: b.preco ?? null, precoAntigo: b.precoAntigo ?? b.preco_antigo ?? null,
+        imagem: b.imagem || "", imagens: b.imagens || (b.imagem ? [b.imagem] : []),
+        link: b.link, marca: b.marca || "", atributos: b.atributos || {}, tags: b.tags || [],
+        freteGratis: !!(b.freteGratis ?? b.frete_gratis), avaliacao: b.avaliacao ?? null,
+        avaliacoes: b.avaliacoes ?? null, parcelas: b.parcelas || "", destaque: !!b.destaque,
+        status: b.status || "valida", responsavel: b.responsavel || "", criadoEm: b.criadoEm || b.criado_em || "",
+        cupom: b.cupom || null, validade: b.validade || b.expira_em || "",
+        historicoPreco: b.historicoPreco || b.historico_preco || [],
+        ultimaVerificacao: b.ultimaVerificacao || b.ultima_verificacao || "",
+      });
+      links.add(b.link); novas++;
+    }
+    return novas;
+  } catch { return 0; }
+}
 
 async function buscarPreco(url) {
   try {
@@ -40,8 +77,10 @@ async function buscarPreco(url) {
 
 async function main() {
   const dados = JSON.parse(readFileSync(OFERTAS, "utf8"));
+  dados.ofertas = dados.ofertas || [];
+  const sincronizadas = await sincronizarBanco(dados);
   const agora = new Date();
-  const relatorio = { executadoEm: agora.toISOString(), verificadas: 0, precosMudaram: [], invalidadas: [], semDesconto: [] };
+  const relatorio = { executadoEm: agora.toISOString(), sincronizadasDoBanco: sincronizadas, verificadas: 0, precosMudaram: [], invalidadas: [], semDesconto: [] };
 
   for (const o of dados.ofertas || []) {
     if (!o.link) continue;
@@ -80,9 +119,21 @@ async function main() {
       if (o.status !== "expirada" && !relatorio.semDesconto.includes(o.titulo)) relatorio.semDesconto.push(o.titulo);
       o.status = "expirada"; o.desconto = 0;
     }
-    /* oferta velha sem confirmação recente sai da vitrine principal */
-    const idadeDias = (agora - new Date(o.criadoEm || agora)) / 86400000;
-    if (idadeDias > 7 && o.status === "nao-verificada") o.status = "expirada";
+    /* Sem preco confirmado nesta rodada: conta a falha. Promocao
+       que ninguem consegue confirmar ha mais de 48h sai da vitrine
+       ate voltar a ser confirmada (nao fica preco velho no ar). */
+    if (r.status === "nao-verificada") {
+      o.falhasVerificacao = (Number(o.falhasVerificacao) || 0) + 1;
+      const ultima = o.ultimaVerificacao ? new Date(o.ultimaVerificacao) : null;
+      const horasSemConfirmar = ultima && Number.isFinite(ultima.getTime())
+        ? (agora - ultima) / 3600000 : Infinity;
+      if (horasSemConfirmar > 48 && o.status !== "expirada") {
+        o.status = "expirada";
+        if (!relatorio.semDesconto.includes(o.titulo)) relatorio.semDesconto.push(o.titulo + " (sem confirmação há +48h)");
+      }
+    } else if (r.status === "valida") {
+      o.falhasVerificacao = 0;
+    }
   }
 
   for (const c of dados.cupons || []) {
