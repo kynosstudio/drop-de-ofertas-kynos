@@ -6589,3 +6589,32 @@ html.reveal-ready .secao.visivel,html.reveal-ready .how.visivel,html.reveal-read
   main,.card,.bloco-card,.cupom-box,.cat-tile,.reveal.visivel,html.reveal-ready .secao.visivel,.drawer:not([hidden]),.drawer-bg:not([hidden]),.fav-btn.ativo .icon{animation:none!important}
   .card:hover,.bloco-card:hover{transform:none!important}
 }
+
+/* ================= polimento124: header limpo + animacao visivel ================= */
+/* sem setinha laranja nos filtros/categorias */
+.mainnav::after,.catnav::after,header.topbar .catnav::after{content:none!important;display:none!important}
+@media(min-width:761px){
+  header.topbar .catnav .wrap,.catnav .wrap{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important;padding-right:12px!important;scroll-padding-right:0!important;row-gap:7px!important}
+  .mainnav-in{flex-wrap:wrap!important;overflow:visible!important;justify-content:center!important;row-gap:7px!important}
+}
+/* busca centralizada e alinhada: pilula unica, botao encaixado */
+header.topbar .search,.search{display:flex!important;align-items:stretch!important;height:48px!important;min-height:48px!important;border-radius:999px!important;overflow:hidden!important;padding:0!important;margin-inline:auto!important}
+header.topbar .search input,.search input{flex:1 1 auto!important;min-width:0!important;height:100%!important;border:0!important;border-radius:999px 0 0 999px!important;padding:0 20px!important;margin:0!important;align-self:stretch!important}
+header.topbar .search button,.search button{flex:0 0 68px!important;width:68px!important;height:100%!important;min-height:0!important;border:0!important;border-radius:0 999px 999px 0!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;align-self:stretch!important}
+.search button .icon{width:21px!important;height:21px!important;display:block!important}
+/* animacoes perceptiveis no PC: entrada em cascata + hover */
+@keyframes p124-entra{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+main{animation:p124-entra .55s cubic-bezier(.22,.9,.28,1) backwards!important}
+.card,.bloco-card,.cupom-box,.cat-tile{animation:p124-entra .6s cubic-bezier(.22,.9,.28,1) backwards!important}
+.grid>.card:nth-child(2),.bloco-grade>.card:nth-child(2),.fileira>.card:nth-child(2){animation-delay:.06s!important}
+.grid>.card:nth-child(3),.bloco-grade>.card:nth-child(3),.fileira>.card:nth-child(3){animation-delay:.12s!important}
+.grid>.card:nth-child(4),.bloco-grade>.card:nth-child(4),.fileira>.card:nth-child(4){animation-delay:.18s!important}
+.grid>.card:nth-child(n+5),.bloco-grade>.card:nth-child(n+5),.fileira>.card:nth-child(n+5){animation-delay:.24s!important}
+@media(hover:hover){
+  .card,.bloco-card{transition:transform .25s ease,box-shadow .25s ease!important}
+  .card:hover,.bloco-card:hover{transform:translateY(-6px)!important;box-shadow:0 20px 40px rgba(0,0,0,.38)!important}
+  .card .card-img img,.bloco-card .bloco-img img{transition:transform .35s ease!important}
+  .card:hover .card-img img,.bloco-card:hover .bloco-img img{transform:scale(1.06)!important}
+  .mainnav-link:hover,.catnav button:hover,.top-btn:hover{transform:translateY(-2px)!important}
+}
+.drawer:not([hidden]){animation:p121-gaveta .38s cubic-bezier(.22,.9,.28,1) backwards!important}
