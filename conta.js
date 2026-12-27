@@ -380,8 +380,7 @@
     painel.querySelectorAll("[data-tema-conta]").forEach((b) => b.addEventListener("click", () => {
       const tema = b.dataset.temaConta;
       document.documentElement.dataset.tema = tema;
-      try { localStorage.setItem("drop:tema2", tema + "|" + Date.now());
-        document.cookie = "drop_tema2=" + encodeURIComponent(tema + "|" + Date.now()) + ";path=/;domain=.kynoslabs.com.br;max-age=31536000;SameSite=Lax"; } catch {}
+      if (window.dropTemaGravar) window.dropTemaGravar(tema);
       render(); msg("Tema " + tema + " aplicado.");
     }));
     const cfgSalvar = () => {

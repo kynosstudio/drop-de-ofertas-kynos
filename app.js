@@ -148,7 +148,7 @@ function cupomAplicavel(o){
   if(valido(o.cupom))return o.cupom;
   try{return cuponsAtivosTodos().find(c=>c.loja===o.loja&&valido(c))||null}catch{return null}
 }
-function seloCupomHTML(o){const c=o.cupom?.codigo?o.cupom:null;return c?`<span class="selo-cupom-loja" title="Copie o codigo na secao de cupons">Cupom: ${esc(c.codigo)}</span>`:""}
+function seloCupomHTML(o){return o.cupom?.codigo?`<span class="selo-cupom-loja" title="Copie o código na seção de cupons">Cupom disponível</span>`:""}
 /* Numeracao do dia: ordem estavel por maior desconto (ofertas do dia = 1..4).
    Busca aceita "12", "nº 12" ou "#12". */
 function numerarOfertas() {
@@ -528,8 +528,10 @@ function galeriaHTML(o) {
 function termoComparar(o){
   const t=String(o.titulo||"").replace(/\s*-\s*R\$.*$/,"");
   const modelo=t.match(/\b[A-Za-z]{1,6}-?\d{2,}[A-Za-z0-9-]*\b/);
-  const palavras=t.split(/\s+/).filter(p=>p.length>2&&!/^(com|para|sem|novo|nova)$/i.test(p));
-  return [...new Set([palavras[0],o.marca,modelo?modelo[0]:palavras[1]].filter(Boolean))].join(" ");
+  const genericas=/^(kit|com|para|sem|novo|nova|original|preto|branco|cinza|azul|verde|rosa|grande|pequeno|masculino|feminino|unissex)$/i;
+  const palavras=t.split(/\s+/).filter(p=>p.length>2&&!genericas.test(p));
+  const marca=o.marca&&!genericas.test(o.marca)?o.marca:"";
+  return [...new Set([palavras[0],marca,modelo?modelo[0]:palavras[1]].filter(Boolean))].join(" ");
 }
 function cardHTML(o, posicao) {
   const d = desconto(o); /* polimento107: diferenca real sempre na cara */
@@ -552,7 +554,6 @@ function cardHTML(o, posicao) {
       </div>
       <div class="card-acoes">
         <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto</a>
-        <a class="btn-sec btn-comparar" href="comparar.html?q=${encodeURIComponent(termoComparar(o))}" aria-label="Comparar ${esc(o.titulo)} em outras lojas">${icon("scale")} Comparar</a>
       </div>
     </div>
   </article>`;
@@ -1004,9 +1005,10 @@ function renderFeed() {
   let html = "";
   const vistos = new Set();
   const distintos = ordenarLista(ofertas).filter((o) => {
-    const k = o.link && o.link !== "#" ? "l:" + o.link : "i:" + o.id;
-    if (vistos.has(k)) return false;
-    vistos.add(k); return true;
+    const chaves = [o.link && o.link !== "#" ? "l:" + o.link : "", "i:" + o.id,
+      "t:" + semAcento(o.titulo).replace(/[^a-z0-9]+/g, " ").trim() + "|" + o.loja];
+    if (chaves.some((k) => k && vistos.has(k))) return false;
+    chaves.forEach((k) => k && vistos.add(k)); return true;
   });
   const validas = distintos.filter((o) => ofertaAtiva(o));
   const comFoto = validas.filter((o) => o.imagem && o.preco !== null && o.link && o.link !== "#");
@@ -1048,7 +1050,7 @@ function renderFeed() {
         ${c.loja ? badgeLoja(c.loja) : ""}
         ${c.descricao ? `<p>${esc(c.descricao)}</p>` : ""}
         ${cupomContextoHTML(c)}
-        ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}" aria-label="Copiar código ${esc(c.codigo)}">${icon('copy')} Copiar código: <strong>${esc(c.codigo)}</strong></button>` : ""}
+        ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom="${esc(c.codigo)}" aria-label="Copiar código do cupom">${icon('copy')} Copiar código</button>` : ""}
         ${(c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
         ${c.loja ? `<p class="cupom-loja-info">${validas.filter((o) => o.loja === c.loja).length} ofertas do ${esc(lojaDe(c.loja).nome)} no Drop agora${validas.some((o) => o.loja === c.loja && destaqueCredivel(o)) ? ", até " + Math.max(...validas.filter((o) => o.loja === c.loja && destaqueCredivel(o)).map(descontoConfiavel)) + "% OFF conferido" : ""}. <button type="button" class="link-btn" data-loja-circ="${esc(c.loja)}">Ver ofertas da loja</button></p>` : ""}
       </div>`).join("")}</div></section>`;
@@ -1095,9 +1097,10 @@ function renderFeed() {
 function ofertasDistintas() {
   const vistos = new Set();
   return ofertas.filter((o) => {
-    const k = o.link && o.link !== "#" ? "l:" + o.link : "i:" + o.id;
-    if (vistos.has(k)) return false;
-    vistos.add(k); return true;
+    const chaves = [o.link && o.link !== "#" ? "l:" + o.link : "", "i:" + o.id,
+      "t:" + semAcento(o.titulo).replace(/[^a-z0-9]+/g, " ").trim() + "|" + o.loja];
+    if (chaves.some((k) => k && vistos.has(k))) return false;
+    chaves.forEach((k) => k && vistos.add(k)); return true;
   });
 }
 function ofertasValidasDistintas() {
@@ -1384,17 +1387,9 @@ function alternarFavorito(id, origem) {
   if (tinha) delete precos[id];
   else if (oferta && oferta.preco !== null) precos[id] = oferta.preco;
   localStorage.setItem("drop:fav-precos", JSON.stringify(precos));
-  if (tinha) {
-    /* remover sempre com Desfazer, restaurando posicao e preco salvo */
-    toast("Removido dos favoritos", "Desfazer", () => {
-      const atual = favoritos().filter((x) => x !== id);
-      atual.splice(Math.min(indice, atual.length), 0, id);
-      localStorage.setItem("drop:favoritos", JSON.stringify(atual));
-      localStorage.setItem("drop:fav-precos", JSON.stringify(precosAntes));
-      toast("Favorito restaurado");
-      atualizarBotoesFav(id, true); renderFavoritos();
-    });
-  } else { toast("Salvo nos favoritos!"); coracoesAoFavoritar(origem); }
+  /* polimento119: favoritar/desfavoritar sem toast/barra na tela;
+     o coração e o contador já mostram o que aconteceu. */
+  if (!tinha) coracoesAoFavoritar(origem);
   /* polimento82: sem re-render que pisca/desloca a grade; so o
      botao muda no lugar. Com filtro So favoritos, render mantendo
      a posicao de rolagem. */
@@ -1760,7 +1755,7 @@ function renderCupomBanner() {
   const valorCupom = c.desconto || c.valor || "";
   el.innerHTML = `<div class="cupom-banner-in">${icon("ticket")}
     <span><strong>${ativos.length} ${ativos.length === 1 ? "cupom cadastrado" : "cupons cadastrados"}:</strong> ${esc([valorCupom, lojaCupom, c.descricao].filter(Boolean).join(" — ") || "desconto na loja")}<small class="cupom-banner-ctx">${esc([c.validade && Number.isFinite(new Date(c.validade).getTime()) ? "válido até " + new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "", (c.minimo || c.compraMinima || c.valorMinimo) ? "compra mínima: " + (c.minimo || c.compraMinima || c.valorMinimo) : "", (c.condicoes || c.condicao || c.regras) || ""].filter(Boolean).join(" · ") || "validade, mínimo e condições a conferir na loja")}</small></span>
-    ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}" aria-label="Copiar código ${esc(c.codigo)}">${icon('copy')} Copiar código: <strong>${esc(c.codigo)}</strong></button>`
+    ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}" aria-label="Copiar código do cupom">${icon('copy')} Copiar código</button>`
       : (c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
     <a class="cupom-ver-todos" href="${urlV("cupons.html")}">Ver todos os cupons ›</a></div>`;
   el.hidden = false;
@@ -1834,7 +1829,7 @@ function ligarSugestoes() {
       posicionar(); caixa.hidden = false; input.setAttribute("aria-expanded", "true"); ligarCliques(); return;
     }
     if (q.length < 2) return fechar();
-    const achadas = ofertas.filter((o) => ofertaAtiva(o) &&
+    const achadas = ofertasDistintas().filter((o) => ofertaAtiva(o) &&
       semAcento(o.titulo + " " + o.categoria + " " + (o.marca || "")).includes(q)).slice(0, 6);
     if (!achadas.length) return fechar();
     caixa.innerHTML = achadas.map((o) => `<button type="button" class="sugestao" role="option" aria-selected="false" data-sug="${esc(o.titulo)}">

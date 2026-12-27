@@ -2,17 +2,14 @@
  "name": "Ofertas Kynos",
  "short_name": "Ofertas Kynos",
  "description": "Promoções garimpadas todo dia",
+ "id": "./index.html",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
  "background_color": "#14161c",
  "theme_color": "#f97316",
  "icons": [
-  {
-   "src": "logo.jpg",
-   "sizes": "320x320",
-   "type": "image/jpeg",
-   "purpose": "any maskable"
-  }
+  {"src": "logo.jpg", "sizes": "1024x1024", "type": "image/jpeg", "purpose": "any"},
+  {"src": "logo.jpg", "sizes": "1024x1024", "type": "image/jpeg", "purpose": "maskable"}
  ]
 }

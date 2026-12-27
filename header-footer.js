@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261227-polimento118";
+  const VERSAO = "20261227-polimento119";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -12,11 +12,18 @@
     return semHash + sep + "v=" + VERSAO + (hash ? "#" + hash : "");
   };
   window.DROP_VERSAO = VERSAO;
+  /* polimento119: captura o prompt de instalação o quanto antes;
+     se ele chegar antes do botão existir, fica guardado aqui. */
+  if (!window.__dropPromptInstalar) {
+    window.__dropPromptInstalar = null;
+    addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.__dropPromptInstalar = e; });
+    addEventListener("appinstalled", () => { window.__dropPromptInstalar = null; document.querySelector("#btn-baixar-app")?.remove(); });
+  }
   /* tema claro/escuro: padrao escuro (grafite), escolha salva no aparelho */
   /* polimento89: tema persistente de verdade — localStorage + cookie
      (sobrevive a reload, navegacao, ancora e limpeza parcial) */
-  window.dropTemaSalvo = () => { try { const parse=(v)=>{const m=/^(claro|escuro)(?:\|(\d+))?$/.exec(v||"");return m?{t:m[1],ts:+m[2]||0}:null}; const cand=[parse(localStorage.getItem("drop:tema2"))]; (document.cookie||"").split(";").forEach((x)=>{const y=x.trim(); if(y.startsWith("drop_tema2=")) cand.push(parse(decodeURIComponent(y.slice(11))));}); const v=cand.filter(Boolean).sort((a,b)=>b.ts-a.ts)[0]; if(v) return v.t; return localStorage.getItem("drop:tema") || (document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/) || [])[1] || null; } catch (e) { return null; } };
-  window.dropTemaGravar = (t) => { if (t !== "claro" && t !== "escuro") return; const v=t+"|"+Date.now(); try { localStorage.setItem("drop:tema2", v); localStorage.setItem("drop:tema", t); } catch (e) {} try { const dom = location.hostname.endsWith("kynoslabs.com.br") ? ";domain=.kynoslabs.com.br" : ""; document.cookie = "drop_tema=;path=/;max-age=0;SameSite=Lax"; if(dom) document.cookie = "drop_tema=;path=/;max-age=0;SameSite=Lax"+dom; document.cookie = "drop_tema2=" + encodeURIComponent(v) + ";path=/;max-age=31536000;SameSite=Lax" + dom; } catch (e) {} };
+  window.dropTemaSalvo = () => { if (window.__dropTemaEscolhido) return window.__dropTemaEscolhido; try { const parse=(v)=>{const m=/^(claro|escuro)(?:\|(\d+))?$/.exec(v||"");return m?{t:m[1],ts:+m[2]||0}:null}; const cand=[parse(localStorage.getItem("drop:tema2"))]; (document.cookie||"").split(";").forEach((x)=>{const y=x.trim(); if(y.startsWith("drop_tema2=")) cand.push(parse(decodeURIComponent(y.slice(11))));}); const v=cand.filter(Boolean).sort((a,b)=>b.ts-a.ts)[0]; if(v) return v.t; return localStorage.getItem("drop:tema") || (document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/) || [])[1] || null; } catch (e) { return null; } };
+  window.dropTemaGravar = (t) => { if (t !== "claro" && t !== "escuro") return false; window.__dropTemaEscolhido = t; const v=t+"|"+Date.now(); let ok=false; try { localStorage.setItem("drop:tema2", v); localStorage.setItem("drop:tema", t); ok = localStorage.getItem("drop:tema2") === v; } catch (e) {} try { const dom = location.hostname.endsWith("kynoslabs.com.br") ? ";domain=.kynoslabs.com.br" : ""; document.cookie = "drop_tema2=" + encodeURIComponent(v) + ";path=/;max-age=31536000;SameSite=Lax"; if(dom) document.cookie = "drop_tema2=" + encodeURIComponent(v) + ";path=/;max-age=31536000;SameSite=Lax" + dom; document.cookie = "drop_tema=" + t + ";path=/;max-age=31536000;SameSite=Lax"; } catch (e) {} return ok; };
   { const _salvo = window.dropTemaSalvo(); document.documentElement.dataset.tema = _salvo === "claro" ? "claro" : "escuro"; if ((_salvo === "claro" || _salvo === "escuro") && !localStorage.getItem("drop:tema2")) window.dropTemaGravar(_salvo); }
   /* logos reais das lojas: favicons oficiais dos dominios, otimizados e
      embutidos; Casas Bahia/Pontofrio/Extra via Wikimedia Commons
@@ -39,7 +46,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261227-polimento118" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261227-polimento119" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -88,7 +95,7 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento118" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento119" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span>
       </a>
       <form class="search" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
@@ -276,14 +283,11 @@
     const btn = header.querySelector("#btn-baixar-app");
     if (!btn) return;
     if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) { btn.remove(); return; }
-    let promptInstalar = null;
-    addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); promptInstalar = e; });
-    addEventListener("appinstalled", () => { promptInstalar = null; btn.remove(); });
     btn.addEventListener("click", async () => {
+      const promptInstalar = window.__dropPromptInstalar;
       if (promptInstalar) {
-        promptInstalar.prompt();
-        try { await promptInstalar.userChoice; } catch (e) {}
-        promptInstalar = null;
+        try { await promptInstalar.prompt(); await promptInstalar.userChoice; } catch (e) {}
+        window.__dropPromptInstalar = null;
         return;
       }
       document.querySelector(".instalar-fundo")?.remove();
@@ -335,7 +339,7 @@
   })();
 
 
-  /* polimento118: toast unico pequeno e discreto em todas as paginas */
+  /* polimento119: toast unico pequeno e discreto em todas as paginas */
   window.dropToast = (msg, rotuloAcao, acao) => {
     document.querySelector(".drop-toast")?.remove();
     const t = document.createElement("div"); t.className = "drop-toast"; t.setAttribute("role","status");
@@ -352,7 +356,7 @@
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento118" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento119" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span></a>
         
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
@@ -364,7 +368,7 @@
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-feliz">Feliz 2027</span><span class="rodape-versao">versão 20261227-polimento118</span></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-feliz">Feliz 2027</span><span class="rodape-versao">versão 20261227-polimento119</span></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -732,10 +736,8 @@ if ("serviceWorker" in navigator) {
     if (!tinhaControlador || recarregou) return;
     recarregou = true; location.reload();
   });
-  addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261227-polimento118"), { updateViaCache: "none" })
-      .then((reg) => reg.update()).catch(() => {});
-  });
+  navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261227-polimento119"), { updateViaCache: "none" })
+    .then((reg) => reg.update()).catch(() => {});
 }
 
 /* U6: voltar ao topo + header compacta ao rolar (sem cobrir conteudo) */

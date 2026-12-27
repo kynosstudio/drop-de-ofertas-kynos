@@ -116,13 +116,14 @@
     return "m:" + ((o.marca || "").toLowerCase() || t.split(/\s+/)[0]) + ":" + modelo[0];
   }
   function termoComparar(o) {
-    /* tipo + marca + modelo, sem truncar nas primeiras palavras */
+    /* tipo real + marca + modelo; "Kit" sozinho nao identifica produto */
     const t = String(o.titulo || "").replace(/\s+/g, " ").trim();
-    const palavras = t.split(" ");
+    const genericas = /^(kit|com|para|sem|novo|nova|original|preto|branco|cinza|azul|verde|rosa|grande|pequeno|masculino|feminino|unissex)$/i;
+    const palavras = t.split(" ").filter((p) => p.length > 2 && !genericas.test(p));
     const modelo = palavras.find((p) => /[a-z]{1,6}-?\d{2,}/i.test(p)) || "";
-    const tipo = palavras.slice(0, 3).join(" ");
-    const partes = [tipo, o.marca || "", modelo];
-    const termo = [...new Set(partes.join(" ").split(" ").filter(Boolean))].join(" ");
+    const marca = o.marca && !genericas.test(o.marca) ? o.marca : "";
+    const partes = [palavras[0] || "", marca, modelo || palavras[1] || ""];
+    const termo = [...new Set(partes.filter(Boolean))].join(" ");
     return termo.length >= 8 ? termo : palavras.slice(0, 8).join(" ");
   }
   const favoritos = () => window.dropFavoritosIds ? window.dropFavoritosIds()
@@ -199,8 +200,9 @@
       .map(([, x]) => x);
     const mesmaCat = base.filter((x) => x.categoria === o.categoria && o.categoria !== "Outros")
       .map((x) => { const px = new Set(semAcento(x.titulo).split(/[^a-z0-9]+/));
-        return [ [...palavras].filter((p) => px.has(p)).length + (tipoProduto && px.has(tipoProduto) ? 2 : 0), x ]; })
-      .filter(([n]) => n >= 0)
+        const comuns = [...palavras].filter((p) => px.has(p)).length;
+        return [ comuns + (tipoProduto && px.has(tipoProduto) ? 2 : 0), x, comuns, !!(tipoProduto && px.has(tipoProduto)) ]; })
+      .filter(([n, x, comuns, mesmoTipo]) => mesmoTipo || comuns >= 2)
       .sort((a, b) => b[0] - a[0] || desconto(b[1]) - desconto(a[1])).map(([, x]) => x);
     const resto = [...base].sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a));
     /* polimento107: linha 1 semelhantes de verdade, linha 2 ofertas
@@ -497,21 +499,7 @@
         });
         if (window.__atualizarFavCount) window.__atualizarFavCount(); };
       pintar(!tinha);
-      document.querySelector(".toast-desfazer")?.remove();
-      if (tinha) {
-        const barra = document.createElement("div");
-        barra.className = "toast toast-desfazer mostra"; barra.setAttribute("role", "status");
-        barra.innerHTML = `<span>Removido dos favoritos</span><button type="button" class="toast-acao">Desfazer</button>`;
-        barra.querySelector("button").addEventListener("click", () => {
-          const atual = favoritos().filter((x) => x !== String(o.id));
-          atual.splice(Math.min(indice, atual.length), 0, String(o.id));
-          localStorage.setItem("drop:favoritos", JSON.stringify(atual));
-          localStorage.setItem("drop:fav-precos", JSON.stringify(precosAntes));
-          pintar(true); barra.remove();
-        });
-        document.body.appendChild(barra);
-        setTimeout(() => barra.remove(), 6500);
-      }
+      /* polimento119: sem barra/toast ao favoritar ou desfavoritar */
     }));
 
     /* compartilhar a pagina do produto */
@@ -532,7 +520,7 @@
       });
     });
 
-    /* polimento118: copiar o link real da oferta (afiliado), sempre visivel */
+    /* polimento119: copiar o link real da oferta (afiliado), sempre visivel */
     document.querySelector("#btn-copiar-link")?.addEventListener("click", async (e) => {
       if (!o.link) return;
       const feito = await copiar(o.link, e.currentTarget, "Copiado");
@@ -574,7 +562,11 @@
     /* link compartilhado antigo (id longo) e endereco curto novo
        abrem o mesmo produto; o endereco exibido vira o curto. */
     const o = ofertas.find((x) => x.id === id)
-      || (window.dropSlugProduto ? ofertas.find((x) => window.dropSlugProduto(x) === id) : null);
+      || (window.dropSlugProduto ? ofertas.find((x) => window.dropSlugProduto(x) === id) : null)
+      || (window.dropSlugProduto ? ofertas.find((x) => {
+        const slug = window.dropSlugProduto(x);
+        return slug.replace(/-[a-z0-9]{6}$/, "") === id.replace(/-[a-z0-9]{6}$/, "");
+      }) : null);
     if (o && window.dropSlugProduto && id !== window.dropSlugProduto(o)) {
       try { history.replaceState(null, "", location.pathname + "?id=" + encodeURIComponent(window.dropSlugProduto(o))); } catch {}
     }
@@ -588,7 +580,8 @@
       const vistosRec = new Set();
       const recentes = ofertas.filter((x) => !encerrada(x) && x.preco !== null && x.imagem)
         .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a))
-        .filter((x) => { const k = x.link || x.id; if (vistosRec.has(k)) return false; vistosRec.add(k); return true; })
+        .filter((x) => { const ks = [x.link, x.id, semAcento(x.titulo).replace(/[^a-z0-9]+/g, " ").trim() + "|" + x.loja];
+          if (ks.some((k) => k && vistosRec.has(k))) return false; ks.forEach((k) => k && vistosRec.add(k)); return true; })
         .slice(0, 12);
       if (recentes.length) {
         document.querySelector("#semelhantes").hidden = false;
