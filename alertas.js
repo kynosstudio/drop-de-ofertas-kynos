@@ -13,7 +13,9 @@
   const moeda = (v) => "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch (e) { return padrao; } };
   const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  let alertas = ler(K_ALERTAS, []), batidas = ler(K_BATIDAS, []), ofertas = [], editando = null;
+  let alertas = ler(K_ALERTAS, []), ofertas = [], editando = null;
+  /* polimento126: notificacao recebida fica 24h ou ate apagar */
+  let batidas = ler(K_BATIDAS, []).filter((b) => b && Date.now() - new Date(b.quando || b.criadoEm || b.recebidaEm || 0).getTime() < 86400000);
   const SINONIMOS = [
     [/placa de video|gpu/, ["placa de video", "gpu", "rtx", "radeon", "geforce", "gtx", "rx "]],
     [/^ssd$|ssd/, ["ssd", "nvme", "m.2"]],
@@ -107,7 +109,7 @@
     if (recebidos) recebidos.innerHTML = batidas.length
       ? `<h3 class="novidades-ultimas-titulo">Alertas recebidos</h3>` + batidas.slice(0, 10).map((b) => `
         <a class="novidade-item" href="${esc(b.url)}"><span><strong>${esc(b.titulo)}</strong><small>${moeda(b.preco)} · ${b.desconto}% OFF · ${esc(b.loja)}</small></span></a>`).join("")
-      : `<p class="mini">Nenhum alerta recebido ainda. Configura em Conta → Alertas.</p>`;
+      : ``;
     box.querySelectorAll("[data-exemplo]").forEach((b) => b.addEventListener("click", () => { box.querySelector("[name=termo]").value = b.dataset.exemplo; box.querySelector("[name=termo]").focus(); }));
     box.querySelector("#alerta-cancelar")?.addEventListener("click", () => { editando = null; render(); });
     box.querySelector("#alerta-form").addEventListener("submit", (e) => {
