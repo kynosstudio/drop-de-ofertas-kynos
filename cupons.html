@@ -12,9 +12,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var _p=function(v){var m=/^(claro|escuro)(?:\|(\d+))?$/.exec(v||"");return m?{t:m[1],ts:+m[2]||0}:null};var _c=[_p(localStorage.getItem("drop:tema2"))];(document.cookie||"").split(";").forEach(function(x){var y=x.trim();if(y.indexOf("drop_tema2=")===0)_c.push(_p(decodeURIComponent(y.slice(11))))});_c=_c.filter(Boolean).sort(function(a,b){return b.ts-a.ts});var _t=_c.length?_c[0].t:(localStorage.getItem("drop:tema")||(document.cookie.match(/(?:^|; )drop_tema=(claro|escuro)/)||[])[1]);document.documentElement.dataset.tema=_t==="claro"?"claro":"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
   <title>Cupons — Drop de Ofertas Kynos</title>
-  <meta name="description" content="Cupons ativos do Drop de Ofertas: copia o código, ativa na loja e aproveita o desconto.">
-  <link rel="icon" href="logo.jpg?v=20261227-polimento115">
-  <link rel="stylesheet" href="styles.css?v=20261227-polimento115">
+  <meta name="description" content="Cupons do Drop de Ofertas: copia o código, ativa na loja e aproveita o desconto.">
+  <link rel="icon" href="logo.jpg?v=20261227-polimento116">
+  <link rel="stylesheet" href="styles.css?v=20261227-polimento116">
   <style>
     body{background:#17181c}
     .pagina{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
@@ -47,7 +47,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body >
   <header class="topbar"><div class="wrap topbar-in">
-    <a class="brand" href="./"><img src="logo.jpg?v=20261227-polimento115" alt="Drop de Ofertas" width="52" height="52">
+    <a class="brand" href="./"><img src="logo.jpg?v=20261227-polimento116" alt="Drop de Ofertas" width="52" height="52">
       <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span></a>
   </div><nav class="mainnav" aria-label="Diferenciais do Drop"><div class="wrap mainnav-in"><a class="mainnav-link" href="comparar.html"><span data-icon="scale"></span>Comparar preços</a><a class="mainnav-link ativa" href="cupons.html"><span data-icon="ticket"></span>Cupons<b class="nav-badge" id="nav-cupons-count" hidden></b></a><a class="mainnav-link" href="guia.html"><span data-icon="book"></span>Por orçamento</a><a class="mainnav-link" href="./#favoritos"><span data-icon="heart"></span>Favoritos</a><a class="mainnav-link" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener"><span data-icon="chat"></span>Canal</a></div></nav></header>
   <main class="pagina">
@@ -65,9 +65,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div data-anuncio="multiplex"></div>
     <p><a href="guia.html">Por orçamento</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p>
   </main>
-  <script src="header-footer.js?v=20261227-polimento115"></script>
-  <script src="icons.js?v=20261227-polimento115"></script>
-  <script src="supabase-config.js?v=20261227-polimento115"></script>
+  <script src="header-footer.js?v=20261227-polimento116"></script>
+  <script src="icons.js?v=20261227-polimento116"></script>
+  <script src="supabase-config.js?v=20261227-polimento116"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const LOJAS = { mercadolivre: ["Mercado Livre","ML"], amazon: ["Amazon","AM"], kabum: ["KaBuM","K!"], pichau: ["Pichau","PC"], terabyte: ["TerabyteShop","TB"], shopee: ["Shopee","SH"], magalu: ["Magalu","MG"], temu: ["Temu","TM"], shein: ["SHEIN","SN"] };
@@ -104,7 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       const badgeCup = document.querySelector("#nav-cupons-count");
       if (badgeCup) { badgeCup.textContent = ativos.length; badgeCup.hidden = !ativos.length; }
       const subCup = document.querySelector("#cupons-sub");
-      if (subCup) subCup.textContent = ativos.length + (ativos.length === 1 ? " cupom ativo. " : " cupons ativos. ") + "Código na tela: copia e cola na loja. #publi";
+      if (subCup) subCup.textContent = ativos.length + (ativos.length === 1 ? " cupom cadastrado. " : " cupons cadastrados. ") + "Código na tela: copia e cola na loja. #publi";
       const lojasCup = [...new Set(ativos.map(c=>c.loja).filter(Boolean))];
       document.querySelector("#filtros-cupons").innerHTML = lojasCup.length>1 ? ["",...lojasCup].map(l=>`<button type="button" class="atalho-comp" data-loja-cup="${esc(l)}">${l?esc((LOJAS[l]||[l])[0]):"Todas"}</button>`).join("") : "";
       let lojaFiltroAtual = "", buscaCupomAtual = "";
@@ -125,7 +125,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         : nomeLoja ? `Cupons ${window.dropArtigoLoja ? window.dropArtigoLoja(nomeLoja, "do") : "da"} ${nomeLoja} — Drop de Ofertas Kynos` : "Cupons — Drop de Ofertas Kynos";
       if (subCup) subCup.textContent = (buscaCupomAtual || nomeLoja)
         ? `${lista.length} de ${ativos.length} ${ativos.length === 1 ? "cupom" : "cupons"}${nomeLoja ? " " + (window.dropArtigoLoja ? window.dropArtigoLoja(nomeLoja, "do") : "da") + " " + nomeLoja : ""}${buscaCupomAtual ? ` pra “${buscaCupomAtual}”` : ""}. #publi`
-        : ativos.length + (ativos.length === 1 ? " cupom ativo. " : " cupons ativos. ") + "Código na tela: copia e cola na loja. #publi";
+        : ativos.length + (ativos.length === 1 ? " cupom cadastrado. " : " cupons cadastrados. ") + "Código na tela: copia e cola na loja. #publi";
       document.querySelectorAll("[data-loja-cup]").forEach((b) => {
         const ativo = b.dataset.lojaCup === lojaFiltro;
         b.classList.toggle("ativo", ativo); b.setAttribute("aria-pressed", String(ativo));
@@ -149,7 +149,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <span>Confere a escrita ou limpa a busca pra ver os ${ativos.length} ${ativos.length === 1 ? "cupom ativo" : "cupons ativos"}.</span>
             <span class="vazio-acoes"><button type="button" class="btn btn-oferta" id="cupons-limpar-busca">Limpar busca e filtro</button>
             <a class="btn-sec" href="./">Ver ofertas do dia</a></span></div>`
-          : `<div class="vazio vazio-cupons"><span class="vazio-icone">${icon("ticket")}</span><strong>Sem cupom ativo agora</strong>
+          : `<div class="vazio vazio-cupons"><span class="vazio-icone">${icon("ticket")}</span><strong>Sem cupom cadastrado agora</strong>
             <span>Mas tem oferta boa rolando — e cupom novo cai primeiro no canal.</span>
             <span class="vazio-acoes"><a class="btn btn-oferta" href="./">Ver ofertas do dia</a>
             <a class="btn-sec" href="https://whatsapp.com/channel/0029VbEeo31HFxP5Xkc46K26" target="_blank" rel="noopener">Entrar no canal</a></span></div>`;
@@ -226,7 +226,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     carregar();
   </script>
-<script src="conta.js?v=20261227-polimento115"></script>
-<script src="anuncios.js?v=20261227-polimento115"></script>
+<script src="conta.js?v=20261227-polimento116"></script>
+<script src="anuncios.js?v=20261227-polimento116"></script>
 </body>
 </html>

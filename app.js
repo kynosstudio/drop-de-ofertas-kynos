@@ -137,7 +137,7 @@ function cupomAplicavel(o){
   const numero=(v)=>{const n=Number(String(v??"").replace(/[^\d,.-]/g,"").replace(".","").replace(",","."));return Number.isFinite(n)&&n>0?n:null};
   const valido=(c)=>{
     if(!c||!(c.codigo||c.link||c.linkAtivar)||c.status==="expirado"||c.ativo===false)return false;
-    if(c.validade&&!(new Date(c.validade)>=new Date()))return false;
+    if(!c.validade||!(new Date(c.validade)>=new Date()))return false; /* 116: sem validade real nao chama de aplicavel */
     const minimo=numero(c.minimo||c.compraMinima||c.valorMinimo);
     if(minimo&&!(o.preco>=minimo))return false;
     const cat=String(c.categoria||c.categorias||"").trim();
@@ -538,7 +538,7 @@ function cardHTML(o, posicao) {
      frete, historico, compartilhar, comparar) mora na pagina do produto. */
   return `<article class="card" data-categoria="${esc(o.categoria)}" data-oferta-id="${esc(o.id)}">
     <button class="fav-btn ${fav ? "ativo" : ""}" data-fav="${esc(o.id)}" type="button" aria-label="${fav ? "Desfavoritar" : "Favoritar"}: ${esc(o.titulo)}" title="${fav ? "Desfavoritar" : "Favoritar"}">${icon(fav ? "heart-fill" : "heart")}</button>
-    ${(posicao ?? o.numero) ? `<span class="selo-numero" title="Posição nesta lista">nº ${posicao ?? o.numero}</span>` : ""}
+    ${posicao ? `<span class="selo-numero" title="Posição nesta lista">nº ${posicao}</span>` : ""}
     ${galeriaHTML(o)}
     <div class="card-body">
       <a class="card-titulo" href="${esc(urlProduto(o))}"><h3>${esc(o.titulo)}</h3></a>
@@ -768,7 +768,7 @@ function secaoRelacionada(excluir){
     .slice(0,8);
   if(lista.length<2) return "";
   _relacionadaIds = new Set(lista.map(o=>o.id));
-  return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Você pesquisou por ${esc(termoTopo)}</h2><span class="secao-sub">relacionado à tua busca neste aparelho · ${lista.length} ofertas</span></div><div class="fileira${lista.length <= 4 ? " poucos poucos-" + lista.length : ""}">${lista.map(cardHTML).join("")}</div></section>`;
+  return `<section class="secao secao-relacionada"><div class="secao-head"><h2>Você pesquisou por ${esc(termoTopo)}</h2><span class="secao-sub">relacionado à tua busca neste aparelho · ${lista.length} ofertas</span></div><div class="fileira${lista.length <= 4 ? " poucos poucos-" + lista.length : ""}">${lista.map((o,i)=>cardHTML(o,i+1)).join("")}</div></section>`;
 }
 
 /* Blocos grandes estilo vitrine (Natal / Ofertas do dia): card inteiro
@@ -960,7 +960,7 @@ function renderFeed() {
     const tituloCat = estado.categorias.size === 1 && !estado.busca
       ? `<div class="categoria-cabeca"><h2>${esc([...estado.categorias][0])}</h2><span>${lista.length} ${lista.length === 1 ? "oferta" : "ofertas"}</span></div>` : "";
     feed.innerHTML = lista.length
-      ? tituloCat + `${rotuloOrdem ? `<div class="secao-head titulo-ordenacao"><h2>${rotuloOrdem}</h2></div>` : ""}${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>(relevanciaBusca(b)-relevanciaBusca(a))||(pontuacaoBusca(b)-pontuacaoBusca(a))).map(cardHTML).join("")}</div>`
+      ? tituloCat + `${rotuloOrdem ? `<div class="secao-head titulo-ordenacao"><h2>${rotuloOrdem}</h2></div>` : ""}${soParecidos ? `<p class="parecido-aviso">Não achei <strong>“${esc(estado.busca)}”</strong> exato — isto aqui é <strong>resultado parecido</strong>. <a href="${urlV("comparar.html?q=" + encodeURIComponent(estado.busca))}">Comparar nas lojas ›</a></p>` : ""}<div class="grid grid-resultados">${[...lista].sort((a,b)=>(relevanciaBusca(b)-relevanciaBusca(a))||(pontuacaoBusca(b)-pontuacaoBusca(a))).map((o,i)=>cardHTML(o,i+1)).join("")}</div>`
       : `<div class="vazio" role="status"><strong>Não achei ${estado.busca ? `“${esc(estado.busca)}”` : "oferta"} com esses filtros</strong>
         ${culpado ? `<span class="vazio-culpado">Quem zerou foi ${esc(culpado.rotulo)} — sem esse filtro aparecem ${culpado.n} ${culpado.n === 1 ? "oferta" : "ofertas"}.</span>`
           : ativos.length ? `<span class="vazio-culpado">A combinação de ${esc(ativos.join(" + "))} zerou a lista.</span>` : ""}
@@ -1023,7 +1023,7 @@ function renderFeed() {
   if (terminaLogo.length) {
     html += `<section class="secao secao-termina" aria-label="Ofertas que terminam logo">
       <div class="secao-head"><h2>${icon("bolt")} Termina logo</h2><span class="secao-sub">menos de 24h</span></div>
-      <div class="fileira${terminaLogo.length <= 4 ? " poucos poucos-" + terminaLogo.length : ""}">${terminaLogo.map(cardHTML).join("")}</div></section>`;
+      <div class="fileira${terminaLogo.length <= 4 ? " poucos poucos-" + terminaLogo.length : ""}">${terminaLogo.map((o,i)=>cardHTML(o,i+1)).join("")}</div></section>`;
   }
   html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
   const jaDestaque = mostradas;
@@ -1032,14 +1032,13 @@ function renderFeed() {
   if (ate50.length >= 2) {
     html += `<section class="secao" aria-label="Achados por até 50 reais">
       <div class="secao-head"><h2>${icon("wallet")} Achados por até R$ 50</h2><span class="secao-sub">${ate50.length} de ${validas.filter((o) => !precoAConferir(o) && o.preco !== null && o.preco <= 50).length} até R$ 50</span></div>
-      <div class="fileira${ate50.length <= 4 ? " poucos poucos-" + ate50.length : ""}">${ate50.map(cardHTML).join("")}</div></section>`;
+      <div class="fileira${ate50.length <= 4 ? " poucos poucos-" + ate50.length : ""}">${ate50.map((o,i)=>cardHTML(o,i+1)).join("")}</div></section>`;
   }
   if (ate50.length >= 2) ate50.forEach((o) => mostradas.add(o.id));
   const relacionadaHTML = secaoRelacionada(new Set(mostradas));
   html += relacionadaHTML;
   /* registra ids da relacionada pra categoria nao repetir */
   [...relacionadaHTML.matchAll(/data-oferta-id="([^"]+)"/g)].forEach((m) => mostradas.add(m[1]));
-  html += `<p class="legenda-numero">Cada oferta tem um <strong>nº</strong> no card: busca pelo número (ex.: 12) pra achar ela de novo rapidinho.</p>`;
   html += `<section class="secao"><div class="secao-head"><h2>Categorias</h2></div>
     <div class="cat-tiles">${tilesCategorias()}</div></section>`;
   const cuponsAtivos = cuponsAtivosTodos();
@@ -1071,7 +1070,7 @@ function renderFeed() {
     html += `<section class="secao"><div class="secao-head"><h2>${esc(cat)}</h2>
       <span class="secao-sub">${daCat.length} de ${validas.filter((o) => o.categoria === cat).length} ofertas · arrasta pro lado ›</span>
       <button class="link-btn" data-ver-cat="${esc(cat)}" type="button">Ver tudo</button></div>
-      <div class="fileira${daCat.length <= 4 ? " poucos poucos-" + daCat.length : ""}">${daCat.map(cardHTML).join("")}</div></section>`;
+      <div class="fileira${daCat.length <= 4 ? " poucos poucos-" + daCat.length : ""}">${daCat.map((o,i)=>cardHTML(o,i+1)).join("")}</div></section>`;
   }
   feed.innerHTML = html;
   window.__atualizarFavCount?.();
@@ -1778,7 +1777,7 @@ function renderCupomBanner() {
   const lojaCupom = (LOJAS[c.loja] || {}).nome || c.loja || "";
   const valorCupom = c.desconto || c.valor || "";
   el.innerHTML = `<div class="cupom-banner-in">${icon("ticket")}
-    <span><strong>${ativos.length} ${ativos.length === 1 ? "cupom ativo" : "cupons ativos"}:</strong> ${esc([valorCupom, lojaCupom, c.descricao].filter(Boolean).join(" — ") || "desconto na loja")}<small class="cupom-banner-ctx">${esc([c.validade && Number.isFinite(new Date(c.validade).getTime()) ? "válido até " + new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "", (c.minimo || c.compraMinima || c.valorMinimo) ? "compra mínima: " + (c.minimo || c.compraMinima || c.valorMinimo) : "", (c.condicoes || c.condicao || c.regras) || ""].filter(Boolean).join(" · ") || "validade, mínimo e condições a conferir na loja")}</small></span>
+    <span><strong>${ativos.length} ${ativos.length === 1 ? "cupom cadastrado" : "cupons cadastrados"}:</strong> ${esc([valorCupom, lojaCupom, c.descricao].filter(Boolean).join(" — ") || "desconto na loja")}<small class="cupom-banner-ctx">${esc([c.validade && Number.isFinite(new Date(c.validade).getTime()) ? "válido até " + new Date(c.validade).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "", (c.minimo || c.compraMinima || c.valorMinimo) ? "compra mínima: " + (c.minimo || c.compraMinima || c.valorMinimo) : "", (c.condicoes || c.condicao || c.regras) || ""].filter(Boolean).join(" · ") || "validade, mínimo e condições a conferir na loja")}</small></span>
     ${c.codigo ? `<button type="button" class="cupom-codigo grande" data-cupom-banner="${esc(c.codigo)}" aria-label="Copiar código ${esc(c.codigo)}">${icon('copy')} Copiar código: <strong>${esc(c.codigo)}</strong></button>`
       : (c.linkAtivar || c.link) ? `<a class="cupom-ativar" href="${esc(c.linkAtivar || c.link)}" target="_blank" rel="noopener sponsored">Ativar na loja ›</a>` : ""}
     <a class="cupom-ver-todos" href="${urlV("cupons.html")}">Ver todos os cupons ›</a></div>`;

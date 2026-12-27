@@ -38,7 +38,7 @@
   function badgeLoja(o) {
     const l = lojaDe(o);
     const logo = (window.DROP_LOGOS_LOJAS || {})[l.classe];
-    const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.parentNode.textContent='${esc(l.sigla)}'">` : esc(l.sigla);
+    const icone = logo ? `<img src="${logo}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.closest('.loja-badge').textContent='${esc(l.nome)}'">` : esc(l.sigla);
     if (logo) return `<span class="loja-badge loja-${esc(l.classe)}" title="${esc(l.nome)}"><i class="loja-logo" aria-hidden="true">${icone}</i><span class="sr-only">${esc(l.nome)}</span></span>`;
     return `<span class="loja-badge loja-${esc(l.classe)}"><i class="loja-logo" aria-hidden="true">${icone}</i>${esc(l.nome)}</span>`;
   }
