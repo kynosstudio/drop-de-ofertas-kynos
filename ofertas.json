@@ -32,12 +32,13 @@
       "link": "https://meli.la/1eUfyqA",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:08.969Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:08.969Z",
       "precoAntigo": 379.9,
-      "desconto": 63
+      "desconto": 63,
+      "falhasVerificacao": 1
     },
     {
       "id": "soprador-de-ar-portatil-woosh-recarregavel-para-limpeza-e-ac-2026-12-24",
@@ -54,12 +55,13 @@
       "avaliacao": 4.6,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:08.536Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:08.536Z",
       "precoAntigo": 99.99,
-      "desconto": 57
+      "desconto": 57,
+      "falhasVerificacao": 1
     },
     {
       "id": "10-pano-de-prato-estampado-algodao-alta-absorcao-41x66-r-38--2026-12-24",
@@ -76,12 +78,13 @@
       "avaliacao": 4.8,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:08.088Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:08.088Z",
       "precoAntigo": 70,
-      "desconto": 45
+      "desconto": 45,
+      "falhasVerificacao": 1
     },
     {
       "id": "cafeteira-italiana-carneiri-de-aco-inoxidavel-para-6-xicaras-2026-12-24",
@@ -98,12 +101,13 @@
       "avaliacao": 4.8,
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:07.677Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:07.677Z",
       "precoAntigo": 99.99,
-      "desconto": 49
+      "desconto": 49,
+      "falhasVerificacao": 1
     },
     {
       "id": "calca-jeans-pantalona-wide-leg-feminina-cintura-alta-larga-j-2026-12-24",
@@ -119,12 +123,13 @@
       "link": "https://meli.la/16tTAvg",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:07.181Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:07.181Z",
       "precoAntigo": 119.9,
-      "desconto": 51
+      "desconto": 51,
+      "falhasVerificacao": 1
     },
     {
       "id": "cesto-de-roupa-suja-de-bambu-com-tampa-e-alcas-70-litros-beg-2026-12-24",
@@ -141,12 +146,13 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:06.756Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:06.756Z",
       "precoAntigo": 99.99,
-      "desconto": 51
+      "desconto": 51,
+      "falhasVerificacao": 1
     },
     {
       "id": "camisa-casual-masculina-texturizada-c-botoes-old-money-off-w-2026-12-24",
@@ -162,12 +168,13 @@
       "link": "https://meli.la/1cEUnQn",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:06.225Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:06.225Z",
       "precoAntigo": 137.77,
-      "desconto": 44
+      "desconto": 44,
+      "falhasVerificacao": 1
     },
     {
       "id": "cobre-leito-matelado-queen-laura-enxovais-dupla-face-leve-co-2026-12-24",
@@ -184,12 +191,13 @@
       "avaliacao": 4.5,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:05.824Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:05.824Z",
       "precoAntigo": 78.9,
-      "desconto": 42
+      "desconto": 42,
+      "falhasVerificacao": 1
     },
     {
       "id": "tapete-refrescante-gelado-grande-60-x-90cm-caes-e-gatos-pet--2026-12-24",
@@ -205,12 +213,13 @@
       "link": "https://meli.la/2APduxn",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:05.329Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:05.329Z",
       "precoAntigo": 130,
-      "desconto": 46
+      "desconto": 46,
+      "falhasVerificacao": 1
     },
     {
       "id": "bolsa-feminina-baguete-verniz-ombro-e-mao-alca-ajustavel-r-3-2026-12-24",
@@ -227,12 +236,13 @@
       "avaliacao": 4.7,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:04.959Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:04.959Z",
       "precoAntigo": 78.99,
-      "desconto": 53
+      "desconto": 53,
+      "falhasVerificacao": 1
     },
     {
       "id": "esfregao-eletrico-mop-versatil-7-em-1-limpeza-360-giratoria--2026-12-24",
@@ -249,13 +259,14 @@
       "avaliacao": 4.5,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T22:51:04.539Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T22:51:04.539Z",
       "precoAntigo": 246,
       "desconto": 78,
-      "conferirPreco": true
+      "conferirPreco": true,
+      "falhasVerificacao": 1
     },
     {
       "id": "notebook-gamer-predator-helios-neo-16-phn16-73-96sw-com-ia-i-2026-12-24",
@@ -276,10 +287,11 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T19:22:13.339Z",
       "data": "24/12/2026",
-      "criadoEm": "2026-12-24T19:22:13.339Z"
+      "criadoEm": "2026-12-24T19:22:13.339Z",
+      "falhasVerificacao": 1
     },
     {
       "id": "copo-termico-grande-1200ML-com-alca-e-canudo-em-aco-inoxidav-2026-12-24",
@@ -296,11 +308,12 @@
       "link": "https://s.shopee.com.br/1CyqSeMfK",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T14:53:06.533Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T14:53:06.533Z",
-      "desconto": 34
+      "desconto": 34,
+      "falhasVerificacao": 1
     },
     {
       "id": "creatina-monohidratada-pura-300g-dark-lab-2026-12-24",
@@ -317,11 +330,12 @@
       "link": "https://s.shopee.com.br/7Ag9NYSdz2",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T14:53:06.340Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T14:53:06.340Z",
-      "desconto": 47
+      "desconto": 47,
+      "falhasVerificacao": 1
     },
     {
       "id": "jogo-de-chave-catraca-40-46-pecas-caixa-de-ferramentas-2026-12-24",
@@ -338,12 +352,13 @@
       "link": "https://s.shopee.com.br/3g6HDHpGVi",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T14:53:06.161Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T14:53:06.161Z",
       "desconto": 67,
-      "conferirPreco": true
+      "conferirPreco": true,
+      "falhasVerificacao": 1
     },
     {
       "id": "fone-de-ouvido-sem-fio-com-cancelamento-de-ruido-bluetooth-p-2026-12-24",
@@ -360,12 +375,13 @@
       "link": "https://s.shopee.com.br/gSfcr673s",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T14:53:05.972Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T14:53:05.972Z",
       "desconto": 70,
-      "conferirPreco": true
+      "conferirPreco": true,
+      "falhasVerificacao": 1
     },
     {
       "id": "ventilador-de-coluna-40cm-super-power-vsp40c-6-pas-127v-40-c-2026-12-24",
@@ -384,11 +400,12 @@
       "link": "https://meli.la/2mHEPgg",
       "obs": "Preço no cartão de crédito",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T12:08:05.213Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:05.213Z",
-      "desconto": 36
+      "desconto": 36,
+      "falhasVerificacao": 1
     },
     {
       "id": "aparelho-de-jantar-e-cha-ryo-maresia-20-pecas-off-white-e-ma-2026-12-24",
@@ -406,11 +423,12 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T12:08:04.874Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:04.874Z",
-      "desconto": 38
+      "desconto": 38,
+      "falhasVerificacao": 1
     },
     {
       "id": "smart-tv-philco-60-p60crb-4k-uhd-led-roku-dolby-audio-wi-fi--2026-12-24",
@@ -430,11 +448,12 @@
       "avaliacao": 5,
       "obs": "Preço no Pix",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T12:08:04.474Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:04.474Z",
-      "desconto": 47
+      "desconto": 47,
+      "falhasVerificacao": 1
     },
     {
       "id": "kit-2-manta-soft-casal-microfibra-anti-alergica-180x200cm-es-2026-12-24",
@@ -451,11 +470,12 @@
       "link": "https://meli.la/2Cm5jbw",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T12:08:04.127Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:04.127Z",
-      "desconto": 54
+      "desconto": 54,
+      "falhasVerificacao": 1
     },
     {
       "id": "kit-10-pares-meia-lupo-original-masculina-cano-medio-algodao-2026-12-24",
@@ -473,11 +493,12 @@
       "avaliacao": 4.8,
       "obs": "Preço no cartão de crédito",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T12:08:03.753Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:03.753Z",
-      "desconto": 60
+      "desconto": 60,
+      "falhasVerificacao": 1
     },
     {
       "id": "eps-3091-churrasqueira-eletrica-sem-fumaca-grill-ajuste-de-t-2026-12-24",
@@ -495,12 +516,13 @@
       "avaliacao": 4.6,
       "obs": "Preço no cartão de crédito",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T12:08:03.363Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:03.363Z",
       "desconto": 66,
-      "conferirPreco": true
+      "conferirPreco": true,
+      "falhasVerificacao": 1
     },
     {
       "id": "balanca-digital-bioimpedancia-profissional-smart-imc-bluetoo-2026-12-24",
@@ -518,12 +540,13 @@
       "avaliacao": 4.8,
       "obs": "Preço no Pix",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T12:08:03.007Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:03.007Z",
       "desconto": 72,
-      "conferirPreco": true
+      "conferirPreco": true,
+      "falhasVerificacao": 1
     },
     {
       "id": "mochila-viagem-masculina-40l-grande-impermeavel-reforcada-pa-2026-12-24",
@@ -541,12 +564,13 @@
       "avaliacao": 4.9,
       "obs": "Preço no cartão de crédito",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T12:08:02.612Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T12:08:02.612Z",
       "desconto": 75,
-      "conferirPreco": true
+      "conferirPreco": true,
+      "falhasVerificacao": 1
     },
     {
       "id": "vestido-feminino-curto-alfaiataria-elegante-com-cinto-muscle-2026-12-24",
@@ -564,12 +588,13 @@
       "avaliacao": 4.7,
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:09.966Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:09.966Z",
       "desconto": 70,
-      "conferirPreco": true
+      "conferirPreco": true,
+      "falhasVerificacao": 1
     },
     {
       "id": "lego-disney-princess-mini-bella-e-tiana-com-castelo-43291-r--2026-12-24",
@@ -587,11 +612,12 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:09.571Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:09.571Z",
-      "desconto": 41
+      "desconto": 41,
+      "falhasVerificacao": 1
     },
     {
       "id": "lego-classic-maleta-criativa-com-213-pecas-brinquedo-de-mont-2026-12-24",
@@ -609,11 +635,12 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:09.214Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:09.214Z",
-      "desconto": 40
+      "desconto": 40,
+      "falhasVerificacao": 1
     },
     {
       "id": "relogio-smartwatch-redmiwatch-5-active-xiaomi-preto-r-275-98-2026-12-24",
@@ -631,11 +658,12 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:08.882Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:08.882Z",
-      "desconto": 38
+      "desconto": 38,
+      "falhasVerificacao": 1
     },
     {
       "id": "fone-de-ouvido-on-ear-sem-fio-jbl-tune-530bt-pure-bass-preto-2026-12-24",
@@ -653,11 +681,12 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:08.488Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:08.488Z",
-      "desconto": 21
+      "desconto": 21,
+      "falhasVerificacao": 1
     },
     {
       "id": "cafeteira-nescafe-dolce-gusto-genio-s-basic-grafite-r-439-99-2026-12-24",
@@ -675,11 +704,12 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:08.101Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:08.101Z",
-      "desconto": 29
+      "desconto": 29,
+      "falhasVerificacao": 1
     },
     {
       "id": "jogo-facas-tramontina-plenus-4-pecas-inox-multiuso-cozinha-p-2026-12-24",
@@ -697,11 +727,12 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:07.750Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:07.750Z",
-      "desconto": 22
+      "desconto": 22,
+      "falhasVerificacao": 1
     },
     {
       "id": "kaiak-extremo-masculino-natura-desodorante-colonia-perfume-o-2026-12-24",
@@ -719,11 +750,12 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:07.413Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:07.413Z",
-      "desconto": 37
+      "desconto": 37,
+      "falhasVerificacao": 1
     },
     {
       "id": "principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60-r-85-2026-12-24",
@@ -741,11 +773,12 @@
       "avaliacao": 4.9,
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:07.018Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:07.018Z",
-      "desconto": 48
+      "desconto": 48,
+      "falhasVerificacao": 1
     },
     {
       "id": "escova-secadora-mondial-1300W-es-50-r-104-2026-12-24",
@@ -765,11 +798,12 @@
       "avaliacao": 4.7,
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:06.642Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:06.642Z",
-      "desconto": 53
+      "desconto": 53,
+      "falhasVerificacao": 1
     },
     {
       "id": "presente-kit-kaiak-classico-natura-tradicional-feminino-orig-2026-12-24",
@@ -786,11 +820,12 @@
       "link": "https://meli.la/2mFngeN",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:06.270Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:06.270Z",
-      "desconto": 47
+      "desconto": 47,
+      "falhasVerificacao": 1
     },
     {
       "id": "perfume-feminino-natura-ilia-ser-deo-parfum-50ml-floral-inte-2026-12-24",
@@ -808,11 +843,12 @@
       "avaliacao": 4.8,
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:58:05.901Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T06:58:05.901Z",
-      "desconto": 54
+      "desconto": 54,
+      "falhasVerificacao": 1
     },
     {
       "id": "ar-condicionado-split-hi-wall-springer-midea-airvolution-220-2026-12-24",
@@ -828,7 +864,7 @@
       "link": "https://link.amazon/B0d2aPrOJ",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T04:38:41.820Z",
@@ -844,7 +880,8 @@
         "https://m.media-amazon.com/images/I/31L4KXJn+tL._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/51D1+8k245L._AC_SL1000_.jpg"
       ],
-      "desconto": 22
+      "desconto": 22,
+      "falhasVerificacao": 1
     },
     {
       "id": "kit-10-cueca-boxer-sem-costura-microfibra-selene-masculina-r-2026-12-24",
@@ -857,14 +894,16 @@
       "link": "https://meli.la/1TRuUiV",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T04:38:38.521Z",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_650292-MLB123146680631_122026-P.webp"
       ],
-      "avaliacao": 4.8
+      "avaliacao": 4.8,
+      "desconto": 0,
+      "falhasVerificacao": 1
     },
     {
       "id": "perfume-club-de-nuit-intense-da-armaf-edt-105ml-masculino-r--2026-12-24",
@@ -877,14 +916,16 @@
       "link": "https://meli.la/2Qhme5H",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T04:38:38.041Z",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_887864-MLB108264754941_032026-P.webp"
       ],
-      "avaliacao": 4.9
+      "avaliacao": 4.9,
+      "desconto": 0,
+      "falhasVerificacao": 1
     },
     {
       "id": "tenis-kappa-park-2-0-original-unissex-caminhada-academia-r-9-2026-12-24",
@@ -897,14 +938,16 @@
       "link": "https://meli.la/2fq32jX",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "24/12/2026",
       "criadoEm": "2026-12-24T04:38:37.535Z",
       "imagens": [
         "https://http2.mlstatic.com/D_NQ_NP_957035-MLB116464211603_082026-P.webp"
       ],
-      "avaliacao": 4.7
+      "avaliacao": 4.7,
+      "desconto": 0,
+      "falhasVerificacao": 1
     },
     {
       "id": "organizador-de-cabos-ajustavel-organizador-de-cabo-organizad-2026-12-23",
@@ -917,7 +960,7 @@
       "link": "https://amzn.to/4m69Pgp",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T22:03:52.542383Z",
@@ -938,7 +981,9 @@
         "https://m.media-amazon.com/images/I/8164lXTLOjL._AC_SL1496_.jpg",
         "https://m.media-amazon.com/images/I/71Ap4gC2KuL._AC_SL1500_.jpg"
       ],
-      "conferirPreco": true
+      "conferirPreco": true,
+      "desconto": 0,
+      "falhasVerificacao": 1
     },
     {
       "id": "notebook-asus-vivobook-15-intel-core-i5-16-gb-512-gb-ssd-w11-2026-12-23",
@@ -954,7 +999,7 @@
       "link": "https://amzn.to/49yAk6X",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T22:03:52.542383Z",
@@ -978,7 +1023,8 @@
         "https://m.media-amazon.com/images/I/61FNhnSuO2L._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/71dBQCr-XDL._AC_SL1500_.jpg"
       ],
-      "desconto": 13
+      "desconto": 13,
+      "falhasVerificacao": 1
     },
     {
       "id": "placa-mae-amd-msi-pro-b840m-b-ddr5-am5-2026-12-23",
@@ -991,7 +1037,7 @@
       "link": "https://amzn.to/4udh6x3",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T22:03:52.542383Z",
@@ -1012,7 +1058,9 @@
         "https://m.media-amazon.com/images/I/81ZT-NsJzOL._AC_SL1500_.jpg",
         "https://m.media-amazon.com/images/I/61mf8FmploL._AC_SL1500_.jpg",
         "https://m.media-amazon.com/images/I/71hB92KwJtL._AC_SL1500_.jpg"
-      ]
+      ],
+      "desconto": 0,
+      "falhasVerificacao": 1
     },
     {
       "id": "processador-amd-ryzen-5-5600-3-5ghz-turbo-4-4ghz-32mb-cache--2026-12-23",
@@ -1025,7 +1073,7 @@
       "link": "https://amzn.to/49CG0gc",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T22:03:52.542383Z",
@@ -1042,7 +1090,8 @@
       "imagens": [
         "https://m.media-amazon.com/images/I/51So7GoGvxL._AC_SL1384_.jpg"
       ],
-      "desconto": 35
+      "desconto": 35,
+      "falhasVerificacao": 1
     },
     {
       "id": "expansao-de-jogo-de-tabuleiro-avalon-hill-heroquest-2026-12-23",
@@ -1055,7 +1104,7 @@
       "link": "https://amzn.to/4ug82aH",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T22:03:52.542383Z",
@@ -1076,7 +1125,9 @@
         "https://m.media-amazon.com/images/I/51kGBVxeskL._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/61jL3AkzqYL._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/81pPcjoixsL._AC_SL1500_.jpg"
-      ]
+      ],
+      "desconto": 0,
+      "falhasVerificacao": 1
     },
     {
       "id": "ar-condicionado-split-inverter-ii-24000-btus-elgin-eco-com-w-2026-12-23",
@@ -1092,7 +1143,7 @@
       "link": "https://link.amazon/B05zFtT1a",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T22:03:52.542383Z",
@@ -1114,7 +1165,8 @@
         "https://m.media-amazon.com/images/I/31s0ITDBVGL._AC_SL1000_.jpg",
         "https://m.media-amazon.com/images/I/41+6tPJFztL._AC_SL1000_.jpg"
       ],
-      "desconto": 20
+      "desconto": 20,
+      "falhasVerificacao": 1
     },
     {
       "id": "fonte-de-alimentacao-msi-mag-a850gls-pcie5-80-plus-gold-850W-2026-12-23",
@@ -1129,7 +1181,7 @@
       "link": "https://link.amazon/B0a0NKLuF",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T22:03:52.542383Z",
@@ -1153,7 +1205,8 @@
         "https://m.media-amazon.com/images/I/71KCk1feK7L._AC_SL1500_.jpg",
         "https://m.media-amazon.com/images/I/71z1YCXAjBL._AC_SL1500_.jpg"
       ],
-      "desconto": 16
+      "desconto": 16,
+      "falhasVerificacao": 1
     },
     {
       "id": "fritadeira-sem-oleo-air-fryer-4l-mondial-1500W-afn-40-bft-r--2026-12-23",
@@ -1170,7 +1223,7 @@
       "link": "https://meli.la/23GmsVh",
       "obs": "",
       "responsavel": "Carioca",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T20:12:41.959Z",
@@ -1186,7 +1239,8 @@
       ],
       "avaliacao": 4.9,
       "desconto": 66,
-      "conferirPreco": true
+      "conferirPreco": true,
+      "falhasVerificacao": 1
     },
     {
       "id": "teclado-mecanico-gamer-redragon-k617-compacto-fizz-rgb-cinza-2026-12-23",
@@ -1200,7 +1254,7 @@
       "link": "https://meli.la/1QDgkDJ",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T20:12:41.541Z",
@@ -1215,7 +1269,8 @@
         "https://http2.mlstatic.com/D_NQ_NP_741411-MLA99899807745_112025-P.webp"
       ],
       "avaliacao": 4.9,
-      "desconto": 41
+      "desconto": 41,
+      "falhasVerificacao": 1
     },
     {
       "id": "mouse-otico-para-jogos-logitech-g203-lightsync-preto-r-106-6-2026-12-23",
@@ -1229,7 +1284,7 @@
       "link": "https://meli.la/29D8eVe",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T20:12:41.100Z",
@@ -1244,7 +1299,8 @@
         "https://http2.mlstatic.com/D_NQ_NP_957206-MLA99870256007_112025-P.webp"
       ],
       "avaliacao": 4.9,
-      "desconto": 44
+      "desconto": 44,
+      "falhasVerificacao": 1
     },
     {
       "id": "monitor-gamer-samsung-com-tela-de-27-165hz-e-resolucao-qhd-p-2026-12-23",
@@ -1262,7 +1318,7 @@
       "link": "https://meli.la/2Z1tXAy",
       "obs": "",
       "responsavel": "Cristian",
-      "status": "valida",
+      "status": "expirada",
       "ultimaVerificacao": "2026-12-24T06:10:22.739Z",
       "data": "23/12/2026",
       "criadoEm": "2026-12-23T20:12:40.649Z",
@@ -1277,7 +1333,212 @@
         "https://http2.mlstatic.com/D_NQ_NP_929601-MLA99994006017_112025-P.webp"
       ],
       "avaliacao": 4.9,
-      "desconto": 53
+      "desconto": 53,
+      "falhasVerificacao": 1
+    },
+    {
+      "id": "bot-my610tj3-ik50t",
+      "titulo": "Carregador Portátil Hardline Turbo 20000mAh com Display Digital e 3 Portas USB-C",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "preco": 66.99,
+      "precoAntigo": 129.9,
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_753409-MLA110029138996_042026-AB.webp",
+      "imagens": [
+        "https://http2.mlstatic.com/D_Q_NP_2X_753409-MLA110029138996_042026-AB.webp"
+      ],
+      "link": "https://meli.la/2snjP4H",
+      "marca": "",
+      "atributos": {},
+      "tags": [],
+      "freteGratis": false,
+      "avaliacao": null,
+      "avaliacoes": null,
+      "parcelas": "",
+      "destaque": false,
+      "status": "expirada",
+      "responsavel": "Drop Bot",
+      "criadoEm": "2026-12-27T15:52:01.868442+00:00",
+      "cupom": null,
+      "validade": "",
+      "historicoPreco": [],
+      "ultimaVerificacao": "",
+      "falhasVerificacao": 1
+    },
+    {
+      "id": "bot-my5zce05-x8as8",
+      "titulo": "Cesto De Roupa Suja De Bambu Com Tampa E Alças 70 Litros Bege Liso",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "preco": 48.99,
+      "precoAntigo": 99.99,
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_863031-MLA113347925523_062026-AB.webp",
+      "imagens": [
+        "https://http2.mlstatic.com/D_Q_NP_2X_863031-MLA113347925523_062026-AB.webp"
+      ],
+      "link": "https://meli.la/2u9fcpc",
+      "marca": "",
+      "atributos": {},
+      "tags": [],
+      "freteGratis": false,
+      "avaliacao": null,
+      "avaliacoes": null,
+      "parcelas": "",
+      "destaque": false,
+      "status": "expirada",
+      "responsavel": "Drop Bot",
+      "criadoEm": "2026-12-27T15:05:02.559061+00:00",
+      "cupom": null,
+      "validade": "",
+      "historicoPreco": [],
+      "ultimaVerificacao": "",
+      "falhasVerificacao": 1
+    },
+    {
+      "id": "bot-my5wcbi8-bc9zt",
+      "titulo": "Babá Eletrônica KISSBABY com Câmera HD e Tela LCD 3.5\" para Bebê",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "preco": 199.99,
+      "precoAntigo": 439,
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_694228-MLA118552470334_102026-AB.webp",
+      "imagens": [
+        "https://http2.mlstatic.com/D_Q_NP_2X_694228-MLA118552470334_102026-AB.webp"
+      ],
+      "link": "https://meli.la/2UDddna",
+      "marca": "",
+      "atributos": {},
+      "tags": [],
+      "freteGratis": false,
+      "avaliacao": null,
+      "avaliacoes": null,
+      "parcelas": "",
+      "destaque": false,
+      "status": "expirada",
+      "responsavel": "Drop Bot",
+      "criadoEm": "2026-12-27T13:41:00.776799+00:00",
+      "cupom": null,
+      "validade": "",
+      "historicoPreco": [],
+      "ultimaVerificacao": "",
+      "falhasVerificacao": 1
+    },
+    {
+      "id": "bot-my5v9qux-vbfie",
+      "titulo": "Kit 10 Cuecas Boxer Lupo Algodão Confortável Box Original",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "preco": 175.49,
+      "precoAntigo": 449.99,
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_753249-MLB84466321970_052025-AB-kit-10-cuecas-boxer-lupo-algodo-confortavel-box-original.webp",
+      "imagens": [
+        "https://http2.mlstatic.com/D_Q_NP_2X_753249-MLB84466321970_052025-AB-kit-10-cuecas-boxer-lupo-algodo-confortavel-box-original.webp"
+      ],
+      "link": "https://meli.la/1RP9HnX",
+      "marca": "",
+      "atributos": {},
+      "tags": [],
+      "freteGratis": false,
+      "avaliacao": null,
+      "avaliacoes": null,
+      "parcelas": "",
+      "destaque": false,
+      "status": "expirada",
+      "responsavel": "Drop Bot",
+      "criadoEm": "2026-12-27T13:11:01.280863+00:00",
+      "cupom": null,
+      "validade": "",
+      "historicoPreco": [],
+      "ultimaVerificacao": "",
+      "falhasVerificacao": 1
+    },
+    {
+      "id": "bot-my5ffx7d-m8w80",
+      "titulo": "Modelador de Cachos Profissional 37W 180°C Cilindro 25mm para Ondas Cachos Perfeitos",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "preco": 40.5,
+      "precoAntigo": 110,
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_682467-MLA117851067039_092026-AB.webp",
+      "imagens": [
+        "https://http2.mlstatic.com/D_Q_NP_2X_682467-MLA117851067039_092026-AB.webp"
+      ],
+      "link": "https://meli.la/2yy7civ",
+      "marca": "",
+      "atributos": {},
+      "tags": [],
+      "freteGratis": false,
+      "avaliacao": null,
+      "avaliacoes": null,
+      "parcelas": "",
+      "destaque": false,
+      "status": "expirada",
+      "responsavel": "Drop Bot",
+      "criadoEm": "2026-12-27T05:47:53.920465+00:00",
+      "cupom": null,
+      "validade": "",
+      "historicoPreco": [],
+      "ultimaVerificacao": "",
+      "falhasVerificacao": 1
+    },
+    {
+      "id": "bot-my5fbtqn-6uo4h",
+      "titulo": "Brinox - Jogo de Panelas Antiaderente Ceramic Life 6 Peças Easy - Carbono",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "preco": 289.99,
+      "precoAntigo": 899.99,
+      "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_960612-MLB119916775423_102026-AB.webp",
+      "imagens": [
+        "https://http2.mlstatic.com/D_Q_NP_2X_960612-MLB119916775423_102026-AB.webp"
+      ],
+      "link": "https://meli.la/29R7jLA",
+      "marca": "",
+      "atributos": {},
+      "tags": [],
+      "freteGratis": false,
+      "avaliacao": null,
+      "avaliacoes": null,
+      "parcelas": "",
+      "destaque": false,
+      "status": "expirada",
+      "responsavel": "Drop Bot",
+      "criadoEm": "2026-12-27T05:44:42.93328+00:00",
+      "cupom": null,
+      "validade": "",
+      "historicoPreco": [],
+      "ultimaVerificacao": "",
+      "falhasVerificacao": 1
+    },
+    {
+      "id": "chaleira-eletrica-1-8l-1000w-inox-aquecimento-cafe-agua-automatica-jar-my0m9i43",
+      "titulo": "Chaleira Elétrica 1,8l 1000w Inox Aquecimento Café Agua Automática Jarra - Star House - R$ 29,90",
+      "categoria": "Outros",
+      "loja": "mercadolivre",
+      "preco": 29.9,
+      "precoAntigo": null,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_744557-MLA120623971839_112026-P.webp",
+      "imagens": [
+        "https://http2.mlstatic.com/D_NQ_NP_744557-MLA120623971839_112026-P.webp"
+      ],
+      "link": "https://meli.la/2Cagw81",
+      "marca": "",
+      "atributos": {},
+      "tags": [],
+      "freteGratis": false,
+      "avaliacao": null,
+      "avaliacoes": null,
+      "parcelas": "",
+      "destaque": false,
+      "status": "expirada",
+      "responsavel": "Cristian",
+      "criadoEm": "2026-12-23T21:00:04.619991+00:00",
+      "cupom": null,
+      "validade": "",
+      "historicoPreco": [],
+      "ultimaVerificacao": "",
+      "desconto": 0,
+      "falhasVerificacao": 1
     }
   ],
   "cupons": [],
