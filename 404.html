@@ -1,5 +1,25 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head>
+<!-- Trecho pra colar no INÍCIO do <head> do 404.html EXISTENTE do site
+     (GitHub Pages não tem rota dinâmica: /r/<slug> cai no 404, e este
+     trecho resolve e redireciona). Qualquer outro caminho segue pro 404
+     normal, sem mudar nada. -->
+<script>
+(function () {
+  if (!/^\/r\/[a-z0-9][a-z0-9-]*\/?$/i.test(location.pathname)) return;
+  document.documentElement.style.visibility = 'hidden';
+  var s = document.createElement('script');
+  s.src = '/r/resolver.js';
+  s.onload = function () {
+    DropRotaR.executar(window).then(function (r) {
+      if (!r.ok) document.documentElement.style.visibility = '';
+    });
+  };
+  s.onerror = function () { document.documentElement.style.visibility = ''; };
+  document.head.appendChild(s);
+})();
+</script>
+
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
