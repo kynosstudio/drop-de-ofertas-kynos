@@ -501,7 +501,7 @@
         });
         if (window.__atualizarFavCount) window.__atualizarFavCount(); };
       pintar(!tinha);
-      /* polimento124: sem barra/toast ao favoritar ou desfavoritar */
+      /* polimento125: sem barra/toast ao favoritar ou desfavoritar */
     }));
 
     /* compartilhar a pagina do produto */
@@ -522,7 +522,7 @@
       });
     });
 
-    /* polimento124: copiar o link real da oferta (afiliado), sempre visivel */
+    /* polimento125: copiar o link real da oferta (afiliado), sempre visivel */
     document.querySelector("#btn-copiar-link")?.addEventListener("click", async (e) => {
       if (!o.link) return;
       const feito = await copiar(o.link, e.currentTarget, "Copiado");

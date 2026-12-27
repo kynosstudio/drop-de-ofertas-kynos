@@ -2,7 +2,7 @@
    cupons filtra cupons, comparar busca produto, resto leva pra home buscando. */
 (function () {
   /* Versao dos assets (CSS/JS), nunca na URL publica da pagina. */
-  const VERSAO = "20261227-polimento124";
+  const VERSAO = "20261227-polimento125";
   const urlV = (href) => {
     /* P0 home vazia: link interno versionado fura cache HTTP/SW velho;
        o parametro v e removido da URL publica ao carregar. */
@@ -12,7 +12,7 @@
     return semHash + sep + "v=" + VERSAO + (hash ? "#" + hash : "");
   };
   window.DROP_VERSAO = VERSAO;
-  /* polimento124: captura o prompt de instalação o quanto antes;
+  /* polimento125: captura o prompt de instalação o quanto antes;
      se ele chegar antes do botão existir, fica guardado aqui. */
   if (!window.__dropPromptInstalar) {
     window.__dropPromptInstalar = null;
@@ -46,7 +46,7 @@
   /* Loading nas trocas de página: logo parada + anel girando */
   try {
     const ld = document.createElement("div"); ld.id = "drop-loading"; ld.setAttribute("aria-hidden","true");
-    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261227-polimento124" alt=""></div>`;
+    ld.innerHTML = `<div class="anel"><img src="logo.jpg?v=20261227-polimento125" alt=""></div>`;
     document.body.appendChild(ld);
     const mostrar = () => ld.classList.add("on");
     const esconder = () => ld.classList.remove("on");
@@ -95,7 +95,7 @@
   header.innerHTML = `
     <div class="wrap topbar-in">
       <a class="brand" href="./" id="brand">
-        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento124" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span>
+        <span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento125" alt="Drop de Ofertas" width="52" height="52"></span><span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span>
       </a>
       <form class="search" id="search-form" role="search"><input id="busca" type="search" placeholder="${placeholders[pagina] || "Buscar oferta..."}" autocomplete="off" aria-label="Buscar">
         <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
@@ -339,7 +339,7 @@
   })();
 
 
-  /* polimento124: toast unico pequeno e discreto em todas as paginas */
+  /* polimento125: toast unico pequeno e discreto em todas as paginas */
   window.dropToast = (msg, rotuloAcao, acao) => {
     document.querySelector(".drop-toast")?.remove();
     const t = document.createElement("div"); t.className = "drop-toast"; t.setAttribute("role","status");
@@ -356,7 +356,7 @@
   footer.innerHTML = `
     <div class="wrap rodape-in">
       <div class="rodape-marca">
-        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento124" alt="" width="54" height="54"></span>
+        <a class="brand" href="./"><span class="brand-logo-wrap"><img src="logo.jpg?v=20261227-polimento125" alt="" width="54" height="54"></span>
         <span class="brand-txt"><strong>Drop de Ofertas Kynos</strong><small>PREÇO NA CARA</small></span></a>
         
         <div class="rodape-social"><a class="btn btn-hero rodape-canal" href="${canal}" target="_blank" rel="noopener">Entrar no canal grátis</a><a class="btn-sec rodape-insta" href="${insta}" target="_blank" rel="noopener"><span data-icon="instagram"></span> @promoskynos</a></div>
@@ -368,7 +368,7 @@
         <a href="${urlV("sobre.html")}">Sobre</a><a href="${urlV("privacidade.html")}">Privacidade</a>
         <a href="${canal}" target="_blank" rel="noopener">Canal no WhatsApp</a><a href="${insta}" target="_blank" rel="noopener">Instagram @promoskynos</a><a href="${youtube}" target="_blank" rel="noopener">YouTube @promoskynos</a><a href="${tiktok}" target="_blank" rel="noopener">TikTok @kynos680</a><a href="https://www.facebook.com/profile.php?id=61597875546289" target="_blank" rel="noopener">Facebook Drop de Ofertas Kynos</a></nav>
     </div>
-    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-feliz">Feliz 2027</span><span class="rodape-versao">versão 20261227-polimento124</span></div>`;
+    <div class="wrap rodape-fim"><span>Preço pode mudar na loja. #publi</span><span class="rodape-feliz">Feliz 2027</span><span class="rodape-versao">versão 20261227-polimento125</span></div>`;
   const footerAntigo = document.querySelector("footer");
   if (footerAntigo) footerAntigo.replaceWith(footer); else document.body.appendChild(footer);
 
@@ -465,6 +465,24 @@
     document.addEventListener("keydown", desbloquearSom);
     window.dropSomNovidade = ding;
     let novas = [], atuais = null, ultimasOfertas = [];
+    /* polimento125: notificacao fica 24h ou ate apagar na mao */
+    const CHAVE_NOTIF = "drop-notificacoes-v1";
+    const idNotif = (n) => n.id || (n.tipo + "|" + n.link + "|" + n.titulo);
+    function lerNotificacoes() {
+      try { const lista = JSON.parse(localStorage.getItem(CHAVE_NOTIF) || "[]");
+        return (Array.isArray(lista) ? lista : []).filter((n) => n && Date.now() - new Date(n.recebidaEm || n.quando || 0).getTime() < 86400000);
+      } catch (e) { return []; }
+    }
+    function gravarNotificacoes() {
+      try { localStorage.setItem(CHAVE_NOTIF, JSON.stringify(novas.slice(0, 60))); } catch (e) {}
+    }
+    function juntarNotificacoes(incoming) {
+      const mapa = new Map(lerNotificacoes().map((n) => [idNotif(n), n]));
+      for (const n of incoming) { const id = idNotif(n); if (!mapa.has(id)) mapa.set(id, { ...n, id, recebidaEm: new Date().toISOString() }); }
+      novas = [...mapa.values()].filter((n) => Date.now() - new Date(n.recebidaEm || n.quando || 0).getTime() < 86400000)
+        .sort((a, b) => new Date(b.recebidaEm || b.quando || 0) - new Date(a.recebidaEm || a.quando || 0));
+      gravarNotificacoes();
+    }
 
     const bg = document.createElement("div");
     bg.className = "drawer-bg novidades-bg"; bg.hidden = true;
@@ -472,15 +490,8 @@
     painel.className = "drawer novidades-painel"; painel.hidden = true;
     painel.setAttribute("aria-label", "Ofertas novas do Drop");
     painel.setAttribute("role", "dialog"); painel.setAttribute("aria-modal", "true");
-    painel.innerHTML = `<div class="drawer-head"><h2>Meus alertas</h2><button type="button" class="drawer-fechar" id="fechar-novidades" aria-label="Fechar alertas">×</button></div><div id="alertas-box"></div><h3 class="novidades-ultimas-titulo">Ofertas novas</h3>
-      <div id="lista-novidades"></div>
-      <div class="novidades-rodape">
-        <p class="mini">Ativar aparelho, som e teste ficam em <strong>Conta → Alertas</strong>.</p>
-        <button type="button" class="btn btn-sec" id="ir-conta-alertas" style="width:100%">Abrir Conta → Alertas</button>
-        <button type="button" class="btn btn-oferta" id="ativar-notificacao" hidden>Ativar notificações neste aparelho</button>
-        <button type="button" class="btn btn-sec" id="alternar-som" hidden>Som das notificações: desligado</button>
-        <p class="mini" id="notificacao-status"></p>
-      </div>`;
+    painel.innerHTML = `<div class="drawer-head"><h2>Notificações</h2><button type="button" class="drawer-fechar" id="fechar-novidades" aria-label="Fechar alertas">×</button></div><div id="alertas-box"></div>
+      <div id="lista-novidades"></div>`;
     document.body.append(bg, painel);
 
     const badge = () => document.querySelector("#novidades-count");
@@ -492,18 +503,7 @@
       if (!atuais) return;
       try { localStorage.setItem(CHAVE, JSON.stringify({ ...atuais, quando: new Date().toISOString() })); } catch (e) {}
     }
-    function statusNotificacao() {
-      const btnSom = painel.querySelector("#alternar-som");
-      if (btnSom) btnSom.textContent = "Som das notificações: " + (somLigado() ? "ligado (toca pra testar)" : "desligado");
-      const btn = painel.querySelector("#ativar-notificacao");
-      const st = painel.querySelector("#notificacao-status");
-      /* polimento114: sino so recebidas/novas; ativar/som/teste em Conta */
-      btn.hidden = true; if (btnSom) btnSom.hidden = true;
-      if (!("Notification" in window)) { btn.disabled = true; btn.textContent = "Notificações não suportadas neste navegador"; st.textContent = "O sino aqui no site continua funcionando."; return; }
-      if (Notification.permission === "granted") { btn.disabled = true; btn.textContent = "Notificações ativadas neste aparelho"; st.textContent = "Ao abrir o Drop com novidade, a gente avisa. Sem push com o site fechado."; }
-      else if (Notification.permission === "denied") { btn.disabled = true; btn.textContent = "Notificações bloqueadas no navegador"; st.textContent = "Libera nas permissões do navegador pra ativar. O sino aqui no site continua funcionando."; }
-      else { btn.disabled = false; btn.textContent = "Ativar notificações neste aparelho"; st.textContent = "Opcional: avisar neste aparelho quando bater teu alerta ou tiver novidade, com o Drop aberto/instalado. Push com site fechado depende do servidor de envio."; }
-    }
+    function statusNotificacao() { /* polimento125: aba so mostra notificacoes; config em Conta */ }
     /* polimento53: novidade legivel — titulo limpo, quando chegou
        (relativo) e desconto confiavel junto do preco. */
     const tituloNovidade = (t) => window.dropLimparTitulo ? window.dropLimparTitulo(t)
@@ -531,20 +531,24 @@
       n.desconto ? n.desconto + "% OFF" : "", n.preco != null ? moedaN(n.preco) : ""]
       .filter(Boolean).join(" · ");
     function renderPainel() {
-      painel.querySelector("#lista-novidades").innerHTML = novas.length ? novas.map((n) => `
-        <a class="novidade-item" href="${escN(n.link)}" ${n.tipo === "oferta" ? 'target="_blank" rel="noopener sponsored"' : ""}>
+      painel.querySelector("#lista-novidades").innerHTML = novas.length ? `<div class="notif-topo"><small>Some sozinha após 24 horas</small><button type="button" id="notif-limpar">Apagar todas</button></div>` + novas.map((n) => `
+        <div class="notif-linha"><a class="novidade-item" href="${escN(n.link)}" ${n.tipo === "oferta" ? 'target="_blank" rel="noopener sponsored"' : ""}>
           ${n.imagem ? `<img src="${escN(n.imagem)}" alt="" loading="lazy">` : `<span class="novidade-sem">${n.tipo === "cupom" ? "Cupom" : n.tipo === "personalizada" ? "Aviso" : "Novo"}</span>`}
           <span class="novidade-txt"><strong>${escN(n.titulo)}</strong>
           <small>${escN(metaNovidade(n, n.tipo === "cupom" ? "Cupom novo" : n.tipo === "personalizada" ? (n.texto || "Aviso do Drop") : n.tipo === "favorito" ? (n.texto || "Baixou de preço") : "Oferta nova"))}</small></span>
-          <span class="novidade-seta">›</span></a>`).join("")
+          <span class="novidade-seta">›</span></a><button type="button" class="notif-apagar" data-apagar-notif="${escN(idNotif(n))}" aria-label="Apagar notificação">×</button></div>`).join("")
         : `<div class="vazio" style="box-shadow:none"><strong>Nada novo desde tua última visita</strong>Quando cair oferta ou cupom novo, aparece aqui e no sino.</div>`
           + (ultimasOfertas.length ? `<h3 class="novidades-ultimas-titulo">Últimas ofertas no Drop</h3>` + ultimasOfertas.map((n) => `
             <a class="novidade-item" href="${escN(n.link)}" target="_blank" rel="noopener sponsored">
               ${n.imagem ? `<img src="${escN(n.imagem)}" alt="" loading="lazy">` : `<span class="novidade-sem">Novo</span>`}
               <span class="novidade-txt"><strong>${escN(n.titulo)}</strong>
               <small>${escN(metaNovidade(n, "Oferta no Drop"))}</small></span>
-              <span class="novidade-seta">›</span></a>`).join("") : "");
+              <span class="novidade-seta">›</span></a><button type="button" class="notif-apagar" data-apagar-notif="${escN(idNotif(n))}" aria-label="Apagar notificação">×</button></div>`).join("") : "");
       statusNotificacao();
+      painel.querySelectorAll("[data-apagar-notif]").forEach((b) => b.addEventListener("click", () => {
+        novas = novas.filter((n) => idNotif(n) !== b.dataset.apagarNotif); gravarNotificacoes(); renderPainel(); atualizarBadge();
+      }));
+      painel.querySelector("#notif-limpar")?.addEventListener("click", () => { novas = []; gravarNotificacoes(); renderPainel(); atualizarBadge(); });
     }
     let soltarFocoNov = () => {}, quemAbriuNov = null;
     function abrirPainel(abrir, origem) {
@@ -552,7 +556,7 @@
       document.body.classList.toggle("gaveta-aberta", abrir);
       if (abrir) {
         quemAbriuNov = origem || document.activeElement;
-        renderPainel(); marcarVistas(); novas = []; atualizarBadge();
+        renderPainel(); marcarVistas(); atualizarBadge();
         soltarFocoNov = window.dropPrenderFoco(painel, () => abrirPainel(false));
         painel.querySelector("#fechar-novidades")?.focus?.();
       } else {
@@ -563,7 +567,7 @@
     }
     document.querySelector("#btn-novidades")?.addEventListener("click", (e) => abrirPainel(true, e.currentTarget)); window.__dropAtualizarBadge = atualizarBadge;
     bg.addEventListener("click", () => abrirPainel(false)); painel.querySelector("#fechar-novidades")?.addEventListener("click", () => abrirPainel(false)); { const sc=document.createElement("script"); sc.src="alertas.js?v="+VERSAO; document.body.appendChild(sc); }
-    painel.querySelector("#ativar-notificacao").addEventListener("click", async () => {
+    painel.querySelector("#ativar-notificacao")?.addEventListener("click", async () => {
       try { await Notification.requestPermission(); } catch (e) {}
       desbloquearSom(); ding();
       statusNotificacao();
@@ -573,13 +577,13 @@
       alternar: () => { try { localStorage.setItem(CHAVE_SOM, somLigado() ? "off" : "on"); } catch (e) {} desbloquearSom(); if (somLigado()) ding(); statusNotificacao(); return somLigado(); },
       testar: () => { desbloquearSom(); ding(); } };
     painel.querySelector("#ir-conta-alertas")?.addEventListener("click", () => { abrirPainel(false); window.__dropConta?.abrir("alertas"); });
-    painel.querySelector("#alternar-som").addEventListener("click", () => {
+    painel.querySelector("#alternar-som")?.addEventListener("click", () => {
       try { localStorage.setItem(CHAVE_SOM, somLigado() ? "off" : "on"); } catch (e) {}
       desbloquearSom(); if (somLigado()) ding();
       statusNotificacao();
     });
 
-    function toastNovidades() { window.dropToast(novas.length === 1 ? "1 novidade desde tua última visita" : novas.length + " novidades desde tua última visita", "Ver", () => abrirPainel(true)); }
+    function toastNovidades(qtd) { const total = qtd || novas.length; window.dropToast(total === 1 ? "1 novidade desde tua última visita" : total + " novidades desde tua última visita", "Ver", () => abrirPainel(true)); }
 
     (async () => {
       let ofertas = [], cupons = [], config = { produtoNovo: true, cupomNovo: true, personalizadas: [] };
@@ -625,18 +629,19 @@
       };
       let vistas = null;
       try { vistas = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (e) {}
-      if (!vistas) { marcarVistas(); return; } // primeira visita: base, sem alarde
+      if (!vistas) { novas = lerNotificacoes(); marcarVistas(); atualizarBadge(); return; } // primeira visita: base, sem alarde
       const vO = new Set(vistas.ofertas || []), vC = new Set(vistas.cupons || []), vP = new Set(vistas.personalizadas || []);
       const favIds = (() => { try { return new Set(JSON.parse(localStorage.getItem("drop:favoritos") || "[]")); } catch (e) { return new Set(); } })();
       const favPrecos = (() => { try { return JSON.parse(localStorage.getItem("drop:fav-precos") || "{}"); } catch (e) { return {}; } })();
       const quedasFav = ofertas.filter((o) => favIds.has(o.id) && favPrecos[o.id] != null && o.preco != null && o.preco < favPrecos[o.id])
         .map((o) => ({ id: "fav:" + o.id + ":" + o.preco, tipo: "favorito", titulo: "Baixou! " + tituloNovidade(o.titulo), texto: "De " + moedaN(favPrecos[o.id]) + " pra " + moedaN(o.preco), desconto: descontoNovidade(o), quando: o.ultimaVerificacao || o.ultima_verificacao || o.criadoEm || o.criado_em || "", preco: o.preco, imagem: o.imagem || "", link: o.link || "#" }));
-      novas = [
+      const incoming = [
         ...quedasFav,
         ...(config.produtoNovo === false ? [] : ofertas).filter((o) => !vO.has(o.link || o.id)).map((o) => ({ id: "oferta:" + (o.link || o.id), tipo: "oferta", titulo: tituloNovidade(o.titulo || "Oferta nova"), desconto: descontoNovidade(o), quando: o.criadoEm || o.criado_em || o.ultimaVerificacao || o.ultima_verificacao || "", preco: o.preco ?? null, imagem: o.imagem || "", link: o.link || "#" })),
         ...(config.cupomNovo === false ? [] : cupons).filter((c) => !vC.has((c.codigo || "") + "|" + (c.link || ""))).map((c) => ({ id: "cupom:" + (c.codigo || "") + "|" + (c.link || ""), tipo: "cupom", titulo: (c.codigo ? c.codigo + " — " : "") + (c.descricao || "Cupom novo"), quando: c.criadoEm || c.criado_em || "", preco: null, imagem: "", link: urlV("cupons.html") })),
         ...personalizadas.filter((p) => !vP.has(p.id)).map((p) => ({ id: "personalizada:" + p.id, tipo: "personalizada", titulo: p.titulo, texto: p.texto || "", preco: null, imagem: "", link: p.link || urlV("index.html") })),
       ];
+      juntarNotificacoes(incoming);
       atualizarBadge();
       /* Alerta (toast/som/Notification) só UMA vez por novidade: recarregar
          a página sem abrir o sino não pode disparar alerta de novo.
@@ -644,10 +649,10 @@
       let alertadas = [];
       try { alertadas = JSON.parse(localStorage.getItem("drop:novidades-alertadas") || "[]"); } catch (e) {}
       const jaAlertadas = new Set(alertadas);
-      const novasSemAlerta = novas.filter((n) => !jaAlertadas.has(n.id));
+      const novasSemAlerta = incoming.filter((n) => !jaAlertadas.has(n.id));
       if (novasSemAlerta.length) {
         try { localStorage.setItem("drop:novidades-alertadas", JSON.stringify([...jaAlertadas, ...novasSemAlerta.map((n) => n.id)].slice(-500))); } catch (e) {}
-        toastNovidades();
+        toastNovidades(novasSemAlerta.length);
         ding();
         if ("Notification" in window && Notification.permission === "granted") {
           try {
@@ -736,7 +741,7 @@ if ("serviceWorker" in navigator) {
     if (!tinhaControlador || recarregou) return;
     recarregou = true; location.reload();
   });
-  navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261227-polimento124"), { updateViaCache: "none" })
+  navigator.serviceWorker.register("sw.js?v=" + (window.DROP_VERSAO || "20261227-polimento125"), { updateViaCache: "none" })
     .then((reg) => reg.update()).catch(() => {});
 }
 
