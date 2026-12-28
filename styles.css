@@ -6681,3 +6681,28 @@ header.topbar .top-btn{position:relative!important}
 .selo-queda strong{color:#ffb37a}
 .selo-queda .icon{width:17px;height:17px;flex-shrink:0;color:#f97316;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .comparar-linha .selo-queda{flex-basis:100%}
+
+/* polimento134: destaque personalizado, ofertas do dia, avatar emoji,
+   favoritos por categoria/colecao */
+.bloco-vazio{margin:4px 0 0;padding:16px;border:1.5px dashed var(--borda,#3a3d46);border-radius:12px;color:var(--muted,#a8a29e);font-size:.92rem}
+.conta-avatar.emoji{background:transparent;border:1.5px solid #f97316}
+.conta-emojis{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.conta-emoji{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--borda,#3a3d46);background:var(--surface,#1d1f26);font-size:1.35rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.conta-emoji.ativo{border-color:#f97316;box-shadow:0 0 0 2px rgba(249,115,22,.35)}
+.conta-emoji.limpar{width:auto;padding:0 14px;font-size:.85rem;font-weight:800}
+.fav-nova-colecao{display:flex;gap:8px;align-items:end;margin:6px 0 14px}
+.fav-nova-colecao label{flex:1;display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:700}
+.fav-nova-colecao input{padding:10px 12px;border-radius:10px;border:1.5px solid var(--borda,#3a3d46);background:var(--surface,#1d1f26);color:inherit}
+.fav-grupo{margin:0 0 18px}
+.fav-grupo-head{display:flex;align-items:center;gap:8px;margin:14px 0 4px}
+.fav-grupo-head h3{margin:0;font-size:1rem}
+.fav-grupo-head>span{font-size:.8rem;opacity:.75;font-weight:800}
+.fav-grupo-acoes{margin-left:auto;display:flex;gap:6px}
+.fav-grupo-acoes button{background:none;border:0;color:#f97316;font-weight:800;cursor:pointer;font-size:.8rem;padding:4px}
+.fav-colecao{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;margin:8px 0}
+.fav-colecao select{padding:7px 9px;border-radius:9px;border:1.5px solid var(--borda,#3a3d46);background:var(--surface,#1d1f26);color:inherit;max-width:100%}
+.conta-fav-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.conta-fav-card{display:flex;flex-direction:column;gap:8px;padding:12px;border:1.5px solid var(--borda,#3a3d46);border-radius:14px}
+.conta-fav-card img{width:100%;height:130px;object-fit:contain;background:#fff;border-radius:10px}
+.conta-fav-card strong{font-size:.9rem;line-height:1.35}
+.conta-fav-card small{display:block;opacity:.8;margin-top:3px}

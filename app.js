@@ -746,18 +746,20 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest?.("a.btn-oferta, a.card-img, a.card-galeria, a.card-titulo, a.bloco-card");
   if (!a) return;
   const card = a.closest(".card, .bloco-card");
-  registrarEvento("clique_produto", { produto: card?.querySelector(".card-titulo,h3")?.textContent?.trim(), categoria: card?.dataset?.categoria });
+  const ofertaClicada = ofertas.find((o) => o.id === card?.dataset?.ofertaId);
+  registrarEvento("clique_produto", { produto: card?.querySelector(".card-titulo,h3")?.textContent?.trim(), categoria: card?.dataset?.categoria, oferta: ofertaClicada });
 }, true);
 
 /* Personalizacao local (so neste aparelho, sem dado pessoal):
    termos/categorias pesquisados e vistos pesam na secao relacionada. */
 function interessesLocais(){ try{return JSON.parse(localStorage.getItem("drop:interesses")||'{"termos":{},"categorias":{}}')}catch{return{termos:{},categorias:{}}} }
 function registrarInteresse(tipo,dados={}){
-  try{const it=interessesLocais();it.termos=it.termos||{};it.categorias=it.categorias||{};
-    const bump=(obj,k,w=1)=>{k=String(k||"").trim().toLowerCase();if(k.length>2)obj[k]=Math.min(20,(obj[k]||0)+w)};
-    if(tipo==="busca") String(dados.termo||"").split(/\s+/).forEach(t=>bump(it.termos,semAcento(t)));
-    if(dados.categoria) bump(it.categorias,dados.categoria,tipo==="clique_produto"?2:1);
-    localStorage.setItem("drop:interesses",JSON.stringify(it));}catch{}
+  try{
+    if(!window.DropPerfil) return;
+    if(tipo==="busca" && dados.termo) DropPerfil.registrarBusca(dados.termo);
+    else if(tipo==="clique_produto" && dados.oferta) DropPerfil.registrarOlhada(dados.oferta);
+    else if(dados.categoria) DropPerfil.registrarCategoria(dados.categoria);
+  }catch{}
 }
 let _relacionadaIds = new Set();
 function secaoRelacionada(excluir){
@@ -792,7 +794,7 @@ function secaoRelacionada(excluir){
 function blocoCardHTML(o) {
   const d = desconto(o);
   const favB = favoritos().includes(o.id);
-  return `<a class="bloco-card" href="${esc(urlProduto(o))}" aria-label="${esc(o.titulo)}">
+  return `<a class="bloco-card" data-categoria="${esc(o.categoria)}" data-oferta-id="${esc(o.id)}" href="${esc(urlProduto(o))}" aria-label="${esc(o.titulo)}">
     <span class="fav-btn bloco-fav ${favB ? "ativo" : ""}" data-fav="${esc(o.id)}" role="button" aria-label="${favB ? "Desfavoritar" : "Favoritar"}: ${esc(o.titulo)}">${icon(favB ? "heart-fill" : "heart")}</span>
     ${o.numero ? `<span class="selo-numero bloco-numero">nº ${o.numero}</span>` : ""}
     <span class="bloco-img"><img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async" onerror="this.closest('.bloco-card').remove()">${d ? `<span class="bloco-off off-ml">${d}% OFF</span>` : ""}</span>
@@ -803,27 +805,6 @@ function blocoCardHTML(o) {
     <span class="slot-validade bloco-slot-validade">${seloValidadeHTML(o, "bloco-validade")}</span>
     <span class="bloco-loja">${esc(lojaDe(o).nome)}</span>
   </a>`;
-}
-const CATS_PRESENTE = new Set(["Beleza", "Roupas", "Brinquedos", "Esporte", "Casa", "Casa Tech", "Áudio", "Periféricos", "Games", "Celulares", "Monitores"]);
-function selecionarNatal(validas, excluir) {
-  const pontuar = (o) => descontoConfiavel(o)
-    + (CATS_PRESENTE.has(o.categoria) ? 25 : 0)
-    + (/perfume|presente|kit|mochila|vestido|escova|manta|fone|headset|smart tv|monitor|air fryer|fritadeira|brinquedo|lego|pel[úu]cia|smartwatch|echo|alexa/i.test(o.titulo) ? 20 : 0)
-    + (o.preco <= 150 ? 12 : o.preco <= 300 ? 8 : o.preco <= 600 ? 4 : 0);
-  const ordenadas = validas.filter((o) => !excluir.has(o.id) && !precoAConferir(o))
-    .sort((a, b) => pontuar(b) - pontuar(a) || descontoConfiavel(b) - descontoConfiavel(a));
-  const escolhidas = [], porCat = {};
-  for (const o of ordenadas) {
-    if (escolhidas.length >= 4) break;
-    if ((porCat[o.categoria] || 0) >= 2) continue;
-    porCat[o.categoria] = (porCat[o.categoria] || 0) + 1;
-    escolhidas.push(o);
-  }
-  for (const o of ordenadas) {
-    if (escolhidas.length >= 4) break;
-    if (!escolhidas.includes(o)) escolhidas.push(o);
-  }
-  return escolhidas;
 }
 function frescorBloco(itens) {
   /* polimento108: "conferido" so com verificacao real; criadoEm e
@@ -840,18 +821,20 @@ function frescorBloco(itens) {
   const d = new Date(Math.max(...gar));
   return "Garimpo de " + d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" }) + " · confira na loja";
 }
-function blocosDestaqueHTML(destaque, dia) {
-  if (!destaque.length && !dia.length) return "";
+function blocosDestaqueHTML(destaque, dia, personalizado) {
   return `<div class="blocos-destaque">
-    ${destaque.length ? `<section class="bloco bloco-destaque" aria-label="Ofertas em destaque">
-      <div class="bloco-head"><h2>${icon("sparkles")} Em destaque <span>pra você</span></h2></div>
+    ${destaque.length ? `<section class="bloco bloco-destaque" aria-label="Em destaque pra você">
+      <div class="bloco-head"><h2>${icon("sparkles")} Em destaque <span>pra você</span></h2>
+      ${personalizado ? `<span class="secao-sub">baseado no que tu procura e favorita neste aparelho</span>` : ""}</div>
       <div class="bloco-grade">${destaque.map((o,i)=>cardHTML(o,i+1)).join("")}</div>
     </section>` : ""}
-    ${dia.length ? `<section class="bloco bloco-dia" aria-label="Maiores descontos">
-      <div class="bloco-head"><h2>${icon("flame")} Maiores descontos</h2></div>
-      <div class="bloco-grade">${dia.map((o,i)=>cardHTML(o,i+1)).join("")}</div>
-      <button class="bloco-mais mostrar-todas" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>
-    </section>` : ""}
+    <section class="bloco bloco-dia" aria-label="Ofertas do dia">
+      <div class="bloco-head"><h2>${icon("flame")} Ofertas do dia</h2>
+      <span class="secao-sub">${dia.length ? dia.length + (dia.length === 1 ? " oferta nova hoje" : " ofertas novas hoje") : ""}</span></div>
+      ${dia.length ? `<div class="bloco-grade">${dia.map((o,i)=>cardHTML(o,i+1)).join("")}</div>
+      <button class="bloco-mais mostrar-todas" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>`
+      : `<p class="bloco-vazio">Nenhuma oferta nova hoje ainda — o garimpo de hoje cai aqui assim que sair.</p>`}
+    </section>
   </div>`;
 }
 
@@ -1033,16 +1016,26 @@ function renderFeed() {
     .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
   /* polimento107: cada oferta UMA vez na home, na secao mais forte */
   const mostradas = new Set(terminaLogo.map((o) => o.id));
-  const ofertasDoDia = comFoto.filter((o) => !mostradas.has(o.id) && desconto(o) > 0).sort((a, b) => desconto(b) - desconto(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12)).slice(0, 4); /* polimento107: maiores descontos na ordem real, selo a conferir mantido */
+  /* polimento134: Ofertas do dia = tudo que saiu hoje (criadoEm),
+     mais recente primeiro; sem nada hoje, vazio honesto no bloco.
+     Em destaque pra voce = afinidade local (perfil-local.js). */
+  const ofertasDoDia = window.DropPerfil
+    ? DropPerfil.ofertasDoDia(comFoto.filter((o) => !mostradas.has(o.id)))
+    : [];
   ofertasDoDia.forEach((o) => mostradas.add(o.id));
-  const ofertasNatal = selecionarNatal(comFoto, mostradas);
-  ofertasNatal.forEach((o) => mostradas.add(o.id));
+  const favOfertas = favoritos().map((id) => ofertas.find((o) => o.id === id)).filter(Boolean);
+  const destaqueSel = window.DropPerfil
+    ? DropPerfil.selecionarDestaque(comFoto.filter((o) => !precoAConferir(o)),
+        { excluir: mostradas, favoritos: favOfertas, base: descontoConfiavel, limite: 4 })
+    : { ofertas: [], personalizado: false };
+  const ofertasDestaque = destaqueSel.ofertas;
+  ofertasDestaque.forEach((o) => mostradas.add(o.id));
   if (terminaLogo.length) {
     html += `<section class="secao secao-termina" aria-label="Ofertas que terminam logo">
       <div class="secao-head"><h2>${icon("bolt")} Termina logo</h2><span class="secao-sub">menos de 24h</span></div>
       <div class="fileira${terminaLogo.length <= 4 ? " poucos poucos-" + terminaLogo.length : ""}">${terminaLogo.map((o,i)=>cardHTML(o,i+1)).join("")}</div></section>`;
   }
-  html += blocosDestaqueHTML(ofertasNatal, ofertasDoDia);
+  html += blocosDestaqueHTML(ofertasDestaque, ofertasDoDia, destaqueSel.personalizado);
   const jaDestaque = mostradas;
   const ate50 = validas.filter((o) => !jaDestaque.has(o.id) && !precoAConferir(o) && o.preco !== null && o.preco <= 50)
     .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || a.preco - b.preco).slice(0, 12);
@@ -1405,7 +1398,7 @@ function alternarFavorito(id, origem) {
   localStorage.setItem("drop:fav-precos", JSON.stringify(precos));
   /* polimento132: favoritar/desfavoritar sem toast/barra na tela;
      o coração e o contador já mostram o que aconteceu. */
-  if (!tinha) coracoesAoFavoritar(origem);
+  if (!tinha) { coracoesAoFavoritar(origem); try { window.DropPerfil?.registrarOlhada(oferta, { peso: 2 }); } catch {} }
   /* polimento82: sem re-render que pisca/desloca a grade; so o
      botao muda no lugar. Com filtro So favoritos, render mantendo
      a posicao de rolagem. */
@@ -1422,17 +1415,24 @@ function atualizarBotoesFav(id, ativo) {
     if (b.title) b.title = rot;
   });
 }
-function renderFavoritos() {
-  const ids = favoritos();
-  const selo = $("#fav-count"); if (selo) selo.textContent = ids.length;
-  const caixa = $("#lista-favoritos"); if (!caixa) return;
-  if (!ofertasCarregadas) {
-    /* carregando nao e vazio: nada de flash "nenhum favorito" */
-    caixa.innerHTML = `<div class="fav-carregando" role="status" aria-live="polite"><span class="fav-spinner" aria-hidden="true"></span><strong>Carregando favoritos…</strong><span>Buscando suas ofertas salvas.</span></div>`;
-    return;
-  }
-  const lista = ids.map((id) => ({ id, oferta: ofertas.find((o) => o.id === id) || null }));
-  caixa.innerHTML = lista.length ? lista.map(({ id, oferta: o }) => o ? `
+function favItemHTML(id, o, colecoes) {
+  const atual = window.DropPerfil?.colecaoDe(id) || "";
+  const seletor = colecoes.length ? `<label class="fav-colecao">Coleção
+      <select data-fav-colecao="${esc(id)}" aria-label="Coleção deste favorito">
+        <option value="" ${!atual ? "selected" : ""}>Sem coleção</option>
+        ${colecoes.map((c) => `<option value="${esc(c.id)}" ${atual === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("")}
+      </select></label>` : "";
+  if (!o) return `
+    <div class="fav-item fav-saiu">
+      <div class="fav-sem">${icon("heart")}</div>
+      <div>
+        <h3>${dadosFalharam ? "Não consegui carregar esta oferta agora" : "Esta oferta saiu do ar"}</h3>
+        <p class="mini">${dadosFalharam ? "Confira a conexão e recarregue." : "Ela continua contada nos favoritos até você remover."}</p>
+        ${seletor}
+        <div class="fav-acoes"><button class="btn-sec" data-desfav="${esc(id)}" type="button">Remover</button></div>
+      </div>
+    </div>`;
+  return `
     <div class="fav-item">
       ${o.imagem ? `<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" decoding="async">` : `<div class="fav-sem">${icon(ICONE_CATEGORIA_HOME[o.categoria] || "bag")}</div>`}
       <div>
@@ -1440,29 +1440,85 @@ function renderFavoritos() {
         ${badgeLoja(o)} ${seloConferirHTML(o)}
         ${o.preco !== null ? `<div class="preco">${moeda(o.preco)}</div>` : ""}
         ${quedaFavorito(o) > 0 ? `<div class="queda-fav">Baixou ${moeda(quedaFavorito(o))} desde que tu salvou</div>` : ""}
+        ${seletor}
         <div class="fav-acoes">
           <a class="btn btn-oferta" href="${esc(urlProduto(o))}">Ver produto ›</a>
           <button class="btn-sec" data-desfav="${esc(o.id)}" type="button">Remover</button>
         </div>
       </div>
-    </div>` : `
-    <div class="fav-item fav-saiu">
-      <div class="fav-sem">${icon("heart")}</div>
-      <div>
-        <h3>${dadosFalharam ? "Não consegui carregar esta oferta agora" : "Esta oferta saiu do ar"}</h3>
-        <p class="mini">${dadosFalharam ? "Confira a conexão e recarregue." : "Ela continua contada nos favoritos até você remover."}</p>
-        <div class="fav-acoes"><button class="btn-sec" data-desfav="${esc(id)}" type="button">Remover</button></div>
-      </div>
-    </div>`).join("")
-    : `<div class="vazio" style="box-shadow:none"><strong>Nenhum favorito ainda</strong>
+    </div>`;
+}
+function renderFavoritos() {
+  const ids = favoritos();
+  const selo = $("#fav-count"); if (selo) selo.textContent = ids.length;
+  const caixa = $("#lista-favoritos"); if (!caixa) return;
+  if (!ofertasCarregadas) {
+    caixa.innerHTML = `<div class="fav-carregando" role="status" aria-live="polite"><span class="fav-spinner" aria-hidden="true"></span><strong>Carregando favoritos…</strong><span>Buscando suas ofertas salvas.</span></div>`;
+    return;
+  }
+  const { colecoes, mapa } = window.DropPerfil ? DropPerfil.colecoes() : { colecoes: [], mapa: {} };
+  const lista = ids.map((id) => ({ id, oferta: ofertas.find((o) => o.id === id) || null }));
+  if (!lista.length) {
+    caixa.innerHTML = `<div class="vazio" style="box-shadow:none"><strong>Nenhum favorito ainda</strong>
         Use o coração de uma oferta pra salvar ela aqui e acompanhar se o preço baixa.
         <span class="vazio-acoes"><button type="button" class="btn btn-oferta" id="fav-voltar-ofertas">Voltar pras ofertas</button>
         <a class="btn-sec" href="cupons.html">Ver cupons</a></span></div>`;
+  } else {
+    /* polimento134: agrupado — colecoes proprias primeiro, depois
+       por categoria do produto; sem colecao nunca some. */
+    const grupos = [];
+    for (const c of colecoes) {
+      const itens = lista.filter(({ id }) => mapa[id] === c.id);
+      grupos.push({ titulo: c.nome, colecao: c, itens });
+    }
+    const semColecao = lista.filter(({ id }) => !mapa[id] || !colecoes.some((c) => c.id === mapa[id]));
+    const porCategoria = {};
+    for (const item of semColecao) {
+      const cat = item.oferta?.categoria || "Sem categoria";
+      (porCategoria[cat] = porCategoria[cat] || []).push(item);
+    }
+    for (const cat of Object.keys(porCategoria).sort((a, b) => a.localeCompare(b, "pt-BR")))
+      grupos.push({ titulo: cat, colecao: null, itens: porCategoria[cat] });
+    caixa.innerHTML = `
+      <form class="fav-nova-colecao" id="fav-nova-colecao">
+        <label>Criar coleção<input name="nome" maxlength="40" placeholder="Ex.: Meu setup, Minha casa" required></label>
+        <button class="btn btn-oferta" type="submit">Criar</button>
+      </form>
+      ${grupos.map((g) => `<section class="fav-grupo" aria-label="Favoritos: ${esc(g.titulo)}">
+        <div class="fav-grupo-head"><h3>${esc(g.titulo)}</h3><span>${g.itens.length}</span>
+        ${g.colecao ? `<span class="fav-grupo-acoes">
+          <button type="button" data-col-renomear="${esc(g.colecao.id)}">Renomear</button>
+          <button type="button" data-col-apagar="${esc(g.colecao.id)}">Apagar coleção</button></span>` : ""}</div>
+        ${g.itens.length ? g.itens.map(({ id, oferta }) => favItemHTML(id, oferta, colecoes)).join("")
+          : `<p class="mini">Coleção vazia — escolhe ela no seletor de um favorito.</p>`}
+      </section>`).join("")}`;
+  }
   $("#fav-voltar-ofertas")?.addEventListener("click", () => {
     abrirFavoritos(false);
-    /* volta pras ofertas sem expulsar do contexto atual */
     document.querySelector("#feed")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  caixa.querySelector("#fav-nova-colecao")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nome = String(new FormData(e.target).get("nome") || "").trim();
+    if (window.DropPerfil?.criarColecao(nome)) renderFavoritos();
+    else toast("Já tem uma coleção com esse nome.");
+  });
+  caixa.querySelectorAll("[data-fav-colecao]").forEach((sel) => sel.addEventListener("change", () => {
+    window.DropPerfil?.atribuirColecao(sel.dataset.favColecao, sel.value);
+    renderFavoritos();
+  }));
+  caixa.querySelectorAll("[data-col-renomear]").forEach((b) => b.addEventListener("click", () => {
+    const atual = colecoes.find((c) => c.id === b.dataset.colRenomear);
+    const nome = prompt("Nome da coleção:", atual?.nome || "");
+    if (nome?.trim() && !window.DropPerfil?.renomearColecao(b.dataset.colRenomear, nome)) toast("Já tem uma coleção com esse nome.");
+    renderFavoritos();
+  }));
+  caixa.querySelectorAll("[data-col-apagar]").forEach((b) => b.addEventListener("click", () => {
+    const atual = colecoes.find((c) => c.id === b.dataset.colApagar);
+    if (!confirm(`Apagar a coleção "${atual?.nome || ""}"? Os favoritos continuam salvos, só saem da coleção.`)) return;
+    window.DropPerfil?.apagarColecao(b.dataset.colApagar);
+    renderFavoritos();
+  }));
   caixa.querySelectorAll("[data-desfav]").forEach((b) =>
     b.addEventListener("click", () => alternarFavorito(b.dataset.desfav)));
 }

@@ -286,6 +286,7 @@
       <div class="hist-grafico" role="img" aria-label="Evolução do preço conferido: ${pts.map((h) => moeda(h.preco) + " em " + fmtData(h.em)).join(", ")}">${barras}</div></div>`;
   }
   function render(o, ofertas) {
+    try { window.DropPerfil?.registrarOlhada(o); } catch {}
     const d = desconto(o);
     const fim = encerrada(o);
     const loja = lojaDe(o);

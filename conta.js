@@ -26,9 +26,12 @@
   btnConta.className = "top-btn conta-btn"; btnConta.id = "btn-conta"; btnConta.href = "conta.html";
   const slotConta = document.querySelector("#conta-slot");
   if (slotConta) slotConta.replaceWith(btnConta); else document.querySelector(".top-actions")?.prepend(btnConta);
+  const EMOJIS_AVATAR = ["🔥","😎","🦊","🐺","🦁","🐼","🚀","🎮","🎧","💻","🛒","💰","⚡","🌙","⭐","🍕","🏍️","🎸","📚","🌿","❄️","☀️","🎁","👑"];
+  const avatarEmoji = () => sessao?.user?.user_metadata?.emoji || ler("drop:avatar-emoji", "") || "";
   function rotuloBotao() {
     const nome = sessao?.user?.user_metadata?.nome || sessao?.user?.email || "";
-    btnConta.innerHTML = sessao ? `<span class="conta-avatar">${esc(nome.trim().charAt(0).toUpperCase() || "D")}</span><span class="conta-btn-txt">Conta</span>`
+    const emoji = avatarEmoji();
+    btnConta.innerHTML = sessao ? `<span class="conta-avatar${emoji ? " emoji" : ""}">${esc(emoji || nome.trim().charAt(0).toUpperCase() || "D")}</span><span class="conta-btn-txt">Conta</span>`
       : `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span class="conta-btn-txt">Entrar</span>`;
     btnConta.title = sessao ? "Minha conta: " + nome : "Entrar ou criar conta";
     if (window.dropIcones) window.dropIcones(btnConta);
@@ -101,6 +104,7 @@
   function snapshotLocal() {
     return {
       favoritos: window.dropFavoritosIds ? window.dropFavoritosIds() : ler("drop:favoritos", []),
+      favColecoes: window.DropPerfil ? DropPerfil.colecoes() : ler("drop:fav-colecoes", { colecoes: [], mapa: {} }),
       alertas: ler("drop:alertas", []), batidas: ler("drop:alertas-batidas", []).slice(0, 30),
       projetos: projetosLocais(), projetoAtual: localStorage.getItem(K_ATUAL) || null,
       config: ler(K_CONFIG, { pausarTudo: false, frequenciaMin: 30, push: false }),
@@ -109,6 +113,7 @@
   function aplicarLocal(d) {
     if (!d) return;
     gravar("drop:favoritos", [...new Set((d.favoritos || []).map(String))]);
+    if (d.favColecoes) gravar("drop:fav-colecoes", d.favColecoes);
     gravar("drop:alertas", d.alertas || []); gravar("drop:alertas-batidas", d.batidas || []);
     gravar(K_PROJETOS, d.projetos || []); gravar(K_CONFIG, d.config || { pausarTudo: false, frequenciaMin: 30, push: false });
     if (d.projetoAtual) localStorage.setItem(K_ATUAL, d.projetoAtual);
@@ -126,7 +131,10 @@
     if (monte?.rooms?.length && !projetos.some((p) => JSON.stringify(p.estado) === JSON.stringify(monte))) {
       projetos.unshift({ id: "p" + Date.now().toString(36), nome: "Minha casa", atualizadoEm: Date.now(), estado: monte });
     }
-    return { favoritos: fav, alertas: porId(remoto?.alertas, local.alertas), batidas: local.batidas?.length ? local.batidas : (remoto?.batidas || []),
+    const colLocal = local.favColecoes || { colecoes: [], mapa: {} }, colRemoto = remoto?.favColecoes || { colecoes: [], mapa: {} };
+    const colecoesMescladas = [...colRemoto.colecoes, ...colLocal.colecoes]
+      .filter((c, i, a) => c && c.id && a.findIndex((x) => x.id === c.id) === i);
+    return { favoritos: fav, favColecoes: { colecoes: colecoesMescladas, mapa: { ...colRemoto.mapa, ...colLocal.mapa } }, alertas: porId(remoto?.alertas, local.alertas), batidas: local.batidas?.length ? local.batidas : (remoto?.batidas || []),
       projetos: projetos.slice(0, 10), projetoAtual: local.projetoAtual || projetos[0]?.id || null,
       config: { ...(remoto?.config || {}), ...(local.config || {}) } };
   }
@@ -196,8 +204,15 @@
         ${modo !== "recuperar" ? `<button type="button" data-modo="recuperar">Esqueci minha senha</button>` : `<button type="button" data-modo="entrar">Voltar pra entrar</button>`}
       </div>`;
     const u = sessao.user, nome = u.user_metadata?.nome || "";
-    return `<div class="conta-perfil"><span class="conta-avatar grande">${esc((nome || u.email || "D").charAt(0).toUpperCase())}</span>
+    const emoji = avatarEmoji();
+    return `<div class="conta-perfil"><span class="conta-avatar grande${emoji ? " emoji" : ""}">${esc(emoji || (nome || u.email || "D").charAt(0).toUpperCase())}</span>
       <span><strong>${esc(nome || "Minha conta")}</strong><small>${esc(u.email || "")}</small></span></div>
+      <h3>Foto de perfil</h3>
+      <p class="mini">Escolhe um emoji pra ser tua foto no Drop.</p>
+      <div class="conta-emojis" role="group" aria-label="Escolher emoji de perfil">
+        ${EMOJIS_AVATAR.map((e) => `<button type="button" class="conta-emoji${emoji === e ? " ativo" : ""}" data-avatar-emoji="${e}" aria-label="Usar ${e} como foto" aria-pressed="${emoji === e}">${e}</button>`).join("")}
+        ${emoji ? `<button type="button" class="conta-emoji limpar" data-avatar-emoji="" aria-label="Voltar pra letra do nome">Letra</button>` : ""}
+      </div>
       <p class="mini">Favoritos, alertas e projetos sincronizados nesta conta.</p>
       <form id="conta-perfil-form"><label>Nome<input name="nome" value="${esc(nome)}" autocomplete="name"></label>
       <button class="btn btn-sec conta-full">Salvar nome</button></form>
@@ -251,29 +266,16 @@
       <div class="conta-redes">${redes.map(([icone, nome, desc, url]) =>
         `<a class="rede-item" href="${url}" target="_blank" rel="noopener"><span class="rede-icone" data-icon="${icone}"></span><span><strong>${nome}</strong><small>${desc}</small></span></a>`).join("")}</div>`;
   }
-  function abaConfig() {
-    const tema = document.documentElement.dataset.tema === "claro" ? "claro" : "escuro";
-    return `<h3>Tema</h3>
-      <div class="conta-tema" role="group" aria-label="Tema do site">
-        <button type="button" class="btn ${tema === "claro" ? "btn-oferta" : "btn-sec"}" data-tema-conta="claro">Claro</button>
-        <button type="button" class="btn ${tema === "escuro" ? "btn-oferta" : "btn-sec"}" data-tema-conta="escuro">Escuro</button>
-      </div>
-      <p class="mini">Tema vale em todas as páginas neste aparelho.</p>
-      <h3>Atalhos</h3>
-      <a class="btn btn-sec conta-full" href="monte.html">Monte sua casa</a>
-      <a class="btn btn-sec conta-full" href="cupons.html">Cupons</a>
-      <a class="btn btn-sec conta-full" href="anunciar.html">Anunciar no Drop</a>`;
-  }
   function render() {
     painel.innerHTML = `<div class="drawer-head"><h2>${sessao?.user ? "Minha conta" : "Entrar no Drop"}</h2>
       <button type="button" class="drawer-fechar" id="conta-fechar" aria-label="Fechar conta">×</button></div>
       <nav class="conta-menu" aria-label="Seções da conta">
-        ${[["notificacoes", "Notificações"], ["perfil", "Conta e senha"], ["alertas", "Alertas"], ["favoritos", "Favoritos"], ["projetos", "Projetos Monte"], ["config", "Tema e atalhos"], ["redes", "Redes do Drop"]].map(([id, t]) =>
+        ${[["notificacoes", "Notificações"], ["perfil", "Conta e senha"], ["alertas", "Alertas"], ["favoritos", "Favoritos"], ["projetos", "Projetos Monte"], ["redes", "Redes do Drop"]].map(([id, t]) =>
           `<button type="button" aria-current="${aba === id ? "page" : "false"}" class="${aba === id ? "ativa" : ""}" data-aba="${id}">${t}${id === "favoritos" ? ` <b>${new Set((ler("drop:favoritos", []) || []).map(String)).size}</b>` : ""}</button>`).join("")}
         ${sessao?.user ? `<button type="button" id="conta-sair">Sair</button>` : ""}
       </nav>
       <p id="conta-msg" class="conta-msg" role="status"></p>
-      <div class="conta-corpo">${aba === "alertas" ? abaAlertas() : aba === "projetos" ? abaProjetos() : aba === "favoritos" ? abaFavoritos() : aba === "config" ? abaConfig() : aba === "notificacoes" ? abaNotificacoes() : aba === "redes" ? abaRedes() : abaConta()}
+      <div class="conta-corpo">${aba === "alertas" ? abaAlertas() : aba === "projetos" ? abaProjetos() : aba === "favoritos" ? abaFavoritos() : aba === "notificacoes" ? abaNotificacoes() : aba === "redes" ? abaRedes() : abaConta()}
       ${sessao?.user ? `<div class="conta-zona-menor"><button type="button" class="conta-apagar" id="conta-apagar">Apagar minha conta e dados</button></div>` : ""}</div>`;
     painel.querySelector("#conta-fechar").onclick = fechar;
     painel.querySelectorAll("[data-aba]").forEach((b) => b.onclick = () => { aba = b.dataset.aba; if (ehPagina) history.replaceState(null, "", "#" + aba); render(); }); if (window.dropIcones) window.dropIcones(painel);
@@ -288,10 +290,68 @@
     try {
       const dados = await (await fetch("ofertas.json?t=" + Date.now())).json();
       const mapa = new Map((dados.ofertas || []).map((o) => [String(o.id), o]));
-      caixa.innerHTML = ids.map((id) => { const o = mapa.get(id);
-        if (!o) return `<div class="conta-item"><span><strong>Oferta saiu do ar</strong></span></div>`;
+      const { colecoes, mapa: mapaCol } = window.DropPerfil ? DropPerfil.colecoes() : { colecoes: [], mapa: {} };
+      const lista = ids.map((id) => ({ id, oferta: mapa.get(id) || null }));
+      const grupos = colecoes.map((c) => ({ titulo: c.nome, colecao: c, itens: lista.filter(({ id }) => mapaCol[id] === c.id) }));
+      const semColecao = lista.filter(({ id }) => !mapaCol[id] || !colecoes.some((c) => c.id === mapaCol[id]));
+      const porCategoria = {};
+      for (const item of semColecao) {
+        const cat = item.oferta?.categoria || "Sem categoria";
+        (porCategoria[cat] = porCategoria[cat] || []).push(item);
+      }
+      for (const cat of Object.keys(porCategoria).sort((a, b) => a.localeCompare(b, "pt-BR")))
+        grupos.push({ titulo: cat, colecao: null, itens: porCategoria[cat] });
+      const card = ({ id, oferta: o }) => {
+        const atual = mapaCol[id] || "";
+        const seletor = colecoes.length ? `<label class="fav-colecao">Coleção
+          <select data-fav-colecao="${esc(id)}" aria-label="Coleção deste favorito">
+            <option value="" ${!atual ? "selected" : ""}>Sem coleção</option>
+            ${colecoes.map((c) => `<option value="${esc(c.id)}" ${atual === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("")}
+          </select></label>` : "";
+        if (!o) return `<div class="conta-fav-card"><span><strong>Oferta saiu do ar</strong></span>${seletor}</div>`;
         const preco = Number(o.preco || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-        return `<a class="conta-item conta-fav-item" href="produto.html?id=${encodeURIComponent(o.id)}"><span><strong>${esc(o.titulo)}</strong><small>${preco}</small></span><span aria-hidden="true">›</span></a>`; }).join("");
+        return `<div class="conta-fav-card">
+          ${o.imagem ? `<img src="${esc(o.imagem)}" alt="" loading="lazy" decoding="async">` : ""}
+          <span><strong>${esc(o.titulo)}</strong><small>${esc(o.categoria || "")} · ${preco}</small></span>
+          ${seletor}
+          <a class="btn btn-sec" href="produto.html?id=${encodeURIComponent(o.id)}">Ver produto</a>
+        </div>`;
+      };
+      caixa.innerHTML = `
+        <form class="fav-nova-colecao" id="conta-nova-colecao">
+          <label>Criar coleção<input name="nome" maxlength="40" placeholder="Ex.: Meu setup, Minha casa" required></label>
+          <button class="btn btn-oferta" type="submit">Criar</button>
+        </form>
+        ${grupos.map((g) => `<section class="fav-grupo" aria-label="Favoritos: ${esc(g.titulo)}">
+          <div class="fav-grupo-head"><h3>${esc(g.titulo)}</h3><span>${g.itens.length}</span>
+          ${g.colecao ? `<span class="fav-grupo-acoes">
+            <button type="button" data-col-renomear="${esc(g.colecao.id)}">Renomear</button>
+            <button type="button" data-col-apagar="${esc(g.colecao.id)}">Apagar coleção</button></span>` : ""}</div>
+          ${g.itens.length ? `<div class="conta-fav-grade">${g.itens.map(card).join("")}</div>`
+            : `<p class="mini">Coleção vazia — escolhe ela no seletor de um favorito.</p>`}
+        </section>`).join("")}`;
+      caixa.querySelector("#conta-nova-colecao")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nome = String(new FormData(e.target).get("nome") || "").trim();
+        if (window.DropPerfil?.criarColecao(nome)) { agendarSync(); render(); }
+        else msg("Já tem uma coleção com esse nome.", true);
+      });
+      caixa.querySelectorAll("[data-fav-colecao]").forEach((sel) => sel.addEventListener("change", () => {
+        window.DropPerfil?.atribuirColecao(sel.dataset.favColecao, sel.value);
+        agendarSync(); render();
+      }));
+      caixa.querySelectorAll("[data-col-renomear]").forEach((b) => b.addEventListener("click", () => {
+        const atual = colecoes.find((c) => c.id === b.dataset.colRenomear);
+        const nome = prompt("Nome da coleção:", atual?.nome || "");
+        if (nome?.trim() && !window.DropPerfil?.renomearColecao(b.dataset.colRenomear, nome)) msg("Já tem uma coleção com esse nome.", true);
+        agendarSync(); render();
+      }));
+      caixa.querySelectorAll("[data-col-apagar]").forEach((b) => b.addEventListener("click", () => {
+        const atual = colecoes.find((c) => c.id === b.dataset.colApagar);
+        if (!confirm(`Apagar a coleção "${atual?.nome || ""}"? Os favoritos continuam salvos, só saem da coleção.`)) return;
+        window.DropPerfil?.apagarColecao(b.dataset.colApagar);
+        agendarSync(); render();
+      }));
     } catch { caixa.innerHTML = `<p class="mini">Não deu pra carregar agora. Abre a vitrine de favoritos.</p>`; }
   }
   function ligar() {
@@ -328,6 +388,16 @@
         gravar(K_SESSAO, sessao); rotuloBotao(); render(); msg("Nome salvo.");
       } catch (err) { msg(err.message, true); }
     });
+    painel.querySelectorAll("[data-avatar-emoji]").forEach((b) => b.addEventListener("click", async () => {
+      const emoji = b.dataset.avatarEmoji || "";
+      gravar("drop:avatar-emoji", emoji);
+      try {
+        sessao.user = await comToken((t) => authReq("user", { method: "PUT", token: t,
+          body: { data: { ...(sessao.user.user_metadata || {}), emoji } } }));
+        gravar(K_SESSAO, sessao);
+      } catch { /* sem rede: fica neste aparelho e sincroniza depois */ }
+      rotuloBotao(); render(); msg(emoji ? "Foto de perfil trocada." : "Foto voltou pra letra do nome.");
+    }));
     painel.querySelector("#conta-senha-form")?.addEventListener("submit", async (e) => {
       e.preventDefault(); const senha = String(new FormData(e.target).get("senha") || "");
       if (senha.length < 8) return msg("Senha curta: pelo menos 8 caracteres.", true);
@@ -377,26 +447,6 @@
     });
     painel.querySelector("#conta-abrir-sino")?.addEventListener("click", () => document.querySelector("#btn-novidades")?.click());
     painel.querySelectorAll("[data-ir-aba]").forEach((b) => b.onclick = () => { aba = b.dataset.irAba; render(); });
-    painel.querySelectorAll("[data-tema-conta]").forEach((b) => b.addEventListener("click", () => {
-      const tema = b.dataset.temaConta;
-      document.documentElement.dataset.tema = tema;
-      if (window.dropTemaGravar) window.dropTemaGravar(tema);
-      render(); msg("Tema " + tema + " aplicado.");
-    }));
-    const cfgSalvar = () => {
-      const c = { pausarTudo: painel.querySelector("#cfg-pausar")?.checked || false,
-        frequenciaMin: Number(painel.querySelector("#cfg-freq")?.value || 30),
-        push: "Notification" in window && Notification.permission === "granted" };
-      gravar(K_CONFIG, c); agendarSync(); document.dispatchEvent(new CustomEvent("drop:conta-sync"));
-    };
-    painel.querySelector("#cfg-pausar")?.addEventListener("change", cfgSalvar);
-    painel.querySelector("#cfg-freq")?.addEventListener("change", cfgSalvar);
-    painel.querySelector("#cfg-push")?.addEventListener("click", async () => {
-      if (!("Notification" in window)) return msg("Este navegador não suporta notificação. O sino continua funcionando.", true);
-      try { await Notification.requestPermission(); } catch {}
-      cfgSalvar(); render();
-      msg(Notification.permission === "granted" ? "Notificações ativadas neste aparelho." : "Permissão não concedida. O sino continua funcionando.");
-    });
     painel.querySelector("#projeto-novo")?.addEventListener("submit", (e) => {
       e.preventDefault(); const nome = String(new FormData(e.target).get("nome") || "").trim(); if (!nome) return;
       const estado = monteLocal();
@@ -445,7 +495,7 @@
   }
 
   rotuloBotao();
-  if (ehPagina) { const h = location.hash.replace("#", ""); if (["perfil","alertas","favoritos","projetos","config","notificacoes","redes"].includes(h)) aba = h; painel.hidden = false; render(); }
+  if (ehPagina) { const h = location.hash.replace("#", ""); if (["perfil","alertas","favoritos","projetos","notificacoes","redes"].includes(h)) aba = h; painel.hidden = false; render(); }
   if (sessao?.access_token && !sessao.user) {
     comToken((t) => authReq("user", { method: "GET", token: t }))
       .then(async (u) => { sessao.user = u; gravar(K_SESSAO, sessao); await aoEntrar(); })
