@@ -418,7 +418,7 @@ function passa(o) {
 function ordenarLista(lista) {
   const l = [...lista];
   switch (estado.ordenar) {
-    case "menor-preco": return l.sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12)); /* polimento131: menor preco e menor preco */
+    case "menor-preco": return l.sort((a, b) => (a.preco ?? 1e12) - (b.preco ?? 1e12)); /* polimento132: menor preco e menor preco */
     case "maior-preco": return l.sort((a, b) => (b.preco ?? -1) - (a.preco ?? -1));
     case "maior-desconto": return l.sort((a, b) => desconto(b) - desconto(a) || (a.preco ?? 1e12) - (b.preco ?? 1e12));
     case "recentes": return l.sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
@@ -1387,7 +1387,7 @@ function alternarFavorito(id, origem) {
   if (tinha) delete precos[id];
   else if (oferta && oferta.preco !== null) precos[id] = oferta.preco;
   localStorage.setItem("drop:fav-precos", JSON.stringify(precos));
-  /* polimento131: favoritar/desfavoritar sem toast/barra na tela;
+  /* polimento132: favoritar/desfavoritar sem toast/barra na tela;
      o coração e o contador já mostram o que aconteceu. */
   if (!tinha) coracoesAoFavoritar(origem);
   /* polimento82: sem re-render que pisca/desloca a grade; so o
@@ -1604,8 +1604,7 @@ function renderCatnav() {
   $("#catnav").innerHTML = cats.map((c) =>
     `<button type="button" data-navcat="${esc(c)}" aria-pressed="${c === "Todas" ? todasAtiva : estado.categorias.has(c)}" class="${c === "Todas" ? "cat-todas " : ""}${(c === "Todas" && todasAtiva) || estado.categorias.has(c) ? "ativa" : ""}"><span class="cat-icone">${icon(c === "Todas" ? "menu" : (ICONE_CAT[c] || "tag"))}</span>${esc(c)}${c === "Todas" ? "" : ` <small>${qtdCat(c)}</small>`}</button>`).join("");
   const nav = $("#catnav");
-  /* polimento131: sem seta nas categorias, arrasta/rola */
-  nav.onscroll = atualizarSeta; requestAnimationFrame(atualizarSeta); setTimeout(atualizarSeta, 600); addEventListener("resize", atualizarSeta);
+  /* polimento132: sem seta nas categorias, arrasta/rola */
   const ativa = nav.querySelector("button.ativa");
   if (ativa) { /* chip ativo inteiro visivel, sem cortar o primeiro (justify center + overflow cortava) */
     const ini = ativa.offsetLeft, fim = ini + ativa.clientWidth, visIni = nav.scrollLeft + 28, visFim = nav.scrollLeft + nav.clientWidth - 28;
@@ -1983,7 +1982,7 @@ async function init() {
         try { const lista = JSON.parse(cfgCupons?.titulo || "[]"); if (Array.isArray(lista)) cupons = [...lista.filter((c) => c && c.codigo && c.ativo !== false), ...cupons]; } catch {}
         const cfgCats = brutas.find((o) => o.id === "__categorias__");
         try { const extras = JSON.parse(cfgCats?.titulo || "[]"); if (Array.isArray(extras)) CATEGORIAS_BASE = [...new Set([...CATEGORIAS_BASE, ...extras.filter((c) => typeof c === "string" && c.trim() && c !== "Outros")])]; } catch {}
-        /* polimento131: banco e a fonte que o bot atualiza. Expirada no
+        /* polimento132: banco e a fonte que o bot atualiza. Expirada no
            banco derruba ate a copia do ofertas.json; preco do banco
            vence o preco velho do JSON no mesmo link. */
         const mortas = new Set(brutas.filter((o) => ["expirada","invalida","oculta"].includes(o.status)).map((o) => o.link));
@@ -2121,4 +2120,4 @@ async function init() {
     }
   } catch {}
 }
-init().catch(() => { const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="./">Recarregar a vitrine</a></p></div>`; });
+init().catch((e) => { console.error("INIT-ERRO", e && e.stack || e); const feed = document.querySelector("#feed"); if (feed && !feed.querySelector(".card")) feed.innerHTML = `<div class="vazio" role="alert"><strong>Algo não carregou direito.</strong><span>Recarregue a vitrine pra pegar a versão nova.</span><p><a class="btn btn-oferta" href="./">Recarregar a vitrine</a></p></div>`; });
