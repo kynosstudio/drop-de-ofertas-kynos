@@ -6673,3 +6673,11 @@ header.topbar .badge,header.topbar .fav-badge,header.topbar .sino-badge,#fav-bad
 header.topbar .top-btn{position:relative!important}
 #fav-count,#novidades-count{position:absolute!important;top:-7px!important;right:-7px!important;min-width:19px!important;height:19px!important;padding:0 5px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:.7rem!important;line-height:1!important;border-radius:999px!important;transform:none!important;margin:0!important}
 #fav-count[hidden],#novidades-count[hidden]{display:none!important}
+
+/* polimento133: selo "Baixou de preço" (queda real conhecida) */
+.pill-queda{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;background:#1d1f26;color:#ffb37a;border:1.5px solid #f97316;border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:900;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.35);max-width:calc(100% - 64px)}
+.pill-queda .icon{width:14px;height:14px;flex-shrink:0;color:#f97316}
+.selo-queda{display:flex;align-items:center;gap:7px;background:#1d1f26;border:1.5px solid #f97316;color:#f3f4f6;border-radius:10px;padding:7px 10px;font-size:.82rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.selo-queda strong{color:#ffb37a}
+.selo-queda .icon{width:17px;height:17px;flex-shrink:0;color:#f97316;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.comparar-linha .selo-queda{flex-basis:100%}

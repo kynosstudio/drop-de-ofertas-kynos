@@ -149,6 +149,17 @@ function cupomAplicavel(o){
   try{return cuponsAtivosTodos().find(c=>c.loja===o.loja&&valido(c))||null}catch{return null}
 }
 function seloCupomHTML(o){return o.cupom?.codigo?`<span class="selo-cupom-loja" title="Copie o código na seção de cupons">Cupom disponível</span>`:""}
+/* polimento133: selo "Baixou de preço" — regra em queda-preco.js,
+   só queda real conhecida; sem histórico/colunas, nada aparece. */
+function seloQuedaHTML(o) {
+  const q = window.DropQueda?.quedaDePreco(o);
+  if (!q) return "";
+  return `<div class="selo-queda">${icon("trending-down")}<span><strong>Baixou de preço</strong> · caiu de ${moeda(q.de)} pra ${moeda(q.para)} · ${esc(window.DropQueda.quandoTexto(q))}</span></div>`;
+}
+function pillQuedaHTML(o) {
+  return window.DropQueda?.quedaDePreco(o)
+    ? `<span class="pill-queda">${icon("trending-down")} Baixou de preço</span>` : "";
+}
 /* Numeracao do dia: ordem estavel por maior desconto (ofertas do dia = 1..4).
    Busca aceita "12", "nº 12" ou "#12". */
 function numerarOfertas() {
@@ -286,6 +297,8 @@ function normalizar(o) {
     cupom: o.cupom || null,
     validade: o.validade || o.expira_em || o.expiraEm || "",
     historicoPreco: o.historicoPreco || o.historico_preco || [],
+    precoAnteriorConhecido: o.precoAnteriorConhecido ?? o.preco_anterior_conhecido ?? null,
+    precoBaixouEm: o.precoBaixouEm ?? o.preco_baixou_em ?? null,
     ultimaVerificacao: o.ultimaVerificacao || o.ultima_verificacao || o.verificadoEm || "",
     conferirPreco: !!(o.conferirPreco || o.revisao),
     numero: null,
@@ -481,6 +494,7 @@ function abrirComparacao(id) {
         ${badgeLoja(x)}
         <span class="comparar-preco">${x.preco !== null ? moeda(x.preco) : "ver na loja"}${i === 0 && lista.length > 1 ? ' <b class="selo-menor">menor preço</b>' : ""}</span>
         <span class="comparar-extra">${x.freteGratis ? "Frete grátis" : ""}${x.parcelas ? " · " + esc(x.parcelas) : ""} ${seloConferirHTML(x)}</span>
+        ${seloQuedaHTML(x)}
         <a class="btn btn-oferta" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">Ir pra loja</a>
       </div>`).join("")}
       <p class="mini">Preço pode mudar na loja. #publi</p>
@@ -541,12 +555,14 @@ function cardHTML(o, posicao) {
   return `<article class="card" data-categoria="${esc(o.categoria)}" data-oferta-id="${esc(o.id)}">
     <button class="fav-btn ${fav ? "ativo" : ""}" data-fav="${esc(o.id)}" type="button" aria-label="${fav ? "Desfavoritar" : "Favoritar"}: ${esc(o.titulo)}" title="${fav ? "Desfavoritar" : "Favoritar"}">${icon(fav ? "heart-fill" : "heart")}</button>
     ${posicao ? `<span class="selo-numero" title="Posição nesta lista">nº ${posicao}</span>` : ""}
+    ${pillQuedaHTML(o)}
     ${galeriaHTML(o)}
     <div class="card-body">
       <a class="card-titulo" href="${esc(urlProduto(o))}"><h3>${esc(o.titulo)}</h3></a>
       <div class="slot-avaliacao">${estrelas(o)}</div>
       <div class="slot-antigo">${o.precoAntigo && d ? `<div class="preco-antigo"><s>${moeda(o.precoAntigo)}</s></div>` : ""}</div>
       ${o.preco !== null ? `<div class="preco-linha">${precoHTML(o.preco)}${d ? `<span class="off-ml">${d}% OFF</span>` : ""}</div>` : ""}
+      ${seloQuedaHTML(o)}
       <div class="slot-validade">${seloValidadeHTML(o)}</div>
       <div class="card-rodape">
         ${badgeLoja(o)}

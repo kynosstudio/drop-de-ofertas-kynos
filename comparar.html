@@ -14,7 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <title>Comparar preços — Drop de Ofertas Kynos</title>
   <meta name="description" content="Preço do Drop na tela e busca do produto nas outras lojas pra você conferir: abra a loja em um clique.">
   <link rel="icon" href="logo.jpg?v=20261227-polimento131">
-  <link rel="stylesheet" href="styles.css?v=20261227-polimento131">
+  <link rel="stylesheet" href="styles.css?v=20261228-polimento133">
   <style>
     body{background:#f5f5f5}
     .pagina{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
@@ -107,8 +107,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </footer>
 
   <script src="header-footer.js?v=20261227-polimento131"></script>
-  <script src="icons.js?v=20261227-polimento131"></script>
+  <script src="icons.js?v=20261228-polimento133"></script>
   <script src="supabase-config.js?v=20261227-polimento131"></script>
+  <script src="queda-preco.js?v=20261228-polimento133"></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const moeda = (v) => v == null ? "ver na loja" : window.dropMoeda(v);
@@ -172,6 +173,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         status: o.status || "valida",
         grupo: o.grupo || o.modelo || "",
         historicoPreco: o.historicoPreco || o.historico_preco || [],
+        precoAnteriorConhecido: o.precoAnteriorConhecido ?? o.preco_anterior_conhecido ?? null,
+        precoBaixouEm: o.precoBaixouEm ?? o.preco_baixou_em ?? null,
         avaliacao: o.avaliacao ?? null, avaliacoes: o.avaliacoes ?? null,
         imagens: (o.imagens && o.imagens.length ? o.imagens : (o.imagem ? [o.imagem] : [])),
         cupom: o.cupom || null, atributos: o.atributos || {},
@@ -210,6 +213,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       return Object.entries(a).filter(([,v])=>v!=null&&v!=="").map(([k,v])=>({k,v:String(v),n:parseFloat(String(v).replace(",","."))||0}));
     }
     const estrelas=(o)=>o.avaliacao&&Number(o.avaliacoes)?`<span class="estrelas">${icon("star")} ${String(o.avaliacao).replace(".",",")}</span> <span class="mini">(${Number(o.avaliacoes).toLocaleString("pt-BR")} avaliações)</span>`:"";
+    function seloQuedaHTML(o) {
+      const q = window.DropQueda?.quedaDePreco(o);
+      if (!q) return "";
+      return `<span class="selo-queda">${icon("trending-down")}<span><strong>Baixou de preço</strong> · caiu de ${moeda(q.de)} pra ${moeda(q.para)} · ${esc(window.DropQueda.quandoTexto(q))}</span></span>`;
+    }
     function opcaoHTML(o, menor, ocultarTitulo) {
       const d = desconto(o);
       const img = (o.imagens && o.imagens[0]) || o.imagem || "";
@@ -222,7 +230,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="comp-corpo">${vitrineLoja(o)}
         <strong class="comp-titulo" title="${esc(o.titulo)}">${esc(o.titulo)}</strong>
         <span class="comp-preco-linha">${o.precoAntigo && d ? `<span class="antigo"><s>${moeda(o.precoAntigo)}</s></span>` : ""}<span class="preco">${moeda(o.preco)}</span>${d ? `<span class="off-ml">${d}% OFF</span>` : ""}${menor ? `<span class="selo-menor">menor preço</span>` : ""}</span>
-        ${seloConferir(o)}${o.parcelas ? `<span class="extra">${esc(o.parcelas)}</span>` : ""}${o.freteGratis ? `<span class="extra">Frete grátis</span>` : ""}${o.cupom?.codigo ? `<span class="extra">Cupom disponível</span>` : ""}
+        ${seloQuedaHTML(o)}${seloConferir(o)}${o.parcelas ? `<span class="extra">${esc(o.parcelas)}</span>` : ""}${o.freteGratis ? `<span class="extra">Frete grátis</span>` : ""}${o.cupom?.codigo ? `<span class="extra">Cupom disponível</span>` : ""}
         <a class="btn btn-oferta comp-btn" href="${esc(o.link)}" target="_blank" rel="noopener sponsored">Ver ${ARTIGO_LOJA[o.loja]||"na"} ${esc(lojaDe(o).nome)}</a></div>
       </article>`;
     }
