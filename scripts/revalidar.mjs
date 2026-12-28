@@ -100,6 +100,9 @@ async function main() {
         o.historicoPreco = [...hist, { preco: r.preco, em: agora.toISOString() }];
       if (o.preco && Math.abs(r.preco - o.preco) > 0.01) {
         relatorio.precosMudaram.push(`${o.titulo}: ${o.preco} -> ${r.preco}`);
+        /* polimento133: alimenta o selo "Baixou de preço" */
+        if (r.preco < o.preco) { o.precoAnteriorConhecido = o.preco; o.precoBaixouEm = agora.toISOString(); }
+        else { delete o.precoAnteriorConhecido; delete o.precoBaixouEm; }
         o.preco = r.preco;
       }
       /* desconto sempre recalculado do preco real conferido */
