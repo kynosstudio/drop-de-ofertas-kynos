@@ -6714,3 +6714,21 @@ header.topbar .top-btn{position:relative!important}
 .anuncio-unidade.preenchido{visibility:visible!important}
 .hero-anuncio:has(.anuncio-unidade.preenchido) .hero-anuncio-fallback{display:none!important}
 .hero-anuncio .anuncio-unidade{width:100%}
+
+/* polimento137: filtros no celular sem blur por cima.
+   Causa: regra antiga punha a sidebar mobile em z-index 80, abaixo do
+   fundo da gaveta (z 200/204, com backdrop blur) — o blur cobria o
+   painel inteiro e interceptava o toque. Agora: fundo 310, painel 320,
+   fundo sólido no painel, botão legível. */
+@media(max-width:900px){
+  .filtros-bg{z-index:310!important}
+  html[data-tema] body .home-ml .sidebar,html[data-tema] .home-ml .sidebar{
+    z-index:320!important;opacity:1!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html[data-tema="escuro"] .home-ml .sidebar{background:#17181d!important;color:#f5f1e8!important}
+  html[data-tema="claro"] .home-ml .sidebar{background:#fffdf8!important;color:#292524!important}
+  .home-ml .sidebar .side-head{background:inherit!important;backdrop-filter:none!important}
+  .toolbar .btn-filtros{min-height:44px;padding:10px 18px;font-size:.95rem;font-weight:800;opacity:1;filter:none}
+  .filtros-flutuante{z-index:300!important;opacity:1!important;filter:none!important}
+  body.gaveta-aberta .filtros-flutuante{display:none!important}
+}
