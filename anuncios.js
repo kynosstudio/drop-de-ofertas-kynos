@@ -1,4 +1,6 @@
-/* polimento106: AdSense 4 formatos. Script principal fica 1x no head de
+/* polimento136: 4 blocos nas posicoes certas (in-feed repetido no feed,
+   hero display com divulgacao ate preencher, conta/dashboard fora).
+   polimento106: AdSense 4 formatos. Script principal fica 1x no head de
    cada pagina; aqui so criamos as unidades nos lugares marcados com
    data-anuncio e no feed. Unidade que nao preencher fica colapsada
    (hidden), sem buraco. Ninguem clica no proprio anuncio. */
@@ -18,7 +20,7 @@
     var sec = document.createElement("section");
     sec.className = "anuncio-unidade anuncio-" + tipo;
     sec.setAttribute("aria-label", "Publicidade");
-    sec.hidden = true; sec.style.display = "none";
+    sec.classList.add("aguardando"); /* altura 0, mas mensuravel: display:none impediria o Google de preencher */
     var rotulo = document.createElement("span");
     rotulo.className = "anuncio-rotulo";
     rotulo.textContent = "Publicidade";
@@ -41,7 +43,7 @@
     var mostrar = function () {
       var iframe = ins.querySelector("iframe");
       if (ins.getAttribute("data-ad-status") === "filled" && iframe && iframe.offsetHeight > 10) {
-        sec.hidden = false; sec.style.display = "";
+        sec.classList.remove("aguardando");
         sec.classList.add("preenchido");
         var slide = sec.closest(".hero-anuncio");
         if (slide && slide.hidden) { slide.hidden = false; dispatchEvent(new Event("drop:hero-anuncio")); }
@@ -49,7 +51,7 @@
     };
     new MutationObserver(mostrar).observe(ins, { attributes: true, childList: true, subtree: true });
     setTimeout(mostrar, 1500);
-    setTimeout(function(){ mostrar(); if (!sec.classList.contains("preenchido")) { sec.hidden = true; sec.style.display = "none"; sec.style.display = "none"; sec.style.margin = "0"; sec.style.padding = "0"; } }, 6000);
+    setTimeout(mostrar, 6000); /* vazio continua colapsado (altura 0), sem buraco */
   }
   function preencherMarcadores(raiz) {
     (raiz || document).querySelectorAll("[data-anuncio]:not([data-anuncio-pronto])").forEach(function (el) {
@@ -67,17 +69,21 @@
      Se o feed re-renderizar e apagar, tenta de novo no maximo 3 vezes. */
   function inFeed() {
     var feed = document.getElementById("feed");
-    if (!feed || feed.querySelector(".anuncio-infeed")) return;
-    var grade = feed.querySelector(".grid-resultados") || feed.querySelector(".bloco-grade") || feed.querySelector(".fileira");
-    if (!grade) return;
-    var cards = grade.querySelectorAll(":scope > .card");
-    if (cards.length < 4) return;
-    if ((tentativas.infeed = (tentativas.infeed || 0) + 1) > 3) return;
-    var sec = criarUnidade("infeed");
-    sec.classList.add("anuncio-no-card");
-    var pos = Math.min(4, cards.length - 1);
-    cards[pos].after(sec);
-    ativar(sec);
+    if (!feed) return;
+    /* Misturado com os produtos: 1 in-feed depois do 4o card e depois a
+       cada 12 cards (respiro), no maximo 4, atravessando as secoes do feed. */
+    var cards = feed.querySelectorAll(".grid-resultados > .card, .bloco-grade > .card, .fileira > .card");
+    var quer = Math.min(4, Math.floor((cards.length - 4) / 12) + (cards.length >= 8 ? 1 : 0));
+    var tem = feed.querySelectorAll(".anuncio-infeed").length;
+    if (quer <= tem) return;
+    if ((tentativas.infeed = (tentativas.infeed || 0) + 1) > 12) return;
+    for (var n = tem; n < quer; n++) {
+      var pos = Math.min(4 + n * 12, cards.length - 1);
+      var sec = criarUnidade("infeed");
+      sec.classList.add("anuncio-no-card");
+      cards[pos].after(sec);
+      ativar(sec);
+    }
   }
   function iniciar() {
     preencherMarcadores(document);

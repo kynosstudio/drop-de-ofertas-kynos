@@ -6706,3 +6706,11 @@ header.topbar .top-btn{position:relative!important}
 .conta-fav-card img{width:100%;height:130px;object-fit:contain;background:#fff;border-radius:10px}
 .conta-fav-card strong{font-size:.9rem;line-height:1.35}
 .conta-fav-card small{display:block;opacity:.8;margin-top:3px}
+
+/* polimento136: anuncio vazio colapsa sem buraco, mas continua mensuravel
+   pro Google preencher (display:none impediria); hero mostra divulgacao
+   ate o display preencher, ai o fallback some. */
+.anuncio-unidade.aguardando{height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;visibility:hidden!important}
+.anuncio-unidade.preenchido{visibility:visible!important}
+.hero-anuncio:has(.anuncio-unidade.preenchido) .hero-anuncio-fallback{display:none!important}
+.hero-anuncio .anuncio-unidade{width:100%}

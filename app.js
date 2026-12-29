@@ -821,7 +821,7 @@ function frescorBloco(itens) {
   const d = new Date(Math.max(...gar));
   return "Garimpo de " + d.toLocaleDateString("pt-BR", { ...tz, day: "2-digit", month: "2-digit" }) + " · confira na loja";
 }
-function blocosDestaqueHTML(destaque, dia, personalizado) {
+function blocosDestaqueHTML(destaque, dia, personalizado, totalDia) {
   return `<div class="blocos-destaque">
     ${destaque.length ? `<section class="bloco bloco-destaque" aria-label="Em destaque pra você">
       <div class="bloco-head"><h2>${icon("sparkles")} Em destaque <span>pra você</span></h2>
@@ -830,7 +830,7 @@ function blocosDestaqueHTML(destaque, dia, personalizado) {
     </section>` : ""}
     <section class="bloco bloco-dia" aria-label="Ofertas do dia">
       <div class="bloco-head"><h2>${icon("flame")} Ofertas do dia</h2>
-      <span class="secao-sub">${dia.length ? dia.length + (dia.length === 1 ? " oferta nova hoje" : " ofertas novas hoje") : ""}</span></div>
+      <span class="secao-sub">${dia.length ? (dia.length === 1 ? "a melhor de hoje" : "as " + dia.length + " melhores de hoje") + (totalDia > dia.length ? " · de " + totalDia + " novas hoje" : "") : ""}</span></div>
       ${dia.length ? `<div class="bloco-grade">${dia.map((o,i)=>cardHTML(o,i+1)).join("")}</div>
       <button class="bloco-mais mostrar-todas" data-ver-tudo type="button">Mostrar todas as ofertas ›</button>`
       : `<p class="bloco-vazio">Nenhuma oferta nova hoje ainda — o garimpo de hoje cai aqui assim que sair.</p>`}
@@ -1016,14 +1016,17 @@ function renderFeed() {
     .sort((a, b) => validadeMs(a) - validadeMs(b)).slice(0, 8);
   /* polimento107: cada oferta UMA vez na home, na secao mais forte */
   const mostradas = new Set(terminaLogo.map((o) => o.id));
-  /* polimento134: Ofertas do dia = tudo que saiu hoje (criadoEm),
-     mais recente primeiro; sem nada hoje, vazio honesto no bloco.
+  /* polimento135: Ofertas do dia = so as 4 melhores que sairam hoje
+     (desconto maior + menor preco + preferencia neste aparelho,
+     ranking em perfil-local.js); sem nada hoje, vazio honesto.
+     Quem nao entra nas 4 continua aparecendo nas outras secoes.
      Em destaque pra voce = afinidade local (perfil-local.js). */
+  const favOfertas = favoritos().map((id) => ofertas.find((o) => o.id === id)).filter(Boolean);
   const ofertasDoDia = window.DropPerfil
-    ? DropPerfil.ofertasDoDia(comFoto.filter((o) => !mostradas.has(o.id)))
+    ? DropPerfil.ofertasDoDia(comFoto.filter((o) => !mostradas.has(o.id)),
+        { favoritos: favOfertas, base: descontoConfiavel, limite: 4 })
     : [];
   ofertasDoDia.forEach((o) => mostradas.add(o.id));
-  const favOfertas = favoritos().map((id) => ofertas.find((o) => o.id === id)).filter(Boolean);
   const destaqueSel = window.DropPerfil
     ? DropPerfil.selecionarDestaque(comFoto.filter((o) => !precoAConferir(o)),
         { excluir: mostradas, favoritos: favOfertas, base: descontoConfiavel, limite: 4 })
@@ -1035,7 +1038,7 @@ function renderFeed() {
       <div class="secao-head"><h2>${icon("bolt")} Termina logo</h2><span class="secao-sub">menos de 24h</span></div>
       <div class="fileira${terminaLogo.length <= 4 ? " poucos poucos-" + terminaLogo.length : ""}">${terminaLogo.map((o,i)=>cardHTML(o,i+1)).join("")}</div></section>`;
   }
-  html += blocosDestaqueHTML(ofertasDestaque, ofertasDoDia, destaqueSel.personalizado);
+  html += blocosDestaqueHTML(ofertasDestaque, ofertasDoDia, destaqueSel.personalizado, ofertasDoDia.totalHoje || ofertasDoDia.length);
   const jaDestaque = mostradas;
   const ate50 = validas.filter((o) => !jaDestaque.has(o.id) && !precoAConferir(o) && o.preco !== null && o.preco <= 50)
     .sort((a, b) => descontoConfiavel(b) - descontoConfiavel(a) || a.preco - b.preco).slice(0, 12);

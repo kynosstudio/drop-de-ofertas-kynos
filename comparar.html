@@ -601,6 +601,6 @@ if (busca || cat) {
 <script>document.addEventListener("click",(e)=>{const b=e.target.closest("[data-fav-comp]");if(!b)return;e.preventDefault();e.stopPropagation();let l=[];try{l=JSON.parse(localStorage.getItem("drop:favoritos")||"[]").map(String)}catch{}const id=String(b.dataset.favComp);const at=l.includes(id);l=at?l.filter(x=>x!==id):[...l,id];try{localStorage.setItem("drop:favoritos",JSON.stringify(l))}catch{}b.classList.toggle("ativo",!at);b.innerHTML=icon(!at?"heart-fill":"heart");if(window.__atualizarFavCount)window.__atualizarFavCount();});
 </script>
 <script src="conta.js?v=20261227-polimento131"></script>
-<script src="anuncios.js?v=20261227-polimento131"></script>
+<script src="anuncios.js?v=20261228-polimento136"></script>
 </body>
 </html>
