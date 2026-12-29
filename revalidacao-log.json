@@ -1,8 +1,10 @@
 {
-  "executadoEm": "2026-12-28T20:49:43.792Z",
-  "sincronizadasDoBanco": 1,
-  "verificadas": 62,
+  "executadoEm": "2026-12-29T04:13:16.029Z",
+  "sincronizadasDoBanco": 127,
+  "verificadas": 189,
   "precosMudaram": [],
   "invalidadas": [],
-  "semDesconto": []
+  "semDesconto": [
+    "SSD Kingston NV3 500GB M.2 2280 NVMe Gen4, Rápido e Compacto para Upgrade de PC ou Notebook – SNV3S/500G"
+  ]
 }
